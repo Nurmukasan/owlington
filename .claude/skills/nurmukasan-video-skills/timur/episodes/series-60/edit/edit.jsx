@@ -5,7 +5,7 @@ import { CAPTIONS } from './captions.jsx'
 import { T } from './times.jsx'
 
 const END = T.END
-const PLATES = 'hook hook_b fresh fresh_b laugh laugh_b read read_b dull wide tired tired_b focus happy happy_b nosub nosub_b laugh3 laugh3_b call call_talk call_um call_um2 call_blink end tv tv_talk tv_talk2 tv_laugh jscreen jscreen_talk jscreen_q examB_um examB_blink hall owl_open owl_wink sky scr_sher scr_sher_1 scr_sher_2 scr_sher_3 scr_bb scr_got examA examA_talk examA_huh examB_epic examB_epic_talk'.split(' ')
+const PLATES = 'hook hook_b fresh fresh_b laugh laugh_b read read_b dull wide tired tired_b focus happy happy_b nosub nosub_b laugh3 laugh3_b call call_talk call_um call_um2 call_blink end tv tv_talk tv_talk2 tv_laugh jscreen jscreen_talk jscreen_q examB_um examB_blink hall owl_open owl_wink sky scr_sher scr_sher_1 scr_sher_2 scr_sher_3 scr_bb scr_got examA examA_talk examA_huh examB_epic examB_epic_talk heis heis_talk scr_st scr_office scr_peaky scr_witcher scr_heist scr_wed'.split(' ')
 
 export default async ({ project }) => {
   const p = await project({ dir: '.', size: '720x1280', fps: 24, background: C.navy1 })

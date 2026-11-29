@@ -41,7 +41,7 @@ def gap_mid(i):
     return float(ts[int(np.argmin(vals))])
 # insertion points: the sitcom line after "Он понимает каждую шутку.", Jake's call after "Звонок от Джейка.", the exam after "Экзамен."
 cuts = []; pos = 0
-for seq, name, se in [(['понимает', 'каждую'], 'show', True), (['звонок'], 'jake', True), (['экзамен'], 'exam', True)]:
+for seq, name, se in [(['понимает', 'каждую'], 'show', True), (['экзамене'], 'binge', True), (['звонок'], 'jake', True), (['экзамен'], 'exam', True)]:
     i = find(seq, pos)
     if se: i = sent_end(i)
     if name: cuts.append(('ins', gap_mid(i), name))
@@ -60,6 +60,11 @@ def keep(a, b):
         if a <= (w['s'] + w['e']) / 2 < b: mapped.append({'w': w['w'], 's': round(o + max(0.0, w['s'] - a), 3), 'e': round(o + w['e'] - a, 3)})
 cur = max(0.0, nw[0]['s'] - 0.04)
 put(np.zeros(int(0.02 * SR)))
+# cold open: Timur's «Say my name.» before the narration (its own clip, on frame 0)
+xs, offs = trim(load('say.mp3')); c0 = t; put(level(xs)); clips['say'] = [round(c0, 3), round(t, 3)]
+dwords['say'] = [{'w': d['w'], 's': round(c0 + d['s'] - offs, 3), 'e': round(c0 + d['e'] - offs, 3)} for d in W['say']]
+put(np.zeros(int(0.25 * SR)))
+NARR = {'binge'}   # inserted lines read by the narrator: their words join the narration (captions)
 for c in cuts:
     if c[0] == 'ins':
         _, m, name = c
@@ -67,6 +72,7 @@ for c in cuts:
         x, off = trim(load(name + '.mp3'))
         put(np.zeros(int(0.12 * SR))); c0 = t; put(level(x)); clips[name] = [round(c0, 3), round(t, 3)]
         dwords[name] = [{'w': d['w'], 's': round(c0 + d['s'] - off, 3), 'e': round(c0 + d['e'] - off, 3)} for d in W[name]]
+        if name in NARR: mapped.extend(dwords[name])
         put(np.zeros(int(0.18 * SR)))
     else:
         _, m0, m1, f = c

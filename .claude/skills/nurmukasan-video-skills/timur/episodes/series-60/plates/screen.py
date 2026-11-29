@@ -29,7 +29,8 @@ def compose(base, show, sub=''):
     im = base.copy(); im.paste(subtitle(fit(show), sub), BOX[:2]); return im
 
 SHOTS = {'scr_sher': ('sherlock', "You've been in Afghanistan,\nI perceive."), 'scr_sher_1': ('sherlock', "I'm gonna..."),
-         'scr_sher_2': ('sherlock', 'No way!'), 'scr_sher_3': ('sherlock', 'Elementary!'), 'scr_bb': ('bb', ''), 'scr_got': ('got', '')}
+         'scr_sher_2': ('sherlock', 'No way!'), 'scr_sher_3': ('sherlock', 'Elementary!'), 'scr_bb': ('bb', ''), 'scr_got': ('got', ''),
+         'scr_st': ('st', ''), 'scr_office': ('office', ''), 'scr_peaky': ('peaky', ''), 'scr_witcher': ('witcher', ''), 'scr_heist': ('heist', ''), 'scr_wed': ('wed', '')}
 
 if __name__ == '__main__':
     base = Image.open('out/tv.png').convert('RGB')

@@ -1,5 +1,7 @@
 # v3 (user): no «русский» — «на родном языке»; each stage a different show (Friends -> Sherlock -> Breaking Bad + Game of Thrones),
 # accents fact for IELTS listening, exam joke «Winter is coming», how-to-watch ladder. Show stills on the laptop are AI pixel art (Higgsfield).
+# v4: cold open «Say my name» (Timur as Heisenberg, his own line), «Are you still watching?» popup, Jon Snow look for «Winter is coming»,
+# the binge montage line (recorded separately as audio/binge.mp3 and spliced into the narration by assemble.py).
 # Final scores (user's choice): L 8.0, R 6.0, S 6.5, W 5.0 -> 6.375 -> 6.5; the result block was re-recorded and spliced in (audio/splice_results.py).
 # Universe #8: "Можно ли выучить английский, просто смотря сериалы?" — 60 days, 180 episodes:
 # Russian subtitles (days 1-20) -> English subtitles (21-40) -> no subtitles (41-60). Classic Timur format (grammar-60 is the template).
@@ -20,6 +22,7 @@ N = ("[intense, gripping, fast] Можно ли выучить английск�
 "[excited] День сороковой. Пробный ли́снинг — шесть! И ри́динг — тоже шесть: субтитры научили читать быстро. "
 "[tense] Этап третий: без субтитров. «Во все тяжкие» — понятна половина. «Игра престолов» — ещё меньше: старинные слова и десяток акцентов. "
 "[explaining, clear] И это полезно. В ли́снинге на а́йлтс звучат британский, американский и австралийский акценты. Чем больше разных сериалов, тем легче на экзамене. "
+"[excited, fast, building momentum] И понеслось. Тимур посмотрел десятки сериалов: «Очень странные дела», «Офис», «Острые козырьки», «Ведьмак», «Бумажный дом», «Уэнсдэй»... "
 "[excited, warm] А к пятидесятому дню Тимур смеётся над шуткой раньше, чем закадровый смех. "
 "[engaging] День пятьдесят пятый. Звонок от Джейка. "
 "[deadpan] Тимур понимал каждое слово. Но за шестьдесят дней он почти не сказал вслух ни одного своего предложения. "

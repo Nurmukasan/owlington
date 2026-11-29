@@ -60,6 +60,24 @@ const jscreen = ({ jake = {}, me = {} } = {}) => [
   boxes([[-6, 156, 156, 4, '#605f71'], [-12, 160, 168, 26, '#8d8b9c'], [-14, 186, 172, 4, '#605f71'], [-20, 190, 190, 90, C.woodD], [-20, 190, 190, 3, C.woodL]]),
   boxes(Array.from({ length: 4 }, (_, r) => Array.from({ length: 12 }, (_, c) => [6 + c * 11 - r, 163 + r * 5, 9, 3, '#a9a8bb'])).flat()),
 ]
+// 3c. costume nods (overlays in Timur's own sprite coordinates)
+// Heisenberg (cold open «Say my name»): black pork-pie hat, thin glasses, goatee — on the laptop shot (Boy at 280,650, p 10)
+const heisOver = (x, y, p) => [
+  outlined([[1, 1, 14, 2, '#141418'], [3, -3, 10, 4, '#1e1e24'], [3, 0, 10, 1, '#4a4a56', 1], [4, -3, 8, 1, '#2c2c34', 1]], x, y, p),
+  boxes([[3, 6, 5, 1, '#0e0e12'], [3, 8, 5, 1, '#0e0e12'], [3, 6, 1, 3, '#0e0e12'], [7, 6, 1, 3, '#0e0e12'], [9, 6, 5, 1, '#0e0e12'], [9, 8, 5, 1, '#0e0e12'], [9, 6, 1, 3, '#0e0e12'], [13, 6, 1, 3, '#0e0e12'], [8, 7, 1, 1, '#0e0e12'],
+    [6, 10, 1, 1, '#4a2e1a'], [9, 10, 1, 1, '#4a2e1a'], [6, 11, 4, 1, '#4a2e1a']], x, y, p),
+]
+const heis = (o = {}) => [...watch({ owl: null, pop: false, eyes: 'fierce', mouth: 'flat', ...o }), ...heisOver(280, 650, 10),
+  <rect x={0} y={0} width={W} height={H} fill="#1a3a18" opacity={0.18} />]
+// Jon Snow («Winter is coming»): long dark curls, stubble, black cloak with a fur collar — on the exam shot (Boy at 280,640, p 10)
+const jonOver = (x, y, p) => [
+  boxes([[1, 0, 14, 4, '#1a120e'], [0, 2, 3, 11, '#1a120e'], [13, 2, 3, 11, '#1a120e'], [3, 3, 4, 2, '#1a120e'], [9, 3, 4, 1, '#1a120e'],
+    [1, 1, 2, 1, '#3a281c'], [6, 0, 2, 1, '#3a281c'], [11, 1, 2, 1, '#3a281c'], [0, 6, 1, 1, '#3a281c'], [15, 8, 1, 1, '#3a281c'], [0, 11, 2, 2, '#1a120e'], [14, 11, 2, 2, '#1a120e'],
+    [4, 9, 2, 1, '#8a6a58'], [10, 9, 2, 1, '#8a6a58'], [5, 10, 1, 1, '#8a6a58'], [10, 10, 1, 1, '#8a6a58']], x, y, p),
+  outlined([[-1, 14, 18, 8, '#1a1a24'], [7, 14, 2, 8, '#26263a', 1], [-1, 11, 18, 3, '#5a4a3a'], [0, 11, 16, 1, '#7a6a58', 1], [1, 12, 2, 1, '#3a2e24', 1], [6, 12, 2, 1, '#3a2e24', 1], [12, 12, 2, 1, '#3a2e24', 1]], x, y, p),
+]
+const examJon = (o = {}) => [examRoom(), Boy({ x: 280, y: 640, p: 10, mode: 'arms', ...o }), ...jonOver(280, 640, 10), examProps(170, true), ExaminerBack({ x: 470, y: 930, p: 18 }),
+  <rect x={0} y={0} width={W} height={H} fill="#9fc8ff" opacity={0.12} />]
 // 4. exam sets, the night sky and the owl close-up
 const examA = ({ mouth = 'closed', eyes = 'open' } = {}) => [examRoom(), Examiner({ x: 280, y: 640, p: 10, mouth, eyes }), examProps(), BoyBack({ x: -30, y: 930, p: 18 })]
 const examB = (o = {}) => [examRoom(), Boy({ x: 280, y: 640, p: 10, mode: 'arms', ...o }), examProps(170, true), ExaminerBack({ x: 470, y: 930, p: 18 })]
@@ -99,7 +117,8 @@ export const PLATES = {
   tv: tv(), tv_talk: tv({ b: { mouth: 'wide' }, a: { eyes: 'wide', mouth: 'o' } }), tv_talk2: tv({ b: { mouth: 'open' }, a: { eyes: 'wide', mouth: 'o' } }), tv_laugh: tv({ a: { eyes: 'happy', mouth: 'grin' }, b: { eyes: 'happy', mouth: 'grin' } }),
   jscreen: jscreen(), jscreen_talk: jscreen({ jake: { mouth: 'open' } }), jscreen_q: jscreen({ jake: { brow: 'up' }, me: { eyes: 'wide', sweat: true } }),
   examA: examA(), examA_talk: examA({ mouth: 'open' }), examA_huh: examA({ eyes: 'wide' }),
-  examB_epic: examB({ eyes: 'fierce', mouth: 'flat' }), examB_epic_talk: examB({ eyes: 'fierce', mouth: 'open' }),
+  examB_epic: examJon({ eyes: 'fierce', mouth: 'flat' }), examB_epic_talk: examJon({ eyes: 'fierce', mouth: 'open' }),
+  heis: heis(), heis_talk: heis({ mouth: 'open' }),
   examB_um: examB({ eyes: 'wide', mouth: 'o', sweat: true }), examB_blink: examB({ eyes: 'closed', sweat: true }),
   hall: hall(), owl_open: owlClose('open'), owl_wink: owlClose('wink'), sky: sky(),
 }

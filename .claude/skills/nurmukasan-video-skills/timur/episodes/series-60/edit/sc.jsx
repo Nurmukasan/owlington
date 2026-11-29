@@ -108,8 +108,15 @@ const Snow = ({ at, dur, n = 46 }) => {
 }
 const frost = (a = 0.28) => <rect x={0} y={0} width={W} height={H} fill="#9fd3ff" animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.25, value: a }] }]} />
 
-// 01 cold open on the sitcom itself: the question as a title, laughing friends on screen
+// 00 cold open: Timur as Heisenberg, his own «Say my name.» on frame 0 (titles from frame 0 too)
 shot(0, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="heis" zoom={[1.25, 1.12]} swaps={[['heis_talk', Math.max(0.05, T.say + 0.05), Math.max(0.2, T.say_end - T.say - 0.1)]]}>
+    <Layer at={0} dur={dur}>{HookTitle({ y: 250, text: 'ТОЛЬКО СЕРИАЛЫ', size: 40 })}</Layer>
+    <Say at={0.05} dur={dur - 0.05} x={60} y={330} w={390} size={26} en="Say my name." ru="«Скажи моё имя.»" name="ТИМУР" tab={C.mint} tail="right" />
+  </Sc>
+))
+// 01 the sitcom itself: the question as a title, laughing friends on screen
+shot(T.say_end + 0.1, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="tv_laugh" zoom={[1.18, 1.04]} swaps={every('tv', dur, 0.9, 0.35, 0.6)}>
     <Layer at={0} dur={dur}>{HookTitle({ y: 250, text: 'ТОЛЬКО СЕРИАЛЫ', size: 40 })}{HookTitle({ y: 318, text: 'ВЫУЧИШЬ АНГЛИЙСКИЙ?', size: 26, color: C.white, under: C.blue2 })}</Layer>
   </Sc>
@@ -140,7 +147,13 @@ shot(T.u8, ({ at, dur }) => (
     <Chip at={0.05} dur={dur - 0.05} x={70} y={262} text="ВСЕЛЕННАЯ #8" color={C.red} size={20} />
     <Chip at={rel(at, 'nobooks')} dur={dur - rel(at, 'nobooks')} x={70} y={336} text="БЕЗ УЧЕБНИКОВ" color={C.grey2} size={16} />
     <Chip at={rel(at, 'nobooks') + 0.7} dur={dur - rel(at, 'nobooks') - 0.7} x={70} y={396} text="БЕЗ РЕПЕТИТОРОВ" color={C.grey2} size={16} />
-    <BigTitle at={rel(at, 'three')} dur={dur - rel(at, 'three')} y={530} text="3 СЕРИИ В ДЕНЬ" size={34} />
+    <Layer at={rel(at, 'three')} dur={dur - rel(at, 'three')} centre animate={popScale(0.22)}>
+      {box(70, 462, 380, 168, C.white, '#141414')}
+      {Tx(70, 486, 380, 16, C.white, 'ВЫ ЕЩЁ СМОТРИТЕ?', 'center')}
+      {Tx(70, 520, 380, 11, C.grey3, '3 СЕРИИ ПОДРЯД', 'center')}
+      <rect x={96} y={558} width={150} height={46} fill={C.white} />{Tx(96, 574, 150, 14, '#141414', 'ДА', 'center')}
+      <rect x={272} y={558} width={152} height={46} fill="#3a3a3a" />{Tx(272, 574, 152, 12, C.white, 'КОНЕЧНО', 'center')}
+    </Layer>
   </Sc>
 ))
 // 04 day 0: 5.0 in every skill
@@ -267,6 +280,19 @@ shot(T.useful, ({ at, dur }) => (
     <Chip at={rel(at, 'more')} dur={dur - rel(at, 'more')} x={70} y={410} text="БОЛЬШЕ СЕРИАЛОВ = ЛЕГЧЕ" color={C.mint} fg={C.ink} size={14} />
   </Sc>
 ))
+// 15b the binge: dozens of shows — each title on the laptop screen, a famous-scene nod
+shot(T.binge, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="laugh3" zoom={[1.0, 1.08]} swaps={every('laugh3_b', dur, 0.45, 0.2, 0.3)}>
+    {hud('ЗАПОЙ', 4)}{st(dur, '150', '5.5', 'НЕТ')}
+    <Counter at={Math.max(0.1, rel(at, 'dozens'))} dur={dur - Math.max(0.1, rel(at, 'dozens'))} t1={0.9} values={['10', '20', '30+']} y={262} label="СЕРИАЛОВ" color={C.gold} fg={C.yellow} />
+  </Sc>
+))
+;[['st', 'scr_st', 'ОЧЕНЬ СТРАННЫЕ ДЕЛА'], ['office', 'scr_office', 'ОФИС'], ['peaky', 'scr_peaky', 'ОСТРЫЕ КОЗЫРЬКИ'], ['witcher', 'scr_witcher', 'ВЕДЬМАК'], ['heist', 'scr_heist', 'БУМАЖНЫЙ ДОМ'], ['wed', 'scr_wed', 'УЭНСДЭЙ']].forEach(([k, base, name], i) =>
+  shot(T[k] - 0.05, ({ at, dur }) => (
+    <Sc at={at} dur={dur} base={base} zoom={[1.0 + (i % 2) * 0.06, 1.06 - (i % 2) * 0.06]}>
+      <Chip at={0.02} dur={dur - 0.02} x={70} y={262} text={name} color={[C.red, C.blue2, C.gold, C.navy3, C.red, C.grey2][i]} fg={i === 2 ? C.ink : C.white} size={name.length > 12 ? 14 : 18} />
+    </Sc>
+  )))
 // 16 day 50: he laughs before the laugh track
 shot(T.d50, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="laugh3" zoom={[1.0, 1.06]} swaps={every('laugh3_b', dur, 0.45, 0.2, 0.6)}>
