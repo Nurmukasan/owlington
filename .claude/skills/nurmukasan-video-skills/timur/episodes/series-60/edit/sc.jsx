@@ -275,8 +275,9 @@ shot(T.useful, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="focus" zoom={[1.0, 1.06]}>
     {hud('ЭТАП 3', 4)}{st(dur, '135', '5.5', 'НЕТ')}
     <BigTitle at={0.05} dur={dur - 0.05} y={252} text="IELTS LISTENING" size={30} />
-    {[['UK', C.red], ['USA', C.blue2], ['AUS', C.gold]].map(([t, c], i) => (
-      <Chip at={rel(at, 'accents') + i * 0.45} dur={dur - rel(at, 'accents') - i * 0.45} x={70 + i * 130} y={330} text={t} color={c} fg={c === C.gold ? C.ink : C.white} size={20} />))}
+    {[['UK', C.red], ['USA', C.blue2], ['AUS', C.gold]].map(([t, c], i, a) => {
+      const x = 70 + a.slice(0, i).reduce((acc, [tt]) => acc + tt.length * 20 + 36 + 28, 0)   // equal 28-px gaps between chips of different widths
+      return <Chip at={rel(at, 'accents') + i * 0.45} dur={dur - rel(at, 'accents') - i * 0.45} x={x} y={330} text={t} color={c} fg={c === C.gold ? C.ink : C.white} size={20} /> })}
     <Chip at={rel(at, 'more')} dur={dur - rel(at, 'more')} x={70} y={410} text="БОЛЬШЕ СЕРИАЛОВ = ЛЕГЧЕ" color={C.mint} fg={C.ink} size={14} />
   </Sc>
 ))

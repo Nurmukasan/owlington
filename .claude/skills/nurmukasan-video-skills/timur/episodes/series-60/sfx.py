@@ -48,12 +48,12 @@ page = lambda: np.convolve(noise(0.12, 0.2, 0.05), np.ones(10) / 10, 'same')
 beep = lambda f=1200: sq(f, 0.06, 0.1)
 ring = lambda: cat([cat([sq(1318, 0.05, 0.12), sq(1046, 0.05, 0.12)]) for _ in range(4)] + [np.zeros(int(SR * 0.25))] + [cat([sq(1318, 0.05, 0.12), sq(1046, 0.05, 0.12)]) for _ in range(4)])
 rewind = lambda: sweep(0.45, 300, 1600, 0.07)
-# cold open: the first 3 s of the theme the user supplied (audio/bb_theme.mp3), faded out, under «Say my name.»
+# cold open: the first 4 s of the theme the user supplied (audio/bb_theme.mp3), faded out, under «Say my name.»
 import subprocess as _sp
-_raw = _sp.run(['ffmpeg', '-v', 'error', '-i', 'audio/bb_theme.mp3', '-t', '3.0', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
+_raw = _sp.run(['ffmpeg', '-v', 'error', '-i', 'audio/bb_theme.mp3', '-t', '4.0', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
 th = np.frombuffer(_raw, np.int16).astype(np.float32) / 32768
 th = th / (np.sqrt(np.mean(th[np.abs(th) > 0.01] ** 2)) + 1e-9) * 0.30
-fo = int(SR * 0.7); th[-fo:] *= np.linspace(1, 0, fo)
+fo = int(SR * 0.9); th[-fo:] *= np.linspace(1, 0, fo)
 at(0.0, th)
 at(T['say_end'] + 0.1, big()); at(T['say_end'] + 0.12, thud())
 at(T['checked'], whoosh())

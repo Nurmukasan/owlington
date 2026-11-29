@@ -18,12 +18,26 @@ const study = () => boxes([[8, 177, 26, 5, '#2e51a6'], [9, 177, 12, 4, '#fbf7ec'
   [102, 176, 18, 6, '#1a1424'], [103, 176, 16, 5, '#fff3b0'], [105, 177, 10, 1, '#d8323c'], [105, 179, 8, 1, '#6a6070']])
 const dawn = () => boxes([...bands(['#f6d6a8', '#f6c08a', '#f2a07a', '#d8806e', '#a86a7e'], 26, 92, 86, 50), ...disc(122, 70, 7, '#fff1c0'), ...skyline(86, 92, 50, 5, ['#7a5a7e', '#8a6a86', '#6a4a70'], ['#ffe7a8'])])
 
+// the laptop seen from behind, a little taller than the shared laptopBack (lid 19 px)
+const laptopBackTall = (y = 182) => boxes([
+  [52, y - 19, 42, 19, '#2e2a3c'], [53, y - 18, 40, 17, '#a9a8bb'], [54, y - 17, 38, 1, '#c8c6d6'],
+  [69, y - 14, 6, 7, '#7f5236'], [70, y - 13, 4, 2, '#ffb627'], [70, y - 11, 4, 3, '#ecd0a2'], [71, y - 13, 1, 1, '#120c08'], [73, y - 13, 1, 1, '#120c08'],
+  [48, y - 1, 50, 2, '#605f71'],
+])
+// the laptop seen from the front (screen shots): a slightly thicker bezel with a red webcam light on top,
+// and a deck with keys and a touchpad (the screen area itself stays art x 4-140, y 50-154 for screen.py)
+const laptopLid = () => [boxes([[1, 45, 142, 113, '#1a1424'], [2, 46, 140, 1, '#2a2438'], [69, 46, 6, 3, '#2e2a3c'], [71, 47, 2, 1, '#ff3b3b']])]
+const laptopDeck = () => [boxes([
+  [-6, 156, 156, 4, '#605f71'], [-12, 160, 168, 30, '#8d8b9c'], [-14, 190, 172, 4, '#605f71'], [-20, 194, 190, 90, C.woodD], [-20, 194, 190, 3, C.woodL],
+  ...Array.from({ length: 4 }, (_, r) => Array.from({ length: 12 }, (_, c) => [6 + c * 11 - r, 162 + r * 4, 9, 3, '#a9a8bb'])).flat(),
+  [53, 179, 38, 9, '#605f71'], [54, 180, 36, 7, '#a2a0b2'], [54, 180, 36, 1, '#b8b6c8'],
+])]
 // 1. Timur at his desk behind the laptop
 const watch = ({ day = false, owl = 'open', pop = false, books = false, ...o } = {}) => [
   bedroomNight({ lampOn: true }), day ? dawn() : null, lampGlow(600, 840, 360, day ? 0.14 : 0.26),
   Boy({ x: 280, y: 650, p: 10, mode: 'arms', ...o }),
   glow(360, 740, 230, '#7fb4ff', day ? 0.1 : 0.22),
-  deskFront({ y: DESK }), laptopBack(DESK),
+  deskFront({ y: DESK }), laptopBackTall(DESK),
   pop ? popcorn(104, DESK) : null, books ? study() : null,
   owl ? Owl({ x: 94 * P, y: 74 * P, p: 5, eyes: owl }) : null,
 ]
@@ -38,27 +52,25 @@ const tv = ({ a = {}, b = {}, pop = true } = {}) => {
   return [
     boxes([[-20, -20, 190, 300, '#14153a'], [-20, 40, 190, 1, '#1d1e4e']]),
     glow(360, 520, 520, '#ffb070', 0.18),
-    boxes([[2, 48, 140, 108, '#1a1424']]), boxes(w),
+    ...laptopLid(), boxes(w),
     Person({ x: 130, y: 372, p: 8, hair: '#3a2418', shirt: '#3f9a5a', ...a }),
     Person({ x: 462, y: 372, p: 8, hair: '#d0a040', style: 'long', shirt: '#c8507a', ...b }),
     boxes([[10, 108, 124, 18, '#5a7090'], [10, 108, 124, 2, '#7a90b0'], [6, 104, 10, 30, '#4a6080'], [128, 104, 10, 30, '#4a6080'], [10, 126, 124, 10, '#4a6080'], [12, 134, 4, 6, '#2e2a3c'], [128, 134, 4, 6, '#2e2a3c'],
       [40, 112, 1, 14, '#4a6080'], [72, 112, 1, 14, '#4a6080'], [104, 112, 1, 14, '#4a6080']]),
-    boxes([[-6, 156, 156, 4, '#605f71'], [-12, 160, 168, 26, '#8d8b9c'], [-14, 186, 172, 4, '#605f71'], [-20, 190, 190, 90, C.woodD], [-20, 190, 190, 3, C.woodL]]),
-    boxes(Array.from({ length: 4 }, (_, r) => Array.from({ length: 12 }, (_, c) => [6 + c * 11 - r, 163 + r * 5, 9, 3, '#a9a8bb'])).flat()),
-    pop ? popcorn(118, 196) : null,
+    ...laptopDeck(),
+    pop ? popcorn(118, 200) : null,
   ]
 }
 // 3. the video call with Jake (same layout as vocab-60): Jake big, Timur's self-view top-left
 const jscreen = ({ jake = {}, me = {} } = {}) => [
   boxes([[-20, -20, 190, 300, '#14153a'], [-20, 40, 190, 1, '#1d1e4e']]),
   glow(360, 520, 520, '#5d7fd0', 0.25),
-  boxes([[2, 48, 140, 108, '#1a1424'], [4, 50, 136, 104, '#2e2a3c'], [70, 51, 4, 1, '#605f71']]),
+  ...laptopLid(), boxes([[4, 50, 136, 104, '#2e2a3c']]),
   jakeRoom(30, 270, 132, 96, 5),
   Jake({ x: 248, y: 456, p: 14, ...jake }),
   boxes([[12, 56, 30, 32, '#1a1424'], [13, 57, 28, 30, '#262660'], [13, 78, 28, 9, '#3a2a3e']]),
   Boy({ x: 103, y: 352, p: 4, mode: 'arms', ...me }),
-  boxes([[-6, 156, 156, 4, '#605f71'], [-12, 160, 168, 26, '#8d8b9c'], [-14, 186, 172, 4, '#605f71'], [-20, 190, 190, 90, C.woodD], [-20, 190, 190, 3, C.woodL]]),
-  boxes(Array.from({ length: 4 }, (_, r) => Array.from({ length: 12 }, (_, c) => [6 + c * 11 - r, 163 + r * 5, 9, 3, '#a9a8bb'])).flat()),
+  ...laptopDeck(),
 ]
 // 3c. costume nods (overlays in Timur's own sprite coordinates)
 // Heisenberg (cold open «Say my name»): black pork-pie hat, thin glasses, goatee — on the laptop shot (Boy at 280,650, p 10)
