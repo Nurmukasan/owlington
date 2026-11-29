@@ -115,9 +115,9 @@ shot(0, ({ at, dur }) => (
     <Say at={0.05} dur={dur - 0.05} x={60} y={330} w={390} size={26} en="Say my name." ru="«Скажи моё имя.»" name="ТИМУР" tab={C.mint} tail="right" />
   </Sc>
 ))
-// 01 the sitcom itself: the question as a title, laughing friends on screen
+// 01 an iconic moment on the laptop (the «red light, green light» game): the question as a title
 shot(T.say_end + 0.1, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="tv_laugh" zoom={[1.18, 1.04]} swaps={every('tv', dur, 0.9, 0.35, 0.6)}>
+  <Sc at={at} dur={dur} base="scr_squid" zoom={[1.18, 1.04]}>
     <Layer at={0} dur={dur}>{HookTitle({ y: 250, text: 'ТОЛЬКО СЕРИАЛЫ', size: 40 })}{HookTitle({ y: 318, text: 'ВЫУЧИШЬ АНГЛИЙСКИЙ?', size: 26, color: C.white, under: C.blue2 })}</Layer>
   </Sc>
 ))

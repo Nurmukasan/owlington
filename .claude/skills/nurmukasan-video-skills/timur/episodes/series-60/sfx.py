@@ -48,7 +48,21 @@ page = lambda: np.convolve(noise(0.12, 0.2, 0.05), np.ones(10) / 10, 'same')
 beep = lambda f=1200: sq(f, 0.06, 0.1)
 ring = lambda: cat([cat([sq(1318, 0.05, 0.12), sq(1046, 0.05, 0.12)]) for _ in range(4)] + [np.zeros(int(SR * 0.25))] + [cat([sq(1318, 0.05, 0.12), sq(1046, 0.05, 0.12)]) for _ in range(4)])
 rewind = lambda: sweep(0.45, 300, 1600, 0.07)
-at(0.0, cat([tri(55, 0.9, 0.9, 2.5)])); at(0.0, rumble(1.4, 0.16)); at(T['say_end'] - 0.05, cat([sq(f, 0.16, 0.12, 0.5) for f in (110, 98, 82)]))
+# cold open: an ORIGINAL slow desert-guitar sting (plucked strings, Karplus-Strong + a bend + echo) — a mood nod, not any show's theme
+def pluck(f, d, v=0.5, bend=0.0):
+    n = int(SR * d); per = SR / f; buf = rng.uniform(-1, 1, int(per) + 2); out_ = np.zeros(n); pos = 0.0
+    for i in range(n):
+        p = per / (1 + bend * i / n); k = int(pos) % len(buf); k2 = (k + 1) % len(buf)
+        out_[i] = buf[k]; buf[k] = 0.996 * 0.5 * (buf[k] + buf[k2]); pos += len(buf) / p
+    return out_ * v * np.exp(-np.arange(n) / (SR * 1.1))
+def echo(x, dly=0.23, fb=0.35, reps=4):
+    y = np.concatenate([x, np.zeros(int(SR * dly * reps))]).copy()
+    for r in range(1, reps + 1): y[int(SR * dly * r):int(SR * dly * r) + len(x)] += x * fb ** r
+    return y
+gt = np.zeros(int(SR * 2.6))
+for t0, f, d, b in ((0.0, 82.4, 1.6, 0.0), (0.55, 123.5, 0.8, 0.0), (0.85, 110.0, 0.9, -0.06), (1.35, 82.4, 1.2, 0.0)):
+    seg = pluck(f, d, 0.42, b); i0 = int(SR * t0); gt[i0:i0 + len(seg)] += seg[: len(gt) - i0]
+at(0.0, echo(gt) * 0.9); at(0.0, rumble(1.6, 0.08))
 at(T['say_end'] + 0.1, big()); at(T['say_end'] + 0.12, thud())
 at(T['checked'], whoosh())
 for t in T['roll'][1:-1]: at(t, tick())
