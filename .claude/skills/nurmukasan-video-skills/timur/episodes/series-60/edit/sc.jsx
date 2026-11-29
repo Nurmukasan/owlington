@@ -117,8 +117,8 @@ shot(0, ({ at, dur }) => (
 ))
 // 01 an iconic moment on the laptop (the «red light, green light» game): the question as a title
 shot(T.say_end + 0.1, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="scr_squid" zoom={[1.18, 1.04]}>
-    <Layer at={0} dur={dur}>{HookTitle({ y: 250, text: 'ТОЛЬКО СЕРИАЛЫ', size: 40 })}{HookTitle({ y: 318, text: 'ВЫУЧИШЬ АНГЛИЙСКИЙ?', size: 26, color: C.white, under: C.blue2 })}</Layer>
+  <Sc at={at} dur={dur} base="scr_squid" zoom={[1.0, 1.05]}>
+    <Layer at={0} dur={dur}>{HookTitle({ y: 128, text: 'ТОЛЬКО СЕРИАЛЫ', size: 38 })}{HookTitle({ y: 186, text: 'ВЫУЧИШЬ АНГЛИЙСКИЙ?', size: 24, color: C.white, under: C.blue2 })}</Layer>
   </Sc>
 ))
 // 02 Timur checked it: 60 days, the counter rolls to the spoken "180"; spoiler stamp
