@@ -66,10 +66,11 @@ for k, c in enumerate(out):
     n = len(c['words'])
     words = [[w, round(c['t0'] + (c['t1'] - c['t0']) * j / n - at, 2), bool(HI.search(w))] for j, w in enumerate(c['words'])]
     caps.append({'at': round(at, 2), 'dur': round(end_ - at, 2), 'words': words})
-starts = sorted(v[0] for v in TL['clips'].values())
+starts = sorted(v[0] for k, v in TL['clips'].items() if k != 'binge')   # the binge line is narration (captioned), not a character clip
 for cp in caps:
     for st_ in starts:
         if cp['at'] < st_ < cp['at'] + cp['dur']: cp['dur'] = round(st_ - cp['at'] - 0.05, 2)
+for cp in caps: cp['words'] = [[w, round(min(t, max(0.0, cp['dur'] - 0.03)), 2), h] for w, t, h in cp['words']]
 open('edit/captions.jsx', 'w').write('export const CAPTIONS = ' + json.dumps(caps, ensure_ascii=False) + '\n')
 print(len(caps))
 for c in caps: print(c['at'], c['dur'], ' '.join(w[0] for w in c['words']))
