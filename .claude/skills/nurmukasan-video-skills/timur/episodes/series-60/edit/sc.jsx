@@ -115,9 +115,9 @@ shot(0, ({ at, dur }) => (
     <Say at={0.05} dur={dur - 0.05} x={60} y={330} w={390} size={26} en="Say my name." ru="«Скажи моё имя.»" name="ТИМУР" tab={C.mint} tail="right" />
   </Sc>
 ))
-// 01 an iconic moment on the laptop (the «red light, green light» game): the question as a title
+// 01 the show whose theme opens the video, on the laptop: the question as a title
 shot(T.say_end + 0.1, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="scr_squid" zoom={[1.0, 1.05]}>
+  <Sc at={at} dur={dur} base="scr_bb" zoom={[1.0, 1.05]}>
     <Layer at={0} dur={dur}>{HookTitle({ y: 128, text: 'ТОЛЬКО СЕРИАЛЫ', size: 38 })}{HookTitle({ y: 186, text: 'ВЫУЧИШЬ АНГЛИЙСКИЙ?', size: 24, color: C.white, under: C.blue2 })}</Layer>
   </Sc>
 ))
@@ -282,9 +282,9 @@ shot(T.useful, ({ at, dur }) => (
 ))
 // 15b the binge: dozens of shows — each title on the laptop screen, a famous-scene nod
 shot(T.binge, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="laugh3" zoom={[1.0, 1.08]} swaps={every('laugh3_b', dur, 0.45, 0.2, 0.3)}>
-    {hud('ЗАПОЙ', 4)}{st(dur, '150', '5.5', 'НЕТ')}
-    <Counter at={Math.max(0.1, rel(at, 'dozens'))} dur={dur - Math.max(0.1, rel(at, 'dozens'))} t1={0.9} values={['10', '20', '30+']} y={262} label="СЕРИАЛОВ" color={C.gold} fg={C.yellow} />
+  <Sc at={at} dur={dur} base="laugh3" zoom={[1.0, 1.08]} swaps={every('laugh3_b', dur, 0.45, 0.2, 0.3).concat([['scr_squid', rel(at, 'dozens'), dur]])}>
+    <Chip at={rel(at, 'dozens')} dur={dur - rel(at, 'dozens')} x={70} y={262} text="ИГРА В КАЛЬМАРА" color={C.mint} fg={C.ink} size={14} />
+    <Counter at={Math.max(0.1, rel(at, 'dozens'))} dur={dur - Math.max(0.1, rel(at, 'dozens'))} t1={0.9} values={['10', '20', '30+']} y={330} label="СЕРИАЛОВ" color={C.gold} fg={C.yellow} />
   </Sc>
 ))
 ;[['st', 'scr_st', 'ОЧЕНЬ СТРАННЫЕ ДЕЛА'], ['office', 'scr_office', 'ОФИС'], ['peaky', 'scr_peaky', 'ОСТРЫЕ КОЗЫРЬКИ'], ['witcher', 'scr_witcher', 'ВЕДЬМАК'], ['heist', 'scr_heist', 'БУМАЖНЫЙ ДОМ'], ['wed', 'scr_wed', 'УЭНСДЭЙ']].forEach(([k, base, name], i) =>
