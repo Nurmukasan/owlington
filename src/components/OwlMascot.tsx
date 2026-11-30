@@ -11,7 +11,7 @@ import {
   OWL_MASCOT_PALETTE,
   OWL_MASCOT_ROWS,
   OWL_MASCOT_W,
-  PUPIL_ROWS,
+  pupilRows,
   spritePaths,
 } from './owlMascotArt'
 import './OwlMascot.css'
@@ -42,7 +42,9 @@ export function OwlMascot({ className = '' }: { className?: string }) {
       eye: spritePaths(EYE_ROWS, EYE_PALETTE),
       lid: spritePaths(LID_ROWS, EYE_PALETTE),
       happy: spritePaths(HAPPY_ROWS, EYE_PALETTE),
-      pupil: spritePaths(PUPIL_ROWS, EYE_PALETTE),
+      pupils: [-1, 0, 1].flatMap((sy) =>
+        [-1, 0, 1].map((sx) => ({ look: `${sx},${sy}`, paths: spritePaths(pupilRows(sx, sy), EYE_PALETTE) })),
+      ),
       iris: spritePaths(IRIS_MASK, { x: '#000' })[0].d,
     }),
     [],
@@ -64,12 +66,20 @@ export function OwlMascot({ className = '' }: { className?: string }) {
         const fy = box.top + (OWL_EYES[0].y + EYE_SIZE / 2) * scale
         const angle = Math.atan2(e.clientY - fy, e.clientX - fx)
         const dist = Math.min(1, Math.hypot(e.clientX - fx, e.clientY - fy) / 260)
-        const rawDx = Math.round(Math.cos(angle) * MAX_PUPIL_SHIFT.x * dist)
         const dy = Math.round(Math.sin(angle) * MAX_PUPIL_SHIFT.y * dist)
-        // In the corners of the eye the pupil would squash against the rim.
-        const dx = dy === 0 ? rawDx : Math.max(-1, Math.min(1, rawDx))
+        // Sideways the pupil either stays centred or goes all the way to the
+        // rim: a one-pixel step leaves a thin sliver of iris that reads as a line.
+        const sx = Math.cos(angle) * MAX_PUPIL_SHIFT.x * dist
+        const dx = Math.abs(sx) < 1 ? 0 : Math.sign(sx) * MAX_PUPIL_SHIFT.x
         const transform = `translate(${PUPIL_REST + dx} ${PUPIL_REST + dy})`
-        pupilRefs.current.forEach((pupil) => pupil?.setAttribute('transform', transform))
+        pupilRefs.current.forEach((pupil) => {
+          if (!pupil) return
+          pupil.setAttribute('transform', transform)
+          const look = `${Math.sign(dx) || 0},${Math.sign(dy) || 0}`
+          for (const variant of pupil.children) {
+            variant.setAttribute('display', (variant as SVGGElement).dataset.look === look ? 'inline' : 'none')
+          }
+        })
       })
     }
     window.addEventListener('pointermove', onMove)
@@ -152,8 +162,12 @@ export function OwlMascot({ className = '' }: { className?: string }) {
                     }}
                     transform={`translate(${PUPIL_REST} ${PUPIL_REST})`}
                   >
-                    {art.pupil.map((p) => (
-                      <path key={p.fill} fill={p.fill} d={p.d} />
+                    {art.pupils.map((pupil) => (
+                      <g key={pupil.look} data-look={pupil.look} display={pupil.look === '0,0' ? 'inline' : 'none'}>
+                        {pupil.paths.map((p) => (
+                          <path key={p.fill} fill={p.fill} d={p.d} />
+                        ))}
+                      </g>
                     ))}
                   </g>
                 </g>
