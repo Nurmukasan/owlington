@@ -59,15 +59,17 @@ export function OwlMascot({ className = '' }: { className?: string }) {
         if (!svg) return
         const box = svg.getBoundingClientRect()
         const scale = box.width / OWL_MASCOT_W
-        OWL_EYES.forEach((eye, i) => {
-          const ex = box.left + (eye.x + EYE_SIZE / 2) * scale
-          const ey = box.top + (eye.y + EYE_SIZE / 2) * scale
-          const angle = Math.atan2(e.clientY - ey, e.clientX - ex)
-          const dist = Math.min(1, Math.hypot(e.clientX - ex, e.clientY - ey) / 260)
-          const dx = Math.round(Math.cos(angle) * MAX_PUPIL_SHIFT.x * dist)
-          const dy = Math.round(Math.sin(angle) * MAX_PUPIL_SHIFT.y * dist)
-          pupilRefs.current[i]?.setAttribute('transform', `translate(${PUPIL_REST + dx} ${PUPIL_REST + dy})`)
-        })
+        // One gaze for both eyes, aimed from between them, so they never cross.
+        const fx = box.left + ((OWL_EYES[0].x + OWL_EYES[1].x) / 2 + EYE_SIZE / 2) * scale
+        const fy = box.top + (OWL_EYES[0].y + EYE_SIZE / 2) * scale
+        const angle = Math.atan2(e.clientY - fy, e.clientX - fx)
+        const dist = Math.min(1, Math.hypot(e.clientX - fx, e.clientY - fy) / 260)
+        const rawDx = Math.round(Math.cos(angle) * MAX_PUPIL_SHIFT.x * dist)
+        const dy = Math.round(Math.sin(angle) * MAX_PUPIL_SHIFT.y * dist)
+        // In the corners of the eye the pupil would squash against the rim.
+        const dx = dy === 0 ? rawDx : Math.max(-1, Math.min(1, rawDx))
+        const transform = `translate(${PUPIL_REST + dx} ${PUPIL_REST + dy})`
+        pupilRefs.current.forEach((pupil) => pupil?.setAttribute('transform', transform))
       })
     }
     window.addEventListener('pointermove', onMove)
