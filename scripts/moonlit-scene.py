@@ -157,12 +157,24 @@ def leaf(cx, cy, length, width, angle):
             branch.setdefault((x + dx, y + dy), 'q')
 
 
-leaf(3, ty - 14, 5.5, 2.6, -55)
-leaf(13, ty - 13, 5, 2.4, -120)
-leaf(-4, ty - 4, 5, 2.3, 200)
-leaf(132, top(132) + thick(132) + 5, 6, 2.6, 60)
-leaf(150, top(150) - 6, 5.5, 2.5, -35)
-leaf(70, top(70) + thick(70) + 4, 4.5, 2.1, 110)
+def leaf_on(bx, by, angle, length, width, stem):
+    """Grow a leaf from a point on the wood: a short stalk, then the blade."""
+    a = math.radians(angle)
+    ca, sa = math.cos(a), math.sin(a)
+    for t in range(stem + 1):
+        branch[(round(bx + ca * t), round(by + sa * t))] = 'm'
+    leaf(bx + ca * (stem + length), by + sa * (stem + length), length, width, angle)
+
+
+# a terminal leaf on the twig tip and a pair along the twig
+leaf_on(7, ty - 11, -105, 5.5, 2.6, 1)
+leaf_on(13, ty - 5, -35, 5, 2.4, 1)
+leaf_on(9, ty - 7, -160, 4.5, 2.2, 1)
+# the end of the bough, and a few along it
+leaf_on(-9, top(-8) + 2, 200, 4.5, 2.2, 1)
+leaf_on(131, top(131) + thick(131), 75, 5.5, 2.5, 1)
+leaf_on(150, top(150) - 1, -55, 5, 2.4, 1)
+leaf_on(71, top(71) + thick(71), 105, 4, 2, 1)
 
 
 def layer(items):
