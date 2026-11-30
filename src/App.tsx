@@ -1,14 +1,12 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, useEffect } from 'react'
 import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
 import { RequireRole } from './auth/RequireRole'
-import LoginPage from './pages/auth/LoginPage'
 import Landing from './pages/landing/Landing'
 import NotFound from './pages/NotFound'
 import StudentHome from './pages/student/StudentHome'
 import StudentLayout from './pages/student/StudentLayout'
 
-const StaffLoading = () => <p className="staff-loading">Opening the staff room…</p>
 
 const Router = import.meta.env.BASE_URL === '/owlington/' ? HashRouter : BrowserRouter
 
@@ -23,13 +21,6 @@ function ScrollToTop() {
 }
 
 const ProfilePage = lazy(() => import('./pages/student/profile/ProfilePage'))
-
-// Teacher and admin workspaces.
-const StaffLayout = lazy(() => import('./pages/staff/StaffLayout'))
-const TeacherHome = lazy(() => import('./pages/staff/TeacherHome'))
-const AdminHome = lazy(() => import('./pages/staff/AdminHome'))
-const StudentDetail = lazy(() => import('./pages/staff/StudentDetail'))
-const StaffProfile = lazy(() => import('./pages/staff/StaffProfile'))
 
 // Each section is its own world, loaded on demand.
 const ReadingHub = lazy(() => import('./pages/student/reading/ReadingHub'))
@@ -55,8 +46,9 @@ export default function App() {
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<Landing />} />
-          <Route path="/register" element={<Navigate to="/login" replace />} />
-          <Route path="/login" element={<LoginPage />} />
+          {/* Owlington is free for now: no log-in, everyone goes straight to the forest. */}
+          <Route path="/register" element={<Navigate to="/student" replace />} />
+          <Route path="/login" element={<Navigate to="/student" replace />} />
 
           <Route
             path="/student"
@@ -88,38 +80,6 @@ export default function App() {
             <Route path="writing/practice/:practiceId" element={<WritingPractice />} />
 
             <Route path="*" element={<Navigate to="/student" replace />} />
-          </Route>
-
-          <Route
-            path="/teacher"
-            element={
-              <RequireRole role="teacher">
-                <Suspense fallback={<StaffLoading />}>
-                  <StaffLayout />
-                </Suspense>
-              </RequireRole>
-            }
-          >
-            <Route index element={<TeacherHome />} />
-            <Route path="student/:studentId" element={<StudentDetail />} />
-            <Route path="profile" element={<StaffProfile />} />
-            <Route path="*" element={<Navigate to="/teacher" replace />} />
-          </Route>
-
-          <Route
-            path="/admin"
-            element={
-              <RequireRole role="admin">
-                <Suspense fallback={<StaffLoading />}>
-                  <StaffLayout />
-                </Suspense>
-              </RequireRole>
-            }
-          >
-            <Route index element={<AdminHome />} />
-            <Route path="student/:studentId" element={<StudentDetail />} />
-            <Route path="profile" element={<StaffProfile />} />
-            <Route path="*" element={<Navigate to="/admin" replace />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />

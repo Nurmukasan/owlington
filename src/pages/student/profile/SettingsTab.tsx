@@ -1,7 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useAuth, useUser } from '../../../auth/auth-context'
-import { AuthError, MIN_PASSWORD, type User } from '../../../auth/mockAuthApi'
+import { AuthError, type User } from '../../../auth/mockAuthApi'
 import { Avatar } from '../../../components/Avatar'
 import { FEATHERS, featherIndexFor } from '../../../components/avatar-feathers'
 import { PixelSprite } from '../../../components/PixelSprite'
@@ -137,20 +136,16 @@ function AvatarCard({ user }: { user: User }) {
 function AccountCard({ user }: { user: User }) {
   const { updateProfile } = useAuth()
   const [name, setName] = useState(user.name)
-  const [email, setEmail] = useState(user.email)
-  const [password, setPassword] = useState('')
   const [status, setStatus] = useState<Status>(null)
   const [busy, setBusy] = useState(false)
-  const emailChanged = email.trim().toLowerCase() !== user.email
-  const dirty = name.trim() !== user.name || emailChanged
+  const dirty = name.trim() !== user.name
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     if (!dirty) return
     setBusy(true)
     try {
-      await updateProfile({ name, ...(emailChanged ? { email, password } : {}) })
-      setPassword('')
+      await updateProfile({ name })
       setStatus({ kind: 'ok', text: 'Saved.' })
     } catch (err) {
       setStatus({ kind: 'error', text: messageOf(err) })
@@ -163,7 +158,7 @@ function AccountCard({ user }: { user: User }) {
     <section className="pf-card" aria-labelledby="pf-account-title">
       <header className="pf-card__head">
         <h2 id="pf-account-title" className="pf-card__title">
-          Account
+          Your name
         </h2>
       </header>
       <form className="pf-form" onSubmit={submit}>
@@ -171,23 +166,6 @@ function AccountCard({ user }: { user: User }) {
           <span>Name</span>
           <input name="name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
         </label>
-        <label className="pf-field">
-          <span>Email</span>
-          <input name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
-        </label>
-        {emailChanged && (
-          <label className="pf-field">
-            <span>Current password (to change your email)</span>
-            <input
-              name="current-password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-              required
-            />
-          </label>
-        )}
         <div className="pf-form__foot">
           <button type="submit" className="btn btn--amber notched" disabled={!dirty || busy}>
             Save changes
@@ -199,85 +177,8 @@ function AccountCard({ user }: { user: User }) {
   )
 }
 
-function PasswordCard() {
-  const { changePassword } = useAuth()
-  const [current, setCurrent] = useState('')
-  const [next, setNext] = useState('')
-  const [again, setAgain] = useState('')
-  const [status, setStatus] = useState<Status>(null)
-  const [busy, setBusy] = useState(false)
-
-  const submit = async (e: FormEvent) => {
-    e.preventDefault()
-    if (next !== again) {
-      setStatus({ kind: 'error', text: 'The two new passwords don’t match.' })
-      return
-    }
-    setBusy(true)
-    try {
-      await changePassword(current, next)
-      setCurrent('')
-      setNext('')
-      setAgain('')
-      setStatus({ kind: 'ok', text: 'Password changed.' })
-    } catch (err) {
-      setStatus({ kind: 'error', text: messageOf(err) })
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  return (
-    <section className="pf-card" aria-labelledby="pf-password-title">
-      <header className="pf-card__head">
-        <h2 id="pf-password-title" className="pf-card__title">
-          Password
-        </h2>
-      </header>
-      <form className="pf-form" onSubmit={submit}>
-        <input type="text" name="username" autoComplete="username" hidden readOnly />
-        <label className="pf-field">
-          <span>Current password</span>
-          <input type="password" value={current} onChange={(e) => setCurrent(e.target.value)} autoComplete="current-password" required />
-        </label>
-        <label className="pf-field">
-          <span>New password</span>
-          <input
-            type="password"
-            value={next}
-            onChange={(e) => setNext(e.target.value)}
-            autoComplete="new-password"
-            minLength={MIN_PASSWORD}
-            required
-          />
-        </label>
-        <label className="pf-field">
-          <span>New password again</span>
-          <input
-            type="password"
-            value={again}
-            onChange={(e) => setAgain(e.target.value)}
-            autoComplete="new-password"
-            minLength={MIN_PASSWORD}
-            required
-          />
-        </label>
-        <p className="pf-field__hint">At least {MIN_PASSWORD} characters.</p>
-        <div className="pf-form__foot">
-          <button type="submit" className="btn btn--amber notched" disabled={busy}>
-            Change password
-          </button>
-          <Note status={status} />
-        </div>
-      </form>
-    </section>
-  )
-}
-
 function PreferencesCard() {
   const muted = useSfxMuted()
-  const { logout } = useAuth()
-  const navigate = useNavigate()
   return (
     <section className="pf-card" aria-labelledby="pf-prefs-title">
       <header className="pf-card__head">
@@ -300,18 +201,6 @@ function PreferencesCard() {
           Sound effects
         </label>
       </div>
-      <div className="pf-prefs__out">
-        <button
-          type="button"
-          className="btn btn--ghost notched"
-          onClick={() => {
-            logout()
-            navigate('/')
-          }}
-        >
-          Log out
-        </button>
-      </div>
     </section>
   )
 }
@@ -322,7 +211,6 @@ export function SettingsTab() {
     <div className="pf-settings">
       <AvatarCard user={user} />
       <AccountCard user={user} />
-      <PasswordCard />
       <PreferencesCard />
     </div>
   )

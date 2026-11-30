@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { homeFor, useAuth } from '../../auth/auth-context'
 import { NightScene } from '../../components/NightScene'
 import { MoonlitOwl } from '../../components/MoonlitOwl'
 import { ScrollLink } from '../../learn/components/ScrollLink'
@@ -12,8 +11,8 @@ import './Landing.css'
 
 const STEPS = [
   {
-    title: 'Choose your nest',
-    text: 'Sign up as a student or a teacher. Each gets a dashboard built just for them.',
+    title: 'Step into the forest',
+    text: 'No sign-up and no password. Open Owlington and start; your progress is saved in this browser.',
   },
   {
     title: 'Watch the lectures',
@@ -30,8 +29,6 @@ const YEAR = new Date().getFullYear()
 const MARQUEE = ['READING', 'LISTENING', 'WRITING', 'VIDEO LECTURES', 'REAL TEST FORMAT', 'REAL TEACHERS']
 
 export default function Landing() {
-  const { user } = useAuth()
-
   return (
     <div className="landing">
       <header className="landing-nav">
@@ -45,17 +42,9 @@ export default function Landing() {
           <ScrollLink to="doors">For teachers</ScrollLink>
         </nav>
         <div className="landing-nav__actions">
-          {user ? (
-            <Link to={homeFor(user.role)} className="btn btn--amber notched">
-              Open dashboard
-            </Link>
-          ) : (
-            <>
-              <Link to="/login" className="btn btn--amber notched">
-                Log in
-              </Link>
-            </>
-          )}
+          <Link to="/student" className="btn btn--amber notched">
+            Start learning
+          </Link>
         </div>
       </header>
 
@@ -77,10 +66,10 @@ export default function Landing() {
                 video lectures from real teachers and a pixel forest that makes studying feel like an adventure.
               </p>
               <div className="hero__ctas">
-                <Link to="/login" className="btn btn--amber notched">
-                  Log in <span aria-hidden="true">→</span>
+                <Link to="/student" className="btn btn--amber notched">
+                  Start learning <span aria-hidden="true">→</span>
                 </Link>
-                <span className="hero__access">Accounts are created by your school — ask your administrator.</span>
+                <span className="hero__access">Free, no sign-up needed.</span>
               </div>
               <ul className="hero__skills" aria-label="Sections">
                 {SECTIONS.map((s) => (
@@ -194,8 +183,8 @@ export default function Landing() {
                   Your dashboard is a living pixel night: twinkling stars, falling stars, a huge moon and an owl
                   who always has a tip ready.
                 </p>
-                <Link to="/login" className="btn btn--amber notched">
-                  Student log in
+                <Link to="/student" className="btn btn--amber notched">
+                  Open the forest
                 </Link>
               </div>
             </article>
@@ -216,9 +205,7 @@ export default function Landing() {
                   Share video lectures, guide students through every skill and help them write better — one essay
                   at a time.
                 </p>
-                <Link to="/login" className="btn btn--ink notched">
-                  Teacher log in
-                </Link>
+                <span className="door__soon">Coming soon</span>
               </div>
             </article>
           </div>
@@ -235,8 +222,8 @@ export default function Landing() {
             <br />
             <em>Time to study.</em>
           </h2>
-          <Link to="/login" className="btn btn--amber notched">
-            Log in
+          <Link to="/student" className="btn btn--amber notched">
+            Start learning
           </Link>
         </section>
       </main>
