@@ -96,7 +96,7 @@ export const EYE_SIZE = 12
 
 export const EYE_ROWS = [
   '....oooo....',
-  '..oooooooo..',
+  '..oooYYooo..',
   '.ooYYYYYYoo.',
   '.oYYYYYYYYo.',
   'oyyyyyyyyyyo',
@@ -150,22 +150,6 @@ export const PUPIL_ROWS = [
   'kkkkgk',
   '.kkkk.',
 ]
-
-/**
- * The pupil for a gaze direction (each of -1, 0, 1). Corners on the side the
- * pupil is pressed against are squared off, so no lone iris pixel is left
- * between the pupil and the rim; the iris clip rounds them instead.
- */
-export function pupilRows(sx: number, sy: number) {
-  const square = (x: number, y: number) => (x === 0 ? sx < 0 : sx > 0) || (y === 0 ? sy < 0 : sy > 0)
-  const last = PUPIL_ROWS.length - 1
-  return PUPIL_ROWS.map((row, y) =>
-    row
-      .split('')
-      .map((ch, x) => (ch === '.' && (y === 0 || y === last) && square(x === 0 ? 0 : 1, y === 0 ? 0 : 1) ? 'k' : ch))
-      .join(''),
-  )
-}
 
 export const EYE_PALETTE: Record<string, string> = {
   o: '#1e120c',
