@@ -151,6 +151,41 @@ export function currentUser(): User | null {
   }
 }
 
+/**
+ * While Owlington is free, nobody logs in: everyone studies as a guest student
+ * whose account and progress live in this browser. Returns that account,
+ * creating it on the first visit, and makes it the session.
+ */
+const GUEST_ID = 'guest'
+
+export function guestUser(): User {
+  const users = readUsers()
+  let guest = users.find((u) => u.id === GUEST_ID)
+  if (!guest) {
+    guest = {
+      id: GUEST_ID,
+      name: 'Guest',
+      firstName: 'Guest',
+      lastName: '',
+      email: '',
+      role: 'student',
+      createdAt: new Date().toISOString(),
+      passwordHash: '',
+    }
+    try {
+      writeUsers([...users, guest])
+    } catch {
+      // Storage is blocked (private mode): the guest still works for this visit.
+    }
+  }
+  try {
+    localStorage.setItem(SESSION_KEY, GUEST_ID)
+  } catch {
+    // as above
+  }
+  return toUser(guest)
+}
+
 function requireRole(...roles: Role[]): User {
   const me = currentUser()
   if (!me || !roles.includes(me.role)) throw new AuthError('You don’t have access to this.')

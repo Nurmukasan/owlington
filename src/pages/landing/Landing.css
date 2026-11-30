@@ -726,6 +726,18 @@
   margin-top: auto;
 }
 
+/* Teacher accounts come later; a dashed pixel tag stands in for the button. */
+.door__soon {
+  margin-top: auto;
+  padding: 12px 18px;
+  border: 3px dashed currentColor;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
 @media (max-width: 960px) {
   .doors__grid {
     grid-template-columns: 1fr;

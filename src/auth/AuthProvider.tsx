@@ -3,7 +3,11 @@ import { AuthContext, type AuthContextValue } from './auth-context'
 import * as api from './mockAuthApi'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState(api.currentUser)
+  // No log-in for now: a student session carries on, anyone else is a guest student.
+  const [user, setUser] = useState<api.User | null>(() => {
+    const current = api.currentUser()
+    return current?.role === 'student' ? current : api.guestUser()
+  })
 
   const value = useMemo<AuthContextValue>(
     () => ({
