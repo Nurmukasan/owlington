@@ -179,76 +179,10 @@
   gap: 10px;
 }
 
-/* Moon, branch and owl. */
+/* Moon, branch and owl (MoonlitOwl). */
 .hero__art {
-  position: relative;
   justify-self: center;
   width: min(560px, 100%);
-  aspect-ratio: 1 / 1.04;
-}
-
-.hero__moon {
-  position: absolute;
-  top: 0;
-  left: 8%;
-  width: 84%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #fffaf0 0%, #fff1c9 42%, #efd697 100%);
-  box-shadow:
-    0 0 0 18px rgb(255 241 201 / 0.06),
-    0 0 0 44px rgb(255 241 201 / 0.04),
-    0 0 0 76px rgb(255 241 201 / 0.025),
-    0 0 140px 40px rgb(255 210 130 / 0.22);
-  animation: moon-breathe 7s ease-in-out infinite;
-}
-
-.hero__crater {
-  position: absolute;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: rgb(207 180 118 / 0.42);
-  box-shadow: inset 3px 3px 0 rgb(170 140 80 / 0.25);
-}
-
-.hero__crater--1 {
-  width: 15%;
-  top: 28%;
-  left: 18%;
-}
-
-.hero__crater--2 {
-  width: 9%;
-  top: 18%;
-  left: 60%;
-}
-
-.hero__crater--3 {
-  width: 12%;
-  top: 54%;
-  left: 72%;
-}
-
-.hero__crater--4 {
-  width: 6%;
-  top: 70%;
-  left: 30%;
-}
-
-.hero__branch {
-  position: absolute;
-  bottom: 4%;
-  left: -8%;
-  width: 150%;
-  height: auto;
-  overflow: visible;
-}
-
-.hero__owl {
-  position: absolute;
-  bottom: 11.5%;
-  left: 27%;
-  width: 46%;
 }
 
 .hero__hint {
@@ -263,16 +197,6 @@
   font-size: 9px;
   transform: rotate(-6deg);
   animation: hint 2.4s steps(2) infinite;
-}
-
-@keyframes moon-breathe {
-  50% {
-    box-shadow:
-      0 0 0 22px rgb(255 241 201 / 0.06),
-      0 0 0 52px rgb(255 241 201 / 0.04),
-      0 0 0 86px rgb(255 241 201 / 0.025),
-      0 0 160px 50px rgb(255 210 130 / 0.26);
-  }
 }
 
 @keyframes hint {

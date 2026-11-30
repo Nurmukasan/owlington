@@ -17,53 +17,39 @@
 }
 
 .owl-mascot__svg {
+  display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
 
-.owl-mascot__head {
-  --tilt: 0deg;
-  transform: rotate(var(--tilt));
-  transform-origin: 130px 150px;
-  transition: transform 400ms cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-
-.owl-mascot__pupil {
-  transition: transform 120ms ease-out;
-}
-
-.owl-mascot__lid {
-  transform: scaleY(0);
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-  transition: transform 70ms ease-in;
+/* Frames are swapped instantly, like sprite frames, never tweened. */
+.owl-mascot__lid,
+.owl-mascot__happy,
+.owl-mascot__mouth {
+  visibility: hidden;
 }
 
 .is-blinking .owl-mascot__lid {
-  transform: scaleY(1);
+  visibility: visible;
 }
 
-.owl-mascot__happy,
-.owl-mascot__mouth {
-  opacity: 0;
+.is-hooting .owl-mascot__eye,
+.is-hooting .owl-mascot__lid {
+  visibility: hidden;
 }
 
 .is-hooting .owl-mascot__happy {
-  opacity: 1;
-}
-
-.is-hooting .owl-mascot__lid {
-  transform: scaleY(1);
-  fill: #f3e3c3;
+  visibility: visible;
 }
 
 .is-hooting .owl-mascot__mouth {
-  animation: owl-beak 300ms steps(2) 3;
+  animation: owl-beak 300ms steps(1) 3;
 }
 
+/* Hop three owl pixels, in two frames. */
 .is-hooting {
-  animation: owl-hop 300ms ease-out 3;
+  animation: owl-hop 300ms steps(1) 3;
 }
 
 .owl-mascot__bubble {
@@ -100,14 +86,24 @@
 }
 
 @keyframes owl-hop {
-  40% {
-    transform: translateY(-10px);
+  0%,
+  100% {
+    transform: none;
+  }
+  33% {
+    transform: translateY(calc(-300% / 55));
+  }
+  66% {
+    transform: translateY(calc(-100% / 55));
   }
 }
 
 @keyframes owl-beak {
   0% {
-    opacity: 1;
+    visibility: visible;
+  }
+  50% {
+    visibility: hidden;
   }
 }
 

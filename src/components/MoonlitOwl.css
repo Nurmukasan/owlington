@@ -1,0 +1,39 @@
+.moonlit {
+  position: relative;
+  aspect-ratio: 112 / 116;
+}
+
+/* The scene's viewBox starts at (-14, -20) and is 176 x 138 scene pixels. */
+.moonlit__scene {
+  position: absolute;
+  top: calc(-20 / 116 * 100%);
+  left: calc(-14 / 112 * 100%);
+  width: calc(176 / 112 * 100%);
+  height: calc(138 / 116 * 100%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.moonlit__glow {
+  animation: moon-glow 6s steps(6) infinite;
+}
+
+/* The owl sprite is 52 x 55 scene pixels, standing at (30, 43). */
+.moonlit__owl {
+  position: absolute;
+  top: calc(43 / 116 * 100%);
+  left: calc(30 / 112 * 100%);
+  width: calc(52 / 112 * 100%);
+}
+
+@keyframes moon-glow {
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moonlit__glow {
+    animation: none;
+  }
+}

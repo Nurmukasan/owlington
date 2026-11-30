@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { OwlMascot } from '../../components/OwlMascot'
+import { MoonlitOwl } from '../../components/MoonlitOwl'
 import { PixelSprite } from '../../components/PixelSprite'
 import { OWL_HEAD } from '../../scene/sprites'
 import { StarField } from '../landing/decor'
@@ -22,10 +22,7 @@ export function AuthLayout({ title, subtitle, aside, children }: AuthLayoutProps
           <PixelSprite sprite={OWL_HEAD} scale={2} />
           <span>Owlington</span>
         </Link>
-        <div className="auth__owl">
-          <div className="auth__moon" aria-hidden="true" />
-          <OwlMascot />
-        </div>
+        <MoonlitOwl className="auth__owl" />
         <div className="auth__aside-copy">
           <p className="auth__aside-heading">{aside.heading}</p>
           <p>{aside.text}</p>

@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { homeFor, useAuth } from '../../auth/auth-context'
 import { NightScene } from '../../components/NightScene'
-import { OwlMascot } from '../../components/OwlMascot'
+import { MoonlitOwl } from '../../components/MoonlitOwl'
 import { ScrollLink } from '../../learn/components/ScrollLink'
 import { PixelSprite } from '../../components/PixelSprite'
 import { SECTIONS } from '../../data/sections'
@@ -92,44 +92,11 @@ export default function Landing() {
               </ul>
             </div>
 
-            <div className="hero__art">
-              <div className="hero__moon" aria-hidden="true">
-                <span className="hero__crater hero__crater--1" />
-                <span className="hero__crater hero__crater--2" />
-                <span className="hero__crater hero__crater--3" />
-                <span className="hero__crater hero__crater--4" />
-              </div>
-              <svg className="hero__branch" viewBox="0 0 600 120" aria-hidden="true">
-                <path
-                  d="M640 58 C560 52 470 66 380 66 C300 66 230 76 150 70 C120 68 96 72 74 80"
-                  stroke="#2a1d33"
-                  strokeWidth="20"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-                <path
-                  d="M640 50 C560 44 470 58 380 58 C300 58 230 68 150 62"
-                  stroke="#4b3b60"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-                <path d="M118 70 C98 50 92 34 96 18" stroke="#2a1d33" strokeWidth="7" strokeLinecap="round" fill="none" />
-                <g fill="#1f3a52">
-                  <ellipse cx="96" cy="16" rx="16" ry="8" transform="rotate(-30 96 16)" />
-                  <ellipse cx="70" cy="84" rx="18" ry="8" transform="rotate(20 70 84)" />
-                  <ellipse cx="520" cy="40" rx="20" ry="9" transform="rotate(-15 520 40)" />
-                </g>
-                <g fill="#2f5878">
-                  <ellipse cx="112" cy="30" rx="13" ry="6" transform="rotate(35 112 30)" />
-                  <ellipse cx="560" cy="76" rx="18" ry="8" transform="rotate(25 560 76)" />
-                </g>
-              </svg>
-              <OwlMascot className="hero__owl" />
+            <MoonlitOwl className="hero__art">
               <p className="hero__hint" aria-hidden="true">
                 psst… click me
               </p>
-            </div>
+            </MoonlitOwl>
           </div>
           <PixelForest />
         </section>
