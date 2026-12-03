@@ -257,3 +257,63 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------------------------------------------- server accounts (lab 9) --- */
+
+.auth-form__notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 6px solid #2f9e6a;
+  background: #def7e9;
+  color: #0f4d30;
+  font-weight: 650;
+}
+
+.account-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 18px;
+  margin: 0 0 32px;
+  padding: 18px 20px;
+  border: 3px solid var(--ink);
+  background: #fffaf1;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.account-facts dt {
+  font-weight: 750;
+}
+
+.account-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.account-danger {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px dashed rgb(20 22 58 / 0.25);
+}
+
+.account-danger h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.account-danger p {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+}
+
+.btn--danger {
+  background: #d7263d;
+  color: #fff;
+}

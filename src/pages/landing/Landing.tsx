@@ -42,6 +42,9 @@ export default function Landing() {
           <ScrollLink to="doors">For teachers</ScrollLink>
         </nav>
         <div className="landing-nav__actions">
+          <Link to="/login" className="landing-nav__login">
+            Log in
+          </Link>
           <Link to="/student" className="btn btn--amber notched">
             Start learning
           </Link>

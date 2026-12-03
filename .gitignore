@@ -46,3 +46,7 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# SQLite (lab 9): the database is created on first server start
+server/*.db
+server/*.db-*

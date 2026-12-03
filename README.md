@@ -39,6 +39,13 @@ The student dashboard background is drawn live on a `<canvas>` at a low “virtu
 
 It pauses when it's off-screen and respects `prefers-reduced-motion`.
 
+## Server accounts (Express + SQLite)
+
+`server/` holds a small Node.js + Express API backed by SQLite (`better-sqlite3`): registration, login with a
+server session, an account page (`/account`) with a username change and account deletion. Passwords are stored as
+bcrypt hashes and every query is parameterised. Run `npm run server` next to `npm run dev` (Vite proxies `/api`), and
+`npm run test:server` for the end-to-end check. Details (in Russian): [docs/lab9.md](docs/lab9.md).
+
 ## The three sections
 
 All three share one goal — **video lectures → practice tests → progress you can see** — but each is its own world

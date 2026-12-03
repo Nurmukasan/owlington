@@ -1,4 +1,4 @@
-import { lazy, useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
 import { RequireRole } from './auth/RequireRole'
@@ -6,7 +6,6 @@ import Landing from './pages/landing/Landing'
 import NotFound from './pages/NotFound'
 import StudentHome from './pages/student/StudentHome'
 import StudentLayout from './pages/student/StudentLayout'
-
 
 const Router = import.meta.env.BASE_URL === '/owlington/' ? HashRouter : BrowserRouter
 
@@ -20,6 +19,9 @@ function ScrollToTop() {
   return null
 }
 
+const RegisterPage = lazy(() => import('./pages/account/RegisterPage'))
+const AccountLoginPage = lazy(() => import('./pages/account/AccountLoginPage'))
+const AccountPage = lazy(() => import('./pages/account/AccountPage'))
 const ProfilePage = lazy(() => import('./pages/student/profile/ProfilePage'))
 
 // Each section is its own world, loaded on demand.
@@ -44,46 +46,49 @@ export default function App() {
     <AuthProvider>
       <Router>
         <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          {/* Owlington is free for now: no log-in, everyone goes straight to the forest. */}
-          <Route path="/register" element={<Navigate to="/student" replace />} />
-          <Route path="/login" element={<Navigate to="/student" replace />} />
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            {/* Accounts on the Express + SQLite server. The forest itself stays open to guests. */}
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/login" element={<AccountLoginPage />} />
+            <Route path="/account" element={<AccountPage />} />
 
-          <Route
-            path="/student"
-            element={
-              <RequireRole role="student">
-                <StudentLayout />
-              </RequireRole>
-            }
-          >
-            <Route index element={<StudentHome />} />
-            <Route path="profile" element={<ProfilePage />} />
+            <Route
+              path="/student"
+              element={
+                <RequireRole role="student">
+                  <StudentLayout />
+                </RequireRole>
+              }
+            >
+              <Route index element={<StudentHome />} />
+              <Route path="profile" element={<ProfilePage />} />
 
-            <Route path="reading" element={<ReadingHub />} />
-            <Route path="reading/lectures" element={<ReadingLectures />} />
-            <Route path="reading/practice" element={<ReadingPracticeList />} />
-            <Route path="reading/lecture/:lectureId" element={<ReadingLecture />} />
-            <Route path="reading/practice/:practiceId" element={<ReadingPractice />} />
+              <Route path="reading" element={<ReadingHub />} />
+              <Route path="reading/lectures" element={<ReadingLectures />} />
+              <Route path="reading/practice" element={<ReadingPracticeList />} />
+              <Route path="reading/lecture/:lectureId" element={<ReadingLecture />} />
+              <Route path="reading/practice/:practiceId" element={<ReadingPractice />} />
 
-            <Route path="listening" element={<ListeningHub />} />
-            <Route path="listening/lectures" element={<ListeningLectures />} />
-            <Route path="listening/practice" element={<ListeningPracticeList />} />
-            <Route path="listening/lecture/:lectureId" element={<ListeningLecture />} />
-            <Route path="listening/practice/:practiceId" element={<ListeningPractice />} />
+              <Route path="listening" element={<ListeningHub />} />
+              <Route path="listening/lectures" element={<ListeningLectures />} />
+              <Route path="listening/practice" element={<ListeningPracticeList />} />
+              <Route path="listening/lecture/:lectureId" element={<ListeningLecture />} />
+              <Route path="listening/practice/:practiceId" element={<ListeningPractice />} />
 
-            <Route path="writing" element={<WritingHub />} />
-            <Route path="writing/lectures" element={<WritingLectures />} />
-            <Route path="writing/practice" element={<WritingPracticeList />} />
-            <Route path="writing/lecture/:lectureId" element={<WritingLecture />} />
-            <Route path="writing/practice/:practiceId" element={<WritingPractice />} />
+              <Route path="writing" element={<WritingHub />} />
+              <Route path="writing/lectures" element={<WritingLectures />} />
+              <Route path="writing/practice" element={<WritingPracticeList />} />
+              <Route path="writing/lecture/:lectureId" element={<WritingLecture />} />
+              <Route path="writing/practice/:practiceId" element={<WritingPractice />} />
 
-            <Route path="*" element={<Navigate to="/student" replace />} />
-          </Route>
+              <Route path="*" element={<Navigate to="/student" replace />} />
+            </Route>
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </Router>
     </AuthProvider>
   )
