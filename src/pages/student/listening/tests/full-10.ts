@@ -36,26 +36,30 @@ const prof = person('prof', 'Dr Ibsen', 'Lecturer', 'm', 'en-GB', 'JBFqnCBsd6RMk
 export default test('full-10', [
   part({
     n: 1,
-    title: 'A damaged delivery',
-    intro: 'You will hear a man phoning an online furniture company about an order.',
+    title: 'Reporting a damaged delivery',
+    intro: 'You will hear a man phoning a furniture company about a damaged delivery.',
     speakers: [agent, dave],
     blocks: [
       {
         lines: `
-          agent: Good afternoon, HomeNest customer services. My name's Priya. How can I help?
-          dave: Hi. I'm calling about a delivery I received yesterday. There's a problem with it.
-          agent: I'm sorry to hear that. Could I have your order number?
-          dave: Yes, it's HN 40372. || Yes, it's H, N, four oh three seven two.
-          agent: Thank you. And your name?
+          agent: Good afternoon, HomeNest customer services, Priya speaking. How can I help?
+          dave: Hi, Priya. We had a delivery from you yesterday, and I'm afraid part of it's damaged. We'd been waiting nearly six weeks for it, so it was a bit of a disappointment.
+          agent: Oh, I'm sorry to hear that. Let me find your order. Do you have the order number?
+          dave: Yes, it's on the paperwork here. HN 40327. No, hang on, I've got my glasses on the wrong way round. It's HN 40372. || Yes, it's on the paperwork here. H N, four oh three two seven. No, hang on, I've got my glasses on the wrong way round. It's H N, four oh three seven two.
+          agent: Thank you. And the name on the order?
           dave: David Mbeki. That's M-B-E-K-I. || David Mbeki. That's M, B, E, K, I.
-          agent: Thanks, Mr Mbeki. I can see the order. It's a dining table and four chairs, is that right?
-          dave: That's right. The chairs are fine, but the table's damaged. There's a long scratch across the top, and one of the legs is cracked.
-          agent: Oh dear. Was the box damaged when it arrived?
-          dave: Not at all. The box looked perfect, which is why I signed for it. I only found the damage when I unpacked it.
-          agent: I understand. Could you send us some photos of the damage? It helps us process the claim.
-          dave: I've already taken some. What's the best way to send them?
-          agent: If you reply to your order confirmation email, they'll come straight to our team.
+          agent: Thanks. I can see you ordered the Hartford dining set, with four chairs.
+          dave: That's right. The chairs are absolutely fine. It's the table that's the problem.
+          agent: What's wrong with it?
+          dave: When we took the wrapping off, there was a long scratch right across the top. We thought we might be able to live with that, to be honest, and polish it out. But then we turned it over to screw everything together, and one of the legs is cracked, right through near the top. There's no way it'd take any weight.
+          agent: That's definitely not acceptable. Was the box damaged at all? Sometimes things get knocked about in the van.
+          dave: That's the odd thing. The box hasn't got a mark on it. It looks as if it was packed like that.
+          agent: That's useful to know; I'll pass it on to the warehouse. Could you send us some photos of the damage? It speeds things up a lot.
+          dave: Sure. How do I do that? Through your website?
+          agent: You can upload them there, but it's a bit slow, to be honest. The quickest way is to reply to your order confirmation email and attach them. They go straight to our returns team.
           dave: OK, I'll do that this evening.
+          agent: Thanks. I've also added a note to say the damage looks as if it happened before it left the warehouse, so it won't be blamed on the drivers.
+          dave: Fine. I just want it sorted out as soon as possible.
         `,
         groups: [
           form(
@@ -70,312 +74,341 @@ export default test('full-10', [
               'Photos: send by replying to the confirmation [[email]]',
             ],
             [
-              ["it's HN 40372", 'The order number is read digit by digit.'],
+              ["It's HN 40372", 'He corrects the order number he first read out.'],
               ['M-B-E-K-I', 'The surname is spelt out.'],
-              ["the table's damaged", 'The chairs are fine.'],
+              ["It's the table that's the problem", 'The chairs are fine.'],
               ['one of the legs is cracked', 'As well as a scratch across the top.'],
-              ['If you reply to your order confirmation email', 'The photos go straight to the team.'],
+              ['The quickest way is to reply to your order confirmation email', 'Uploading on the website is slow.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          agent: Now, you have two options. We can send a replacement table, or you can have a full refund.
-          dave: I'd like a replacement. We chose that table specially, and it matches the chairs.
-          agent: Of course. The next available delivery date is Friday the 18th. Would that suit you? || Of course. The next available delivery date is Friday the eighteenth. Would that suit you?
-          dave: I'm at work on Fridays. Is there anything on a Saturday?
-          agent: Saturday the 26th, but there's an extra charge of fifteen pounds for weekend deliveries. || Saturday the twenty-sixth, but there's an extra charge of fifteen pounds for weekend deliveries.
-          dave: Hmm. Could my neighbour accept it on the Friday instead?
-          agent: Yes, as long as you give us their name and they can show some identification.
-          dave: Then let's do the Friday. My neighbour's name is Mrs Clarke, at number 14. || Then let's do the Friday. My neighbour's name is Mrs Clarke, at number fourteen.
-          agent: Lovely. And what would you like us to do with the damaged table?
-          dave: Can you take it away?
-          agent: Yes, the drivers will collect it when they deliver the new one. Please leave it near the front door, and it should be in its original packaging if possible.
-          dave: I've still got the box, so that's fine.
-          agent: Good. And as an apology, we'll give you a voucher for twenty pounds off your next order.
+          agent: Now, we can sort this out in one of two ways. We can send you a new one, or you can have your money back for that item.
+          dave: How long does it take to get the money back?
+          agent: About five working days.
+          dave: No, I'd rather have a replacement. We've got family coming for my daughter's birthday, and we need something to eat at.
+          agent: Of course. Let me check delivery dates. The earliest I can do is Thursday the 17th.
+          dave: I'm working all day on Thursday, and so is my wife.
+          agent: Then there's Friday the following day, or Saturday the 26th, but Saturday deliveries cost an extra fifteen pounds.
+          dave: Then the Friday's best. That's the 18th, isn't it? || Then the Friday's best. That's the eighteenth, isn't it?
+          agent: It is. Will someone be in?
+          dave: I'm not sure yet. But my neighbour, Mrs Clarke, is retired, and she's nearly always at home. She could take it in. That's C-L-A-R-K-E. || I'm not sure yet. But my neighbour, Mrs Clarke, is retired, and she's nearly always at home. She could take it in. That's C, L, A, R, K, E.
+          agent: That's fine. She'll just need to show some identification to the driver.
+          dave: And what about the broken one? It's taking up half the hallway.
+          agent: The drivers will take it away when they deliver the new one. Please leave it near the front door, in the original packaging if you still have it, so they can load it quickly.
+          dave: I've kept the box, so that's no problem. It's a bit battered from us opening it, but it should hold together.
+          agent: And I'm afraid we can't refund the delivery charge, as it was a free delivery anyway. But we'd like to give you a voucher for twenty pounds off your next order, to apologise for the trouble.
+          dave: That's kind. Thank you. Will it be the same driver?
+          agent: Probably not; it depends on the route. But they'll ring about half an hour before they arrive.
+          agent: You'll get an email confirming all of this within the hour.
+          dave: Brilliant. Thanks for your help, Priya. You've been very patient.
         `,
         groups: [
           notes(
             'Replacement arrangements',
             limit(2, true),
             [
-              '- customer chooses a [[replacement]]',
-              '- delivery: Friday [[18|18th]]',
-              '- new table to be accepted by neighbour, Mrs [[Clarke]]',
-              '- leave damaged table near the [[front door]], in original packaging',
-              '- customer will receive a [[voucher]] worth £20',
+              '- customer prefers a [[replacement]] to his money back',
+              '- new delivery: Friday [[18|18th]]',
+              '- if nobody is home, a neighbour, Mrs [[Clarke]], can sign',
+              '- leave the broken item by the [[front door]] in its box',
+              '- compensation: a [[voucher]] for £20',
             ],
             [
-              ["I'd like a replacement", 'He does not want a refund.'],
-              ["Then let's do the Friday", 'The Friday the 18th; Saturday costs extra.'],
-              ["My neighbour's name is Mrs Clarke", 'She must show identification.'],
+              ["I'd rather have a replacement", 'He does not want a refund.'],
+              ["That's the 18th, isn't it?", 'He works on Thursday, and Saturday costs extra.'],
+              ['my neighbour, Mrs Clarke, is retired', 'She must show identification.'],
               ['Please leave it near the front door', 'The drivers will collect it.'],
-              ["we'll give you a voucher for twenty pounds off your next order", 'The voucher is offered as an apology.'],
+              ["we'd like to give you a voucher for twenty pounds", 'The delivery charge cannot be refunded.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['The chairs are fine', 3, 'Only the table is damaged.'],
-      ['or you can have a full refund', 6, 'He chooses a replacement.'],
-      ['Saturday the 26th', 7, 'He chooses the Friday.'],
+      ['HN 40327', 1, 'He misreads the number first.'],
+      ['The chairs are absolutely fine', 3, 'Only the table is damaged.'],
+      ['a long scratch right across the top', 4, 'Printed already; the second fault is the leg.'],
+      ['You can upload them there', 5, 'Slower; the email is quickest.'],
+      ['The earliest I can do is Thursday the 17th', 7, 'He is working.'],
+      ['or Saturday the 26th', 7, 'Saturday costs extra.'],
     ],
   }),
 
   part({
     n: 2,
     title: 'A stadium tour',
-    intro: 'You will hear a guide talking to visitors at the start of a tour of a sports stadium.',
+    intro: 'You will hear a guide at the start of a tour of a football stadium.',
     speakers: [guide],
     blocks: [
       {
         lines: `
-          guide: Hi, everyone, and welcome to Kingsmead Stadium. My name's Ollie, and I'll be taking you round today.
-          guide: The stadium was completely rebuilt eight years ago. The old ground had only one covered stand, and the main aim of the rebuilding was to give every spectator a roof over their heads. The capacity actually went down slightly, to thirty-two thousand.
-          guide: Although we're best known for football, the stadium is used for much more. In the summer we host concerts, and every year in October there's a large food festival on the pitch, which is protected by special flooring.
-          guide: The tour lasts about ninety minutes. The highlight for most people is the players' changing room, but please remember that photographs aren't allowed in there, out of respect for the players' privacy.
-          guide: Finally, if you have any problems with steps, let me know now. There's a lift to every level, so nobody should miss anything.
+          guide: Morning, everyone, and welcome to Kingsmead Stadium. My name's Ollie, and I'll be your guide for the next ninety minutes or so.
+          guide: Let me start with a bit of history. The club's played on this site since 1898, but the stadium you see today is only twelve years old. The old ground had three open terraces, and on a wet Saturday in January, you'd be soaked to the skin by half-time. The whole point of the rebuild was that nobody should ever again have to watch a match in the rain. There's now a roof over every single seat.
+          guide: The architects visited stadiums in Germany and the Netherlands before they drew a single line, and you'll see a lot of that influence as we go round.
+          guide: People often assume it must hold more people than before, but the capacity actually went down slightly, because seats take up more room than standing spaces. Access for wheelchair users improved enormously too, but that was really a bonus rather than the reason for rebuilding.
+          guide: The stadium isn't just used for football, either. In the summer we host concerts. The charity match used to be in October, but it's moved to Easter. And each autumn, for one weekend in October, the pitch is covered in marquees and stalls selling dishes from all over the world. It's become one of the biggest events in the city.
+          guide: Now, a couple of things before we set off. You're welcome to take photos almost everywhere, including the pitchside and the press room. The one exception is the home changing room. The lighting in there is terrible, so your pictures wouldn't come out well anyway, but that's not why. The players asked us to keep it private; they see it as their personal space, and we respect that. There's nothing in there of any value, so it's not a security thing.
+          guide: And the tour involves quite a lot of stairs. There's no shorter version of the tour, I'm afraid, but every level has a lift, so you won't miss anything. If climbing stairs is a problem for anyone, have a quiet word with me before we set off, and I'll make sure we use the lift at each stage. And please don't walk on the grass itself; the groundsmen will never forgive me.
         `,
         groups: [
           mcq([
             [
               'What was the main aim of rebuilding the stadium?',
-              ['to increase the number of seats', 'to provide cover for all spectators', 'to improve access for disabled visitors'],
+              ['to increase capacity', 'to protect all fans from the weather', 'to improve access for wheelchair users'],
               'B',
-              'to give every spectator a roof over their heads',
-              'The capacity went down slightly.',
+              'nobody should ever again have to watch a match in the rain',
+              'Capacity went down, and better access was a bonus.',
             ],
             [
-              'What happens in the stadium every October?',
-              ['a concert', 'a food festival', 'a charity match'],
+              'What takes place at the stadium every October?',
+              ['a concert', 'a culinary event', 'a charity match'],
               'B',
-              "every year in October there's a large food festival on the pitch",
-              'Concerts are held in the summer.',
+              'stalls selling dishes from all over the world',
+              'Concerts are in summer, and the charity match has moved to Easter.',
             ],
             [
-              'Why are photographs not allowed in the changing room?',
-              ['to protect the players’ privacy', 'because the light is too poor', 'for security reasons'],
+              'Why can visitors not take pictures where the players get ready?',
+              ['The team has asked for this.', 'The lighting is poor.', 'There are security concerns.'],
               'A',
-              "out of respect for the players' privacy",
-              'It is the highlight for most visitors.',
+              'The players asked us to keep it private',
+              'The light is bad, but that is not the reason, and it is not about security.',
             ],
             [
-              'Visitors who have difficulty with steps should',
-              ['take a shorter tour.', 'tell the guide.', 'stay on the ground floor.'],
+              'Visitors who have difficulty with stairs should',
+              ['join a shorter tour.', 'speak to the guide in advance.', 'stay on the ground floor.'],
               'B',
-              'let me know now',
-              'There is a lift to every level.',
+              'have a quiet word with me before we set off',
+              'There is no shorter tour, and every level has a lift.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          guide: Let's have a look at the map. We're standing at the main entrance, outside the South Stand.
-          guide: The ticket office is on the outside of the West Stand, halfway along. That's also where you can collect tickets you've bought online.
-          guide: The club museum is behind the North Stand, right in the middle. It has trophies going back more than a hundred years.
-          guide: Now, the club shop. It used to be next to the car park, but it moved last year. It's now at the north-east corner of the stadium, near the river, so it's on your way if you're walking from the station.
-          guide: The players' entrance is on the east side, outside the East Stand, beside the river. If you wait there after a match, you can often get autographs.
-          guide: At the south-east corner of the stadium is the restaurant, which has big windows looking over the pitch.
-          guide: And the medical centre for spectators is at the corner between the West and North Stands, the north-west corner of the pitch.
+          guide: Let's have a look at the map before we start. We're at the main entrance, on the south side, outside the South Stand.
+          guide: If you follow the outside of the stadium round to the left, you'll come to the ticket office, about halfway along the West Stand. It's open every weekday, and two hours before kick-off on match days.
+          guide: Keep going round, past the corner, and right in the centre of the North Stand, on the outside, is the museum. That's where we'll finish today. It's got every shirt the club has ever worn, and the trophy cabinet, of course.
+          guide: The club shop used to be beside the car park, but so many people walked past it that it's moved. It's now in the far corner on the river side, where the North and East Stands meet.
+          guide: Halfway down the river side, facing the water, is the players' entrance. On match days there's a crowd there hours before kick-off, waiting for autographs.
+          guide: Then, coming back towards us, the corner where the East Stand meets the South Stand is the restaurant. It's open to the public at lunchtimes, even when there's no match, and if you'd like to book for after the tour, just ask at reception.
+          guide: Oh, and I skipped one. In the corner between the West Stand and the North Stand, there's the medical centre. It's there so that ambulances can get in quickly from the road past the training ground.
+          guide: The whole tour is about a mile and a half of walking, so I hope you've got comfortable shoes on. Any questions? No? Right, follow me, and mind the step.
         `,
         groups: [
           map(STADIUM, [
-            ['Ticket office', 'A', 'on the outside of the West Stand, halfway along', 'Halfway along the West Stand: A.'],
-            ['Museum', 'C', 'behind the North Stand, right in the middle', 'In the middle of the North Stand: C.'],
-            ['Club shop', 'D', "It's now at the north-east corner of the stadium, near the river", 'It moved from near the car park (G) to D.'],
-            ["Players' entrance", 'E', 'outside the East Stand, beside the river', 'East side, beside the river: E.'],
-            ['Restaurant', 'F', 'At the south-east corner of the stadium is the restaurant', 'South-east corner: F.'],
-            ['Medical centre', 'B', 'the north-west corner of the pitch', 'Between the West and North Stands: B.'],
+            ['Ticket office', 'A', "you'll come to the ticket office, about halfway along the West Stand", 'Halfway along the West Stand: A.'],
+            ['Museum', 'C', 'right in the centre of the North Stand, on the outside, is the museum', 'The middle of the North Stand: C.'],
+            ['Club shop', 'D', "It's now in the far corner on the river side, where the North and East Stands meet", 'It moved from near the car park (G) to D.'],
+            ["Players' entrance", 'E', "Halfway down the river side, facing the water, is the players' entrance", 'East side, beside the river: E.'],
+            ['Restaurant', 'F', 'the corner where the East Stand meets the South Stand is the restaurant', 'South-east corner: F.'],
+            ['Medical centre', 'B', "In the corner between the West Stand and the North Stand, there's the medical centre", 'The north-west corner of the pitch: B.'],
           ]),
         ],
       },
     ],
     traps: [
-      ['The capacity actually went down slightly', 11, 'Seats were not increased.'],
-      ['In the summer we host concerts', 12, 'Concerts are in summer.'],
-      ['It used to be next to the car park', 17, 'The old location of the shop.'],
+      ['People often assume it must hold more people than before', 11, 'Capacity went down.'],
+      ['In the summer we host concerts', 12, 'Not October.'],
+      ['The lighting in there is terrible', 13, 'Not the reason.'],
+      ["There's no shorter version of the tour", 14, 'Not an option.'],
+      ['The club shop used to be beside the car park', 17, 'The old location (G).'],
+      ['the road past the training ground', 20, 'H is the training ground.'],
     ],
   }),
 
   part({
     n: 3,
     title: 'A work placement at a zoo',
-    intro: 'You will hear two biology students, Tara and Max, talking about their work placements at a zoo.',
+    intro: 'You will hear two biology students, Tara and Max, discussing the work placements they did at a zoo.',
     speakers: [tara, max],
     blocks: [
       {
         lines: `
-          tara: Hi, Max. How was your placement at the zoo? I've just finished mine.
-          max: It was brilliant, thanks. Better than I expected, really. I thought I'd be cleaning cages all day, but I did a lot more than that.
-          tara: Same here. Which section were you in?
-          max: Mostly the reptile house, but I spent the last week with the education team.
-          tara: Lucky you. I was with the birds the whole time. What was the most useful thing you learnt?
-          max: Honestly, it was record-keeping. Every animal has a detailed file: what it eats, its weight, any changes in behaviour. I hadn't realised how much data zoos collect.
-          tara: Yes, I noticed that too. For me, the most valuable part was seeing how the keepers dealt with visitors. They were brilliant at explaining things simply.
-          max: Did you have any problems?
-          tara: Only that it was hard to get time with the vets. They were always busy, so I didn't get to watch any operations.
-          max: Me neither. And the early starts were hard. Six thirty every morning.
-          tara: Do you think the zoo does enough for conservation?
-          max: I was impressed. They're breeding several endangered species, and some animals have been returned to the wild. But I think they could tell visitors more about it. Most people don't know.
-          tara: I agree. The signs are mostly about what animals eat, not about the conservation work.
+          tara: So, Max, how did you find the placement in the end? I didn't see you much after the first week.
+          max: They had me on the early shift, so I'd gone by two most days.
+          max: It was really good, actually. Better than I expected. I'd assumed I'd spend six weeks with a mop and a bucket, and there was a fair bit of that, but I did a lot more.
+          tara: Did you get to work with the vets? You were hoping to.
+          max: I was hoping, but I knew it was unlikely. And the talks for visitors were all done by the education staff, so I didn't do any of those either.
+          tara: So what did you get out of it?
+          max: The reptile house was the most fun, definitely. But the thing I'll actually use in my career was learning how they log every feed, every weight, every medicine in each animal's file. It's incredibly detailed, and I'd never thought about how much data a zoo produces.
+          tara: I spent my last week with the education team, which was nice, but I agree about the paperwork. It's the bit nobody tells you about.
+          max: What about you? Any problems?
+          tara: Not really. The early starts were fine; I'm used to them from my job at the bakery; I've been getting up at five for two years. My only complaint is that the vets were always rushing between emergencies, so I barely spoke to them.
+          max: Same here. I'd hoped to watch an operation, and it never happened. I found the six o'clock starts hard, though.
+          tara: And they trusted us with quite a lot. I was doing the feeding round on my own by week three.
+          max: Me too. It made me feel like a proper keeper by the end. What did you think of the zoo itself, though? Anything you'd change?
+          tara: The signs are mostly about what animals eat, and that's fine; kids love that. But the zoo funds projects in Madagascar and Borneo, and you'd never know it from walking round. Nobody explains any of that to the public.
+          max: I agree. They should be shouting about it. And I don't think they need to breed more animals; they're already doing as much as the space allows.
+          tara: Maybe we could put that in our recommendations.
+          max: Good idea. They might actually read them. Anyway, the report.
         `,
         groups: [
           mcq([
             [
               'What did Max expect his placement to involve?',
-              ['mainly cleaning', 'working with vets', 'giving talks to visitors'],
+              ['mostly washing out enclosures', 'working with vets', 'giving talks to visitors'],
               'A',
-              "I thought I'd be cleaning cages all day",
-              'He did a lot more than that.',
+              "I'd assumed I'd spend six weeks with a mop and a bucket",
+              'He hoped to work with vets but knew it was unlikely.',
             ],
             [
               'What did Max find most useful?',
-              ['learning about record-keeping', 'working in the reptile house', 'helping the education team'],
+              ['learning to keep records', 'working in the reptile house', 'helping the education team'],
               'A',
-              'Honestly, it was record-keeping',
-              'Every animal has a detailed file.',
+              "how they log every feed, every weight, every medicine in each animal's file",
+              'The reptile house was the most fun, not the most useful.',
             ],
             [
               'What problem did both students have?',
-              ['They found the work tiring.', 'They had little contact with the vets.', 'They were not given enough responsibility.'],
+              ['They found the work tiring.', 'They rarely got to talk to the medical staff.', 'They were not given enough responsibility.'],
               'B',
-              "I didn't get to watch any operations",
-              'Tara found the vets always busy; Max says “Me neither.”',
+              'the vets were always rushing between emergencies, so I barely spoke to them',
+              'Max agrees: “Same here.” Only Max found the early starts hard.',
             ],
             [
               'What do the students think the zoo should do?',
-              ['breed more endangered species', 'give visitors more information about conservation', 'improve the signs about animal diets'],
+              ['breed more endangered species', 'publicise its work abroad', 'improve the signs about animal diets'],
               'B',
-              'they could tell visitors more about it',
-              'The signs are mostly about what animals eat.',
+              "you'd never know it from walking round",
+              'The zoo funds projects overseas but does not tell visitors.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          max: We have to write a report about the placement for our course. Have you started?
-          tara: I've made a plan. There are six sections, aren't there? I was going to ask your opinion on some of them.
-          max: Go on.
-          tara: The description of the organisation. I think that's easy. You can get most of it from the zoo's website.
-          max: True. What about the daily routine section?
-          tara: That's the one I'm finding hardest, because every day was so different. It's difficult to describe a typical day.
-          max: Mm. I'd just pick one day and describe it in detail. And the section on skills developed?
-          tara: That one's important. Our tutor said it carries the most marks.
-          max: Then we should spend most time on that. What about the ethical issues section?
-          tara: I think that's the most interesting. There's a lot of debate about whether zoos should exist at all.
-          max: And the recommendations?
-          tara: I'm going to leave that until last, because I want to talk to my supervisor at the zoo first.
-          max: And finally the reflection section. I've already done mine. It was quite quick, actually.
+          max: Have you started the report yet?
+          tara: I've made a start. There are six sections, and they're all quite different.
+          max: The first one's the description of the organisation, isn't it?
+          tara: Yes, and that's the easy bit. Most of it's on the zoo's website anyway, so it's just a case of putting it into my own words. Three hundred words at most.
+          max: Then the daily routine.
+          tara: That's the one that's giving me headaches, because no two days were alike. I don't know how to describe a typical day when there wasn't one.
+          max: Maybe pick one day and say it's an example?
+          tara: That might work. I'll ask the tutor whether that's acceptable. Then there's skills developed. I'd thought I'd need numbers for it, like how many feeds I did, but apparently not. The tutor said that's where most of the grade comes from, so I'm going to spend a lot of time on it.
+          max: And the ethical issues?
+          tara: The arguments for and against keeping animals in captivity. I could read about that all day. There's so much debate. Some people think zoos should be closed altogether, and others say they're the last hope for some species.
+          max: Recommendations?
+          tara: I want to talk to my supervisor at the zoo before I write anything, so that's going right at the end.
+          max: And the reflection?
+          tara: I knocked that off in an evening. It's only five hundred words. We were told photos are optional, so I didn't bother.
+          max: I'll do mine this weekend, then. When's the deadline again?
+          tara: The fourteenth, by midnight, online. Don't leave it to the last minute.
+          max: Thanks, Tara.
         `,
         groups: [
           matching(
             'What does Tara say about each section of the report? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 25–30.',
             'Comments',
             [
-              'It will be written last.',
-              'It is worth the most marks.',
-              'The information is easy to find.',
-              'It is the most difficult to write.',
-              'It is the most interesting.',
-              'It was quick to complete.',
-              'It needs a lot of statistics.',
-              'It must include photographs.',
+              'She will postpone it until the end.',
+              'It counts most towards the grade.',
+              'The facts are readily available.',
+              'It is causing her the most trouble.',
+              'She finds it the most fascinating.',
+              'It took little time.',
+              'It requires numerical data.',
+              'It needs images.',
             ],
             [
-              ['description of the organisation', 'C', "You can get most of it from the zoo's website", 'Tara thinks it is easy.'],
-              ['daily routine', 'D', "That's the one I'm finding hardest", 'Every day was different.'],
-              ['skills developed', 'B', 'it carries the most marks', 'The tutor said so.'],
-              ['ethical issues', 'E', "I think that's the most interesting", 'There is a lot of debate about zoos.'],
-              ['recommendations', 'A', "I'm going to leave that until last", 'She wants to talk to her supervisor first.'],
-              ['reflection', 'F', 'It was quite quick, actually', 'Max has already written his.'],
+              ['description of the organisation', 'C', "Most of it's on the zoo's website anyway", 'She just has to put it into her own words.'],
+              ['daily routine', 'D', "That's the one that's giving me headaches", 'No two days were alike.'],
+              ['skills developed', 'B', "The tutor said that's where most of the grade comes from", 'Numbers are not needed.'],
+              ['ethical issues', 'E', 'I could read about that all day', 'There is a lot of debate.'],
+              ['recommendations', 'A', "so that's going right at the end", 'She wants to talk to her supervisor first.'],
+              ['reflection', 'F', 'I knocked that off in an evening', 'Photos are optional.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['I spent the last week with the education team', 22, 'Not the most useful thing.'],
-      ['the early starts were hard', 23, 'Only Max mentions this.'],
-      ['The signs are mostly about what animals eat', 24, 'They do not want more signs about diet.'],
+      ['Did you get to work with the vets?', 21, 'He knew it was unlikely.'],
+      ['The reptile house was the most fun', 22, 'Not the most useful.'],
+      ['I found the six o\'clock starts hard', 23, 'Only Max.'],
+      ['The signs are mostly about what animals eat', 24, 'They do not want more diet signs.'],
+      ["I'd thought I'd need numbers for it", 27, 'Not required.'],
+      ['We were told photos are optional', 30, 'Not needed.'],
     ],
   }),
 
   part({
     n: 4,
     title: 'Urban heat islands',
-    intro: 'You will hear a lecture about why cities are warmer than the countryside.',
+    intro: 'You will hear a lecture about why cities are warmer than the surrounding countryside.',
     speakers: [prof],
     blocks: [
       {
         lines: `
-          prof: Good morning. Today's topic is the urban heat island, the fact that cities are often several degrees warmer than the surrounding countryside.
-          prof: The effect is strongest at night. On a calm, clear night, the centre of a large city can be up to ten degrees warmer than nearby fields.
-          prof: Let me explain how this happens, step by step. During the day, sunlight falls on roads, roofs and walls. Materials like asphalt and concrete absorb much more heat than grass or soil.
-          prof: Because cities have few plants, there's little evaporation, which is the process that normally cools the ground, just as sweating cools our skin.
-          prof: In the evening, the stored heat is slowly released into the air. But tall buildings trap it between them, especially in narrow streets, so the heat can't escape to the sky.
-          prof: On top of that, heat is added by human activity: traffic, factories, and air conditioners, which cool the inside of buildings by pumping hot air outside.
-          prof: The result is that the city stays warm all night, and the next day starts from a higher temperature.
+          prof: Good morning. If you've ever stepped off a train in a city centre on a summer evening and felt the warmth coming up from the pavement, you've experienced what's called the urban heat island effect. Today I want to explain how it forms, what problems it causes, and what can be done about it.
+          prof: On a still summer evening, a large city can be up to ten degrees warmer than the countryside around it. So where does that heat come from? It's a process with several stages. I should say that the effect isn't only a summer phenomenon; it exists in winter too, though it's less noticeable and can even be welcome.
+          prof: It starts during the day. Materials like asphalt and concrete soak up far more of the sun's energy than grass or soil does, and they store it in their mass, rather like a storage heater.
+          prof: At the same time, because there are so few plants, there's little evaporation, which in the countryside is one of nature's main ways of cooling the ground. In a forest, a large share of the incoming energy goes into turning water into vapour, rather than into raising the temperature.
+          prof: When the surfaces release that heat in the evening, tall buildings trap it between them, especially in narrow streets, where there's only a small strip of open sky for it to escape into.
+          prof: On top of all this, cities generate heat of their own: from traffic, from factories and, ironically, from the air conditioners that people install to keep cool, which pump hot air straight out into the street. In some American cities in winter, the waste heat from buildings and vehicles is comparable to what arrives from the sun.
+          prof: The result is that the city stays warm all night, and the next morning starts from a higher base, so each day of a heatwave is hotter than the last.
         `,
         groups: [
           flow(
             'How an urban heat island forms',
             limit(1),
             [
-              'Asphalt and [[concrete]] absorb heat during the day',
-              'Few plants means little [[evaporation]] to cool the ground',
-              'In the evening, tall buildings [[trap]] the released heat',
-              'Traffic, factories and air conditioners add more heat',
-              'The city stays warm through the [[night]]',
+              'Hard surfaces such as [[concrete]] absorb solar energy during daylight',
+              'Lack of vegetation means less cooling through [[evaporation]]',
+              'After sunset, high-rise blocks [[trap]] warmth',
+              'Vehicles, industry and cooling systems add extra heat',
+              'Temperatures remain high throughout the [[night]]',
             ],
             [
-              ['Materials like asphalt and concrete absorb much more heat', 'More than grass or soil.'],
-              ["there's little evaporation", 'Evaporation normally cools the ground.'],
+              ['Materials like asphalt and concrete soak up far more of the sun\'s energy', 'More than grass or soil.'],
+              ["there's little evaporation", 'In the countryside, evaporation cools the ground.'],
               ['tall buildings trap it between them', 'Especially in narrow streets.'],
-              ['the city stays warm all night', 'And the next day starts warmer.'],
+              ['the city stays warm all night', 'And the next morning starts warmer.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          prof: Why does this matter? The most serious effect is on health. During heatwaves, death rates rise sharply in cities, particularly among elderly people, partly because high night temperatures prevent the body from recovering.
-          prof: There are also economic costs. Hotter cities use more electricity for cooling, which puts pressure on power supplies.
-          prof: So what can be done? One of the simplest measures is to paint roofs white or a light colour, so they reflect sunlight rather than absorbing it. In some cities, this has reduced roof temperatures by more than twenty degrees.
-          prof: Trees are another effective solution. They provide shade and cool the air through evaporation from their leaves. Some cities now set targets for the percentage of the city covered by trees.
-          prof: Green roofs, covered with plants, also help, although they're expensive and the building must be strong enough to carry the extra weight.
-          prof: Finally, planners are beginning to think about the shape of cities. Wider streets that follow the direction of the wind can help carry heat away.
+          prof: Why does this matter? Mainly because of health. During a heatwave, people need cooler hours to recover. If the temperature stays high after dark, the body has no chance to start recovering, and elderly people and those with heart conditions are especially at risk. In the European heatwave of 2003, tens of thousands of people died, many of them in cities.
+          prof: There's an economic cost, too. Hotter cities burn more electricity for cooling, which puts pressure on supply exactly when demand is at its peak, and that can lead to power cuts.
+          prof: So what can be done? The cheapest measure is to paint roofs white or another light colour, so that they reflect sunlight instead of absorbing it. Some cities now require this for all new flat roofs.
+          prof: Trees are even better. They provide shade, and they also lower the air temperature through evaporation from their leaves. A street lined with mature trees can be several degrees cooler than one without.
+          prof: Green roofs, covered with soil and plants, are increasingly popular, and they also help with rainwater. But they're expensive, and the building has to be strong enough to carry the extra weight of soil and water, so they're not suitable everywhere. Rooftop gardens in Chicago and Toronto are well-known examples.
+          prof: Finally, in new districts, planners can lay out wider streets that follow the direction of the prevailing wind, so that moving air carries heat away from the centre. Traditional towns in hot, dry regions took a different approach, with very narrow alleys that stayed in shadow most of the day, and towers that caught the breeze and channelled it into houses.
+          prof: Measured during a heatwave in Athens, the difference between the hottest and coolest neighbourhoods was more than twenty degrees, so these choices really matter. That's a bigger gap than the one between the city and the countryside.
+          prof: In the next lecture, we'll look at some cities that have used these ideas successfully, including Singapore and Medellín. Please read the case study before you come.
         `,
         groups: [
           notes(
             'Effects and solutions',
             limit(1),
             [
-              '- high night temperatures stop the body from [[recovering]]',
-              '- more electricity is used for [[cooling]]',
-              '- light-coloured roofs [[reflect]] sunlight',
-              '- trees provide [[shade]] and cool the air',
-              '- green roofs: expensive; building must carry extra [[weight]]',
-              '- wider streets that follow the [[wind]] carry heat away',
+              '- danger: the body cannot begin [[recovering]] when evenings stay warm',
+              '- power use goes up because of [[cooling]]',
+              '- pale rooftops [[reflect]] the sun’s rays',
+              '- trees planted along roads give [[shade]]',
+              '- planted rooftops: high cost, and the structure must bear added [[weight]]',
+              '- roads oriented to let the [[wind]] carry warmth away',
             ],
             [
-              ['prevent the body from recovering', 'Elderly people are especially at risk.'],
-              ['Hotter cities use more electricity for cooling', 'This puts pressure on power supplies.'],
-              ['so they reflect sunlight rather than absorbing it', 'Roofs painted white or a light colour.'],
-              ['They provide shade and cool the air', 'Through evaporation from their leaves.'],
-              ['strong enough to carry the extra weight', 'Green roofs are also expensive.'],
-              ['follow the direction of the wind', 'Wider streets help carry heat away.'],
+              ['the body has no chance to start recovering', 'Elderly people are especially at risk.'],
+              ['Hotter cities burn more electricity for cooling', 'This puts pressure on supply.'],
+              ['so that they reflect sunlight instead of absorbing it', 'Roofs painted white or a light colour.'],
+              ['They provide shade', 'They also cool the air through evaporation.'],
+              ['strong enough to carry the extra weight of soil and water', 'Green roofs are also expensive.'],
+              ['follow the direction of the prevailing wind', 'Moving air carries heat away.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['up to ten degrees warmer', 31, 'Not part of the flow-chart.'],
-      ['more than twenty degrees', 37, 'The size of the effect, not the method.'],
+      ['up to ten degrees warmer', 31, 'The size of the effect.'],
+      ['from the air conditioners that people install to keep cool', 34, 'Extra heat, not the final stage.'],
+      ['more than twenty degrees', 40, 'A measurement, not a solution.'],
     ],
   }),
 ])
