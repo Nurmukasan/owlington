@@ -125,7 +125,7 @@ for (const info of practiceSets) {
     bl.speech = set.script.slice(bl.from, j).filter((x) => !('wait' in x))
   })
   const partOf = (n) => set.groups.find((g) => g.questions.some((q) => q.n === n))?.part ?? 1
-  for (const p of [...new Set(set.groups.map((g) => g.part))]) {
+  for (const p of [...new Set(set.groups.map((g) => g.part ?? 1))]) {
     const pqs = qs.filter((q) => partOf(q.n) === p)
     const pw = blocks
       .filter((bl) => partOf(bl.a) === p)
