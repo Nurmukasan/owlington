@@ -83,7 +83,8 @@ export default test('full-13', [
           teacher: Do you need a deposit?
           warden: Ten per cent when you return the form, and the rest a month before you arrive.
           teacher: Perfect. Thanks so much, Steve. The students are going to love it; most of them have never been to the Highlands before.
-          warden: Then they're in for a treat. We look forward to meeting them.
+          warden: Then they're in for a treat. We look forward to meeting them all in May.
+          teacher: Bye for now.
         `,
         groups: [
           table(
@@ -305,7 +306,7 @@ export default test('full-13', [
           amira: Not really. We meet twice a week, and we've split everything fifty-fifty.
           jon: The only headache has been getting into the dye lab. Every slot in the week is taken, so we've been going in on Saturdays. It's fine, but the building's freezing at weekends, and the café's closed.
           tutor: I'll see if I can find you an extra slot. Well done, both of you. Remember, it's ten minutes, plus five for questions.
-          jon: We'll practise on Thursday, and time ourselves properly this time.
+          jon: We'll practise on Thursday, and time ourselves properly this time, so we don't overrun.
         `,
         groups: [
           choose2(
