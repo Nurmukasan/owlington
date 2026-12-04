@@ -37,7 +37,7 @@ const count = (hay, needle) => {
   const esc = needle.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   return (hay.toLowerCase().match(new RegExp(`(?<![a-z0-9])${esc}(?![a-z0-9])`, 'g')) ?? []).length
 }
-const MIN_WORDS = (qCount) => (qCount >= 9 ? 600 : 450)
+const MIN_WORDS = (qCount) => (qCount >= 9 ? 650 : 450)
 
 const only = process.argv.slice(2)
 let problems = 0
