@@ -11,58 +11,73 @@ export default test('pick2-volunteers', [
     blocks: [
       {
         lines: `
-          coord: Morning, everyone! Thanks for turning up. I'm Gary, and I organise these clean-ups every month.
-          coord: This is our twentieth clean-up on this beach. Over that time, we've collected more than four tonnes of rubbish. The most common items are plastic bottle tops and cigarette ends. Surprisingly, fishing equipment, like nets and lines, is the heaviest category by weight.
-          coord: Before we start, safety. Please wear the gloves we've given you at all times. And if you find anything sharp, like broken glass or needles, don't pick it up. Mark the spot with one of the yellow flags and tell a team leader.
-          coord: You don't need to bring water; we've got plenty at the tent. But do put on sunscreen, because there's no shade on the beach.
-          coord: We record everything we collect. Each team has a tally sheet, and the data goes to a national marine charity, which uses it to campaign for changes in the law.
-          coord: The council supports us too. They lend us equipment and collect the full bags at the end, so you don't have to carry them anywhere.
-          coord: We finish at twelve. Afterwards, the café on the seafront is offering every volunteer a free hot drink, and there'll be a prize for the team that collects the most unusual item.
-          coord: Last time, it was a bowling ball! And if you enjoyed today, the best way to stay in touch is our social media page, where we post the dates of future events.
+          coord: Morning, everyone, and thanks for turning up so early on a Sunday. I'm Gary, and I've been organising these clean-ups once a month for nearly two years now.
+          coord: Today's our twentieth on this beach, and in that time we've pulled more than four tonnes of rubbish off the sand.
+          coord: People usually assume we mostly find glass bottles, but they're actually quite rare these days.
+          coord: If you count the items, the top two are bottle tops and cigarette ends, tiny things you'd hardly notice. Food wrappers come in third.
+          coord: Fishing nets and rope are a different story. There aren't many of them, but they make up most of the weight.
+          coord: Every item goes on a tally sheet, and at the end of the year we send the figures to a national marine charity, which uses them to push for changes in the law.
+          coord: Right, safety. Everyone should have a pair of gloves. Keep them on the whole time, even if it gets hot, and wash your hands before you eat anything.
+          coord: If you come across anything sharp, broken glass, or worse, a needle, don't touch it, not even with your gloves on.
+          coord: Push one of the yellow flags into the sand right beside it, so it's easy to find again, and then tell one of the team leaders in the orange vests.
+          coord: They've got a special container for that kind of thing, so don't put it in your own bag. And there's no need to take a photo of it, either.
+          coord: Now, people often ask who pays for all this. The answer is nobody gets paid, including me.
+          coord: The water at the tent is ours. We buy it out of the donations box, so help yourselves.
+          coord: But the council does help us out. All the litter pickers and hoops you're holding come from their depot, on loan, and they go back on Monday.
+          coord: And their lorry picks up the filled sacks from the car park at one o'clock, so you won't have to drag them home with you.
+          coord: My daughter runs our page online, by the way, so if you've got any photos of today, send them to her.
+          coord: We'll finish at twelve. We used to hand out T-shirts at the end, but the money for those ran out last year, and we stopped doing certificates a while ago too.
+          coord: What I can promise is that the café on the seafront will give every one of you a cup of tea or coffee, on the house.
+          coord: And the team that finds the strangest object gets a voucher for the bookshop in town. Last time it was a bowling ball, so the bar's quite high.
+          coord: Unfortunately the parking isn't free, even for volunteers. We asked the council, but they wouldn't budge. Right, let's get started.
         `,
         groups: [
           choose2(
-            'Which TWO kinds of rubbish are the most common?',
-            ['plastic bottle tops', 'fishing nets', 'cigarette ends', 'glass bottles', 'food packaging'],
+            'Which TWO kinds of rubbish are found most often?',
+            ['plastic caps', 'fishing nets', 'the remains of cigarettes', 'glass bottles', 'food wrappers'],
             ['A', 'C'],
             [
-              ['The most common items are plastic bottle tops', 'The most common, by number.'],
-              ['and cigarette ends', 'Fishing equipment is the heaviest, not the most common.'],
+              ['the top two are bottle tops and cigarette ends', 'By number of items.'],
+              ['and cigarette ends, tiny things', 'Fishing gear is heaviest, glass is rare and wrappers come third.'],
             ],
           ),
           choose2(
             'Which TWO things should volunteers do if they find something sharp?',
-            ['pick it up carefully', 'put a flag next to it', 'take a photo of it', 'inform a team leader', 'put it in a separate bag'],
+            ['pick it up with gloves on', 'show where it is', 'photograph it', 'let a supervisor know', 'put it in their own bag'],
             ['B', 'D'],
             [
-              ['Mark the spot with one of the yellow flags', 'Do not pick it up.'],
-              ['tell a team leader', 'The team leader will deal with it.'],
+              ['Push one of the yellow flags into the sand right beside it', 'So it is easy to find again.'],
+              ['tell one of the team leaders in the orange vests', 'They have a special container.'],
             ],
           ),
           choose2(
             'Which TWO things does the council do?',
-            ['provide drinking water', 'lend equipment', 'pay the volunteers', 'collect the rubbish bags', 'run the social media page'],
+            ['provide drinking water', 'loan tools', 'pay the volunteers', 'remove the collected waste', 'run the online page'],
             ['B', 'D'],
             [
-              ['They lend us equipment', 'The council supports the clean-up.'],
-              ['collect the full bags at the end', 'Volunteers do not have to carry them.'],
+              ['come from their depot, on loan', 'The litter pickers and hoops go back on Monday.'],
+              ['their lorry picks up the filled sacks', 'From the car park at one o’clock.'],
             ],
           ),
           choose2(
-            'Which TWO things will volunteers receive after the clean-up?',
-            ['a free drink', 'a T-shirt', 'a certificate', 'a chance to win a prize', 'free parking'],
+            'Which TWO things will volunteers get after the clean-up?',
+            ['something to drink', 'a T-shirt', 'a certificate', 'the chance of winning something', 'free parking'],
             ['A', 'D'],
             [
-              ['offering every volunteer a free hot drink', 'At the café on the seafront.'],
-              ["there'll be a prize for the team that collects the most unusual item", 'Last time it was a bowling ball.'],
+              ['a cup of tea or coffee, on the house', 'From the café on the seafront.'],
+              ['the team that finds the strangest object gets a voucher', 'For the bookshop in town.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['fishing equipment, like nets and lines, is the heaviest category by weight', 11, 'Heaviest, not most common.'],
-      ["You don't need to bring water; we've got plenty at the tent", 15, 'The organisers provide water, not the council.'],
+      ['People usually assume we mostly find glass bottles', 11, 'Glass is rare.'],
+      ['they make up most of the weight', 11, 'Heaviest, not most common.'],
+      ['not even with your gloves on', 13, 'Do not pick it up.'],
+      ['The water at the tent is ours', 15, 'The organisers provide water, not the council.'],
+      ['We used to hand out T-shirts at the end', 17, 'Not any more.'],
+      ["the parking isn't free", 17, 'No free parking.'],
     ],
   }),
 ])
