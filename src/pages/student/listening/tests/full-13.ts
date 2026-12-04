@@ -181,7 +181,7 @@ export default test('full-13', [
           ranger: Kingfisher Hide is my personal favourite, but it only seats four, so you may have to wait your turn on a busy day. It's right on the edge of the stream, and if you're patient, you'll see a flash of blue.
           ranger: Reed Hide is the best place to see otters, especially in winter, when they're more active during the day. But it's past its best, I'm afraid, and it'll be replaced with a brand-new one next year, once the otters' breeding season is over.
           ranger: Lake View Hide is the big two-storey building on the far side of the main lake. Groups often ask to reserve it, but we can't do that, because it's the most popular. On the top floor there are telescopes, which you're welcome to use free of charge.
-          ranger: And Woodland Hide is a little different, because it looks out over the trees rather than the water. The feeders there attract blue tits, finches and woodpeckers, and youngsters just can't get enough of it. It's also the warmest hide, as it's sheltered from the wind.
+          ranger: And Woodland Hide is a little different, because it looks out over the trees rather than the water. The feeders there attract blue tits, finches and woodpeckers, and youngsters just can't get enough of it. It's also the warmest hide, as it's sheltered from the wind, so it's a good place to start on a cold day.
           ranger: Maps are on the table by the door, and there's a sightings board in the café, so please add anything interesting you see. The café's open until four, and the shop sells bird food, books and local honey. Enjoy your visit, and do come and tell me what you've seen on your way out.
         `,
         groups: [
@@ -303,7 +303,7 @@ export default test('full-13', [
           jon: They do work on cotton too, by the way. It just takes more preparation.
           tutor: Good. And how's the teamwork going? Any problems?
           amira: Not really. We meet twice a week, and we've split everything fifty-fifty.
-          jon: The only headache has been getting into the dye lab. Every slot in the week is taken, so we've been going in on Saturdays. It's fine, but the building's freezing at weekends.
+          jon: The only headache has been getting into the dye lab. Every slot in the week is taken, so we've been going in on Saturdays. It's fine, but the building's freezing at weekends, and the café's closed.
           tutor: I'll see if I can find you an extra slot. Well done, both of you. Remember, it's ten minutes, plus five for questions.
           jon: We'll practise on Thursday, and time ourselves properly this time.
         `,
