@@ -11,24 +11,28 @@ const prof = person('prof', 'Professor Adams', 'Lecturer', 'm', 'en-GB', '1P9lzr
 export default test('full-11', [
   part({
     n: 1,
-    title: 'Cookery courses',
-    intro: 'You will hear a man phoning a cookery school to ask about courses.',
+    title: 'Enrolling on a cookery course',
+    intro: 'You will hear a man phoning a cookery school to ask about evening courses.',
     speakers: [school, leo],
     blocks: [
       {
         lines: `
-          school: Good morning, the Oakwood Cookery School. How can I help?
-          leo: Hello. I'd like some information about your evening courses. I'm a complete beginner.
-          school: Then you're in the right place. We have four evening courses starting next month. The first is Kitchen Basics, which covers things like knife skills and making simple sauces. That's on Mondays.
-          leo: How long does it run for?
-          school: Six weeks, and it costs a hundred and twenty pounds, including all the ingredients.
-          leo: OK. What else is there?
-          school: On Tuesdays there's Italian Cooking. You'll learn to make fresh pasta by hand, and it's eight weeks long. That's a hundred and sixty pounds.
-          leo: That sounds good, but I'm not sure I can manage eight weeks. What's on Wednesday?
-          school: Wednesday is Vegetarian Kitchen. It's very popular, especially the dishes using beans and lentils. It's six weeks and costs a hundred and ten.
-          leo: And Thursday?
-          school: Thursday is Baking Bread. That one's only four weeks, ninety pounds, and you take home everything you make. But you should know that it starts later than the others, at half past seven instead of half six, because the dough needs time to rise.
-          leo: I think Kitchen Basics would be the most sensible for me.
+          school: Oakwood Cookery School, Hannah speaking.
+          leo: Hi, I'm ringing about your evening courses. I've just moved into my own flat, and I've realised I can't really cook anything except toast.
+          school: You'd be surprised how many people say that. Our courses are designed for complete beginners, so don't worry.
+          leo: That's a relief. My mum's been sending me recipes, but they all assume you know what you're doing.
+          school: Well, you've come to the right place. We've got four courses starting next month, one on each weeknight from Monday to Thursday.
+          leo: Great. Could you tell me a bit about each one?
+          school: Of course. On Mondays there's Kitchen Basics, which is the one most beginners choose. It runs for six weeks. You learn to use a knife properly, and to make simple sauces, which are the building blocks for almost everything else.
+          leo: That sounds like me. What does it cost?
+          school: It's £120, and that covers all your ingredients. || It's a hundred and twenty pounds, and that covers all your ingredients.
+          leo: OK. And the others?
+          school: On Tuesdays we have Italian Cooking. It used to be ten weeks, but we found people dropped out, so now it runs for eight. That's still longer than the others, because there's a lot to cover. It's a hundred and sixty pounds, and the highlight for most people is learning to roll your own pasta, without a machine.
+          leo: I love Italian food, but I'm not sure I can commit to that many Tuesdays. What's on Wednesday?
+          school: Vegetarian Kitchen. Six weeks, a hundred and ten pounds. There's not much tofu, if that's what you're worried about; it's mostly dishes built around beans and lentils, from all over the world.
+          leo: My sister's vegetarian, so that might be handy when she visits. And Thursday?
+          school: That's Baking Bread, four weeks, ninety pounds. That one starts later than the others, at 7.30 rather than half six, because the teacher runs a bakery during the day and can't get here any earlier. || That's Baking Bread, four weeks, ninety pounds. That one starts later than the others, at half past seven rather than half six, because the teacher runs a bakery during the day and can't get here any earlier.
+          leo: I do love fresh bread. They all sound good, but I think I'd better start at the beginning. I'll go for the Monday one.
         `,
         groups: [
           table(
@@ -36,35 +40,41 @@ export default test('full-11', [
             limit(2, true),
             ['Course', 'Day', 'Length', 'Price', 'Notes'],
             [
-              ['Kitchen Basics', 'Monday', '6 weeks', '£[[120]]', 'knife skills and simple [[sauces]]'],
-              ['Italian Cooking', 'Tuesday', '[[8|eight]] weeks', '£160', 'making fresh [[pasta]] by hand'],
-              ['Vegetarian Kitchen', 'Wednesday', '6 weeks', '£110', 'dishes using beans and [[lentils]]'],
-              ['Baking Bread', 'Thursday', '4 weeks', '£90', 'starts at [[7.30|7:30]] pm'],
+              ['Kitchen Basics', 'Monday', '6 weeks', '£[[120]]', 'chopping techniques and basic [[sauces]]'],
+              ['Italian Cooking', 'Tuesday', '[[8|eight]] weeks', '£160', 'hand-made [[pasta]]'],
+              ['Vegetarian Kitchen', 'Wednesday', '6 weeks', '£110', 'focus on beans and [[lentils]]'],
+              ['Baking Bread', 'Thursday', '4 weeks', '£90', 'begins at [[7.30|7:30]] pm'],
             ],
             [
-              ['a hundred and twenty pounds, including all the ingredients', 'The price for Kitchen Basics.'],
-              ['making simple sauces', 'Kitchen Basics also covers knife skills.'],
-              ["it's eight weeks long", 'Italian Cooking is eight weeks.'],
-              ['make fresh pasta by hand', 'The Italian course.'],
-              ['the dishes using beans and lentils', 'Vegetarian Kitchen.'],
-              ['at half past seven instead of half six', 'The dough needs time to rise.'],
+              ["It's £120, and that covers all your ingredients", 'The price for Kitchen Basics.'],
+              ['to make simple sauces', 'As well as knife skills.'],
+              ['so now it runs for eight', 'It used to be ten weeks.'],
+              ['learning to roll your own pasta, without a machine', 'The Italian course.'],
+              ["it's mostly dishes built around beans and lentils", 'The course is mostly beans and lentils, not tofu.'],
+              ['at 7.30 rather than half six', 'The teacher runs a bakery during the day.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          school: Shall I book you a place on Kitchen Basics?
-          leo: Yes, please.
-          school: Can I have your full name?
-          leo: Leo Achterberg. A-C-H-T-E-R-B-E-R-G. || Leo Achterberg. A, C, H, T, E, R, B, E, R, G.
-          school: Thank you. And do you have any food allergies we should know about?
-          leo: Not allergies, but I don't eat pork.
-          school: That's no problem. And how would you like to pay?
-          leo: Can I pay in instalments?
-          school: For courses over a hundred pounds, yes. You pay half now and the rest in the third week.
-          leo: Great. Oh, and do I need to bring anything?
-          school: Just an apron. We provide all the equipment. And a container, so you can take your food home.
+          school: Lovely. Let me take some details. What's your name?
+          leo: Leo Achterberg. That's A-C-H-T-E-R-B-E-R-G. || Leo Achterberg. That's A, C, H, T, E, R, B, E, R, G.
+          school: Thank you. Do you have any allergies, or anything you don't eat? We like to know in advance so we can plan the ingredients.
+          leo: No allergies. And I'm not vegetarian or anything. I don't eat pork, though; that's for religious reasons.
+          school: That's no problem at all. I'll make a note for the tutor. The recipes are sent round the week before, so if there's anything you can't eat, we'll swap it.
+          leo: Great. How many people are in each class?
+          school: Twelve at most, so the tutor can give everyone some attention.
+          leo: Thanks. Do I have to pay everything now?
+          school: For courses over a hundred pounds, you can split it. You pay half now to secure your place, and the rest any time up to the third week of the course.
+          leo: That'd help. I've just paid my deposit on the flat.
+          school: I understand. Moving's expensive. Now, a few practical things. We provide all the knives, pans and other equipment, so you don't need to bring any of that. Some people like to bring their own knives, but there's really no need.
+          leo: OK. Anything I do need?
+          school: Just an apron, and a plastic box or some kind of container, so you can take home what you've cooked. Most people have it for dinner the next day.
+          leo: Brilliant. Is there parking?
+          school: There's a small car park behind the building, but it fills up quickly. There's a bus stop right outside, though, and the buses run until midnight.
+          leo: I'll come by bus, then. I haven't got a car at the moment anyway. Thanks, Hannah, you've been really helpful.
+          school: You're welcome. We'll send you a confirmation email with a map. See you on Monday the sixth. Try to arrive about ten minutes early on the first night, so we can show you around.
         `,
         groups: [
           form(
@@ -73,217 +83,239 @@ export default test('full-11', [
             [
               'Name: Leo [[Achterberg]]',
               'Dietary information: does not eat [[pork]]',
-              'Payment: half now, rest in the [[third|3rd]] week',
+              'Payment: half now, rest by the [[third|3rd]] week',
               'Bring: an apron and a [[container]]',
             ],
             [
               ['A-C-H-T-E-R-B-E-R-G', 'The surname is spelt out.'],
-              ["I don't eat pork", 'He has no allergies.'],
-              ['the rest in the third week', 'Instalments are possible for courses over £100.'],
-              ['And a container, so you can take your food home', 'All equipment is provided.'],
+              ["I don't eat pork, though", 'No allergies, and he is not vegetarian.'],
+              ['any time up to the third week of the course', 'Instalments are allowed for courses over £100.'],
+              ['some kind of container, so you can take home what you\'ve cooked', 'All equipment is provided.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ["I'm not sure I can manage eight weeks", 3, 'He chooses Kitchen Basics.'],
-      ['instead of half six', 6, 'The other courses start at 6.30.'],
-      ['Not allergies', 8, 'He has a dietary preference, not an allergy.'],
+      ['It used to be ten weeks', 3, 'Now eight.'],
+      ["There's not much tofu", 5, 'Beans and lentils.'],
+      ['rather than half six', 6, 'The other courses start at 6.30.'],
+      ["I'm not vegetarian or anything", 8, 'He does not eat pork.'],
+      ['Some people like to bring their own knives', 10, 'Not needed.'],
     ],
   }),
 
   part({
     n: 2,
-    title: 'The new tram line',
-    intro: 'You will hear a local radio report about a new tram line in a city.',
+    title: 'A new tram line',
+    intro: 'You will hear a radio presenter talking about a new tram line in the city.',
     speakers: [host],
     blocks: [
       {
         lines: `
-          host: Good morning. On today's programme, we're looking at the new tram line, which opens to passengers next Monday after nearly four years of construction.
-          host: The line runs for fourteen kilometres, from the airport in the north to the university campus in the south, passing through the city centre. There are twenty-two stops in total.
-          host: The project was originally expected to cost three hundred million pounds, but the final figure was nearer three hundred and eighty. The council says most of the extra cost came from moving underground water pipes and cables, which were in different places from the ones shown on old maps.
-          host: Trams will run every six minutes during the day, and every fifteen minutes in the evening. The first tram leaves at five thirty in the morning, which means people can get to early flights.
-          host: Tickets can only be bought from machines at the stops or through the city's transport app. You can't pay the driver. And there's good news for regular users: a monthly pass costs the same as the current bus pass, and it can be used on both buses and trams.
+          host: Good morning, and welcome to City Matters. After four years of roadworks, diversions and, let's be honest, a fair bit of complaining, the city's first tram line opens to passengers next Saturday. So today I'm going to tell you what to expect. Plenty of you have been in touch about it, so I know there's a lot of interest. Some of you may even remember the old trams that ran here until the nineteen-fifties.
+          host: First, the money. The project was originally supposed to cost three hundred million pounds, and it's ended up closer to four hundred. Construction itself was actually finished on time, which surprised a lot of people. Steel prices went up, but that only added a little. The bulk of the overspend went on digging up water mains and electricity lines that turned out not to be where the old plans said they'd be.
+          host: The line runs eleven kilometres, from the airport in the north, through the city centre, to the hospital and the university in the south. There are fourteen stops in total, and the full journey takes about thirty-five minutes.
+          host: During the day, there'll be a tram every six minutes, and on Sundays every ten. After eight o'clock in the evening, it drops to four an hour.
+          host: Hospital shift workers had asked for the first tram to run at six, which they'll get anyway. But in fact the earliest tram leaves the city at half past five, so that people can make the first departures from the airport.
+          host: Now, tickets. You can buy them on the app or at any newsagent. Single fares are slightly lower than the bus. Children under five travel free, and there are discounts for the over-sixties. And for regular travellers, there's a new monthly pass. It costs exactly the same as the current bus pass, but the big change is that it's one card that works whether you're on a bus or a tram.
         `,
         groups: [
           mcq([
             [
               'What caused most of the extra cost of the project?',
-              ['delays in construction', 'unexpected pipes and cables', 'rising prices of materials'],
+              ['delays in construction', 'utilities in unexpected places', 'rising prices of materials'],
               'B',
-              'most of the extra cost came from moving underground water pipes and cables',
-              'They were not where the old maps showed them.',
+              'The bulk of the overspend went on digging up water mains and electricity lines',
+              'Construction finished on time, and steel prices added only a little.',
             ],
             [
               'How often will trams run in the evening?',
               ['every six minutes', 'every ten minutes', 'every fifteen minutes'],
               'C',
-              'every fifteen minutes in the evening',
-              'Every six minutes is the daytime service.',
+              'it drops to four an hour',
+              'Four an hour means every fifteen minutes. Six minutes is daytime; ten is Sundays.',
             ],
             [
               'Why does the first tram leave at 5.30 am?',
-              ['so that workers can reach the hospital', 'so that passengers can catch early flights', 'so that students can get to lectures'],
+              ['to suit hospital staff', 'to connect with early flights', 'to help students get to lectures'],
               'B',
-              'which means people can get to early flights',
-              'The line runs from the airport in the north.',
+              'so that people can make the first departures from the airport',
+              'Hospital workers asked for six o’clock.',
             ],
             [
               'What does the speaker say about the monthly pass?',
-              ['It is cheaper than the bus pass.', 'It can be used on buses as well.', 'It is only available through the app.'],
+              ['It is cheaper than the bus pass.', 'It can also be used on other public transport.', 'It can only be bought on the app.'],
               'B',
-              'it can be used on both buses and trams',
-              'It costs the same as the current bus pass.',
+              "it's one card that works whether you're on a bus or a tram",
+              'It costs the same as the bus pass and can be bought at newsagents.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          host: So what difference will the tram make? I spoke to people along the route. Shop owners in the city centre are hopeful. During construction, several streets were closed for months, and many businesses lost customers. Now they expect more people to come into the centre.
-          host: Students are also pleased, because the university campus has always been badly served by buses, and the tram will cut the journey time from the station by half.
-          host: Not everyone is happy, though. Some residents in the northern suburbs say the trams are noisy, especially on the sharp bend near the hospital. The council has promised to install special equipment to reduce the noise there.
-          host: There have also been complaints that the route doesn't serve the large housing estates in the east of the city. The council's response is that a second line, to the east, is already being planned, and work could start within five years.
-          host: As for the environment, the trams run on electricity, and the council hopes that around six thousand car journeys a day will be replaced. It also plans to plant over two thousand trees along the route.
-          host: For the opening weekend, all journeys on the tram will be free, and there'll be music and children's activities at the main city centre stop.
+          host: So how do people feel about it? Traders on the high street are hoping it'll bring more people into town, after years of losing customers to the out-of-town shopping centre. And the university says journeys from the station to the campus will take half the time they do now.
+          host: Unsurprisingly, taxi drivers aren't happy. The union representing hospital staff says the night service doesn't run late enough. And residents in the north, near the airport, have mixed feelings; they like the link, but not the extra traffic.
+          host: There have been complaints, of course. Fares aren't one of them, since they're actually lower than the bus. Some parking spaces were lost, but most have now been replaced. And there are six stops in the city centre, which most people seem to think is plenty.
+          host: The real issues are these. People living near the sharp curve by the hospital say the screeching of the wheels keeps them awake, and the council has promised to install special equipment there to reduce it. And the big housing estates on the east side of the city aren't on the line at all. The council says a second line is being planned, but don't hold your breath.
+          host: Finally, the opening weekend. You won't need a ticket at all on the first Saturday and Sunday, so it's a good chance to try it out. At the main city-centre stop, there'll be face painting, a magician and a bouncy castle.
+          host: The mayor won't be there, as she's abroad on council business. People have asked for tours of the depot, but for safety reasons that isn't possible. And you may have heard that the council's planting two thousand trees along the route; that'll happen gradually over the next few years.
+          host: If you've got questions, the council has set up a helpline, and there'll be staff in orange jackets at every stop during the first fortnight to help people find their way.
+          host: That's all for today. Next week, we'll be looking at the plans for the old docks.
         `,
         groups: [
           choose2(
             'Which TWO groups are said to be positive about the tram?',
-            ['shop owners', 'hospital staff', 'students', 'residents in the north', 'taxi drivers'],
+            ['retailers in the centre', 'hospital workers', 'those studying at the university', 'people in the north', 'taxi drivers'],
             ['A', 'C'],
             [
-              ['Shop owners in the city centre are hopeful', 'They expect more people to come into the centre.'],
-              ['Students are also pleased', 'The journey from the station will take half as long.'],
+              ["Traders on the high street are hoping it'll bring more people into town", 'After years of losing customers.'],
+              ['journeys from the station to the campus will take half the time', 'The university is pleased.'],
             ],
           ),
           choose2(
             'Which TWO complaints about the tram does the speaker mention?',
-            ['high ticket prices', 'noise on one part of the route', 'the loss of parking spaces', 'no service to the eastern estates', 'too few stops in the centre'],
+            ['high fares', 'disturbance at one point on the route', 'the loss of parking', 'parts of the city left out', 'too few central stops'],
             ['B', 'D'],
             [
-              ['the trams are noisy, especially on the sharp bend near the hospital', 'The council will install equipment to reduce noise.'],
-              ["the route doesn't serve the large housing estates in the east", 'A second line is being planned.'],
+              ['the screeching of the wheels keeps them awake', 'Near the sharp curve by the hospital.'],
+              ["the big housing estates on the east side of the city aren't on the line at all", 'A second line is planned.'],
             ],
           ),
           choose2(
             'Which TWO things will happen on the opening weekend?',
-            ['Travel will be free.', 'The mayor will give a speech.', 'Trees will be planted.', 'There will be activities for children.', 'Tours of the depot will be offered.'],
+            ['No fares will be charged.', 'The mayor will give a speech.', 'Trees will be planted.', 'There will be entertainment for families.', 'Tours of the depot will be offered.'],
             ['A', 'D'],
             [
-              ['all journeys on the tram will be free', 'For the whole opening weekend.'],
-              ["there'll be music and children's activities", 'At the main city centre stop.'],
+              ["You won't need a ticket at all on the first Saturday and Sunday", 'A chance to try the tram.'],
+              ["there'll be face painting, a magician and a bouncy castle", 'At the main city-centre stop.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['originally expected to cost three hundred million pounds', 11, 'The original estimate, not the cause.'],
-      ['Trams will run every six minutes during the day', 12, 'The daytime frequency.'],
-      ['It also plans to plant over two thousand trees', 19, 'Along the route, not at the opening.'],
+      ['originally supposed to cost three hundred million pounds', 11, 'The original estimate, not the cause.'],
+      ["During the day, there'll be a tram every six minutes", 12, 'Daytime.'],
+      ['Hospital shift workers had asked for the first tram to run at six', 13, 'Not the reason.'],
+      ['It costs exactly the same as the current bus pass', 14, 'Not cheaper.'],
+      ['Unsurprisingly, taxi drivers aren\'t happy', 15, 'Not positive.'],
+      ['Fares aren\'t one of them', 17, 'Not a complaint.'],
+      ['The mayor won\'t be there', 19, 'No speech.'],
     ],
   }),
 
   part({
     n: 3,
-    title: 'A survey of reading habits',
-    intro: 'You will hear two students, Ian and Sofia, talking to their tutor about a survey on reading habits.',
+    title: 'Planning a reading survey',
+    intro: 'You will hear two students, Ian and Sofia, discussing a survey project with their tutor, Dr Moore.',
     speakers: [tutor, ian, sofia],
     blocks: [
       {
         lines: `
-          tutor: So, you two are planning a survey on how young adults read. Talk me through your plan.
-          sofia: Well, first we want to do some background reading, to see what other surveys have found.
-          tutor: Good. And then?
-          ian: Then we'll write a draft questionnaire. We thought about twenty questions.
-          tutor: That might be too many. People lose interest after about ten minutes.
-          ian: OK, we'll keep it shorter.
-          sofia: After that, we'll test it on a small group, maybe five friends, to see if any questions are confusing.
-          tutor: That's an important step. Then?
-          ian: We'll put the final version online and send the link to all the first-year students.
-          sofia: And then we'll analyse the results using a spreadsheet, and present them as charts.
-          tutor: That all sounds very logical.
+          tutor: Right, Ian, Sofia, sit down. I've looked at your proposal, and I think it's a really good topic. Tell me about the survey. What's the plan?
+          sofia: We want to find out how much first-year students read, what they read, and in what form.
+          tutor: Good. And how are you going to go about it?
+          ian: First, we want to do some reading on what earlier surveys found, so we're not reinventing the wheel. There's quite a lot out there.
+          tutor: There is. I'd start with the national literacy survey; it's got a section on university students.
+          ian: Thanks, I hadn't come across that one.
+          tutor: Sensible. Then?
+          sofia: Then we'll put together a draft questionnaire. We thought about twenty questions.
+          tutor: That's too many. People lose interest after about ten minutes. I'd aim for twelve at most.
+          sofia: That'll be hard. We've got so many things we want to ask.
+          tutor: Then you'll have to decide what really matters. That's a useful exercise in itself.
+          ian: Before it goes out, we'll try it out on a handful of friends, maybe five, just to see whether anything's confusing or takes too long.
+          tutor: Good. Anyone can write a question that makes sense to them and nobody else.
+          sofia: After that, we'll put it online and send the link to all the first-year students through the student union.
+          tutor: Make sure the union's happy with that; they're quite strict about what they send out.
+          ian: We've already asked, and they said yes, as long as it's anonymous.
+          tutor: How will you deal with the answers?
+          ian: We looked at the university's statistics software, but it's far too complicated for what we need. So we're going to analyse the results using a spreadsheet.
+          sofia: And finally present them as charts. We thought about tables, but they're a bit boring for a presentation.
+          tutor: Fine. They're much easier for an audience to take in quickly.
         `,
         groups: [
           flow(
             'Survey plan',
             limit(1),
             [
-              'Do background [[reading]] on earlier surveys',
-              'Write a [[draft]] questionnaire',
-              'Test it on a small group of [[friends]]',
-              'Put it online and send the link to first-year students',
-              'Analyse the results with a [[spreadsheet]]',
-              'Present the results as [[charts]]',
+              'Look at the findings of past studies by [[reading]]',
+              'Produce a first [[draft]] of the questions',
+              'Trial it with some [[friends]]',
+              'Send the link to first-year students',
+              'Process the answers in a [[spreadsheet]]',
+              'Display findings visually in [[charts]]',
             ],
             [
-              ['first we want to do some background reading', 'To see what other surveys found.'],
-              ["we'll write a draft questionnaire", 'The tutor suggests keeping it short.'],
-              ['maybe five friends', 'To check that no questions are confusing.'],
-              ['analyse the results using a spreadsheet', 'The analysis comes after the survey goes online.'],
-              ['present them as charts', 'The final step of the plan.'],
+              ['we want to do some reading on what earlier surveys found', 'To avoid repeating work.'],
+              ["we'll put together a draft questionnaire", 'Twelve questions at most.'],
+              ['a handful of friends, maybe five', 'To check nothing is confusing.'],
+              ['analyse the results using a spreadsheet', 'The statistics software is too complicated.'],
+              ['present them as charts', 'Tables are too boring.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          tutor: Now, what do you expect to find?
-          ian: I think people will say they read less than they used to, because of social media.
-          sofia: I'm not so sure. I think they read a lot, but mostly on screens, short articles and posts, rather than books.
-          tutor: That's an important distinction. How will you find out what counts as reading?
-          sofia: We'll ask separately about books, news and social media.
-          tutor: Good. One problem with surveys like this is that people tend to say they read more than they actually do, because reading is seen as a good thing.
-          ian: How can we avoid that?
-          tutor: You could ask about specific recent behaviour. For example, "What did you read yesterday?" rather than "How often do you read?"
-          sofia: That's much better.
-          tutor: What about the audio books? Will you include them?
-          ian: We disagreed about that. I think listening isn't really reading.
-          sofia: But for many people it's the main way they enjoy books now. I think we should include it.
-          tutor: Then include it as a separate question, and you can discuss it in your report.
-          ian: OK, that seems fair.
-          tutor: And when's the deadline?
-          sofia: The end of March. We'll aim to have the results by the middle of February.
+          tutor: Before you start, it's worth having a hypothesis. What do you expect to find?
+          ian: I think people will say they read less than they used to, because of social media. Everyone I know spends hours scrolling every evening.
+          sofia: I'm not so sure. I think they read a lot, actually. I bet most of what they read is on their phones, posts and news and that kind of thing, rather than anything printed.
+          tutor: That would be an interesting finding. But be careful. There's a well-known problem with surveys about reading. Response rates are usually fine with students, and unclear questions are what your pilot is for. The real issue is that, because reading's seen as virtuous, people tend to claim they do more of it than they really do.
+          ian: So how do we get around that?
+          tutor: Don't ask about their habits in general, or their favourite books. Ask them what they read yesterday, specifically. People are much more honest about a particular day.
+          ian: And it's easier to answer, too.
+          sofia: That's clever. What about audio books? I think they should count as reading.
+          ian: I don't. Listening isn't really reading, is it?
+          tutor: You don't have to settle that argument now. Why not give them a question of their own? Then you can report the figures either way.
+          ian: That's fair.
+          sofia: And it means we don't have to fall out about it.
+          tutor: And when will you have the results? The deadline for the project is the end of March.
+          sofia: We'd thought early February, but that's exam season, so nobody will answer.
+          ian: Let's aim to have everything back by Valentine's Day. That gives us six weeks for the analysis.
+          sofia: As long as we get a decent number of replies.
+          tutor: How many are you hoping for?
+          ian: At least two hundred. There are about two thousand first-years, so that's ten per cent.
+          tutor: Good. Send me the draft questionnaire before you test it, and we'll meet again in a fortnight.
+          sofia: Thanks, Dr Moore. We'll email it to you by the end of the week, once we've cut it down to twelve.
         `,
         groups: [
           mcq([
             [
               'What does Sofia expect the survey to show?',
-              ['People read less than in the past.', 'People mainly read on screens.', 'People prefer books to articles.'],
+              ['People read less than in the past.', 'Most reading is done digitally.', 'People prefer books to articles.'],
               'B',
-              'mostly on screens, short articles and posts, rather than books',
-              'Ian thinks people read less because of social media.',
+              'I bet most of what they read is on their phones',
+              'Ian thinks people will say they read less.',
             ],
             [
               'What problem with reading surveys does the tutor mention?',
-              ['People exaggerate how much they read.', 'Few people reply.', 'Questions are often unclear.'],
+              ['People overstate their reading.', 'Few people reply.', 'Questions are often unclear.'],
               'A',
-              'people tend to say they read more than they actually do',
-              'Reading is seen as a good thing.',
+              'people tend to claim they do more of it than they really do',
+              'Response rates are fine, and the pilot will catch unclear questions.',
             ],
             [
               'The tutor suggests asking about',
-              ['reading habits in childhood.', 'what people read on a particular day.', 'people’s favourite books.'],
+              ['reading habits in childhood.', 'what people read on the previous day.', 'people’s favourite books.'],
               'B',
-              'What did you read yesterday?',
-              'Specific recent behaviour gives more honest answers.',
+              'Ask them what they read yesterday, specifically',
+              'People are more honest about a particular day.',
             ],
             [
               'What do the students decide about audio books?',
-              ['to leave them out', 'to include them in a separate question', 'to count them as reading'],
+              ['to leave them out', 'to ask about them separately', 'to count them as reading'],
               'B',
-              'Then include it as a separate question',
-              'Ian and Sofia disagreed, and Ian accepts this as fair.',
+              'Why not give them a question of their own?',
+              'Ian and Sofia disagree, and Ian accepts this as fair.',
             ],
             [
               'When do the students hope to have their results?',
-              ['by early February', 'by mid-February', 'by the end of March'],
+              ['by early February', 'by the middle of February', 'by the end of March'],
               'B',
-              "We'll aim to have the results by the middle of February",
-              'The deadline is the end of March.',
+              "Let's aim to have everything back by Valentine's Day",
+              'Valentine’s Day is 14 February. Early February is exam season; the end of March is the deadline.',
             ],
           ]),
         ],
@@ -291,66 +323,74 @@ export default test('full-11', [
     ],
     traps: [
       ['We thought about twenty questions', 22, 'The tutor says it is too many.'],
+      ["We looked at the university's statistics software", 24, 'Too complicated.'],
+      ['We thought about tables', 25, 'Too boring.'],
       ['I think people will say they read less than they used to', 26, 'Ian’s view, not Sofia’s.'],
-      ["I think listening isn't really reading", 29, 'Ian’s opinion; they include audio books separately.'],
-      ['The end of March', 30, 'The deadline.'],
+      ["Listening isn't really reading", 29, 'Ian’s opinion.'],
+      ["We'd thought early February", 30, 'Exam season.'],
     ],
   }),
 
   part({
     n: 4,
     title: 'Roman concrete',
-    intro: 'You will hear a lecture about the concrete used by the ancient Romans.',
+    intro: 'You will hear a lecture about the concrete used in ancient Rome.',
     speakers: [prof],
     blocks: [
       {
         lines: `
-          prof: Today I want to look at a material that's attracting a lot of attention from engineers: Roman concrete.
-          prof: Many Roman structures are still standing after two thousand years. The most famous example is the Pantheon in Rome, whose dome is still the largest unreinforced concrete dome in the world. Modern concrete, by comparison, often begins to crack after fifty or a hundred years.
-          prof: Roman concrete was made from lime, water and a special volcanic ash, which came from the area around the Bay of Naples. The Romans mixed this ash with lime and lumps of rock.
-          prof: For a long time, researchers assumed that the secret lay in the ash. But a few years ago, scientists noticed something else. Roman concrete contains small white lumps of lime, which had always been explained as the result of poor mixing.
-          prof: In fact, these lumps seem to be deliberate. The Romans appear to have mixed their concrete using hot lime, and this created the lumps. When cracks form and water gets in, the water dissolves the lime, which then hardens again and fills the crack. In other words, the concrete can repair itself.
-          prof: Another surprising discovery concerns sea walls. Roman harbour structures have actually become stronger over time in seawater, whereas modern concrete is gradually destroyed by it. Seawater reacts with the volcanic ash to form new minerals that grow inside the concrete and bind it together.
-          prof: So why don't we just use Roman concrete today? There are a few reasons. First, it's much weaker than modern concrete when it's new, so it couldn't support the weight of a skyscraper. It also takes a long time to harden, which doesn't suit modern construction schedules.
-          prof: But there's a strong environmental argument for learning from it. Making modern cement produces about eight per cent of the world's carbon dioxide emissions, partly because it's made at very high temperatures. Roman-style concrete is made at lower temperatures, so it produces less carbon.
-          prof: Researchers are now testing new mixtures that combine modern materials with the self-healing lime lumps. One possible use is in building sea defences, which will become more important as sea levels rise.
+          prof: Good afternoon. Today I want to talk about a material that's been puzzling engineers for decades: Roman concrete. I'll look at what makes it so durable, what its limitations are, and whether it has a future.
+          prof: Take the Pantheon in Rome, built nearly two thousand years ago, whose roof is still the largest unreinforced concrete dome on earth. It's more than forty-three metres across, and for over thirteen centuries it held the world record outright. Or the harbour walls the Romans built along the Mediterranean coast, which are still standing after two millennia of being battered by waves.
+          prof: Compare that with modern concrete, which often starts to fall apart within fifty to a hundred years, particularly when it's reinforced with steel that rusts. So what did the Romans know that we don't? Bridges, car parks and tower blocks built in the nineteen-sixties are already being demolished or expensively repaired.
+          prof: Part of the answer lies in the ingredients. The Romans combined lime and water with a special volcanic ash from around the Bay of Naples. The Roman writer Vitruvius described the recipe in some detail, but his account leaves out a great deal, and for centuries nobody could reproduce the results.
+          prof: When researchers first analysed the material, they assumed that the secret lay entirely in this volcanic ingredient, and it is important. But there was another clue they'd overlooked.
+          prof: If you look closely at a piece of Roman concrete, you'll see small white lumps of lime scattered through it.
+          prof: For a long time, archaeologists put these down to poor mixing, a sign of careless workmanship.
+          prof: But a study published in 2023 suggested they're deliberate. The Romans seem to have used quicklime, which gives off a great deal of heat when it meets water, and it's this hot lime that produced them.
+          prof: And they turn out to be the key to a remarkable property. When a crack forms and rainwater seeps in, it dissolves some of the lime from these lumps, which then recrystallises and fills the gap. In other words, the concrete can repair itself. In laboratory tests, cracked samples made to the Roman recipe sealed themselves within two weeks, while modern samples stayed cracked.
+          prof: In harbour walls, something even more surprising happens. Seawater reacts with the volcanic material to produce new minerals that grow inside the structure and bind it together, so it actually gets stronger over time, rather than weaker. Divers studying a Roman pier off the Italian coast found it was more solid now than when it was built.
+          prof: Of course, Roman concrete has its disadvantages. It's much weaker than modern concrete when it's new, so you couldn't build a skyscraper with it. And it takes a long time to harden, weeks rather than days, which would make modern construction schedules impossible. The right volcanic material is also hard to find outside a few regions, although researchers are experimenting with substitutes.
+          prof: So why are engineers interested? Partly because of climate change. Today's cement industry is responsible for roughly eight per cent of all the carbon dioxide humans release, partly because it involves heating limestone in kilns to around fourteen hundred degrees.
+          prof: The Roman recipe can be produced at much lower temperatures, so it releases considerably less carbon, and since much of its strength comes from slow chemical reactions rather than intense heat, it needs less energy overall.
+          prof: Nobody's suggesting we replace modern concrete altogether. But one promising application is in sea defences, where strength over centuries matters more than speed of construction, and where seawater would actually help rather than harm the material. With sea levels rising, that could be very valuable indeed. Several European research groups are already testing Roman-style blocks in harbours in Italy and Spain.
+          prof: Next week we'll look at another ancient technology that's being rediscovered: lime plaster. Please read the article on the course website before then, and bring your questions.
         `,
         groups: [
           notes(
             'Roman concrete',
             limit(1, true),
             [
-              '- the Pantheon’s [[dome]] is the largest of its kind',
-              '- modern concrete may crack after 50–100 years',
-              '- made from lime, water and volcanic [[ash]]',
-              '- white lumps of lime were thought to show poor [[mixing]]',
-              '- lumps came from using [[hot]] lime',
-              '- water dissolves the lime, which fills the [[crack]]',
-              '- in seawater, new [[minerals]] grow and bind the concrete',
-              '- disadvantages: weak when new; slow to [[harden]]',
-              '- modern cement produces [[8|eight]]% of world CO₂ emissions',
-              '- Roman-style concrete is made at lower [[temperatures]]',
-              '- possible future use: sea [[defences|defenses]]',
+              '- the Pantheon has the biggest unreinforced [[dome]]',
+              '- modern concrete may deteriorate within 50–100 years',
+              '- key component: [[ash]] from volcanoes',
+              '- inclusions once thought to result from sloppy [[mixing]]',
+              '- lumps formed because the lime was [[hot]]',
+              '- self-repair: lime carried by water seals each [[crack]]',
+              '- with saltwater, extra [[minerals]] form',
+              '- drawbacks: weak at first and slow to [[harden]]',
+              '- modern cement’s share of global CO₂: [[8|eight]]%',
+              '- Roman method requires lower [[temperatures]]',
+              '- possible future use: [[defences|defenses]] against the sea',
             ],
             [
-              ['whose dome is still the largest unreinforced concrete dome in the world', 'The Pantheon in Rome.'],
-              ['a special volcanic ash', 'From the area around the Bay of Naples.'],
-              ['explained as the result of poor mixing', 'In fact they seem to be deliberate.'],
-              ['using hot lime', 'This created the lumps.'],
-              ['fills the crack', 'The concrete can repair itself.'],
-              ['form new minerals that grow inside the concrete', 'Harbour structures grow stronger over time.'],
-              ['It also takes a long time to harden', 'It is also weaker than modern concrete when new.'],
-              ["about eight per cent of the world's carbon dioxide emissions", 'Partly because of high temperatures.'],
-              ['made at lower temperatures', 'So it produces less carbon.'],
-              ['in building sea defences', 'Important as sea levels rise.'],
+              ['the largest unreinforced concrete dome on earth', 'The Pantheon in Rome.'],
+              ['a special volcanic ash from around the Bay of Naples', 'Combined with lime and water.'],
+              ['archaeologists put these down to poor mixing', 'In fact the lumps were deliberate.'],
+              ["it's this hot lime that produced them", 'Quicklime gets very hot when it meets water.'],
+              ['When a crack forms and rainwater seeps in', 'Dissolved lime fills the gap.'],
+              ['to produce new minerals that grow inside the structure', 'Harbour walls get stronger over time.'],
+              ['it takes a long time to harden', 'It is also weak when new.'],
+              ['roughly eight per cent of all the carbon dioxide humans release', 'Today’s cement industry.'],
+              ['can be produced at much lower temperatures', 'So it releases less carbon.'],
+              ['one promising application is in sea defences', 'Important as sea levels rise.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['researchers assumed that the secret lay in the ash', 33, 'Not the explanation of the lumps.'],
-      ["it couldn't support the weight of a skyscraper", 37, 'A disadvantage, but not the gap.'],
+      ['they assumed that the secret lay entirely in this volcanic ingredient', 33, 'Not the explanation of the lumps.'],
+      ['heating limestone in kilns to around fourteen hundred degrees', 39, 'Modern cement, not the Roman method.'],
     ],
   }),
 ])
