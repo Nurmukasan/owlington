@@ -42,88 +42,100 @@ export default test('full-05', [
     blocks: [
       {
         lines: `
-          jade: Good afternoon, the Willow Park Hotel, events office. Jade speaking.
-          paul: Hello. I'm calling to book a meeting room for a training day. My name's Martin Fairbrother.
-          jade: Thank you, Mr Fairbrother. Could you spell that for me?
-          paul: Sure. F-A-I-R-B-R-O-T-H-E-R. || Sure. F, A, I, R, B, R, O, T, H, E, R.
-          jade: Got it. And which company are you with?
-          paul: Northgate Insurance.
-          jade: And the date you have in mind?
-          paul: We were hoping for Tuesday the 3rd of March, but if that's not possible, the Wednesday would be fine. || We were hoping for Tuesday the third of March, but if that's not possible, the Wednesday would be fine.
-          jade: Let me see. The Tuesday's fully booked, I'm afraid, but Wednesday the 4th is free. || Let me see. The Tuesday's fully booked, I'm afraid, but Wednesday the fourth is free.
-          paul: Wednesday it is, then.
-          jade: How many people are you expecting?
-          paul: About thirty. Twenty-eight have said yes so far, but let's say thirty to be safe.
-          jade: Thirty. Then I'd suggest the Oak Room. The Cedar Room only holds twenty-four.
-          paul: The Oak Room sounds fine. What time can we get in?
-          jade: The room's available from eight, and most groups start at half past nine. || The room's available from eight, and most groups start at half past nine.
-          paul: We'll need the full time, actually. Our trainer likes to set up early, so we'll arrive at eight.
-          jade: No problem. And could I take a contact number?
-          paul: Yes, my office number is 0161 498 2273. || Yes, my office number is oh one six one, four nine eight, two two seven three.
+          jade: Good afternoon, Willow Park Hotel, events office. This is Jade.
+          paul: Oh, hello. I'm organising a day of workshops for my team, and a colleague mentioned that you hire out meeting rooms by the day.
+          jade: We do. Let me take a few details and I'll see what's free. Can I have your name first?
+          paul: It's Martin Thackeray.
+          jade: And how do you spell your surname?
+          paul: T-H-A-C-K-E-R-A-Y. || T, H, A, C, K, E, R, A, Y.
+          jade: Thank you. Is this a company booking?
+          paul: Yes. You might have us on your system as Northgate Insurance, because we've used you before, but we merged with another firm last spring, so the invoice needs to go to Eastbrook Insurance now.
+          jade: Right, I'll put the new name. And when were you hoping to come?
+          paul: Ideally the first Tuesday in March, so the 3rd. || Ideally the first Tuesday in March, so the third.
+          jade: Let me look. I'm sorry, every room's taken that day; there's a medical conference on. The following day is completely free, though.
+          paul: Hmm. Our trainer only works Tuesdays and Wednesdays, so it'll have to be the 4th, then. || Hmm. Our trainer only works Tuesdays and Wednesdays, so it'll have to be the fourth, then.
+          jade: Lovely. How many will there be?
+          paul: That's the tricky bit. There are about forty in the department, but some of them will be covering the phones. Twenty-eight have confirmed so far, and I'm waiting to hear from two more, so could you put down thirty?
+          jade: Of course. In that case the Cedar Room won't work; it seats twenty-four at the most. There's the Beech Suite, but that's really meant for weddings and it's a lot more expensive. The one I'd give you is on the first floor, looking over the garden. It's called the Oak Room.
+          paul: That sounds ideal. Is it the one with the big windows? I think we had a meeting there a couple of years ago.
+          jade: It might have been. It was redecorated last autumn, so it'll look a bit different now, but it's still the brightest room we have.
+          jade: The room's yours from eight o'clock. Most groups start at around half past nine.
+          paul: Our trainer likes plenty of time to set up, so we'll be there from the moment it opens.
+          jade: That's fine. And a phone number, in case anything changes?
+          paul: You'd better not use my mobile; the signal in our building is terrible. Ring the office instead. It's 0161 498 2273. || You'd better not use my mobile; the signal in our building is terrible. Ring the office instead. It's oh one six one, four nine eight, two two seven three.
+          jade: Thanks.
         `,
         groups: [
           form(
             'Willow Park Hotel — room booking',
             limit(1, true),
             [
-              'Name: Martin [[Fairbrother]]',
-              'Company: [[Northgate]] Insurance',
+              'Name: Martin [[Thackeray]]',
+              'Company: [[Eastbrook]] Insurance',
               'Date: Wednesday [[4|4th]] March',
               'Number of people: [[30|thirty]]',
               'Room: the [[Oak]] Room',
               'Contact number: [[0161 498 2273|01614982273]]',
             ],
             [
-              ['F-A-I-R-B-R-O-T-H-E-R', 'The surname is spelt letter by letter.'],
-              ['Northgate Insurance', 'The company name; “Insurance” is already printed.'],
-              ['Wednesday the 4th is free', 'Tuesday the 3rd is fully booked, so they take the Wednesday.'],
-              ["let's say thirty to be safe", 'Twenty-eight have accepted, but he books for thirty.'],
-              ["Then I'd suggest the Oak Room", 'The Cedar Room only holds twenty-four.'],
-              ['my office number is 0161 498 2273', 'The office number, read in groups.'],
+              ['T-H-A-C-K-E-R-A-Y', 'The surname is spelt letter by letter.'],
+              ['the invoice needs to go to Eastbrook Insurance now', 'Northgate was the old name before the merger.'],
+              ["so it'll have to be the 4th, then", 'Tuesday the 3rd is fully booked, so they take the Wednesday.'],
+              ['so could you put down thirty?', 'Forty in the department, twenty-eight confirmed, but he books for thirty.'],
+              ["It's called the Oak Room", 'The Cedar Room is too small and the Beech Suite is for weddings.'],
+              ["It's 0161 498 2273", 'The office number, not his mobile.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          paul: Could you tell me what's included in the price?
-          jade: Certainly. The day rate covers the room, a projector and screen, and free wireless internet. Tea and coffee are served twice, mid-morning and mid-afternoon.
-          paul: And lunch?
-          jade: Lunch is extra. You can choose a sandwich buffet, which is nine pounds fifty a head, or a hot meal in the restaurant, which is fifteen.
-          paul: I think the buffet. People prefer to keep working through lunch on training days.
-          jade: Fine. Will anyone need special meals?
-          paul: Yes, there are three vegetarians, and one person who can't eat dairy.
-          jade: I'll let the kitchen know. Now, parking. We have a car park, but it's quite small, so I'd recommend people come by train if they can. The station is only a short walk away.
-          paul: I'll tell them. Is there anything else I should know?
-          jade: Just that we need a deposit. It's twenty per cent of the total, and it has to be paid within seven days of booking.
-          paul: OK. Can I pay that by card over the phone?
-          jade: You can, or you can do it online. I'll send you a link by email this afternoon.
+          paul: Right. What does the day rate actually cover?
+          jade: The room itself, obviously, plus a projector and screen, and there's a flip chart if you'd like one. Wireless internet is included as well; some hotels charge for that, but we don't.
+          paul: Good, because a lot of the session will be done on laptops. What about refreshments?
+          jade: Tea and coffee come round twice, once mid-morning and once in the afternoon, with biscuits. Lunch is separate. There's a hot two-course meal in the restaurant at fifteen pounds, or a sandwich buffet brought up to the room.
+          paul: And how much is the buffet?
+          jade: It was eight seventy-five last year, but it's gone up, I'm afraid. It's £9.50 a head now. || It was eight seventy-five last year, but it's gone up, I'm afraid. It's nine pounds fifty a head now.
+          paul: That's still the better option. Nobody wants to walk down to the restaurant and lose half an hour.
+          jade: We can bring it up a little earlier or later if your timetable changes on the day. Just let the waiter know.
+          jade: Shall I note any dietary requirements?
+          paul: Let me check my list. Three of the group don't eat meat, and someone's written gluten here. Oh, sorry, no, that's crossed out. It's dairy she can't have.
+          jade: I'll pass that on to the kitchen. Now, getting here. Our car park has only about twenty spaces, and we share them with hotel guests, so I'd really discourage people from driving.
+          paul: There's a bus from the city centre, isn't there?
+          jade: There is, but it only runs every hour. Most people come by train; the station's a five-minute walk.
+          paul: I'll put that in the email to everyone.
+          jade: And finally, the deposit: twenty per cent, within a week of booking. I'll email you a payment link this afternoon.
+          paul: Perfect. Thanks very much for your help.
         `,
         groups: [
           notes(
             'Booking details',
             limit(2, true),
             [
-              '- the price includes a projector, screen and free [[wireless internet|internet|wi-fi]]',
-              '- lunch: sandwich buffet at £[[9.50|9.5]] per person',
-              '- special meals: three vegetarians and one person who cannot eat [[dairy]]',
-              '- guests are advised to travel by [[train]]',
+              '- at no extra cost: projector, screen and [[wireless internet|internet]]',
+              '- cold lunch option: £[[9.50|9.5]] per person',
+              '- one participant must avoid [[dairy]]',
+              '- recommended way to arrive: by [[train]]',
             ],
             [
-              ['free wireless internet', 'The day rate covers the room, projector, screen and internet.'],
-              ['nine pounds fifty a head', 'The buffet costs £9.50; the hot meal is £15.'],
-              ["one person who can't eat dairy", 'Three vegetarians and one dairy-free meal.'],
-              ["I'd recommend people come by train", 'The car park is small and the station is close.'],
+              ['Wireless internet is included as well', 'Included in the day rate, like the projector and screen.'],
+              ["It's £9.50 a head now", 'The buffet was £8.75 last year; the hot meal is £15.'],
+              ["It's dairy she can't have", 'Gluten was crossed out; the three vegetarians are a separate note.'],
+              ['Most people come by train', 'The car park is small and the bus is only hourly.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['We were hoping for Tuesday the 3rd of March', 3, 'Tuesday is fully booked.'],
-      ['Twenty-eight have said yes so far', 4, 'He books for thirty.'],
-      ['The Cedar Room only holds twenty-four', 5, 'Too small.'],
-      ['a hot meal in the restaurant, which is fifteen', 8, 'They choose the buffet.'],
+      ['You might have us on your system as Northgate Insurance', 2, 'The old company name.'],
+      ['Ideally the first Tuesday in March', 3, 'Every room is taken that day.'],
+      ['Twenty-eight have confirmed so far', 4, 'He books for thirty.'],
+      ['the Cedar Room', 5, 'Too small.'],
+      ["You'd better not use my mobile", 6, 'He gives the office number.'],
+      ['It was eight seventy-five last year', 8, 'The old price.'],
+      ["that's crossed out", 9, 'Not gluten.'],
+      ['There is, but it only runs every hour', 10, 'The bus is not recommended.'],
     ],
   }),
 
@@ -135,40 +147,41 @@ export default test('full-05', [
     blocks: [
       {
         lines: `
-          host: Good morning, everyone, and welcome to the new Hartley Central Library. I'm Helen Marsh, the head librarian, and I'm delighted to see so many of you here on our first day.
-          host: As many of you know, the old library building had served the town for almost a century, but it simply couldn't cope with modern needs. People sometimes assume we moved because the old building was falling down. In fact, it was in quite good condition; the real problem was that there was no space for computers or group work.
-          host: The new building has twice as much floor space, and it was designed with a great deal of input from the public. More than two thousand residents answered our survey, and the thing they asked for most often wasn't more books, or even longer opening hours. It was quiet places to study.
-          host: You'll also notice that the building is unusually bright. That's because the architects used a glass roof over the central corridor, which means we use far less electricity for lighting during the day.
-          host: Membership is still free for everyone who lives or works in the town. What's new is that you no longer need to show proof of address in person. You can join online, and your card will be sent to you by post.
+          host: Good morning, everyone, and welcome to the new Hartley Central Library. I'm Helen Marsh, the head librarian, and I'm delighted to see so many of you here on our very first day.
+          host: As most of you know, the old library on Castle Street served the town for almost a century. When we announced the move, a lot of people assumed it must be about to collapse. In fact, the structure was perfectly sound. The heating bills were high, I admit, but what it really lacked was room for computers and for people working together, and there was no way to add that without knocking down half the walls.
+          host: Before the architects drew a single line, we asked the public what they wanted. More than two thousand residents filled in our survey. We expected them to ask for more books, and some did. Plenty of people wanted us to stay open later in the evenings too. But what came top, by a long way, was peace and quiet: somewhere people could sit and concentrate without being disturbed.
+          host: You'll notice straight away how bright it is in here. Visitors tend to assume the glass roof over the corridor is there to look impressive, and I suppose it does. It doesn't actually keep the heat in particularly well. But on a sunny day we can switch off almost every lamp in the building, which makes a real difference to our electricity bill.
+          host: A word about membership. It's still free to anyone who lives or works in Hartley, and that won't change. In the past you had to bring a utility bill to the desk to prove your address. These days you can fill in the form on our website, and we'll post your card to you within a week.
+          host: I should also mention that the old building hasn't been sold. It's going to become an arts centre, run by the town council, and it should open next spring.
         `,
         groups: [
           mcq([
             [
               'Why did the library move to a new building?',
-              ['The old building was unsafe.', 'The old building lacked space for modern uses.', 'The old building was too expensive to heat.'],
+              ['The old building was in poor repair.', 'The old building could not accommodate new kinds of activity.', 'Running costs had become too high.'],
               'B',
-              'the real problem was that there was no space for computers or group work',
-              'People assume the old building was falling down, but it was in quite good condition.',
+              'what it really lacked was room for computers and for people working together',
+              'People assumed it was about to collapse, but it was sound; the heating bills were high, but that was not the reason.',
             ],
             [
-              'What did residents ask for most in the survey?',
-              ['more books', 'longer opening hours', 'quiet study areas'],
+              'What did residents most want in the new library?',
+              ['a larger book collection', 'extended opening times', 'somewhere silent to work'],
               'C',
-              'It was quiet places to study',
-              'Not more books, “or even longer opening hours”.',
+              'what came top, by a long way, was peace and quiet',
+              'Some asked for more books and later opening, but quiet came top.',
             ],
             [
-              'What is the purpose of the glass roof?',
-              ['to reduce the cost of lighting', 'to keep the building warm', 'to make the building look modern'],
+              'The main benefit of the glass roof is that it',
+              ['cuts energy use.', 'keeps the building warm.', 'gives the building a striking appearance.'],
               'A',
-              'we use far less electricity for lighting during the day',
-              'The glass roof makes the building bright, so less electricity is used for lighting.',
+              'we can switch off almost every lamp in the building',
+              'It looks impressive and does not keep heat in, but it saves electricity.',
             ],
             [
               'What has changed about joining the library?',
-              ['Membership now costs money.', 'People can register online.', 'Only town residents can join.'],
+              ['There is now a fee.', 'Applicants no longer have to visit in person.', 'Only residents may join.'],
               'B',
-              'You can join online',
+              'These days you can fill in the form on our website',
               'Membership is still free, and people who work in the town can also join.',
             ],
           ]),
@@ -176,32 +189,35 @@ export default test('full-05', [
       },
       {
         lines: `
-          host: Now let me tell you where everything is. We're standing at the main entrance, and in front of you is the information desk.
-          host: The room on your left as you come in, in the corner, is the children's library. We put it near the entrance so that families with pushchairs don't have to go far.
-          host: Next to the children's library, further along the corridor on the left, is the study centre. This is the quiet area I mentioned, with individual desks, and phones must be switched off in there.
-          host: At the far end of the corridor on the left, in the north-west corner, is the local history room. That's where you'll find old maps and newspapers, and our volunteers can help you trace your family history.
-          host: Opposite that, in the north-east corner, is the computer suite, with forty computers which are free to use for an hour at a time.
-          host: Between the computer suite and the café, on the right of the corridor, there's the meeting room. Community groups can book it free of charge in the evenings.
-          host: If you need to return books when we're closed, there's a returns machine. It's in the corridor, just past the information desk, so you don't have to queue.
-          host: And finally, the lift. It's beside the staircase, on the right-hand side as you face the stairs.
+          host: Right, let me give you a quick tour from where we're standing, at the main doors, with the information desk just in front of us.
+          host: If you turn left as you come in and walk to the end of that wall, the room in the corner belongs to our youngest readers. We put the children's library there so that families with buggies don't have to go far.
+          host: Carry on up the corridor from there and the next door on the same side opens into the study centre. That's the quiet space everyone asked for, with individual desks, and phones have to be switched off.
+          host: Beyond that, the last room on that side, tucked into the corner against the back wall, is the local history room. That's where you'll find old maps and newspapers, and our volunteers can help you trace your family tree.
+          host: Directly across from local history, in the opposite corner, is the computer suite, with forty machines you can use free for an hour at a time.
+          host: The room between that and the café is the meeting room. Community groups can book it without charge in the evenings. It's very popular on Tuesdays and Thursdays, so ask at the desk as early as you can.
+          host: Some of you have asked about returning books when we're closed. People often look for a slot by the café entrance, where the old book bin used to stand, but that's gone. The returns machine is in the corridor, only a few steps past the information desk as you walk away from the entrance.
+          host: Finally, the stairs are straight ahead of you at the far end of the corridor. If you'd rather not climb them, the lift is immediately to their right as you face them.
+          host: That's everything on this floor. Please do have a wander, and the staff in the green jackets will be happy to help. There's also a free guided tour of the upper floors at eleven, starting from the bottom of the stairs.
         `,
         groups: [
           map(LIBRARY, [
-            ["Children's library", 'A', "The room on your left as you come in, in the corner, is the children's library", 'On the left of the entrance, in the south-west corner: A.'],
-            ['Study centre', 'B', "Next to the children's library, further along the corridor on the left, is the study centre", 'The middle room on the west side: B.'],
-            ['Local history room', 'C', 'in the north-west corner, is the local history room', 'The far end on the left, in the north-west corner: C.'],
-            ['Meeting room', 'F', "Between the computer suite and the café, on the right of the corridor, there's the meeting room", 'The middle room on the east side: F. The computer suite is E.'],
-            ['Returns machine', 'G', "It's in the corridor, just past the information desk", 'In the corridor, just north of the information desk: G.'],
-            ['Lift', 'D', "It's beside the staircase, on the right-hand side as you face the stairs", 'East of the stairs: D.'],
+            ["Children's library", 'A', 'the room in the corner belongs to our youngest readers', 'Left of the entrance, at the end of the south wall: the south-west corner, A.'],
+            ['Study centre', 'B', 'the next door on the same side opens into the study centre', 'Next along on the west side: B.'],
+            ['Local history room', 'C', 'tucked into the corner against the back wall, is the local history room', 'The last room on the west side, at the north wall: C.'],
+            ['Meeting room', 'F', 'The room between that and the café is the meeting room', 'Between the computer suite (E) and the café: F.'],
+            ['Returns machine', 'G', 'The returns machine is in the corridor, only a few steps past the information desk', 'In the corridor, just north of the desk: G. The old bin by the café (H) has gone.'],
+            ['Lift', 'D', 'the lift is immediately to their right as you face them', 'Facing north, right of the stairs is east: D.'],
           ]),
         ],
       },
     ],
     traps: [
-      ['People sometimes assume we moved because the old building was falling down', 11, 'Not the reason.'],
-      ["wasn't more books, or even longer opening hours", 12, 'Not what they asked for most.'],
-      ['Membership is still free', 14, 'It has not started to cost money.'],
-      ['in the north-east corner, is the computer suite', 18, 'The computer suite is E, not the meeting room.'],
+      ['a lot of people assumed it must be about to collapse', 11, 'The structure was sound.'],
+      ['The heating bills were high, I admit', 11, 'Not the main reason.'],
+      ['We expected them to ask for more books', 12, 'Not what came top.'],
+      ["It doesn't actually keep the heat in particularly well", 13, 'Not the purpose of the roof.'],
+      ['in the opposite corner, is the computer suite', 18, 'The computer suite is E.'],
+      ['where the old book bin used to stand', 19, 'The returns point is no longer there.'],
     ],
   }),
 
@@ -213,115 +229,123 @@ export default test('full-05', [
     blocks: [
       {
         lines: `
-          zoe: Omar, have you finished reading the case study on Strider? We need to plan our presentation.
-          omar: Yes, I read it twice. It's a fascinating story, isn't it? A tiny company that made running shoes for serious athletes, and within ten years it's selling to everyone.
-          zoe: What I found most interesting was why it grew so fast. I assumed it was the advertising, but they hardly spent anything on that.
-          omar: No. It was the running clubs, wasn't it? They gave free shoes to club members, and the members recommended them to their friends.
-          zoe: Exactly. Word of mouth. Though the case study says the quality of the product was what made the recommendations believable.
-          omar: True. Then there was the problem when they expanded too quickly.
-          zoe: Yes, the factory couldn't keep up. Some people say the issue was the price of materials, but the main thing was that they couldn't deliver orders on time.
-          omar: And their old customers started complaining that the brand had lost its identity. That's the part I'd like to focus on.
-          zoe: Me too. The brand had always been about serious running, and suddenly it was selling fashion trainers in supermarkets.
-          omar: What do you think of the way they handled it?
-          zoe: I think they were right to bring back the original range. But I'm not convinced it was wise to stop selling in supermarkets altogether. They lost a lot of income.
-          omar: I see your point, but I think it protected the brand in the long term.
+          zoe: Omar, have you had a chance to read the Strider case study? We really need to plan this presentation.
+          omar: I read it twice, actually. It's a great story. A tiny firm making shoes for serious athletes, and ten years later you see them on every high street.
+          zoe: What I wanted to understand was how they grew so fast. I'd assumed they'd poured money into TV adverts, but they spent almost nothing on that.
+          omar: And it can't have been price. Their shoes cost more than most of the competition.
+          zoe: No. What they did was hand out free pairs to people in running clubs, and those runners told everyone they knew.
+          omar: Which only works if the product's good, of course. Nobody recommends shoes that fall apart.
+          zoe: True. Then it all went a bit wrong when they expanded.
+          omar: Some commentators blame the price of rubber going up that year, don't they?
+          zoe: They do, but the figures in the appendix show that didn't make much difference. The real disaster was that shops were waiting months for stock they'd already paid for. And amazingly, the shoes themselves were as good as ever.
+          omar: Yes. And then their original customers started complaining. I'd like to concentrate on that, really: how the loyal runners felt the company had stopped being theirs.
+          zoe: Same here. The factory side is interesting, but it's a bit technical for a twelve-minute talk, and the stuff about which retailers they chose is mostly just lists.
+          omar: Agreed. So how do you think the management dealt with the backlash?
+          zoe: Bringing back the original range was clever. But I'm not sure pulling out of supermarkets completely was such a smart move. It cost them a fortune in sales.
+          omar: I see why you'd say that, but I think it was the only way to win back the serious runners. In the long run it protected the brand.
+          zoe: Maybe. We could present both views, I suppose.
         `,
         groups: [
           mcq([
             [
               'According to the students, Strider grew quickly mainly because of',
-              ['its advertising campaigns.', 'recommendations from running club members.', 'its low prices.'],
+              ['a large advertising budget.', 'customers promoting it to others.', 'prices below its competitors.'],
               'B',
-              'the members recommended them to their friends',
-              'Zoe assumed it was advertising, but the company hardly spent anything on that.',
+              'those runners told everyone they knew',
+              'Almost nothing was spent on adverts, and the shoes cost more than most.',
             ],
             [
               'What was the main problem when the company expanded?',
-              ['The cost of materials rose.', 'Orders were delivered late.', 'The product quality fell.'],
+              ['rising costs of materials', 'failure to meet delivery dates', 'a decline in quality'],
               'B',
-              "the main thing was that they couldn't deliver orders on time",
-              'Some say it was the price of materials, but delivery was “the main thing”.',
+              "shops were waiting months for stock they'd already paid for",
+              'The rubber price made little difference, and quality stayed the same.',
             ],
             [
               'Which aspect of the case do both students want to focus on?',
-              ['the loss of brand identity', 'the role of the factory', 'the choice of retailers'],
+              ['how the brand lost its original image', 'how the factory was managed', 'which shops sold the product'],
               'A',
-              "That's the part I'd like to focus on",
-              'Omar wants to focus on the loss of identity, and Zoe agrees: “Me too.”',
+              'how the loyal runners felt the company had stopped being theirs',
+              'Zoe agrees (“Same here”); the factory is too technical and the retailers are just lists.',
             ],
             [
-              'What does Zoe think about the decision to stop selling in supermarkets?',
-              ['It saved the brand.', 'It may have been a mistake.', 'It should have happened sooner.'],
+              'What does Zoe think about leaving the supermarkets?',
+              ['It saved the company.', 'It was possibly an error.', 'It came too late.'],
               'B',
-              "I'm not convinced it was wise to stop selling in supermarkets altogether",
-              'She thinks they lost a lot of income; Omar disagrees.',
+              "I'm not sure pulling out of supermarkets completely was such a smart move",
+              'She thinks they lost too many sales; Omar disagrees.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          omar: So how should we structure the presentation? Our tutor said we should include some kind of audience activity.
-          zoe: What about a quick quiz at the start? We could show three logos and ask people to guess which brand is which.
-          omar: That might take too long. Why not ask people to vote on whether the company was right to leave the supermarkets? It links directly to our argument.
-          zoe: Yes, that's better. We can do it at the end and see if anyone's changed their mind.
-          omar: Good. And what sources should we use apart from the case study?
-          zoe: The company's annual reports are online, and they show the sales figures year by year. That would be useful for a chart.
-          omar: And I found some interviews with the founder in a business magazine. They explain the decisions from her point of view.
-          zoe: I'd avoid customer reviews on shopping websites, though. Anyone can write them, and some are probably fake.
-          omar: Agreed. Now, which skills does the tutor want us to show? I've got the marking sheet here.
-          zoe: Let me look. It says clear use of data, and the ability to evaluate decisions critically.
-          omar: It also mentions teamwork, but I don't think that's assessed in the presentation itself. That's from the group report.
-          zoe: Right. And there's nothing about using slides, interestingly. Last year that was on the list.
-          omar: Then let's not spend hours on the design. Finally, timing. We've got twelve minutes. Shall we split it equally?
-          zoe: Let's do that. Six minutes each, and you do the history while I do the analysis.
-          omar: And we should practise together at least once before Friday.
-          zoe: Definitely. How about Thursday afternoon in the library?
+          omar: Right, research. Apart from the case study, what else should we look at?
+          zoe: Strider puts its yearly accounts on its website, with sales broken down year by year. That'd make a good chart.
+          omar: Good. And there's a magazine that ran a series of long interviews with the woman who started it all. She talks quite openly about why she did what she did.
+          zoe: Great. What about all the comments people leave on shopping sites?
+          omar: I'd steer clear of those. Half of them are probably written by the company or its rivals.
+          zoe: Fair enough. I did think about surveying runners at the Saturday park run, but we really haven't got time. And the course textbook has exactly one paragraph on branding, so that's no help.
+          omar: Now, the marking sheet. What exactly are we being judged on?
+          zoe: Let me read it out. First, presenting statistics clearly and accurately. And second, being able to weigh up whether the choices managers made were sensible.
+          omar: What about teamwork? I thought that was on there.
+          zoe: It is, but only for the written group report, not the talk. And there's nothing about slides this year. Last year's sheet had marks for design.
+          omar: Then let's not spend hours making them pretty. There's a question session afterwards too, isn't there?
+          zoe: Yes, but it says that's just for feedback; it doesn't count.
+          omar: OK. Dr Aziz also wants some kind of audience activity. Any ideas?
+          zoe: I thought we could put up three logos and get people to guess which company each belongs to.
+          omar: It'd be fun, but it's got nothing to do with our argument. How about getting everyone to put their hands up, for or against pulling out of the supermarkets? Then do it again at the end and see if anyone's changed sides.
+          zoe: Oh, I like that. Much better than splitting them into groups; that would be chaos in that tiny seminar room.
+          omar: Last thing: who does what?
+          zoe: We've got twelve minutes. Six minutes each, then: you take the background, and I'll take the analysis.
+          omar: Done. Let's rehearse on Thursday.
         `,
         groups: [
           choose2(
             'Which TWO sources will the students use, apart from the case study?',
-            ['the company’s annual reports', 'customer reviews online', 'interviews with the founder', 'a survey of local runners', 'a textbook on branding'],
+            ['figures published by the company', 'opinions posted by shoppers', 'conversations with the founder in the press', 'a questionnaire for local runners', 'a standard textbook'],
             ['A', 'C'],
             [
-              ["The company's annual reports are online", 'They show sales figures that can go into a chart.'],
-              ['I found some interviews with the founder in a business magazine', 'They explain her decisions. Customer reviews are rejected as unreliable.'],
+              ['Strider puts its yearly accounts on its website', 'Sales broken down by year, for a chart.'],
+              ['a series of long interviews with the woman who started it all', 'Shoppers’ comments may be fake; there is no time for a survey; the textbook has one paragraph.'],
             ],
           ),
           choose2(
-            'Which TWO skills are assessed in the presentation, according to the marking sheet?',
-            ['teamwork', 'clear use of data', 'designing slides', 'critical evaluation of decisions', 'answering questions'],
+            'Which TWO skills will be marked in the presentation?',
+            ['working as a team', 'handling numerical evidence', 'visual design', 'judging the quality of decisions', 'responding to questions'],
             ['B', 'D'],
             [
-              ['It says clear use of data', 'The first skill on the marking sheet.'],
-              ['the ability to evaluate decisions critically', 'The second skill. Teamwork belongs to the group report, and slides are no longer listed.'],
+              ['presenting statistics clearly and accurately', 'The first criterion.'],
+              ['being able to weigh up whether the choices managers made were sensible', 'Teamwork is for the report, design was last year, and the questions do not count.'],
             ],
           ),
           mcq([
             [
               'What audience activity will the students include?',
-              ['a quiz about logos', 'a vote on a company decision', 'a discussion in small groups'],
+              ['guessing which logo belongs to which brand', 'voting on a choice the company made', 'discussing in small groups'],
               'B',
-              'ask people to vote on whether the company was right to leave the supermarkets',
-              'The logo quiz might take too long; the vote links to their argument.',
+              'How about getting everyone to put their hands up, for or against pulling out of the supermarkets?',
+              'The logo game is off-topic and groups would be chaos.',
             ],
             [
               'How will the students divide the presentation?',
-              ['by time and topic', 'by number of slides', 'by the sources they read'],
+              ['Each takes a different section for an equal time.', 'Each prepares the same number of slides.', 'Each presents the sources they read.'],
               'A',
-              'Six minutes each, and you do the history while I do the analysis',
-              'Equal time, with Omar on the history and Zoe on the analysis.',
+              "you take the background, and I'll take the analysis",
+              'Six minutes each, with a different part for each student.',
             ],
           ]),
         ],
       },
     ],
     traps: [
-      ['I assumed it was the advertising', 21, 'They hardly spent on advertising.'],
-      ['Some people say the issue was the price of materials', 22, 'Not the main problem.'],
-      ['What about a quick quiz at the start?', 29, 'Rejected as too long.'],
-      ["I'd avoid customer reviews on shopping websites", 25, 'Rejected as unreliable.'],
-      ["It also mentions teamwork, but I don't think that's assessed in the presentation itself", 27, 'Assessed in the report, not the presentation.'],
+      ["I'd assumed they'd poured money into TV adverts", 21, 'They spent almost nothing on that.'],
+      ['Their shoes cost more than most of the competition', 21, 'Not cheap.'],
+      ['Some commentators blame the price of rubber', 22, 'Made little difference.'],
+      ['the shoes themselves were as good as ever', 22, 'Quality did not fall.'],
+      ["I'd steer clear of those", 25, 'Shoppers’ comments are rejected.'],
+      ['but only for the written group report', 27, 'Teamwork is not marked in the talk.'],
+      ['put up three logos', 29, 'Rejected.'],
     ],
   }),
 
@@ -333,17 +357,30 @@ export default test('full-05', [
     blocks: [
       {
         lines: `
-          prof: This morning I want to look at coral reefs: what they are, why they matter, and what's happening to them.
-          prof: Many people think coral is a kind of plant, or even a rock. In fact, a coral is an animal, a tiny creature called a polyp, related to the jellyfish. Each polyp builds a hard skeleton of limestone around itself, and over thousands of years, millions of these skeletons build up into a reef.
-          prof: The key to a reef's success is a partnership. Inside the coral's tissue live microscopic algae, which use sunlight to make food. The algae provide the coral with most of its energy, and in return they get a protected home. The algae also give coral its colour.
-          prof: Because the algae need sunlight, reef-building corals grow only in shallow, clear water, usually less than fifty metres deep. They also need warm water, which is why most reefs are found in the tropics.
-          prof: Reefs cover less than one per cent of the ocean floor, yet they're home to around a quarter of all marine species. They're often compared to rainforests for this reason. They also matter to people. Reefs protect coastlines by breaking the force of waves during storms, and in many countries they support fishing and tourism.
-          prof: Now to the threats. The most serious is rising sea temperature. When the water becomes too warm for too long, the coral expels its algae. Without them, it turns white, which we call bleaching. A bleached coral isn't dead, but if the water doesn't cool down within a few weeks, it starves.
-          prof: A second threat is the ocean becoming more acidic, as it absorbs carbon dioxide from the atmosphere. This makes it harder for corals to build their skeletons.
-          prof: There are also local problems. Soil washed off farmland makes the water cloudy and blocks sunlight, and fertilisers encourage seaweed, which competes with coral for space.
-          prof: So what can be done? One promising approach is coral gardening. Small fragments of coral are grown in underwater nurseries, attached to frames that look a bit like trees, and then planted out on damaged reefs.
-          prof: Scientists are also searching for corals that cope better with heat. Some reefs in the Red Sea, for example, survive temperatures that would kill corals elsewhere. The hope is that these tougher corals could be bred and used to restore other reefs.
-          prof: But researchers are clear that none of this will work unless the underlying cause is tackled. Restoration can buy time; only cutting emissions will save reefs in the long run.
+          prof: This morning I want to look at coral reefs: what they are, why they matter, and what is happening to them. I'll start with some basic biology, then look at why reefs are valuable, and finish with the threats and some possible responses.
+          prof: Many people think coral is a kind of plant, or even a type of rock, and you can see why. It doesn't move, and it's hard to the touch.
+          prof: In fact, a coral is an animal, a tiny creature called a polyp, which belongs to the same family as the jellyfish.
+          prof: Each polyp surrounds itself with a hard casing of limestone, and over thousands of years, the casings of countless generations pile up into a reef.
+          prof: Now, a reef only works because of a partnership. Living inside the polyp are microscopic algae, single-celled organisms that make food through photosynthesis.
+          prof: In return for shelter, the algae hand over most of the food they produce, and that's where the coral gets the bulk of its energy. Incidentally, they're also responsible for the coral's colour.
+          prof: Because the algae depend on light, reef-building corals only grow where the water is shallow and clear, generally less than fifty metres down.
+          prof: They also need high temperatures, which is why the great majority of reefs lie in the tropics.
+          prof: Interestingly, there are also corals in cold, deep water off Norway and Scotland, but these don't depend on algae and grow far more slowly, so they're a rather different story, and I won't say much about them today.
+          prof: Reefs cover less than one per cent of the ocean floor, yet they're home to around a quarter of all marine species. That's why they're often called the rainforests of the sea.
+          prof: They also matter a great deal to people. A reef acts as a natural barrier, breaking the force of waves before they reach the coast.
+          prof: And in many countries, reefs support two major industries, fishing and tourism, which together employ millions.
+          prof: Some economists have tried to put a figure on all this, and their estimates run into hundreds of billions of dollars a year, although I'd treat such numbers with some caution.
+          prof: So, to the threats. By far the most serious is rising sea temperature. When the water stays too warm for too long, the polyp expels its algae, and without them it turns white. We call this bleaching.
+          prof: Mass bleaching used to be rare. The first big events were recorded in the nineteen-eighties, but now they happen every few years, which gives reefs very little time to recover in between.
+          prof: A bleached coral isn't dead yet, but if the heat doesn't ease within a few weeks, it will starve.
+          prof: A second threat is acidification. As the sea absorbs carbon dioxide from the atmosphere, it becomes more acidic, and corals find it harder to build their skeletons.
+          prof: There are local problems too. Soil washed off farmland makes the water cloudy, which blocks sunlight, and fertilisers encourage seaweed, which competes with coral for space.
+          prof: What can be done? One promising approach is known as coral gardening.
+          prof: Fragments are raised on underwater racks that look rather like trees, and then planted out on damaged reefs.
+          prof: Researchers are also searching for heat-tolerant corals. Some reefs in the Red Sea survive temperatures that would kill corals elsewhere, and the hope is that these could be bred and used to restore other sites.
+          prof: There are other ideas too, some of them quite controversial, such as shading reefs with a thin film on the surface of the water, or spraying sea water into the air to make clouds brighter. So far these have only been tested on a small scale.
+          prof: But the scientists involved are quite open about the limits of all this. Restoration can buy time; only cutting emissions will save reefs in the long run.
+          prof: For next week, please read the article on the Great Barrier Reef surveys, and think about how we actually measure the health of a reef.
         `,
         groups: [
           notes(
@@ -351,40 +388,41 @@ export default test('full-05', [
             limit(1),
             [
               '# Biology',
-              '- a coral is an animal related to the [[jellyfish]]',
-              '- each polyp builds a skeleton made of [[limestone]]',
-              '- algae inside the coral provide [[energy]] and give coral its colour',
-              '- reef-building corals need warm, shallow and [[clear]] water',
+              '- coral’s closest relatives: [[jellyfish]]',
+              '- outer case formed from [[limestone]]',
+              '- polyp’s main [[energy]] source: tiny algae living inside it',
+              '- conditions needed: warm, not deep, and [[clear]]',
               '# Importance',
-              '- reefs are home to about a [[quarter]] of marine species',
-              '- they protect coastlines from [[waves]] during storms',
+              '- house about a [[quarter]] of sea life',
+              '- shield shorelines by weakening [[waves]]',
               '# Threats',
-              '- bleaching: coral expels its algae and may [[starve]]',
-              '- more acidic water makes it difficult to build [[skeletons]]',
-              '- soil from farmland blocks [[sunlight]]',
+              '- after losing its partners, the polyp may [[starve]]',
+              '- acidity interferes with the growth of [[skeletons]]',
+              '- earth running off fields reduces the [[sunlight]] reaching corals',
               '# Solutions',
-              '- coral fragments grown on frames that look like [[trees]]',
+              '- coral gardening: young pieces hung on frames resembling [[trees]]',
             ],
             [
-              ['related to the jellyfish', 'A polyp is an animal, not a plant or rock.'],
-              ['a hard skeleton of limestone', 'Each polyp builds a limestone skeleton.'],
-              ["The algae provide the coral with most of its energy", 'The algae also give coral its colour.'],
-              ['grow only in shallow, clear water', 'The algae need sunlight; the water must also be warm.'],
+              ['which belongs to the same family as the jellyfish', 'A polyp is an animal, not a plant or a rock.'],
+              ['a hard casing of limestone', 'Each polyp builds its own casing.'],
+              ["that's where the coral gets the bulk of its energy", 'The algae hand over most of the food they make.'],
+              ['only grow where the water is shallow and clear', 'The algae need light.'],
               ['around a quarter of all marine species', 'Reefs cover less than one per cent of the ocean floor.'],
-              ['breaking the force of waves during storms', 'Reefs protect coastlines.'],
-              ["if the water doesn't cool down within a few weeks, it starves", 'A bleached coral is not yet dead.'],
-              ['This makes it harder for corals to build their skeletons', 'Acidity comes from absorbed carbon dioxide.'],
-              ['makes the water cloudy and blocks sunlight', 'Soil washed off farmland.'],
-              ['attached to frames that look a bit like trees', 'Coral gardening in underwater nurseries.'],
+              ['breaking the force of waves before they reach the coast', 'A natural barrier.'],
+              ['it will starve', 'A bleached coral has lost its algae; it is not dead yet.'],
+              ['corals find it harder to build their skeletons', 'More acidic water from absorbed carbon dioxide.'],
+              ['makes the water cloudy, which blocks sunlight', 'Soil washed off farmland.'],
+              ['Fragments are raised on underwater racks that look rather like trees', 'Then planted out on damaged reefs.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['Many people think coral is a kind of plant, or even a rock', 31, 'It is an animal.'],
-      ["A bleached coral isn't dead", 37, 'It starves if the water stays warm.'],
-      ['fertilisers encourage seaweed', 39, 'Seaweed competes for space; soil blocks sunlight.'],
+      ['Many people think coral is a kind of plant', 31, 'It is an animal.'],
+      ["they're also responsible for the coral's colour", 33, 'Colour is extra; the question is about energy.'],
+      ["A bleached coral isn't dead yet", 37, 'It starves if the heat continues.'],
+      ['fertilisers encourage seaweed', 39, 'Seaweed competes for space; soil blocks the light.'],
     ],
   }),
 ])
