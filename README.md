@@ -1,7 +1,7 @@
 # 🦉 Owlington
 
 **IELTS prep for night owls.** Owlington is a cosy, moonlit place to prepare for the three IELTS skills,
-**Reading**, **Listening** and **Writing**, with video lectures from real teachers and a pixel-art forest that
+**Reading**, **Listening** and **Writing**, with practice and mock tests from real teachers and a pixel-art forest that
 makes studying feel like an adventure.
 
 ![Owlington landing page](docs/screenshots/landing.png)
@@ -13,11 +13,11 @@ makes studying feel like an adventure.
 | **Landing page**: night-sky hero, interactive owl mascot (eyes follow your cursor, it blinks and hoots when clicked), skill cards, how-it-works, student/teacher “doors” with a live preview of the student world | ✅ |
 | **Log in**: there is no self sign-up. The admin creates every student and teacher account; each role (student, teacher, admin) gets its own workspace | ✅ (temporary, browser-only auth, see below) |
 | **Student dashboard**: full-screen animated pixel night (see below) with a HUD on top: `READING` · `LISTENING` · `WRITING` tabs and the student's avatar on the right | ✅ |
-| **Reading, Listening and Writing sections**: each its own animated world. The section home shows an overview and two doors, **Lectures** and **Practice**, each on its own page (see below) | ✅ (lectures play as animated notes until videos are uploaded) |
+| **Reading, Listening and Writing sections**: each its own animated world. The section home shows an overview and two doors, **Practice** (by question type) and **Mock tests** (full tests), both opening the practice catalogue (see below) | ✅ |
 | **Practice catalogue**: built for 20–30 tests per section, split into **Full tests** and **By question type**, with type filters, search, status/level filters and sorting | ✅ (the test content is still being written) |
 | **Student profile** (opened from the avatar): progress, every result in one shared design, avatar and account settings | ✅ |
 | **Progress & motivation**: XP, 7 ranks, 8 achievements, a daily goal, streaks, a weekly leaderboard, band history, celebrations, 8-bit sounds | ✅ (stored in the browser for now) |
-| **Teacher workspace**: the teacher sees only the students the admin assigned to them: date added, name, contacts, and per section the share of tests done, the average band and the video lessons watched; a full page per student with results | ✅ |
+| **Teacher workspace**: the teacher sees only the students the admin assigned to them: date added, name, contacts, and per section the share of tests done, the average band and attempts; a full page per student with results | ✅ |
 | **Admin workspace**: add, edit and remove students and teachers, assign students to teachers one by one or in bulk | ✅ |
 
 ![Student dashboard](docs/screenshots/student-dashboard.png)
@@ -41,43 +41,27 @@ It pauses when it's off-screen and respects `prefers-reduced-motion`.
 
 ## The three sections
 
-All three share one goal — **video lectures → practice tests → progress you can see** — but each is its own world
-with its own metaphor, layout and motion. Every section has the same three pages:
+All three share one goal — **practice and mock tests → progress you can see** — but each is its own world
+with its own metaphor, layout and motion. Every section has the same two pages:
 
-- **Home** (`/student/<section>`): the world's hero, a few headline numbers and two doors, *Lectures* and *Practice*.
-- **Lectures** (`/student/<section>/lectures`): the bookshelf, the tape rack or the corkboard of letters.
+- **Home** (`/student/<section>`): the world's hero, a few headline numbers and two doors, *Practice* and *Mock tests*.
 - **Practice** (`/student/<section>/practice`): the shared practice catalogue, themed per section. Tests are tabbed
   into **Full tests** (a complete IELTS paper section) and **By question type** (focused drills, e.g. only
   Yes / No / Not Given), with filters by type, status and level, search and sorting. Filters live in the URL.
 
 ![Practice catalogue](docs/screenshots/practice-catalogue.png)
 
-| | Concept | Lectures | Practice |
-| --- | --- | --- | --- |
-| **Reading** | *The Moonlit Library*: a candlelit library tower with moonbeams and drifting dust | 8 lectures as books on a shelf; a bookmark ribbon shows how far you've read | **15 full tests** (three passages, 40 questions, 60 minutes, passage tabs) and **27 focused tests** by question type — every IELTS Reading task: T/F/NG, Y/N/NG, headings, matching information / features / sentence endings, multiple choice (one and two answers), summary, note, table and flow-chart completion, short answers. Passage beside questions, highlighting, a candle timer, a question navigator, review with "show in passage" and a "second look" retry mode |
-| **Listening** | *Owl FM*: a rooftop radio station under the aurora | 7 lectures as cassette tapes; the tape winds from reel to reel as you watch | **15 full tests** (four parts, 40 questions) and **21 focused tests** by question type: form, note, table, flow-chart and sentence completion, spelling & numbers, multiple choice (one and two answers), matching and map/plan labelling. Studio recordings (ElevenLabs, real British and Australian voices) where recorded, otherwise the browser's speech voices; exam mode plays once; a transcript review highlights answers and distractors |
-| **Writing** | *The Inkwell Study*: a lantern-lit desk by a rainy window | 8 lectures as sealed letters pinned to a board | **15 full tests** (Task 1 + Task 2 against one 60-minute clock, switching freely between the papers; Task 2 counts double in the band) and **24 focused prompts** by type: line, bar, pie, table, mixed charts, process, maps, a GT letter; opinion, discussion, advantages–disadvantages, problem–solution and two-part essays. Writing studio: ink-clock timer, live word goal, linking-word and sentence-rhythm panels, autosave, an automatic 10-point checklist, self-assessment on the four official criteria and annotated model answers |
+| | Concept | Practice |
+| --- | --- | --- |
+| **Reading** | *The Moonlit Library*: a candlelit library tower with moonbeams and drifting dust | **15 full tests** (three passages, 40 questions, 60 minutes, passage tabs) and **27 focused tests** by question type — every IELTS Reading task: T/F/NG, Y/N/NG, headings, matching information / features / sentence endings, multiple choice (one and two answers), summary, note, table and flow-chart completion, short answers. Passage beside questions, highlighting, a candle timer, a question navigator, review with "show in passage" and a "second look" retry mode |
+| **Listening** | *Owl FM*: a rooftop radio station under the aurora | **15 full tests** (four parts, 40 questions) and **21 focused tests** by question type: form, note, table, flow-chart and sentence completion, spelling & numbers, multiple choice (one and two answers), matching and map/plan labelling. Studio recordings (ElevenLabs, real British and Australian voices) where recorded, otherwise the browser's speech voices; exam mode plays once; a transcript review highlights answers and distractors |
+| **Writing** | *The Inkwell Study*: a lantern-lit desk by a rainy window | **15 full tests** (Task 1 + Task 2 against one 60-minute clock, switching freely between the papers; Task 2 counts double in the band) and **24 focused prompts** by type: line, bar, pie, table, mixed charts, process, maps, a GT letter; opinion, discussion, advantages–disadvantages, problem–solution and two-part essays. Writing studio: ink-clock timer, live word goal, linking-word and sentence-rhythm panels, autosave, an automatic 10-point checklist, self-assessment on the four official criteria and annotated model answers |
 
 <p>
   <img src="docs/screenshots/reading.png" alt="Reading — The Moonlit Library" width="32%" />
   <img src="docs/screenshots/listening.png" alt="Listening — Owl FM" width="32%" />
   <img src="docs/screenshots/writing.png" alt="Writing — The Inkwell Study" width="32%" />
 </p>
-
-### Lectures and videos
-
-Lectures live in each section's `content.ts` (`src/pages/student/<section>/content.ts`). Until a teacher records the
-video, the player shows an **animated notes preview**: the pixel owl presents every key point of every chapter like
-slides, with a timeline, chapters, speed control and resume. To attach a real video, set `video` on the lecture:
-
-```ts
-video: { kind: 'file', src: '/videos/skimming.mp4', poster: '/videos/skimming.jpg' }
-// or
-video: { kind: 'youtube', id: 'VIDEO_ID' }
-```
-
-Lectures **can't be skipped forward**, only rewound: the timeline, chapter list and "next" button only go as far as
-the student has already watched. This works for the notes preview, uploaded files and YouTube videos.
 
 ### Adding practice tests
 
@@ -115,7 +99,7 @@ All test content is original: the Cambridge IELTS Academic books were used only 
 - **XP** (only a test's **first attempt** counts; retakes are recorded for scores and bands but give no XP):
   - Reading / Listening: 1 XP per correct answer (a 40-question full test is worth up to 40).
   - Writing full test: 5 XP per half band (band 6.5 → 65 XP). Writing focused task: 1 XP per half band (6.5 → 13 XP).
-  - A video lesson: 5 XP, once. Each achievement pays its XP once.
+  - Each achievement pays its XP once.
 
   The rules live in `XP_RULES` and `attemptXp()` in [`src/learn/progress.ts`](src/learn/progress.ts). Each test's
   first attempt is kept in `firsts`, so trimming old attempts never changes XP. Progress re-reads what other tabs
@@ -136,16 +120,12 @@ All test content is original: the Cambridge IELTS Academic books were used only 
   | 9. Grandmaster Owl | 3,700 |
   | 10. Legendary Owl | 4,700 |
 
-- **Streaks**: a day counts when the student finishes a new lesson or a first test attempt (retakes and
-  half-watched lessons don't). **Tonight's goal** is 30 XP a day.
-- **Achievements** (`ACHIEVEMENTS`, 25 of them, 1,500 XP in all), each unlocked once and grouped in the profile:
+- **Streaks**: a day counts when the student finishes a first test attempt (retakes don't). **Tonight's goal** is 30 XP a day.
+- **Achievements** (`ACHIEVEMENTS`, 20 of them, 1,350 XP in all), each unlocked once and grouped in the profile:
 
   | Group | Achievement | How to unlock | XP |
   | --- | --- | --- | ---: |
-  | Lessons & tests | First Hoot | First video lesson | 10 |
-  | | Quill / Echo / Sharp-Eyed Owl | All Writing / Listening / Reading lessons | 30 each |
-  | | Library Owl | All video lessons | 50 |
-  | | Owl’s First Flight | First full test | 10 |
+  | Tests | Owl’s First Flight | First full test | 10 |
   | | Reading / Listening Explorer Owl | A first attempt at every Reading / Listening test | 40 each |
   | | Writing Explorer Owl | A first attempt at every Writing test | 60 |
   | Reading & Listening | Keen-Eyed / Focused / Wise Hunter / Master Hunter Owl | 100 / 400 / 800 / 1,440 correct answers on first attempts | 20 / 40 / 60 / 100 |
@@ -155,9 +135,9 @@ All test content is original: the Cambridge IELTS Academic books were used only 
   | Writing | Quill Apprentice / Scholar / Golden Quill Owl | Band 6.0 / 7.0 / 8.0+ on a first attempt at a full test | 30 / 60 / 120 |
   | | Master Quill Owl | Band 7.5+ on 5 full tests (first attempts) | 100 |
   | Streaks & mastery | Daily Hooter / Devoted / Unstoppable Owl | 7 / 14 / 30-day streak | 20 / 50 / 80 |
-  | | Owl Academy Graduate | Every lesson and a first attempt at every test | 100 |
-  | | The Owl Crown | Every lesson, 90% (36/40) on every Reading and Listening test, band 7.5+ on every Writing test, first attempts | 200 |
-- **Lecture progress** with resume, and best scores per practice test.
+  | | Owl Academy Graduate | A first attempt at every test | 100 |
+  | | The Owl Crown | 90% (36/40) on every Reading and Listening test, band 7.5+ on every Writing test, first attempts | 200 |
+- Best scores per practice test.
 - A **sound toggle** in the top bar for the 8-bit effects.
 
 ### The student profile
@@ -220,7 +200,7 @@ src/
 ├── App.tsx                  # routes
 ├── index.css                # design tokens, buttons, pixel panels
 ├── auth/                    # AuthProvider, useAuth(), <RequireRole>, temporary mock API
-├── learn/                   # shared learning layer: progress store + useProgress(), lecture player,
+├── learn/                   # shared learning layer: progress store + useProgress(),
 │                            #   section doors, practice catalogue, unified results (results/),
 │                            #   progress widgets, achievement toasts, confetti, sound effects, ScrollLink
 ├── components/
@@ -238,9 +218,9 @@ src/
     ├── auth/                # login
     ├── student/             # layout + HUD, owl dialog
     │   ├── profile/         # progress, results and settings tabs, band chart, study calendar
-    │   ├── reading/         # The Moonlit Library (content.ts, practice-data.ts, hub, lecture, practice)
-    │   ├── listening/       # Owl FM (content.ts, practice-data.ts, speech.ts, hub, lecture, practice)
-    │   └── writing/         # The Inkwell Study (content.ts, prompts.ts, analysis.ts, hub, lecture, studio)
+    │   ├── reading/         # The Moonlit Library (content.ts, practice-data.ts, hub, practice)
+    │   ├── listening/       # Owl FM (content.ts, practice-data.ts, speech.ts, hub, practice)
+    │   └── writing/         # The Inkwell Study (content.ts, prompts.ts, analysis.ts, hub, studio)
     ├── staff/               # teacher + admin workspaces: roster table, student detail, accounts dialog, profile
     └── NotFound.tsx
 ```
@@ -252,9 +232,7 @@ src/
 | `/` | everyone | Landing |
 | `/login` | everyone | Log in |
 | `/student` | students | Dashboard (pixel night) |
-| `/student/reading`, `/listening`, `/writing` | students | Section home: overview + Lectures / Practice |
-| `/student/<section>/lectures` | students | All lectures of a section |
-| `/student/<section>/lecture/:lectureId` | students | Lecture player |
+| `/student/reading`, `/listening`, `/writing` | students | Section home: overview + Practice / Mock tests |
 | `/student/<section>/practice` | students | Practice catalogue (`?tab=full\|focused`, filters in the URL) |
 | `/student/<section>/practice/:practiceId` | students | Practice test |
 | `/student/profile` | students | Profile (`?tab=progress\|results\|top\|settings`) |
@@ -307,13 +285,12 @@ Pages…). Configure the host to serve `index.html` for unknown paths so routes 
 
 ## Roadmap
 
-- [x] Reading, Listening and Writing sections with lectures, practice tests and progress tracking
+- [x] Reading, Listening and Writing sections with practice tests, mock tests and progress tracking
 - [x] Student profile: progress, unified results, avatar and account settings
 - [x] 15 full tests per section plus focused tests by question type (Reading 42, Listening 36, Writing 39)
 - [ ] Record the remaining Listening tests with ElevenLabs (Full Tests 1–2 are recorded)
-- [ ] Record and upload the real video lectures
 - [x] Teacher and admin workspaces: accounts created by the admin, students assigned to teachers, per-section reports
-- [ ] Teachers upload lectures and review essays
+- [ ] Teachers upload tests and review essays
 - [ ] Real backend: accounts, sessions, progress, video storage
 - [ ] Writing bands checked by the DeepSeek API instead of the student's self-assessment
 - [ ] Teacher feedback on writing

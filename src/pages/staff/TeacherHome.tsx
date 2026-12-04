@@ -21,7 +21,7 @@ export default function TeacherHome() {
         <p className="staff-eyebrow">TEACHER · MY STUDENTS</p>
         <h1>Good to see you, {user.firstName}.</h1>
         <p className="staff-lead">
-          These are the students the administrator has placed with you. Open a student to see every test, band and video lesson.
+          These are the students the administrator has placed with you. Open a student to see every test and band.
         </p>
       </header>
 

@@ -1,10 +1,7 @@
 import { useRef, useState, type CSSProperties } from 'react'
-import { Link } from 'react-router-dom'
 import { pixelConfetti } from '../../../learn/fx'
 import { sfx } from '../../../learn/sfx'
-import { lectures } from './content'
-import { HUB_PATH } from './library'
-import { KIND_LABEL, KIND_LECTURE, alsoAccepted, correctText, describe, type Graded } from './practice-logic'
+import { KIND_LABEL, alsoAccepted, correctText, describe, type Graded } from './practice-logic'
 import { FlagIcon } from './QuestionSheet'
 import { RetryWidget } from './RetryWidget'
 
@@ -197,7 +194,6 @@ export function ReviewSheet({
           {shown.map((g, i) => {
             const { q, n, group } = g.x
             const status = g.correct ? 'right' : g.answered ? 'wrong' : 'blank'
-            const lecture = lectures.find((l) => l.id === KIND_LECTURE[group.kind])
             const accepted = alsoAccepted(g.x)
             return (
               <li
@@ -290,11 +286,6 @@ export function ReviewSheet({
                     {second && !fixed.has(q.id) && !revealed.has(q.id) ? 'Hint: show me where' : 'Show in passage'}
                     <span className="rd-evbtn__ids">¶ {[...new Set(q.evidence.map((e) => e[0]))].join(', ')}</span>
                   </button>
-                  {!g.correct && lecture && (
-                    <Link to={`${HUB_PATH}/lecture/${lecture.id}`} className="rd-revise">
-                      Revise: {lecture.title} <span aria-hidden="true">→</span>
-                    </Link>
-                  )}
                 </div>
               </li>
             )

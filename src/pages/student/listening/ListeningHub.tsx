@@ -10,7 +10,7 @@ import { DjOwl } from './components/DjOwl'
 import { Equalizer } from './components/Equalizer'
 import { RadioTower } from './components/RadioTower'
 import { Skyline } from './components/Skyline'
-import { lectures } from './content'
+import { practiceSets } from './content'
 import { useReducedMotion } from './hooks'
 import './listening.css'
 import './hub.css'
@@ -49,18 +49,16 @@ export default function ListeningHub() {
   const reduced = useReducedMotion()
   const { streak, today } = progress
 
-  const lectureState = lectures.map((l) => progress.lecture('listening', l.id))
-
-  const isNew = stats.attempts.length === 0 && lectureState.every((p) => !p)
+  const isNew = stats.attempts.length === 0
   const bestAttempt = Object.values(stats.best).sort((a, b) => b.score / b.total - a.score / a.total)[0]
 
   // ------------------------------------------------------------ DJ talk
   const opener = (() => {
     if (isNew)
-      return `Hoo-hoo, welcome to Owl FM! I’m your night DJ. Start with Tape 01 — ${say(lectures[0].minutes)} minutes that change how you listen.`
+      return `Hoo-hoo, welcome to Owl FM! I’m your night DJ. Start with a practice broadcast — ${say(practiceSets.length)} on air tonight.`
     if (today.met) return `Goal smashed tonight: ${today.xp} XP! The signal has never been stronger. Fancy an encore?`
     if (streak.days > 0 && !streak.activeToday)
-      return `Welcome back! Your ${streak.days}-night streak is still glowing. One tape or broadcast tonight keeps it alive.`
+      return `Welcome back! Your ${streak.days}-night streak is still glowing. One broadcast tonight keeps it alive.`
     if (stats.accuracy !== null && stats.accuracy >= 0.7)
       return `You’re averaging ${Math.round(stats.accuracy * 100)}% on air. That’s Band ${bandForAccuracy(stats.accuracy)} territory. Keep it up!`
     return `Tonight’s signal: ${today.xp} of ${today.goal} XP. One more broadcast and you’re there.`
@@ -98,15 +96,15 @@ export default function ListeningHub() {
               <span className="ls-hero__tagline">Tune in tonight.</span>
             </h1>
             <p className="ls-hero__lead">
-              Lectures on tape and practice broadcasts read aloud by real-sounding voices — from single question types to full
+              Practice and mock broadcasts read aloud by real-sounding voices — from single question types to full
               four-part tests.
             </p>
-            <SectionGateway section="listening" icon={HEADPHONES_ICON} lectureNoun="tape" className="ls-gateway" />
+            <SectionGateway section="listening" icon={HEADPHONES_ICON} className="ls-gateway" />
             <ul className="ls-hero__stats" aria-label="Your listening at a glance">
               <li>
-                <span className="ls-hero__stat-k">TAPES</span>
+                <span className="ls-hero__stat-k">TESTS</span>
                 <span className="ls-hero__stat-v">
-                  {stats.lecturesCompleted}/{stats.lecturesTotal}
+                  {stats.practiceAttempted}/{practiceSets.length}
                 </span>
               </li>
               <li>

@@ -9,7 +9,7 @@ import { formatClock, useStopwatch } from '../../../learn/useTimer'
 import { bandForAccuracy } from './answers'
 import { Aurora } from './components/Aurora'
 import { DjOwl } from './components/DjOwl'
-import { lectures, practiceSets } from './content'
+import { practiceSets } from './content'
 import { isPause, questionsOf, type PracticeSet } from './practice-data'
 import { BroadcastDesk } from './practice/BroadcastDesk'
 import { Briefing } from './practice/Briefing'
@@ -18,7 +18,7 @@ import { QuestionPaper } from './practice/QuestionPaper'
 import { Report, type Result } from './practice/Report'
 import { answeredCount, attemptItems, focusQuestion, liveRanges, markAll, type Answers, type AudioSource, type Mode } from './practice/script'
 import { autoCast, Broadcast, type Cast, type Driver, type VoiceStatus, useVoices } from './speech'
-import { formatFreq, LECTURE_PRACTICE, stationFor, type Station } from './stations'
+import { formatFreq, stationFor, type Station } from './stations'
 import { loadSet } from './tests'
 import './listening.css'
 import './practice.css'
@@ -294,8 +294,6 @@ function OnAir({ info, set }: { info: PracticeInfo; set: PracticeSet }) {
   const after = [...practiceSets.slice(index + 1), ...practiceSets.slice(0, index)]
   const next = after.find((p) => !stats.best[p.id] && p.id !== info.id) ?? after[0]
   const nextIndex = next ? practiceSets.findIndex((p) => p.id === next.id) : -1
-  const related = lectures.filter((l) => LECTURE_PRACTICE[l.id] === info.id)
-  const lecture = related.find((l) => !progress.lecture('listening', l.id)?.completedAt) ?? related[0]
   const blanks = questions.filter((q) => !(answers[q.n] ?? '').trim()).map((q) => q.n)
 
   return (
@@ -377,7 +375,6 @@ function OnAir({ info, set }: { info: PracticeInfo; set: PracticeSet }) {
             rate={prefs.rate}
             next={next}
             nextIndex={nextIndex}
-            lecture={lecture}
             onRetry={retry}
           />
         )}

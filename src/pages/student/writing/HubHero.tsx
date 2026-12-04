@@ -7,15 +7,15 @@ import { useCountUp } from './hooks'
 import { formatBand } from './stats'
 
 interface HubHeroProps {
-  lettersRead: number
-  lettersTotal: number
+  testsTried: number
+  testsTotal: number
   essays: number
   words: number
   bestBand: number | null
   tips: string[]
 }
 
-export function HubHero({ lettersRead, lettersTotal, essays, words, bestBand, tips }: HubHeroProps) {
+export function HubHero({ testsTried, testsTotal, essays, words, bestBand, tips }: HubHeroProps) {
   const shownWords = useCountUp(words)
   return (
     <header className="wr-hero">
@@ -37,18 +37,18 @@ export function HubHero({ lettersRead, lettersTotal, essays, words, bestBand, ti
           <span className="wr-hero__word wr-hero__word--2">Study</span>
         </h1>
         <p className="wr-hero__lead">
-          Sealed letters from the professor and timed assignments on lined paper, marked against the four IELTS criteria.
+          Timed assignments and mock tests on lined paper, marked against the four IELTS criteria.
           Pull up a chair — the ink is fresh.
         </p>
 
-        <SectionGateway section="writing" icon={PENCIL_ICON} lectureNoun="letter" className="wr-gateway" />
+        <SectionGateway section="writing" icon={PENCIL_ICON} className="wr-gateway" />
 
         <dl className="wr-ledger">
           <div className="wr-ledger__card" style={{ '--wr-tilt': '-2deg' } as CSSProperties}>
-            <dt>Letters read</dt>
+            <dt>Tests tried</dt>
             <dd>
-              <span className="wr-ledger__value">{lettersRead}</span>
-              <span className="wr-ledger__of">/{lettersTotal}</span>
+              <span className="wr-ledger__value">{testsTried}</span>
+              <span className="wr-ledger__of">/{testsTotal}</span>
             </dd>
           </div>
           <div className="wr-ledger__card" style={{ '--wr-tilt': '1.5deg' } as CSSProperties}>

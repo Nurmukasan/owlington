@@ -1,7 +1,7 @@
 import type { Attempt } from '../../../learn/progress'
 import type { SectionStats } from '../../../learn/useProgress'
-import type { Lecture, Level, PracticeInfo } from '../../../learn/types'
-import { lectures, practiceSets } from './content'
+import type { Level, PracticeInfo } from '../../../learn/types'
+import { practiceSets } from './content'
 import { loadDraft } from './practice-logic'
 
 /** Small shared helpers for the Moonlit Library pages. */
@@ -44,7 +44,6 @@ export const BOOK_STYLES: BookStyle[] = [
 
 export const bookStyle = (index: number) => BOOK_STYLES[index % BOOK_STYLES.length]
 
-export const lectureIndex = (id: string) => lectures.findIndex((l) => l.id === id)
 export const practiceIndex = (id: string) => practiceSets.findIndex((p) => p.id === id)
 
 export const accuracyOf = (a: Pick<Attempt, 'score' | 'total'>) => (a.total > 0 ? a.score / a.total : 0)
@@ -103,7 +102,6 @@ export function bandEstimate(score: number, total: number) {
 }
 
 export type NextStep =
-  | { kind: 'lecture'; lecture: Lecture; started: boolean; watched: number }
   | { kind: 'practice'; practice: PracticeInfo; best?: Attempt; reason: 'new' | 'improve' }
   | { kind: 'practice'; practice: PracticeInfo; best?: Attempt; reason: 'resume'; draft: DraftSummary }
 
@@ -125,22 +123,16 @@ export function draftsFor(userId: string): Record<string, DraftSummary> {
 }
 
 /**
- * What the student should do next: finish a test left half-way, else continue/start
- * a lecture, else a new test, else beat the weakest best score.
+ * What the student should do next: finish a test left half-way, else a new test,
+ * else beat the weakest best score.
  */
 export function nextStep(
   stats: SectionStats,
-  watchedOf: (id: string) => number,
   drafts: Record<string, DraftSummary> = {},
 ): NextStep | undefined {
   const latestDraft = Object.entries(drafts).sort(([, a], [, b]) => (b.savedAt > a.savedAt ? 1 : -1))[0]
   const draftSet = latestDraft && practiceSets.find((p) => p.id === latestDraft[0])
   if (draftSet) return { kind: 'practice', practice: draftSet, best: stats.best[draftSet.id], reason: 'resume', draft: latestDraft[1] }
-  const lecture = stats.nextLecture
-  if (lecture) {
-    const watched = watchedOf(lecture.id)
-    return { kind: 'lecture', lecture, started: watched > 0, watched }
-  }
   return practiceStep(stats)
 }
 

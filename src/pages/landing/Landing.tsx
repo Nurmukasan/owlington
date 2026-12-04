@@ -15,8 +15,8 @@ const STEPS = [
     text: 'No sign-up and no password. Open Owlington and start; your progress is saved in this browser.',
   },
   {
-    title: 'Watch the lectures',
-    text: 'Short, focused video lessons for Reading, Listening and Writing, taught by real IELTS teachers.',
+    title: 'Take the mock tests',
+    text: 'Full mock tests for Reading, Listening and Writing in the real exam format, written by real IELTS teachers.',
   },
   {
     title: 'Practise by moonlight',
@@ -26,7 +26,7 @@ const STEPS = [
 
 const YEAR = new Date().getFullYear()
 
-const MARQUEE = ['READING', 'LISTENING', 'WRITING', 'VIDEO LECTURES', 'REAL TEST FORMAT', 'REAL TEACHERS']
+const MARQUEE = ['READING', 'LISTENING', 'WRITING', 'MOCK TESTS', 'REAL TEST FORMAT', 'REAL TEACHERS']
 
 export default function Landing() {
   return (
@@ -63,7 +63,7 @@ export default function Landing() {
               </h1>
               <p className="hero__lede">
                 Owlington is a cosy, moonlit place to prepare for IELTS Reading, Listening and Writing — with
-                video lectures from real teachers and a pixel forest that makes studying feel like an adventure.
+                practice and mock tests from real teachers and a pixel forest that makes studying feel like an adventure.
               </p>
               <div className="hero__ctas">
                 <Link to="/student" className="btn btn--amber notched">
@@ -147,7 +147,7 @@ export default function Landing() {
           <div className="section-head">
             <p className="eyebrow eyebrow--ink">HOW IT WORKS</p>
             <h2>
-              From first lecture <em>to test day.</em>
+              From first test <em>to test day.</em>
             </h2>
           </div>
           <ol className="how__steps">
@@ -202,7 +202,7 @@ export default function Landing() {
                 <p className="door__tag">FOR TEACHERS</p>
                 <h3>Your lessons, in front of the right students.</h3>
                 <p>
-                  Share video lectures, guide students through every skill and help them write better — one essay
+                  Share practice tests, guide students through every skill and help them write better — one essay
                   at a time.
                 </p>
                 <span className="door__soon">Coming soon</span>

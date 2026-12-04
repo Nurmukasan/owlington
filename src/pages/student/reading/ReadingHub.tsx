@@ -16,7 +16,7 @@ export default function ReadingHub() {
   // Read once per visit: drafts only change on the practice page, which saves every
   // answer as it is given (and the time used when you leave).
   const [drafts] = useState(() => draftsFor(user.id))
-  const step = nextStep(stats, (id) => progress.lecture(SECTION, id)?.watched ?? 0, drafts)
+  const step = nextStep(stats, drafts)
   const firstName = user.name.split(' ')[0] || 'friend'
   const [tipOfTheNight] = useState(() => LIBRARIAN_TIPS[new Date().getDate() % LIBRARIAN_TIPS.length])
   const { hash } = useLocation()

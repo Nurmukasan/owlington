@@ -1,0 +1,152 @@
+/* ------------------------------------------------------------------ pixel scenes
+   The painted backdrops (library, radio rooftop, study) are drawn with CSS gradients.
+   `url(#owl-px)` (see components/PixelFilter.tsx) turns them into 4px pixel art.
+   Decorative layers only: headings, bubbles, cards and buttons keep their type.
+
+   A filtered layer is re-filtered whenever something inside it moves, so anything that
+   animates inside one ticks in steps, like an old game sprite, instead of every frame.
+   Rules carry !important because the section stylesheets load after this one. */
+
+/* Reading — The Moonlit Library */
+.rd-hero__scene,
+.rd-bookcase,
+.rd-restless,
+.rd-win::before,
+.rd-win__glass,
+.rd-win__mullions,
+.rd-win__rose,
+.rd-win__moon,
+.rd-win__cloud,
+.rd-win__sill,
+.rd-fcandle__wax,
+.rd-fcandle__flame,
+.rd-backdrop__wall,
+.rd-backdrop__moon,
+/* Listening — Owl FM */
+.ls-hero__moon,
+/* Writing — The Inkwell Study (the paper keeps its handwriting crisp) */
+.wr-window::before,
+.wr-window__moon,
+.wr-window__roofs,
+.wr-window__bar,
+.wr-window__sill,
+.wr-scene__rod,
+.wr-scene__curtain,
+.wr-scene__tieback,
+.wr-scene__glow,
+.wr-scene__desk,
+.wr-scene__pool,
+.wr-scene__lantern,
+.wr-scene__inkwell,
+.wr-scene__books {
+  filter: url(#owl-px) !important;
+}
+
+.rd-beam__soft {
+  filter: blur(10px) url(#owl-px) !important;
+}
+
+.rd-beam__pool {
+  filter: blur(2px) url(#owl-px) !important;
+}
+
+/* Window frames: the frame is drawn on a pseudo-element so it can be pixelated on its own,
+   without re-filtering the moving sky behind the glass every frame. */
+.rd-win::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--rd-win-w) / 2) calc(var(--rd-win-w) / 2) 4px 4px;
+  box-shadow:
+    0 0 0 10px #3a1d22,
+    0 0 0 14px #6b3439,
+    0 0 0 17px #1d0c0f;
+  animation: rd-fade 1.4s ease both;
+  pointer-events: none;
+}
+
+.rd-win__frame {
+  box-shadow:
+    0 0 140px 50px rgb(110 145 235 / 0.22),
+    inset 0 0 40px rgb(0 0 0 / 0.55) !important;
+}
+
+@media (max-width: 760px) {
+  .rd-win::before {
+    box-shadow:
+      0 0 0 6px #3a1d22,
+      0 0 0 9px #6b3439;
+  }
+
+  .rd-win__frame {
+    box-shadow:
+      0 0 60px 20px rgb(110 145 235 / 0.22),
+      inset 0 0 20px rgb(0 0 0 / 0.55) !important;
+  }
+}
+
+/* Filtered layers escape the frame's rounded clip, so they carry the arch themselves. */
+.rd-win__glass,
+.rd-win__mullions {
+  border-radius: inherit;
+}
+
+.wr-window::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #6a452a, #3a2616);
+  box-shadow:
+    inset 0 0 0 0.7cqi #7a5233,
+    inset 0 0 0 1.1cqi #3a2616,
+    0 0 0 0.5cqi #22150c,
+    0 3cqi 6cqi rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+
+.wr-window {
+  isolation: isolate;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.wr-window__cloud {
+  filter: blur(0.9cqi) url(#owl-px) !important;
+}
+
+/* The aurora is already drawn at ¼ size: show its pixels instead of smoothing them. */
+.ls-hero__aurora {
+  image-rendering: pixelated;
+}
+
+/* Stepped motion inside filtered layers */
+.rd-win__moon {
+  animation-timing-function: steps(8) !important;
+}
+.rd-win__cloud,
+.wr-window__cloud {
+  animation-timing-function: steps(92) !important;
+}
+.rd-win__shooting {
+  animation-timing-function: steps(65) !important;
+}
+.rd-restless__spine {
+  animation-timing-function: steps(14) !important;
+}
+.wr-window__flyer {
+  animation-timing-function: steps(90) !important;
+}
+.wr-window__drop {
+  animation-timing-function: steps(28) !important;
+}
+.wr-rain {
+  animation-timing-function: steps(6) !important;
+}
+.wr-lantern-flame {
+  animation-timing-function: steps(3) !important;
+}
+.wr-inkwell-ripple {
+  animation-timing-function: steps(48) !important;
+}

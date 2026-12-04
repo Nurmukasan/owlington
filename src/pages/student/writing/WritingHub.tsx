@@ -1,3 +1,4 @@
+import { CATALOG } from '../../../learn/catalog'
 import { useMemo } from 'react'
 import { useUser } from '../../../auth/auth-context'
 import { useProgress } from '../../../learn/useProgress'
@@ -47,8 +48,8 @@ export default function WritingHub() {
   return (
     <div className="wr-world wr-hub">
       <HubHero
-        lettersRead={stats.lecturesCompleted}
-        lettersTotal={stats.lecturesTotal}
+        testsTried={stats.practiceAttempted}
+        testsTotal={CATALOG.writing.practiceSets.length}
         essays={summary.essays}
         words={summary.words}
         bestBand={summary.bestBand}

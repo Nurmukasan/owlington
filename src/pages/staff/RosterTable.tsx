@@ -28,7 +28,7 @@ function sortValue(r: StudentReport, key: SortKey): number | string {
   return what === 'band' ? -(r.sections[section].avgBand ?? -1) : -r.sections[section].testsShare
 }
 
-/** The roster: one row per student, with each section's tests, band and lectures. */
+/** The roster: one row per student, with each section's tests and band. */
 export function RosterTable({ reports, linkBase, empty }: { reports: StudentReport[]; linkBase: string; empty: string }) {
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<SortKey>('name')
@@ -132,13 +132,9 @@ export function SectionCell({ report: s }: { report: SectionReport }) {
       <span className="sec-cell__line" aria-hidden="true">
         <span className="sec-cell__k">Band</span>
         <span className="sec-cell__band">{bandText(s.avgBand)}</span>
-        <span className="sec-cell__k">Lectures</span>
-        <span className="sec-cell__v">
-          {s.lecturesDone}/{s.lecturesTotal}
-        </span>
       </span>
       <span className="visually-hidden">
-        {s.testsDone} of {s.testsTotal} tests done, average band {bandText(s.avgBand)}, {s.lecturesDone} of {s.lecturesTotal} video lessons watched.
+        {s.testsDone} of {s.testsTotal} tests done, average band {bandText(s.avgBand)}.
       </span>
     </div>
   )

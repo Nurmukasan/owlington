@@ -3,15 +3,13 @@ import { Link, useParams } from 'react-router-dom'
 import { useUser } from '../../auth/auth-context'
 import { getStudent, teacherName } from '../../auth/mockAuthApi'
 import { Avatar } from '../../components/Avatar'
-import { CATALOG } from '../../learn/catalog'
-import { getProgressStore, lectureKey, type LectureProgress } from '../../learn/progress'
 import { SECTIONS, studentReport, testFormat, testTitle } from '../../learn/roster'
 import type { SectionId } from '../../learn/types'
 import { ago, bandText, formatDate, pct, SECTION_NAME, useLive } from './useRoster'
 
 const daysUntil = (date: string) => Math.ceil((new Date(`${date}T00:00:00`).getTime() - Date.now()) / 86400000)
 
-/** One student, in full: contact details, each section's tests, bands and lectures, and recent results. */
+/** One student, in full: contact details, each section's tests, bands and recent results. */
 export default function StudentDetail() {
   const { studentId = '' } = useParams()
   const me = useUser()
@@ -37,7 +35,6 @@ export default function StudentDetail() {
 
   const { report: r, teacher } = data
   const u = r.user
-  const state = getProgressStore(u.id).getSnapshot()
   const exam = u.examDate ? daysUntil(u.examDate) : null
 
   return (
@@ -121,17 +118,16 @@ export default function StudentDetail() {
                   </dd>
                 </div>
                 <div>
-                  <dt>Video lessons</dt>
+                  <dt>Attempts</dt>
                   <dd>
-                    {sec.lecturesDone}/{sec.lecturesTotal}
-                    <small>{sec.attempts} attempts in all</small>
+                    {sec.attempts}
+                    <small>in all</small>
                   </dd>
                 </div>
               </dl>
               <span className="stu-sec__meter" aria-hidden="true">
                 <span style={{ '--w': `${Math.round(sec.testsShare * 100)}%` } as CSSProperties} />
               </span>
-              <LectureList section={s} progress={(id) => state.lectures[lectureKey(s, id)]} />
             </section>
           )
         })}
@@ -188,27 +184,5 @@ export default function StudentDetail() {
         )}
       </section>
     </div>
-  )
-}
-
-function LectureList({ section, progress }: { section: SectionId; progress: (id: string) => LectureProgress | undefined }) {
-  return (
-    <details className="stu-lectures">
-      <summary>Video lessons</summary>
-      <ol>
-        {CATALOG[section].lectures.map((l) => {
-          const p = progress(l.id)
-          const done = Boolean(p?.completedAt)
-          const w = p?.watched ?? 0
-          return (
-            <li key={l.id} className={done ? 'is-done' : w > 0 ? 'is-started' : ''}>
-              <span aria-hidden="true">{done ? '✓' : w > 0 ? '◐' : '·'}</span>
-              {l.title}
-              <small>{done ? `watched ${formatDate(p?.completedAt, false)}` : w > 0 ? `${Math.round(w * 100)}%` : 'not started'}</small>
-            </li>
-          )
-        })}
-      </ol>
-    </details>
   )
 }

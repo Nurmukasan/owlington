@@ -1,7 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './styles/pixel.css'
 import App from './App.tsx'
+import { PixelFilter } from './components/PixelFilter'
 
 // Keep these two in step with src/auth/seed.ts (imported lazily, so not imported here).
 const SEED_KEY = 'owlington:seed'
@@ -21,6 +23,7 @@ async function seedIfNeeded() {
 seedIfNeeded().finally(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
+      <PixelFilter />
       <App />
     </StrictMode>,
   )

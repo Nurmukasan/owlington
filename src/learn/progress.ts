@@ -227,7 +227,7 @@ export type AchievementGroup = 'lessons' | 'questions' | 'writing' | 'mastery'
 
 /** How the profile groups the achievements, in order. */
 export const ACHIEVEMENT_GROUPS: { id: AchievementGroup; title: string; icon: AchievementIcon; color: string }[] = [
-  { id: 'lessons', title: 'Lessons & tests', icon: 'book', color: 'var(--reading)' },
+  { id: 'lessons', title: 'Tests', icon: 'book', color: 'var(--reading)' },
   { id: 'questions', title: 'Reading & Listening', icon: 'headphones', color: 'var(--listening)' },
   { id: 'writing', title: 'Writing', icon: 'pencil', color: 'var(--writing)' },
   { id: 'mastery', title: 'Streaks & mastery', icon: 'trophy', color: '#b99cff' },
@@ -248,17 +248,8 @@ export interface Achievement {
 }
 
 const SECTIONS: SectionId[] = ['reading', 'listening', 'writing']
-const LESSONS = (section: SectionId) => CATALOG[section].lectures.length
-const ALL_LESSONS = SECTIONS.reduce((n, s) => n + LESSONS(s), 0)
 const TESTS = (section: SectionId) => CATALOG[section].practiceSets.length
 const ALL_TESTS = SECTIONS.reduce((n, s) => n + TESTS(s), 0)
-
-/** Finished lessons, in one section or all. */
-const lessonsDone = (state: ProgressState, section?: SectionId) =>
-  (section ? [section] : SECTIONS).reduce(
-    (n, s) => n + CATALOG[s].lectures.filter((l) => state.lectures[lectureKey(s, l.id)]?.completedAt).length,
-    0,
-  )
 
 /** First attempts in a section that are still in the catalogue, with the test they belong to. */
 function firstsIn(state: ProgressState, section: SectionId) {
@@ -279,12 +270,7 @@ const fullWritingAtLeast = (state: ProgressState, band: number) =>
 const bestStreak = (state: ProgressState) => streakFor(state.dailyXp).best
 
 export const ACHIEVEMENTS: Achievement[] = [
-  // Lessons & tests
-  { id: 'first-hoot', title: 'First Hoot', description: 'Complete your first video lesson.', icon: 'owl', group: 'lessons', xp: 10, goal: 1, count: (s) => lessonsDone(s) },
-  { id: 'quill-owl', title: 'Quill Owl', description: `Complete all ${LESSONS('writing')} Writing lessons.`, icon: 'pencil', group: 'lessons', xp: 30, goal: LESSONS('writing'), count: (s) => lessonsDone(s, 'writing') },
-  { id: 'echo-owl', title: 'Echo Owl', description: `Complete all ${LESSONS('listening')} Listening lessons.`, icon: 'headphones', group: 'lessons', xp: 30, goal: LESSONS('listening'), count: (s) => lessonsDone(s, 'listening') },
-  { id: 'sharp-eyed-owl', title: 'Sharp-Eyed Owl', description: `Complete all ${LESSONS('reading')} Reading lessons.`, icon: 'magnifier', group: 'lessons', xp: 30, goal: LESSONS('reading'), count: (s) => lessonsDone(s, 'reading') },
-  { id: 'library-owl', title: 'Library Owl', description: `Complete all ${ALL_LESSONS} video lessons.`, icon: 'bookworm', group: 'lessons', xp: 50, goal: ALL_LESSONS, count: (s) => lessonsDone(s) },
+  // Tests
   { id: 'first-flight', title: 'Owl’s First Flight', description: 'Complete your first full test.', icon: 'star', group: 'lessons', xp: 10, goal: 1, count: (s) => SECTIONS.reduce((n, sec) => n + firstsIn(s, sec).filter((x) => isFullInfo(x.info)).length, 0) },
   { id: 'reading-explorer', title: 'Reading Explorer Owl', description: `Complete a first attempt at all ${TESTS('reading')} Reading tests.`, icon: 'book', group: 'lessons', xp: 40, goal: TESTS('reading'), count: (s) => firstsIn(s, 'reading').length },
   { id: 'listening-explorer', title: 'Listening Explorer Owl', description: `Complete a first attempt at all ${TESTS('listening')} Listening tests.`, icon: 'tufted-owl', group: 'lessons', xp: 40, goal: TESTS('listening'), count: (s) => firstsIn(s, 'listening').length },
@@ -303,20 +289,19 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'golden-quill-owl', title: 'Golden Quill Owl', description: 'Achieve band 8.0 or higher on your first attempt at a full Writing test.', icon: 'medal', group: 'writing', xp: 120, goal: 1, count: (s) => fullWritingAtLeast(s, 8) },
   { id: 'master-quill-owl', title: 'Master Quill Owl', description: 'Achieve band 7.5 or higher on 5 different full Writing tests, first attempts only.', icon: 'trophy', group: 'writing', xp: 100, goal: 5, count: (s) => fullWritingAtLeast(s, 7.5) },
   // Streaks & mastery
-  { id: 'daily-hooter', title: 'Daily Hooter', description: 'Complete a new lesson or a first test attempt every day for 7 days in a row.', icon: 'flame', group: 'mastery', xp: 20, goal: 7, count: bestStreak },
-  { id: 'devoted-owl', title: 'Devoted Owl', description: 'Complete a new lesson or a first test attempt every day for 14 days in a row.', icon: 'flame', group: 'mastery', xp: 50, goal: 14, count: bestStreak },
-  { id: 'unstoppable-owl', title: 'Unstoppable Owl', description: 'Complete a new lesson or a first test attempt every day for 30 days in a row.', icon: 'flame', group: 'mastery', xp: 80, goal: 30, count: bestStreak },
-  { id: 'academy-graduate', title: 'Owl Academy Graduate', description: `Complete all ${ALL_LESSONS} lessons and a first attempt at every test in all three sections.`, icon: 'owl', group: 'mastery', xp: 100, goal: ALL_LESSONS + ALL_TESTS, count: (s) => lessonsDone(s) + SECTIONS.reduce((n, sec) => n + firstsIn(s, sec).length, 0) },
+  { id: 'daily-hooter', title: 'Daily Hooter', description: 'Complete a first test attempt every day for 7 days in a row.', icon: 'flame', group: 'mastery', xp: 20, goal: 7, count: bestStreak },
+  { id: 'devoted-owl', title: 'Devoted Owl', description: 'Complete a first test attempt every day for 14 days in a row.', icon: 'flame', group: 'mastery', xp: 50, goal: 14, count: bestStreak },
+  { id: 'unstoppable-owl', title: 'Unstoppable Owl', description: 'Complete a first test attempt every day for 30 days in a row.', icon: 'flame', group: 'mastery', xp: 80, goal: 30, count: bestStreak },
+  { id: 'academy-graduate', title: 'Owl Academy Graduate', description: 'Complete a first attempt at every test in all three sections.', icon: 'owl', group: 'mastery', xp: 100, goal: ALL_TESTS, count: (s) => SECTIONS.reduce((n, sec) => n + firstsIn(s, sec).length, 0) },
   {
     id: 'owl-crown',
     title: 'The Owl Crown',
-    description: `Complete all ${ALL_LESSONS} lessons, score at least 36/40 (90%) on every Reading and Listening test and band 7.5+ on every Writing test, all on first attempts.`,
+    description: 'Score at least 36/40 (90%) on every Reading and Listening test and band 7.5+ on every Writing test, all on first attempts.',
     icon: 'trophy',
     group: 'mastery',
     xp: 200,
-    goal: ALL_LESSONS + ALL_TESTS,
+    goal: ALL_TESTS,
     count: (s) =>
-      lessonsDone(s) +
       firstsIn(s, 'reading').filter((x) => isStrong(x.first)).length +
       firstsIn(s, 'listening').filter((x) => isStrong(x.first)).length +
       firstsIn(s, 'writing').filter((x) => (x.first.band ?? 0) >= 7.5).length,

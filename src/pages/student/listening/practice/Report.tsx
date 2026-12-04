@@ -6,7 +6,7 @@ import { ScrollLink } from '../../../../learn/components/ScrollLink'
 import { floatText, pixelConfetti } from '../../../../learn/fx'
 import type { Attempt } from '../../../../learn/progress'
 import { sfx } from '../../../../learn/sfx'
-import type { Lecture, PracticeInfo } from '../../../../learn/types'
+import type { PracticeInfo } from '../../../../learn/types'
 import { scrollToId } from '../../../../learn/scroll'
 import { formatClock } from '../../../../learn/useTimer'
 import { bandForAccuracy, bandText, type Marked, type Verdict } from '../answers'
@@ -41,7 +41,6 @@ interface ReportProps {
   rate: number
   next?: PracticeInfo
   nextIndex: number
-  lecture?: Lecture
   onRetry: () => void
 }
 
@@ -86,7 +85,7 @@ function tierOf(accuracy: number) {
   return { name: 'Static on the line', line: 'Rough night on the airwaves, and that’s fine: this is where the learning happens. Read the review, then tune in again.' }
 }
 
-export function Report({ info, set, station, result, answers, voices, cast, rate, next, nextIndex, lecture, onRetry }: ReportProps) {
+export function Report({ info, set, station, result, answers, voices, cast, rate, next, nextIndex, onRetry }: ReportProps) {
   const reduced = useReducedMotion()
   const scoreRef = useRef<HTMLDivElement>(null)
   const { score, total, attempt, prevBest, durationSec, marks } = result
@@ -418,15 +417,6 @@ export function Report({ info, set, station, result, answers, voices, cast, rate
                 <span className="ls-after__d">
                   {nextStation.part} · {next.questionCount} questions · {next.kinds.join(', ')}
                 </span>
-              </Link>
-            </li>
-          )}
-          {lecture && (
-            <li>
-              <Link to={`/student/listening/lecture/${lecture.id}`} className="ls-after__card" onClick={() => sfx.click()}>
-                <span className="ls-after__k">REWIND THE TAPE · LECTURE</span>
-                <span className="ls-after__t">{lecture.title}</span>
-                <span className="ls-after__d">{lecture.summary}</span>
               </Link>
             </li>
           )}

@@ -48,15 +48,6 @@ function SkillCard({ section, progress, index }: { section: SectionId; progress:
 
       <dl className="pf-skill__facts">
         <div>
-          <dt>Lectures</dt>
-          <dd>
-            {stats.lecturesCompleted}/{stats.lecturesTotal}
-            <span className="pf-meter" aria-hidden="true">
-              <span style={{ width: `${(stats.lecturesCompleted / Math.max(1, stats.lecturesTotal)) * 100}%` }} />
-            </span>
-          </dd>
-        </div>
-        <div>
           <dt>Tests tried</dt>
           <dd>
             {stats.practiceAttempted}/{stats.practiceTotal}
@@ -87,7 +78,6 @@ function SkillCard({ section, progress, index }: { section: SectionId; progress:
 
 export function ProgressTab({ progress }: { progress: ProgressView }) {
   const { rank, xp, streak, today, achievements, state } = progress
-  const lecturesDone = SECTION_ORDER.reduce((s, sec) => s + progress.section(sec).lecturesCompleted, 0)
   const unlocked = achievements.filter((a) => a.unlockedAt).length
   const studiedSec = state.attempts.reduce((s, a) => s + a.durationSec, 0)
 
@@ -149,10 +139,6 @@ export function ProgressTab({ progress }: { progress: ProgressView }) {
             <div>
               <dt>Tests</dt>
               <dd>{state.attempts.length}</dd>
-            </div>
-            <div>
-              <dt>Lectures</dt>
-              <dd>{lecturesDone}</dd>
             </div>
             <div>
               <dt>Test time</dt>

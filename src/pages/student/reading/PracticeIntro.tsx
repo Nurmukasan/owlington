@@ -4,11 +4,11 @@ import { PixelSprite } from '../../../components/PixelSprite'
 import type { Attempt } from '../../../learn/progress'
 import type { PracticeInfo } from '../../../learn/types'
 import { formatClock } from '../../../learn/useTimer'
-import { lectures, practiceSets } from './content'
+import { practiceSets } from './content'
 import { LibrarianOwl } from './LibrarianOwl'
 import { HUB_PATH, accuracyOf, bandEstimate, pct, shortDate, stampDate } from './library'
 import type { ReadingTest } from './practice-data'
-import { KIND_HINT, KIND_LECTURE, kindsOf, testWords, type Draft } from './practice-logic'
+import { KIND_HINT, kindsOf, testWords, type Draft } from './practice-logic'
 import { CANDLE_SPRITE, HIGHLIGHTER_SPRITE, RIBBON_SPRITE, SCROLL_SPRITE } from './sprites'
 
 interface IntroProps {
@@ -140,7 +140,6 @@ export function PracticeIntro({ info, test, callNumber, attempts, best, draft, q
           <h2 className="rd-ticket__h">Inside this test</h2>
           <ul className="rd-kinds">
             {kinds.map((k, i) => {
-              const lecture = lectures.find((l) => l.id === KIND_LECTURE[k.kind])
               return (
                 <li key={k.label} style={{ '--rd-i': i } as CSSProperties}>
                   <span className="rd-kinds__count" aria-hidden="true">
@@ -153,11 +152,6 @@ export function PracticeIntro({ info, test, callNumber, attempts, best, draft, q
                     </b>
                     <span>{KIND_HINT[k.kind]}</span>
                   </span>
-                  {lecture && (
-                    <Link className="rd-kinds__revise" to={`${HUB_PATH}/lecture/${lecture.id}`}>
-                      Revise first<span className="visually-hidden">: {lecture.title}</span>
-                    </Link>
-                  )}
                 </li>
               )
             })}

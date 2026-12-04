@@ -8,7 +8,8 @@ import { Bookcase } from './Bookcase'
 import { FloatingCandle } from './Candle'
 import { DustMotes } from './DustMotes'
 import { LibrarianOwl } from './LibrarianOwl'
-import { LIBRARIAN_TIPS, accuracyOf, lectureIndex, pct, roman, type NextStep } from './library'
+import { practiceSets } from './content'
+import { LIBRARIAN_TIPS, accuracyOf, pct, type NextStep } from './library'
 import { useCountUp, useReducedMotion } from './hooks'
 
 interface LibraryHeroProps {
@@ -22,16 +23,14 @@ export function LibraryHero({ firstName, stats, progress, step }: LibraryHeroPro
   const reduced = useReducedMotion()
   const bestAttempt = Object.values(stats.best).sort((a, b) => accuracyOf(b) - accuracyOf(a))[0]
   const xp = useCountUp(stats.xp)
-  const isNew = stats.lecturesCompleted === 0 && stats.attempts.length === 0 && stats.lectureFraction === 0
+  const isNew = stats.attempts.length === 0
 
   const resume = step?.kind === 'practice' && step.reason === 'resume' ? step : undefined
   const greeting = resume
     ? `Welcome back, ${firstName}. You left a bookmark in “${resume.practice.title}”. Shall we finish it?`
     : isNew
-      ? `Hoo! Welcome to the library, ${firstName}. Start with Volume I — I saved you the seat by the window.`
-      : step?.kind === 'lecture'
-        ? `Welcome back, ${firstName}. Your bookmark is waiting in Volume ${roman(lectureIndex(step.lecture.id) + 1)}.`
-        : `Welcome back, ${firstName}. Every book is read — the card catalogue awaits!`
+      ? `Hoo! Welcome to the library, ${firstName}. Start with a practice test — I saved you the seat by the window.`
+      : `Welcome back, ${firstName}. The card catalogue awaits!`
 
   const [line, setLine] = useState(greeting)
   const [talking, setTalking] = useState(!reduced)
@@ -167,20 +166,20 @@ export function LibraryHero({ firstName, stats, progress, step }: LibraryHeroPro
           </h1>
         </div>
         <p className="rd-hero__tagline">
-          Lectures and practice tests, from single question types to full 60-minute papers — and a librarian who never
+          Practice and mock tests, from single question types to full 60-minute papers — and a librarian who never
           sleeps. Learn to skim, scan and see straight through every “Not Given”.
         </p>
 
-        <SectionGateway section="reading" icon={BOOK_ICON} lectureNoun="book" className="rd-gateway" />
+        <SectionGateway section="reading" icon={BOOK_ICON} className="rd-gateway" />
 
         <dl className="rd-plaques">
           <div className="rd-plaque" style={{ '--rd-i': 0 } as CSSProperties}>
             <dt>
-              <PixelSprite sprite={BOOK_ICON} scale={2} /> Books read
+              <PixelSprite sprite={BOOK_ICON} scale={2} /> Tests tried
             </dt>
             <dd>
-              {stats.lecturesCompleted}
-              <small>/{stats.lecturesTotal}</small>
+              {stats.practiceAttempted}
+              <small>/{practiceSets.length}</small>
             </dd>
           </div>
           <div className="rd-plaque" style={{ '--rd-i': 1 } as CSSProperties}>

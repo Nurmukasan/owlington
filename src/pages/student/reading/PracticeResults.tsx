@@ -6,7 +6,6 @@ import type { Attempt } from '../../../learn/progress'
 import { sfx } from '../../../learn/sfx'
 import type { PracticeInfo } from '../../../learn/types'
 import { formatClock } from '../../../learn/useTimer'
-import { lectures } from './content'
 import { useCountUp, useReducedMotion } from './hooks'
 import { LibrarianOwl } from './LibrarianOwl'
 import { BAND7_ACCURACY, CELEBRATE_ACCURACY, HUB_PATH, accuracyOf, bandEstimate, stampDate } from './library'
@@ -243,18 +242,7 @@ export function PracticeResults({ info, attempt, graded, previousBest, firstName
                       <b>{k.label}</b> ({k.correct}/{k.total})
                     </Fragment>
                   ))}
-                  .{' '}
-                  {[...new Set(trickiest.map((k) => k.lectureId))].map((id, i) => {
-                    const lecture = lectures.find((l) => l.id === id)
-                    return (
-                      lecture && (
-                        <Fragment key={id}>
-                          {i > 0 && ' · '}
-                          <Link to={`${HUB_PATH}/lecture/${lecture.id}`}>Revise “{lecture.title}”</Link>
-                        </Fragment>
-                      )
-                    )
-                  })}
+                  .
                 </>
               )}
             </p>
