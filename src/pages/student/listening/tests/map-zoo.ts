@@ -33,54 +33,73 @@ export default test('map-zoo', [
     blocks: [
       {
         lines: `
-          keeper: Morning, folks! Welcome to Redwood Zoo. I'm Doug, one of the keepers. Before you set off, let me tell you a couple of things.
-          keeper: Feeding times are on the board by the entrance, but the most popular one is the penguins at half past two. Get there early, because it gets very crowded.
-          keeper: And please don't feed the animals yourselves. Lots of people think a bit of bread won't hurt, but it can make animals seriously ill.
+          keeper: Morning, folks, and welcome to Redwood Zoo. I'm Doug, and I've been a keeper here for about fifteen years now, mostly with the big cats.
+          keeper: Before you set off, a couple of things that'll help you get the most out of your day.
+          keeper: You'll see the times for all the talks and displays on the board by the gate. The bird display at midday is in the big arena, and there's seating for about five hundred, so you won't have any trouble getting in.
+          keeper: The keeper talks are in small groups, but you can book a place online, so there's no need to queue for those either.
+          keeper: The one where you really do need to be in position ten minutes before it starts is when the penguins get their fish, at half past two. The viewing area's tiny, and it fills up fast.
+          keeper: Now, something we always have to remind people about. You'll see signs everywhere asking you not to give the animals anything to eat.
+          keeper: It's not actually against the law, and people sometimes worry the animals will get snappy, but that's not really the issue.
+          keeper: The thing is, every animal here has a diet worked out by our vets, and bread especially can make them really poorly, sometimes for weeks.
+          keeper: So please, keep your sandwiches to yourselves. And if you see anyone else doing it, have a quiet word with one of us rather than getting into an argument.
+          keeper: We'd also ask you not to tap on the glass, especially in the reptile house. It might seem harmless, but it really stresses the animals out.
         `,
         groups: [
           mcq([
             [
               'Visitors are advised to arrive early for',
-              ['the penguin feeding.', 'the bird show.', 'the guided walk.'],
+              ['the penguins’ mealtime.', 'the bird display.', 'a keeper talk.'],
               'A',
-              'the most popular one is the penguins at half past two',
-              'It gets very crowded.',
+              'when the penguins get their fish',
+              'The arena for the bird display is large, and keeper talks can be booked online.',
             ],
             [
-              'Why should visitors not feed the animals?',
-              ['It is against the law.', 'It may make them ill.', 'They are fed by keepers.'],
+              'Why should visitors not give food to the animals?',
+              ['It is against the law.', 'It can damage their health.', 'It makes them aggressive.'],
               'B',
-              'it can make animals seriously ill',
-              'Even a bit of bread can harm them.',
+              'bread especially can make them really poorly',
+              'Doug says it is not illegal and that aggression is not really the issue.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          keeper: Right, let's look at the map. We're at the entrance in the bottom right-hand corner. The path goes round in a big loop, and I'd suggest you go anticlockwise, so start by heading north.
-          keeper: Just inside the gate, on your way north, you'll pass the gift shop. Leave your shopping till the end, though, because it's open until closing time.
-          keeper: About halfway up the east side of the path, there's the giraffe house. You can climb up to a platform and look the giraffes in the eye.
-          keeper: On the hill, among the trees, are the red pandas. They're quite shy, so be patient.
-          keeper: At the top of the loop, north of the lake, is the penguin pool. That's where the feeding's at half past two.
-          keeper: Then the path bends round to the west. Right at the corner, by the river, you'll find the otters. And further down the west side, also beside the river, there's the reptile house.
-          keeper: Finally, when you get to the bottom left-hand corner of the loop, you'll see the children's farm, where kids can stroke goats and rabbits.
-          keeper: Oh, and the monkeys live on the island in the middle of the lake. You can see them from the café.
+          keeper: Right, let's have a look at the map. We're at the entrance, down in the bottom right-hand corner.
+          keeper: The path goes round in a big loop, and I'd suggest you go anticlockwise, so start off by heading north.
+          keeper: You'll pass the gift shop within about twenty metres of the gate. I'd leave your shopping till the end, though, because it's open until closing time and you don't want to carry bags all day.
+          keeper: Now, some people think the giraffes live up on the hill, because you can see their heads sticking up above the trees.
+          keeper: But their house is actually right beside the path, about halfway between the gate and the hill. There's a platform where you can stand at eye level with them.
+          keeper: Up on the hill itself, in among the trees, is where we keep the red pandas. They spend most of the day asleep, so be patient, and look up into the branches.
+          keeper: Carry on along the path. A lot of visitors go looking for the penguins down by the lake, but they've got their own pool, right at the very top of the loop, beyond the lake.
+          keeper: Then the path swings round towards the river. Right on the bend, where the river meets the path, you'll find the otters. They're my favourites. Real show-offs, especially when there's a crowd watching, and they'll often swim right up to the glass to have a look at you.
+          keeper: The reptile house used to be next to the café, but last spring it moved to a bigger building further down the west side, also by the water. It's nice and warm in there if the weather turns.
+          keeper: When you reach the bottom left-hand corner of the loop, there's the children's farm, where the kids can stroke goats and rabbits, and even help to feed the lambs.
+          keeper: And you might expect the monkeys to be up in the trees on the hill, but they're actually on the island in the middle of the lake. The water stops them escaping, because they can't swim.
+          keeper: You'll get a great view of them from the café, especially at lunchtime, when they're at their noisiest.
+          keeper: Right, that's it from me. Have a great day, and if you have any questions, just ask anyone wearing a green shirt. We're always happy to help.
         `,
         groups: [
           map(ZOO, [
-            ['Gift shop', 'A', "Just inside the gate, on your way north, you'll pass the gift shop", 'Just inside the entrance, to the north: A.'],
-            ['Giraffe house', 'B', "About halfway up the east side of the path, there's the giraffe house", 'East side, halfway up: B.'],
-            ['Red pandas', 'C', 'On the hill, among the trees, are the red pandas', 'On the wooded hill: C.'],
-            ['Penguin pool', 'D', 'At the top of the loop, north of the lake, is the penguin pool', 'North of the lake: D.'],
-            ['Otters', 'F', "Right at the corner, by the river, you'll find the otters", 'The north-west corner: F.'],
-            ['Reptile house', 'G', "further down the west side, also beside the river, there's the reptile house", 'West side, by the river: G.'],
-            ["Children's farm", 'H', "when you get to the bottom left-hand corner of the loop, you'll see the children's farm", 'South-west corner: H.'],
-            ['Monkeys', 'E', 'the monkeys live on the island in the middle of the lake', 'On the island: E.'],
+            ['Gift shop', 'A', 'within about twenty metres of the gate', 'Heading north from the entrance, it is the first thing you pass: A.'],
+            ['Giraffe house', 'B', 'about halfway between the gate and the hill', 'Beside the path on the east side, halfway up: B. Not on the hill.'],
+            ['Red pandas', 'C', 'Up on the hill itself, in among the trees', 'On the wooded hill: C.'],
+            ['Penguin pool', 'D', 'right at the very top of the loop, beyond the lake', 'North of the lake, at the top of the loop: D.'],
+            ['Otters', 'F', 'Right on the bend, where the river meets the path', 'The north-west corner of the loop, by the river: F.'],
+            ['Reptile house', 'G', 'further down the west side, also by the water', 'It moved from beside the café to the west side by the river: G.'],
+            ["Children's farm", 'H', 'When you reach the bottom left-hand corner of the loop', 'The south-west corner: H.'],
+            ['Monkeys', 'E', 'on the island in the middle of the lake', 'On the island: E. Not on the hill.'],
           ]),
         ],
       },
     ],
-    traps: [["Lots of people think a bit of bread won't hurt", 12, 'It can make animals ill.']],
+    traps: [
+      ['The bird display at midday is in the big arena', 1, 'There is plenty of room there.'],
+      ["It's not actually against the law", 2, 'The reason is the animals’ health.'],
+      ['some people think the giraffes live up on the hill', 4, 'Their house is by the path.'],
+      ['go looking for the penguins down by the lake', 6, 'Their pool is at the top of the loop.'],
+      ['The reptile house used to be next to the café', 8, 'It has moved.'],
+      ['you might expect the monkeys to be up in the trees on the hill', 10, 'They are on the island.'],
+    ],
   }),
 ])

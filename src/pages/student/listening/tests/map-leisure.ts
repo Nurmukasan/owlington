@@ -35,31 +35,43 @@ export default test('map-leisure', [
     blocks: [
       {
         lines: `
-          manager: Good evening, and thank you for coming to see our newly refurbished leisure centre. I'm Priya, the centre manager. A lot of things have moved, so let me take you round the plan.
-          manager: We're standing at the main entrance, in the foyer, with the reception desk in front of us.
-          manager: The first change is the café. It used to be upstairs, but it's now down here, in the foyer, on your left as you come in, so parents can watch the entrance while they wait.
-          manager: Through the door on the left, in the south-west corner, is the new children's play area. It's for under-eights, and it's free for members.
-          manager: Now, the changing rooms. They're beside the pool, at the end nearest us, the south-east corner of the pool. They're much bigger than before, with family cubicles.
-          manager: If you go along the corridor to the right, the first room you come to, in the south-east corner, is the fitness studio, where we run our classes.
-          manager: Next to that, going north, the middle room on that side is the gym. It's twice the size it used to be.
-          manager: And at the end, in the north-east corner, is the sauna and steam room.
-          manager: Lockers for valuables are at the north end of the corridor, right by the pool, so you can see them from the water.
-          manager: Finally, if you need first aid, the first aid room is in the foyer, just to the right of the reception desk.
+          manager: Good evening, everyone, and thank you for coming along to see the centre before it reopens on Saturday. I'm Priya, and I've been the manager here for six years.
+          manager: As most of you know, we've been closed for nearly eight months, and you'll find that quite a lot has moved around, so I'll take you through the plan of the ground floor.
+          manager: We're standing just inside the main entrance, in the foyer, with the reception desk in front of us.
+          manager: Probably the biggest change is the café. For years it was tucked away upstairs, and parents were always complaining they couldn't keep an eye on their children.
+          manager: So now it's right here, as you come through the doors, on the left-hand side.
+          manager: Beyond the café, there's a door into the room in the corner. That used to be the staff office, but we've turned it into a soft play area for the under-fives. It's free for members.
+          manager: Now, swimmers will be pleased to hear the changing rooms have been completely rebuilt.
+          manager: They used to be at the far end of the pool, which meant walking past everyone in your swimming costume.
+          manager: They're now at the corner of the pool that's closest to the foyer, and there are family cubicles as well.
+          manager: If you head along the corridor to the right of reception, the first door you come to, in the corner, is the fitness studio, where all our classes take place.
+          manager: In the old building, the gym was in that room, but it was far too small, so we've swapped them over.
+          manager: The gym is now in the next room along, as you walk north up the corridor towards the pool end of the building. It's twice the size it was, with all new equipment, and from next month there'll be a trainer on duty every evening to help anyone who's not sure how to use the machines.
+          manager: And the room at the very end, in the top corner, is the sauna and steam room, which a lot of you have been asking about.
+          manager: We've also put in new lockers for valuables. They're at the end of the corridor that runs up beside the pool, so you can keep an eye on them from the water.
+          manager: Finally, first aid. We had planned to put the first aid room next to the changing rooms, but in the end there just wasn't enough space.
+          manager: So it's in the foyer, on the other side of the reception desk from the café, where staff can always see it.
+          manager: Right, I'll stop talking now. Please feel free to walk round, and the staff in each area will be happy to answer your questions. There's coffee in the café, and it's on us tonight.
         `,
         groups: [
           map(CENTRE, [
-            ['Café', 'A', "it's now down here, in the foyer, on your left as you come in", 'In the foyer, left of the entrance: A.'],
-            ["Children's play area", 'B', "Through the door on the left, in the south-west corner, is the new children's play area", 'The south-west room: B.'],
-            ['Changing rooms', 'C', 'the south-east corner of the pool', 'Beside the pool, nearest the foyer: C.'],
-            ['Fitness studio', 'F', 'the first room you come to, in the south-east corner, is the fitness studio', 'The south-east room: F.'],
-            ['Gym', 'E', 'the middle room on that side is the gym', 'The middle room on the east side: E.'],
-            ['Sauna', 'D', 'in the north-east corner, is the sauna and steam room', 'The north-east room: D.'],
-            ['Lockers', 'G', 'Lockers for valuables are at the north end of the corridor, right by the pool', 'North end of the corridor: G.'],
-            ['First aid room', 'H', 'the first aid room is in the foyer, just to the right of the reception desk', 'Right of reception: H.'],
+            ['Café', 'A', 'as you come through the doors, on the left-hand side', 'In the foyer, left of the entrance: A. It used to be upstairs.'],
+            ['Soft play area', 'B', 'Beyond the café, there\'s a door into the room in the corner', 'The south-west room, past the café: B.'],
+            ['Changing rooms', 'C', "the corner of the pool that's closest to the foyer", 'The south-east corner of the pool: C, not the far end.'],
+            ['Fitness studio', 'F', 'the first door you come to, in the corner', 'The south-east room, first along the corridor: F.'],
+            ['Gym', 'E', 'The gym is now in the next room along', 'The middle room on the east side: E. It used to be in the studio’s room.'],
+            ['Sauna', 'D', 'the room at the very end, in the top corner', 'The north-east room: D.'],
+            ['Lockers', 'G', 'at the end of the corridor that runs up beside the pool', 'The north end of the central corridor: G.'],
+            ['First aid room', 'H', 'on the other side of the reception desk from the café', 'The café is on the left, so first aid is to the right of reception: H.'],
           ]),
         ],
       },
     ],
-    traps: [['It used to be upstairs', 11, 'Its old location.']],
+    traps: [
+      ['For years it was tucked away upstairs', 1, 'Its old location.'],
+      ['They used to be at the far end of the pool', 3, 'They have moved.'],
+      ['In the old building, the gym was in that room', 5, 'The gym and studio have swapped.'],
+      ['We had planned to put the first aid room next to the changing rooms', 8, 'That plan was dropped.'],
+    ],
   }),
 ])

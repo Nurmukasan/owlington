@@ -35,30 +35,44 @@ export default test('map-campus', [
     blocks: [
       {
         lines: `
-          guide: Hi, everyone, and welcome to Ferndale University's open day. I'm Jess, a second-year student, and I'm going to explain where everything is. You should all have a map. We're standing at the main gate, at the bottom.
-          guide: First, as soon as you come through the gate, on your left, you'll see the visitor centre. That's where you can pick up a programme and a free lunch voucher.
-          guide: The large building on your right, just inside the gate, is the Great Hall, where the welcome talk takes place at ten. Directly behind it, before you reach the road, there's the student union. It has a café and a shop, and it's run entirely by students.
-          guide: Now, walk up the avenue until you come to the road that crosses the campus. If you turn left and follow it right to the end, you'll come to the science building. There are lab demonstrations there all morning.
-          guide: Back on the avenue, once you've crossed the road, the first building on the left is the languages centre. You can try a short taster lesson in Mandarin or Arabic.
-          guide: Right at the top of the avenue is the library. The building just to the right of it, on the east side, is the computer centre, which is open twenty-four hours a day during term.
-          guide: On the other side of the library, to the west, is the music building. There's a student concert there at one o'clock.
-          guide: If you're interested in sport, the sports centre is at the far end of the cross road, on the right, the eastern end. The fields themselves are behind it.
-          guide: And finally, if you'd like a quiet place to eat your lunch, there's a small boathouse café on the north shore of the lake.
+          guide: Hi, everyone, and welcome to Ferndale University's open day. I'm Jess, I'm in my second year studying geography, and I'm going to give you a quick idea of where everything is before you go off and explore.
+          guide: You should all have a map. We're standing at the main gate, at the bottom, so the avenue in front of you runs straight up to the library at the top.
+          guide: Now, the website says you can collect your programme and lunch voucher in the Great Hall. That was true last year, but it's changed.
+          guide: You'll need the visitor centre, which is the small building on your left as soon as you come in.
+          guide: The Great Hall itself is the big building on your right, and the welcome talk starts there at ten.
+          guide: A lot of people expect the student union to be right in the middle of campus, but it's actually tucked away between the Great Hall and the road that crosses the avenue.
+          guide: It's got a café and a shop, and it's run entirely by students, so prices are pretty reasonable.
+          guide: When you get to that road, turn left and keep going until you can't go any further. That's where you'll find the science building, and there are lab demonstrations there all morning.
+          guide: If you're thinking of doing chemistry, I'd really recommend them. They tend to involve a few small explosions.
+          guide: Back on the avenue, the languages centre used to be up beside the library, but it moved last year.
+          guide: It's now the first building you'll come to on the left once you've crossed the road. You can try a short taster lesson in Mandarin or Arabic, and they only take about twenty minutes.
+          guide: Then right at the top, you've got the library. It's open until midnight, and it's where I spend most of my life during exams.
+          guide: If you stand facing it, the computer centre is the building on your right. That one never closes during term.
+          guide: And on your left as you face the library is the music building. There's a student concert in there at one o'clock, and it's usually very good.
+          guide: For anyone interested in sport, don't head straight for the playing fields, because there's nobody there today.
+          guide: The coaches are all in the sports centre, which is at the far end of the cross road if you turn right. The fields are just behind it.
+          guide: Finally, if you want somewhere quiet to eat your lunch, there's a little boathouse café beside the lake, on the side closest to the road.
+          guide: On a sunny day like today, you can sit outside and watch the rowing club practising.
+          guide: Oh, and the toilets are clearly signposted, so you shouldn't have any trouble with those. Right, any questions? No? Then off you go, and enjoy the day.
         `,
         groups: [
           map(CAMPUS, [
-            ['Visitor centre', 'A', "as soon as you come through the gate, on your left, you'll see the visitor centre", 'Just inside the gate, west side: A.'],
-            ['Student union', 'I', "Directly behind it, before you reach the road, there's the student union", 'Behind the Great Hall, south of the road: I.'],
-            ['Science building', 'C', "If you turn left and follow it right to the end, you'll come to the science building", 'The western end of the cross road: C.'],
-            ['Languages centre', 'D', "once you've crossed the road, the first building on the left is the languages centre", 'West side of the avenue, north of the road: D.'],
-            ['Computer centre', 'F', 'The building just to the right of it, on the east side, is the computer centre', 'East of the library: F.'],
-            ['Music building', 'E', 'On the other side of the library, to the west, is the music building', 'West of the library: E.'],
-            ['Sports centre', 'H', 'the sports centre is at the far end of the cross road, on the right, the eastern end', 'The eastern end of the cross road: H. The fields (G) are behind it.'],
-            ['Boathouse café', 'B', "there's a small boathouse café on the north shore of the lake", 'North shore of the lake: B.'],
+            ['Visitor centre', 'A', 'the small building on your left as soon as you come in', 'Just inside the gate, on the west side of the avenue: A. Not the Great Hall any more.'],
+            ['Student union', 'I', "it's actually tucked away between the Great Hall and the road", 'North of the Great Hall, south of the cross road: I.'],
+            ['Science building', 'C', "turn left and keep going until you can't go any further", 'The western end of the cross road: C.'],
+            ['Languages centre', 'D', "the first building you'll come to on the left once you've crossed the road", 'It moved from beside the library; now just north of the cross road on the west side: D.'],
+            ['Computer centre', 'F', 'the computer centre is the building on your right', 'Facing the library (north), right is east: F.'],
+            ['Music building', 'E', 'on your left as you face the library', 'Facing north, left is west of the library: E.'],
+            ['Sports centre', 'H', 'at the far end of the cross road if you turn right', 'The eastern end of the cross road: H. The fields (G) are behind it.'],
+            ['Boathouse café', 'B', 'on the side closest to the road', 'The road is north of the lake, so the north shore: B.'],
           ]),
         ],
       },
     ],
-    traps: [['The fields themselves are behind it', 17, 'G is the fields, not the sports centre.']],
+    traps: [
+      ['you can collect your programme and lunch voucher in the Great Hall', 11, 'That changed this year.'],
+      ['the languages centre used to be up beside the library', 14, 'It has moved.'],
+      ["don't head straight for the playing fields", 17, 'G is the fields, not the sports centre.'],
+    ],
   }),
 ])
