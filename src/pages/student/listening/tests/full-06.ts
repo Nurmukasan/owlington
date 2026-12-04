@@ -11,25 +11,29 @@ export default test('full-06', [
   part({
     n: 1,
     title: 'Renting a flat',
-    intro: 'You will hear a woman phoning a letting agency about flats to rent.',
+    intro: 'You will hear a woman phoning a letting agency about renting a flat.',
     speakers: [agent, mia],
     blocks: [
       {
         lines: `
           agent: Good morning, Harbour Lettings, Josh speaking.
-          mia: Hi. I'm moving to the city for a new job, and I'm looking for a one-bedroom flat.
-          agent: Great, I can help with that. Can I start with your name?
-          mia: Mia Lindqvist. That's L-I-N-D-Q-V-I-S-T. || Mia Lindqvist. That's L, I, N, D, Q, V, I, S, T.
-          agent: Thanks. And when would you need to move in?
-          mia: My job starts on the 1st of September, so ideally the last week of August. || My job starts on the first of September, so ideally the last week of August.
-          agent: OK. And what's your budget per month?
-          mia: I was hoping to keep it under eight hundred pounds. Nine hundred at the very most.
-          agent: That's realistic for a one-bedroom place outside the centre. Is there an area you'd prefer?
-          mia: My office is in the Docklands, so somewhere nearby. I don't drive, so it's important to be close to public transport.
-          agent: I'll make a note. Any other requirements?
-          mia: I have a cat, so the landlord would need to accept pets. That's the main thing.
-          agent: That does narrow it down, but there are a few. And do you need it furnished?
-          mia: No, I'm bringing my own furniture. Actually, a washing machine would be useful, but that's all.
+          mia: Hi there. I'm moving to the city for a new job, and I'm looking for a one-bedroom flat. I saw a few on your website, but I couldn't tell which ones were still available.
+          agent: No worries, I can help with that. Let me set you up on our system first. Can I take your name?
+          mia: It's Mia Lindqvist.
+          agent: And could you spell the surname for me?
+          mia: Sure. L-I-N-D-Q-V-I-S-T. My father's Swedish, so I'm used to spelling it. || Sure. L, I, N, D, Q, V, I, S, T. My father's Swedish, so I'm used to spelling it.
+          agent: Thanks. And when would you need the place from?
+          mia: The job starts on the first of September. My sister thinks I should come up in July and settle in, but I'm working my notice until the end of that month, so realistically it'll be the last week of August.
+          agent: That's fine; that's a busy time, but there's plenty around. What sort of budget are you working with?
+          mia: Well, I'd love to keep it under eight hundred, but having looked at the prices on your site, I don't think that's going to happen. I could go up to 900 a month, but not a penny more. || Well, I'd love to keep it under eight hundred, but having looked at the prices on your site, I don't think that's going to happen. I could go up to nine hundred a month, but not a penny more.
+          agent: OK. Any particular part of town?
+          mia: Not really. I don't know the city at all. The one thing is that I don't drive, so the flat has to be near good public transport. The office is right in the centre.
+          agent: Most of our flats are, to be honest. Furnished or unfurnished?
+          mia: I'm bringing all my own furniture, so either's fine. What really matters is that I've got a cat, and I know a lot of landlords won't accept animals.
+          agent: Yeah, that does narrow it down a bit. Some of our owners are quite strict about that. But let me have a look. How long would you want the place for?
+          mia: At least a year. The job's permanent, so I'd be happy to sign for longer if the landlord prefers.
+          agent: Most of our owners like twelve months to start with, with the option to extend. There's normally a deposit of five weeks' rent, and we'd need a reference from your current landlord.
+          mia: That's fine. I've been in my current place for three years and never missed a payment.
         `,
         groups: [
           notes(
@@ -37,330 +41,362 @@ export default test('full-06', [
             limit(1, true),
             [
               '- name: Mia [[Lindqvist]]',
-              '- wants to move in during the last week of [[August]]',
-              '- maximum rent: £[[900]] per month',
-              '- must be near public [[transport]]',
-              '- landlord must accept a [[cat|pet|pets]]',
+              '- hoping to arrive in the final days of [[August]]',
+              '- the most she can pay each month: £[[900]]',
+              '- must be close to public [[transport]]',
+              '- the owner must be happy for her to keep a [[cat|pet|pets]]',
             ],
             [
-              ['L-I-N-D-Q-V-I-S-T', 'The surname is spelt out.'],
-              ['ideally the last week of August', 'Her job starts on 1 September.'],
-              ['Nine hundred at the very most', 'She hopes for under £800, but £900 is the maximum.'],
-              ["it's important to be close to public transport", 'She does not drive.'],
-              ['I have a cat, so the landlord would need to accept pets', 'Pets are the main requirement.'],
+              ['L-I-N-D-Q-V-I-S-T', 'The surname is spelt letter by letter.'],
+              ["it'll be the last week of August", 'Her sister suggests July, but she is working until the end of July.'],
+              ['I could go up to 900 a month', 'She would like to pay under £800, but £900 is the limit.'],
+              ['the flat has to be near good public transport', 'She does not drive.'],
+              ["I've got a cat", 'Many landlords do not accept animals.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          agent: Right, I've got three flats that might suit you. The first is on Mill Street. It's eight hundred and twenty pounds a month, and it's on the top floor of an old warehouse, so it has fantastic views of the river.
+          agent: Right, I've got three that would suit you, and all of them allow animals.
+          agent: The first one's on Mill Street, in an old warehouse that's been converted into flats. It's eight hundred and twenty a month. It's right at the top of the building, and from the living room you look straight out over the river. It's a real wow moment when you walk in.
           mia: That sounds lovely. Is there a lift?
-          agent: There isn't, unfortunately. It's four floors up.
-          mia: Hmm. What else have you got?
-          agent: The second is on Kenton Road. It's a bit cheaper, seven hundred and seventy-five. It's a ground-floor flat with its own small garden, which your cat might enjoy. The only drawback is that it's above a restaurant, so it can be noisy in the evenings.
-          mia: Above a restaurant, but on the ground floor?
-          agent: Sorry, I mean it's next to a restaurant. The kitchen extractor fan is right outside the bedroom window.
-          mia: I see. And the third?
-          agent: The third is in a new building on Quay Lane. It's eight hundred and ninety, so near the top of your budget, but the rent includes heating, which saves a lot in winter. And it's directly opposite the tram stop.
-          mia: That's ideal for getting to work. Can I see that one and the garden flat this week?
-          agent: How about Thursday at a quarter to six? I'll meet you at Quay Lane first.
-          mia: Perfect.
+          agent: Unfortunately not, and it's four floors up. Fine if you're fit, not so much if you're carrying shopping.
+          mia: Hmm. I'll think about that one. What else?
+          agent: The second's on Kenton Road. That's a bit cheaper, at 775. || The second's on Kenton Road. That's a bit cheaper, at seven hundred and seventy-five.
+          mia: That's more like it.
+          agent: It's on the ground floor, and there's a little garden at the back that's just for that flat. The only thing is that it's above a... no, sorry, I'm mixing it up with another place. It's next door to a restaurant, so it can be a bit noisy on Friday and Saturday nights.
+          mia: I'm a heavy sleeper, so that's probably OK.
+          agent: There's also a launderette on the corner and a supermarket at the end of the road, which is handy.
+          agent: And the third one's in Quay Lane, at eight hundred and ninety. It's a modern block, nothing special to look at from the outside. But the heating's covered by the rent, and in a city as cold as this one, that can save you a fortune over the winter.
+          mia: That's close to my limit, though. Could I see the first two on Saturday?
+          agent: Saturday morning works. I'll text you the times this afternoon, and I'll send you the floor plans by email so you can see the layouts before you come.
+          mia: Great, thanks so much.
         `,
         groups: [
           table(
             'Available flats',
             limit(2, true),
-            ['Address', 'Rent per month', 'Advantage', 'Disadvantage'],
+            ['Address', 'Rent per month', 'Good point', 'Drawback'],
             [
-              ['Mill Street', '£820', 'views of the [[river]]', 'no [[lift]]'],
-              ['Kenton Road', '£[[775]]', 'has a small [[garden]]', 'next to a restaurant'],
-              ['Quay Lane', '£890', 'rent includes [[heating]]', '—'],
+              ['Mill Street', '£820', 'can see the [[river]]', 'no [[lift]]'],
+              ['Kenton Road', '£[[775]]', 'private [[garden]]', 'noise from a neighbouring business'],
+              ['Quay Lane', '£890', 'price covers [[heating]]', 'unattractive building'],
             ],
             [
-              ['fantastic views of the river', 'The top-floor flat in an old warehouse.'],
-              ['Is there a lift?', 'There isn’t: the flat is four floors up.'],
-              ['seven hundred and seventy-five', 'The garden flat costs £775.'],
-              ['its own small garden', 'Her cat might enjoy it.'],
-              ['the rent includes heating', 'This saves a lot in winter.'],
+              ['you look straight out over the river', 'The top-floor flat in a converted warehouse.'],
+              ['Is there a lift?', 'There is not, and the flat is four floors up.'],
+              ["That's a bit cheaper, at 775", 'The Kenton Road flat.'],
+              ["there's a little garden at the back that's just for that flat", 'The garden is for that flat only.'],
+              ["the heating's covered by the rent", 'It saves money in winter.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['I was hoping to keep it under eight hundred pounds', 3, 'Not the maximum.'],
-      ["I'm bringing my own furniture", 5, 'Furniture is not needed.'],
-      ["it's above a restaurant", 9, 'He corrects himself: it is next to a restaurant.'],
+      ['My sister thinks I should come up in July', 2, 'She cannot move until the end of July.'],
+      ["I'd love to keep it under eight hundred", 3, 'Not the maximum.'],
+      ["I'm bringing all my own furniture", 5, 'Furniture is not a requirement.'],
+      ["it's above a", 9, 'He corrects himself: it is next door to a restaurant.'],
     ],
   }),
 
   part({
     n: 2,
     title: 'Eastgate Market',
-    intro: 'You will hear a radio presenter talking about a food market in the city.',
+    intro: 'You will hear a radio presenter talking about a historic city market.',
     speakers: [ruth],
     blocks: [
       {
         lines: `
-          ruth: Good afternoon, and welcome to City Weekend. Today I'm at Eastgate Market, which has just celebrated its hundred and fiftieth birthday.
-          ruth: The market was built in Victorian times as a place for farmers to sell meat and vegetables. For most of its history it was a wholesale market, open in the early hours of the morning to shopkeepers and restaurant owners, not the general public.
-          ruth: About twenty years ago, the wholesale trade moved to a new site outside the city, and the old building was nearly turned into a car park. What saved it was a campaign by local residents, who collected thousands of signatures, and the council agreed to keep it as a public market.
-          ruth: Today, Eastgate has more than ninety stalls. It's open six days a week, but not on Mondays, when the whole building is cleaned. And Saturday is by far the busiest day, so if you don't like crowds, come on a weekday morning.
-          ruth: One thing that's changed recently is the rubbish. Traders used to throw away huge amounts of unsold food at the end of each day. Now, everything that's still fit to eat is collected by a charity and given to people in need.
+          ruth: Good morning, and welcome to City Walks. This week I'm in the Eastgate Market, which is a hundred and thirty years old this month. My grandmother used to bring me here on Friday afternoons, so I'm rather fond of the place.
+          ruth: The building itself is worth a look. The iron roof was made in Glasgow and shipped down in pieces, and if you look up, you can still see the original glass panels in the centre.
+          ruth: When it was built, the idea was that farmers from the surrounding villages would bring in their meat and vegetables and sell them direct to the townspeople. That's how it started, but it didn't last long. For most of its history the market opened at four in the morning, and the buyers were shopkeepers and restaurant owners, loading up their vans with whole crates of produce. Ordinary shoppers didn't really come in until the nineteen-nineties.
+          ruth: Twenty years ago, it very nearly disappeared. The council had plans to knock the building down and put up a car park. The traders themselves had more or less given up, and a heritage charity offered some money, but nowhere near enough. Then people living round here started a petition, collected twelve thousand signatures in a month, and the council backed down.
+          ruth: Today the market's open six days a week. Saturday is by far the busiest day, and Wednesday, oddly enough, is the quietest. Deliveries come in early on Tuesday morning. Monday is given over entirely to scrubbing the place from top to bottom, so don't come then; the gates are locked.
+          ruth: One thing that's changed recently is what happens to the food that doesn't sell. Some traders still knock a few pence off in the last hour, and peelings and so on go for compost. But for years, perfectly good food simply ended up in the bins. Now a volunteer group comes round at closing time and takes it to shelters and food banks across the city.
         `,
         groups: [
           mcq([
             [
-              'Who used the market for most of its history?',
-              ['local farmers only', 'shop and restaurant owners', 'members of the public'],
+              'Historically, the market’s main customers were',
+              ['growers selling direct to the public.', 'businesses buying in bulk.', 'ordinary shoppers.'],
               'B',
-              'open in the early hours of the morning to shopkeepers and restaurant owners',
-              'It was a wholesale market, not for the general public.',
+              'the buyers were shopkeepers and restaurant owners, loading up their vans with whole crates of produce',
+              'Farmers selling to townspeople was the original idea, but it did not last long.',
             ],
             [
               'What saved the market building?',
-              ['a campaign by residents', 'a decision by the traders', 'money from a charity'],
+              ['pressure from local people', 'a decision by the traders', 'a grant from a charity'],
               'A',
-              'What saved it was a campaign by local residents',
-              'They collected thousands of signatures and the council agreed.',
+              'people living round here started a petition',
+              'The traders had given up, and the charity money was not enough.',
             ],
             [
               'Why is the market closed on Mondays?',
               ['Deliveries arrive that day.', 'The building is cleaned.', 'It is the quietest day.'],
               'B',
-              'not on Mondays, when the whole building is cleaned',
-              'Saturday is the busiest day; Monday is for cleaning.',
+              'Monday is given over entirely to scrubbing the place from top to bottom',
+              'Deliveries are on Tuesday and Wednesday is the quietest day.',
             ],
             [
               'What happens to unsold food now?',
-              ['It is sold at a lower price.', 'It is used to make compost.', 'It is given away by a charity.'],
+              ['It is sold off cheaply.', 'It is turned into compost.', 'It is donated to people in need.'],
               'C',
-              'collected by a charity and given to people in need',
-              'Traders used to throw it away.',
+              'takes it to shelters and food banks across the city',
+              'Some traders reduce prices and peelings are composted, but most unsold food goes to shelters.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          ruth: Now, I've been walking round the market this morning, and I'd like to recommend a few of my favourite stalls.
-          ruth: First, Harlow's Bakery. They've been here since the market opened, the only stall that has, and they still use the same family recipe for their bread.
-          ruth: Then there's the Green Basket. They sell fruit and vegetables, and everything comes from farms within thirty miles of the city. You'll pay a bit more, but you know exactly where it's from.
-          ruth: If you're after something unusual, try Spice Route. The owner, Priya, will let you taste anything before you buy, and she gives out free recipe cards with every purchase.
-          ruth: The Fish Shed is worth a visit too, but go early. They only buy what the boats bring in that morning, and when it's gone, it's gone. Most days they've sold out by eleven.
-          ruth: Next, Mountain Cheese, run by two brothers. They're the only stall in the market that takes orders online, so you can collect your cheese without queuing.
-          ruth: And finally, the Corner Café, which is the perfect place to finish. It's not cheap, but all the profits go towards training young people who want to work in the food business.
+          ruth: Let me introduce you to a few of the stallholders. And if you've got time afterwards, there's a small museum corner by the east gate, with photographs of the market in its early days, which is free to visit.
+          ruth: Just inside the main gate is Harlow's Bakery. Every other stall in this building has changed hands at least once, but the Harlow family have had the same pitch since the doors first opened. Their sourdough's famous, though be warned, it isn't cheap.
+          ruth: Next to them is the Green Basket. You'll pay a bit more for your carrots here than at the supermarket, but nothing on this stall has travelled more than thirty miles. They've been talking about taking over the empty unit next door, but nothing's been decided.
+          ruth: Across the aisle is Spice Route. They also give away recipe cards, which are worth collecting, but the real treat is that the owner will happily let you taste anything you like before you hand over any money.
+          ruth: Round the corner you'll find the Fish Shed. The fish comes straight off the boats at Northport, and if you turn up after eleven, there's usually nothing left. Get here first thing.
+          ruth: Mountain Cheese has over a hundred cheeses, and it's always busy. If you hate queuing, you can choose what you want on their website the night before and simply collect it.
+          ruth: And finally, the Corner Café. Students often ask whether there's a discount, and sadly there isn't. But every penny of profit pays for apprenticeships for school-leavers, so your coffee is doing some good.
+          ruth: The market's open from eight until six, Tuesday to Saturday, and from ten until four on Sundays. There's no car park, but the number twelve bus stops right outside.
+          ruth: That's all from Eastgate this week. Next time, we'll be walking along the old canal, from the city basin out to the locks at Hanbury, so do join me then.
         `,
         groups: [
           matching(
             'What does the speaker say about each stall? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 15–20.',
             'Comments',
             [
-              'It sells only local produce.',
-              'It often runs out of stock early.',
-              'It has been in the market the longest.',
-              'Customers can order in advance.',
-              'It supports a training scheme.',
-              'Customers can try products for free.',
-              'It offers discounts to students.',
-              'It has recently moved to a larger stall.',
+              'Everything it sells is grown nearby.',
+              'It is best to visit it early.',
+              'It is the oldest business in the market.',
+              'Customers can reserve goods in advance.',
+              'It helps young people into work.',
+              'Customers can sample before buying.',
+              'It gives reductions to students.',
+              'It has recently expanded.',
             ],
             [
-              ["Harlow's Bakery", 'C', "They've been here since the market opened, the only stall that has", 'The only stall that has been there since the beginning.'],
-              ['the Green Basket', 'A', 'everything comes from farms within thirty miles of the city', 'All the produce is local.'],
-              ['Spice Route', 'F', 'will let you taste anything before you buy', 'Free tasting; the recipe cards are a distractor.'],
-              ['the Fish Shed', 'B', "Most days they've sold out by eleven", 'When the fish has gone, it has gone.'],
-              ['Mountain Cheese', 'D', 'the only stall in the market that takes orders online', 'Customers can collect without queuing.'],
-              ['the Corner Café', 'E', 'all the profits go towards training young people', 'Profits fund training for young people.'],
+              ["Harlow's Bakery", 'C', 'the Harlow family have had the same pitch since the doors first opened', 'Every other stall has changed hands.'],
+              ['the Green Basket', 'A', 'nothing on this stall has travelled more than thirty miles', 'It is not expanding yet: nothing has been decided.'],
+              ['Spice Route', 'F', 'the owner will happily let you taste anything you like', 'The recipe cards are a distractor.'],
+              ['the Fish Shed', 'B', "if you turn up after eleven, there's usually nothing left", 'Get there first thing.'],
+              ['Mountain Cheese', 'D', 'you can choose what you want on their website the night before', 'Then simply collect it.'],
+              ['the Corner Café', 'E', 'every penny of profit pays for apprenticeships for school-leavers', 'There is no student discount.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['a place for farmers to sell meat and vegetables', 11, 'The original idea, not who used it.'],
-      ['the old building was nearly turned into a car park', 12, 'It was saved.'],
-      ['Saturday is by far the busiest day', 13, 'Not why it closes on Monday.'],
-      ["You'll pay a bit more", 16, 'Price is not the point; the produce is local.'],
-      ["It's not cheap", 20, 'The café supports training.'],
+      ['sell them direct to the townspeople', 11, 'The original plan, which did not last.'],
+      ['The traders themselves had more or less given up', 12, 'Not what saved it.'],
+      ['Wednesday, oddly enough, is the quietest', 13, 'Not Monday.'],
+      ['Some traders still knock a few pence off', 14, 'Not what happens to most unsold food.'],
+      ["They've been talking about taking over the empty unit next door", 16, 'Nothing decided yet.'],
+      ['Students often ask whether there', 20, 'There is no discount.'],
     ],
   }),
 
   part({
     n: 3,
     title: 'Research on urban noise',
-    intro: 'You will hear a student, Kira, talking to her tutor about her research project on noise in cities.',
+    intro: 'You will hear a student, Kira, discussing her research project with her tutor, Dr Ellis.',
     speakers: [tutor, kira],
     blocks: [
       {
         lines: `
-          tutor: Come in, Kira. So how's the noise project going?
-          kira: Quite well, I think. I've finished the literature review, and I've got a clearer idea of my research question now.
-          tutor: Good. Remind me what it is.
-          kira: Originally I wanted to look at how traffic noise affects sleep, but there's already a huge amount of research on that. So now I'm looking at whether green spaces, like parks, make people feel that an area is quieter, even when the actual noise level is the same.
-          tutor: That's a much more original question. What made you think of it?
-          kira: Partly my own experience. I live next to a busy road, but my flat looks over a park, and it never feels as noisy as my friend's flat, which faces a car park.
-          tutor: Interesting. What did you find in the literature?
-          kira: There are a few studies, mostly from Scandinavia. They suggest that seeing trees really does change how loud people think a place is. But most of them were done in laboratories, using recordings and photos, not in real streets.
-          tutor: So that's the gap you can fill. Have you thought about where you'll collect data?
-          kira: I've chosen two streets with very similar traffic. One has trees along it and one doesn't. I measured the noise in both last week, and the levels were almost identical.
-          tutor: That's an excellent start. What will you do about the time of day?
-          kira: I'll do all the interviews between ten and twelve in the morning, so that the traffic is roughly the same.
-          tutor: Sensible. One thing to watch out for is the weather. People may feel more positive about any street on a sunny day.
-          kira: I hadn't thought of that. I'll make sure I visit both streets on the same days.
+          tutor: Come in, Kira. So, how's the project coming along? Last time you were looking at traffic noise and sleep.
+          kira: I was, and I'd have needed permission to put sound sensors in people's bedrooms, which would've been tricky. But that wasn't really what stopped me. When I started reading, I realised dozens of people had already studied exactly that question.
+          tutor: Yes, it's a crowded field. Still, it's a shame; you'd done a lot of reading.
+          kira: I don't think it was wasted. Some of it's useful background for the new topic.
+          tutor: Good. So what are you looking at now?
+          kira: Whether trees and parks make a street feel quieter, even if the actual noise is the same.
+          tutor: Interesting. Where did that come from? Not my lecture on urban design, I hope; I don't think I mentioned sound once.
+          kira: No, it's more personal than that. My flat looks out over a park, and it always seems calmer than my friend's place, even though we're both right on a main road.
+          tutor: That's a good starting point. Have you found much on it?
+          kira: A fair amount. Most of it comes out of Scandinavia, and the studies did find that greenery makes a difference. The trouble is, nearly all of them played recordings to people sitting in a lab while showing them photos. Nobody was actually standing in a street.
+          tutor: So you're going to do it outdoors. Which streets?
+          kira: Oxford Road, which has a row of big plane trees, and Mill Lane, which has none. They carry about the same number of cars and buses. I took some sound measurements in both last week.
+          tutor: And?
+          kira: I expected the leafy one to come out quieter, to be honest. But the readings were within a decibel of each other. Both went up at rush hour, obviously.
+          tutor: Good, that's exactly what you need: same noise, different surroundings. One thing to watch, though. If you interview people on Oxford Road on a bright afternoon and on Mill Lane in drizzle, you'll get different answers whatever the noise is doing.
+          kira: I hadn't thought of that. I'll make sure I do both streets on the same days, one straight after the other.
         `,
         groups: [
           mcq([
             [
               'Why did Kira change her research question?',
-              ['Her first topic had already been well researched.', 'She could not get permission for her first topic.', 'Her tutor suggested a different topic.'],
+              ['Her first topic had already been thoroughly investigated.', 'She could not get permission for her first topic.', 'Her tutor suggested a different topic.'],
               'A',
-              "there's already a huge amount of research on that",
-              'She moved from traffic and sleep to green spaces and perceived noise.',
+              'I realised dozens of people had already studied exactly that question',
+              'Permission would have been tricky, but that was not what stopped her.',
             ],
             [
-              'What gave Kira the idea for her project?',
-              ['a lecture she attended', 'her own home', 'a friend’s research'],
+              'Where did the idea for her new project come from?',
+              ['a lecture she attended', 'her own living situation', 'a friend’s research'],
               'B',
-              'Partly my own experience',
-              'Her flat looks over a park and feels quieter than her friend’s flat.',
+              'My flat looks out over a park',
+              'The lecture did not mention sound; her friend’s flat is only a comparison.',
             ],
             [
               'What does Kira say about earlier studies?',
-              ['They found no effect of trees.', 'Most were not carried out in real streets.', 'They were mainly carried out in Asia.'],
+              ['They found no effect of trees.', 'Most took place in artificial conditions.', 'They were mainly carried out in Asia.'],
               'B',
-              'most of them were done in laboratories',
-              'They used recordings and photos; most came from Scandinavia.',
+              'nearly all of them played recordings to people sitting in a lab while showing them photos',
+              'They found greenery made a difference, and most came from Scandinavia.',
             ],
             [
               'What did Kira find when she measured noise in the two streets?',
-              ['The street with trees was quieter.', 'The levels changed during the day.', 'The levels were about the same.'],
+              ['The street with trees was quieter.', 'The levels changed only in the evening.', 'There was little difference between them.'],
               'C',
-              'the levels were almost identical',
-              'Both streets have very similar traffic.',
+              'the readings were within a decibel of each other',
+              'She expected the leafy street to be quieter.',
             ],
             [
               'What problem does the tutor point out?',
-              ['the weather could affect people’s answers', 'the interviews are too short', 'the traffic may vary'],
+              ['Conditions on the day could influence responses.', 'The interviews may be too short.', 'Traffic levels may vary between streets.'],
               'A',
-              'People may feel more positive about any street on a sunny day',
-              'Kira will visit both streets on the same days.',
+              "you'll get different answers whatever the noise is doing",
+              'Sunshine or drizzle could change how people feel about a street.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          tutor: Let's go through the procedure for each interview, step by step.
-          kira: OK. First, I approach people and explain the project. I'll only interview adults who live or work in the street, not tourists.
-          tutor: Why not tourists?
-          kira: Because they don't know the area, so their answers wouldn't really tell me much.
-          tutor: Fine. Then what?
-          kira: I'll ask them to sign a consent form. Then they stand in one place for two minutes, just listening, with their eyes open.
-          tutor: And after that?
-          kira: They rate how loud they think the street is, on a scale from one to ten.
-          tutor: Will you ask them anything else?
-          kira: Yes. I'll ask them to describe the sounds they noticed, in their own words. I'll record their answers on my phone, so I don't have to write everything down.
-          tutor: Good. And finally?
-          kira: Finally, I'll give them a small voucher for a local café, to thank them for their time.
-          tutor: That should help with recruitment. How many people are you aiming for?
-          kira: Forty in each street, so eighty altogether.
-          tutor: That's enough for some useful statistics. Well done, Kira.
+          tutor: Talk me through the interviews themselves.
+          kira: I'll stand at the same spot in each street and stop passers-by. I'll only talk to adults who live in the street or have a job there. Tourists react to everything as new, so I'll leave them out.
+          tutor: Sensible. And ethics?
+          kira: Before anything else, they sign a consent form. I've had it approved by the ethics committee already.
+          tutor: Good. Then what?
+          kira: Then they just stand still for two minutes, eyes open, and listen. I did try it with eyes closed, but people felt silly and kept giggling.
+          tutor: I'm not surprised.
+          kira: After that, they give the street a score for how loud it seems, from one to ten. I'll have a card with a scale printed on it, so they can point.
+          tutor: And will you ask them to describe what they heard?
+          kira: Yes, in their own words. Rather than scribbling notes, I'll record what they say on my phone, so I can concentrate on listening. Then I'll transcribe it all later.
+          tutor: How long does each one take?
+          kira: About a quarter of an hour. And as a thank-you, everyone gets a voucher for the café on the corner. The owner's agreed to give me thirty of them at half price.
+          tutor: Very enterprising. How many people are you aiming for?
+          kira: Thirty in each street, if I can manage it.
+          tutor: That's a reasonable sample for a project of this size. Have you thought about how you'll analyse the descriptions?
+          kira: I'm going to sort them into categories, like traffic, voices, birds and wind, and see which ones people mention more in each street. I'm also going to note the time and the weather for every interview, just in case.
+          tutor: Good. Birdsong might turn out to be the key difference.
+          tutor: Good. Let's meet again once you've done the first ten.
         `,
         groups: [
           flow(
             'Interview procedure',
             limit(1),
             [
-              'Explain the project to adults who [[live]] or work in the street',
-              'Ask them to sign a [[consent]] form',
-              'They listen for two [[minutes]] with eyes open',
-              'They rate the loudness on a [[scale]] from 1 to 10',
-              'They describe the sounds; answers are recorded on a [[phone]]',
-              'They receive a voucher for a local café',
+              'Recruit adults who [[live]] nearby or are employed there',
+              'Obtain signed [[consent]]',
+              'A silent listening period of two [[minutes]]',
+              'Loudness is rated using a numbered [[scale]]',
+              'Their descriptions are captured using a [[phone]]',
+              'Each person is thanked with a café voucher',
             ],
             [
-              ['adults who live or work in the street', 'Tourists are not interviewed.'],
-              ["I'll ask them to sign a consent form", 'The second step.'],
-              ['they stand in one place for two minutes', 'Listening with their eyes open.'],
-              ['on a scale from one to ten', 'Their rating of how loud the street is.'],
-              ["I'll record their answers on my phone", 'So she does not have to write everything down.'],
+              ['adults who live in the street or have a job there', 'Tourists are left out.'],
+              ['they sign a consent form', 'Approved by the ethics committee.'],
+              ['they just stand still for two minutes', 'Eyes open; eyes closed made people giggle.'],
+              ['a card with a scale printed on it', 'They score loudness from one to ten.'],
+              ["I'll record what they say on my phone", 'Instead of writing notes.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['Originally I wanted to look at how traffic noise affects sleep', 21, 'Her original topic.'],
-      ['mostly from Scandinavia', 23, 'Location of the studies, not the problem with them.'],
-      ['not tourists', 26, 'Tourists are excluded.'],
+      ["I'd have needed permission to put sound sensors", 21, 'Not what stopped her.'],
+      ['Not my lecture on urban design', 22, 'The idea came from her own flat.'],
+      ['Most of it comes out of Scandinavia', 23, 'Location, not the problem.'],
+      ['I expected the leafy one to come out quieter', 24, 'The readings were almost the same.'],
+      ['I did try it with eyes closed', 28, 'Eyes stay open.'],
     ],
   }),
 
   part({
     n: 4,
     title: 'How habits form',
-    intro: 'You will hear a lecture about how habits are formed and changed.',
+    intro: 'You will hear a lecture about how habits form and how they can be changed.',
     speakers: [prof],
     blocks: [
       {
         lines: `
-          prof: Today we're looking at habits: actions we repeat so often that we perform them almost without thinking.
-          prof: It's been estimated that around forty per cent of what we do each day is habitual rather than the result of a conscious decision. That's not a weakness. Habits free up the brain to deal with new or difficult problems.
-          prof: Habits are controlled largely by a region deep in the brain called the basal ganglia. When we first learn a task, such as driving, the front of the brain, which handles planning, is very active. As the task becomes automatic, activity shifts to these deeper structures.
-          prof: Researchers often describe a habit as a loop with three parts. First there's a cue, something that triggers the behaviour. It could be a place, a time of day, or a feeling such as boredom. Then comes the routine, the behaviour itself. And finally there's the reward, which tells the brain that the loop is worth remembering.
-          prof: How long does it take to form a habit? You may have heard that it takes twenty-one days. That figure has no real scientific basis. In one well-known study, volunteers chose a new healthy behaviour, such as eating fruit at lunch, and the average time for it to become automatic was sixty-six days, although it varied enormously between people.
-          prof: The same study found that missing a single day didn't make much difference. What mattered was repetition in a consistent setting.
-          prof: Breaking bad habits is harder, because the old loop doesn't disappear; it's simply overwritten. One of the most effective strategies is to change the environment. People who move house, for example, find it easier to change their habits, because many of the old cues are gone.
-          prof: Another approach is to keep the cue and the reward but replace the routine. Someone who snacks when they're stressed might go for a short walk instead. The cue, stress, stays the same, and so does the reward, a feeling of relief.
-          prof: Finally, a word about willpower. People who seem to have great self-control don't actually resist temptation more often. Studies suggest they simply arrange their lives so that they face fewer temptations in the first place.
+          prof: Good afternoon. Today's topic is something all of us have, and most of us would like to change: habits. I'll cover what habits are, how they're formed in the brain, and then what the research says about changing them.
+          prof: Let's start with how much of our lives they account for. One well-known diary study estimated that roughly forty per cent of what people do on a given day isn't really decided at all. It's simply repeated, often in the same place, while their minds are elsewhere.
+          prof: That might sound worrying, but it's actually very efficient. Because routine actions run on autopilot, the brain has more capacity left over for things that are new or difficult.
+          prof: We can see this shift in brain scans. When you're first learning something, say reversing a car into a tight space, the regions at the front of the brain, which are responsible for planning, are working very hard.
+          prof: With practice, activity moves to deeper structures called the basal ganglia, and eventually you can park while holding a conversation.
+          prof: This is also why habits are so hard to shift. Even when we decide to stop, the old pattern is still stored there, waiting for the right moment to be triggered again.
+          prof: Researchers describe habits as a loop with three parts. First, there's the cue, which can be almost anything: where you are, what time it is, who you're with, or how you're feeling.
+          prof: Boredom is a very common one. Think how often you reach for your phone when nothing's happening.
+          prof: Second, there's the routine, the behaviour itself. And third, there's the reward. The reward is the signal that tells your brain: remember this.
+          prof: So how long does it take to form a new habit? You may have heard it takes twenty-one days. That figure comes from a plastic surgeon in the nineteen-fifties, writing about how patients got used to their new faces, and there's no real science behind it.
+          prof: In a study at University College London, volunteers chose a new daily behaviour, like drinking water at breakfast or going for a run before dinner, and the researchers tracked how long it took for it to feel automatic. On average, that turned out to be sixty-six days, though for some people it was well over two hundred.
         `,
         groups: [
           notes(
             'Habits',
             limit(1, true),
             [
-              '- about [[40|forty]] per cent of daily actions are habitual',
-              '- habits allow the brain to focus on new or [[difficult]] problems',
-              '- when learning a task, the front of the brain handles [[planning]]',
+              '- proportion of everyday actions that are automatic: around [[40|forty]] per cent',
+              '- benefit: brain freed for unfamiliar or [[difficult]] tasks',
+              '- beginners rely on the brain areas used for [[planning]]',
               '# The habit loop',
-              '- cue: e.g. a place, a time or a feeling such as [[boredom]]',
+              '- triggers can be emotional states such as [[boredom]]',
               '- routine: the behaviour itself',
-              '- reward: tells the brain to [[remember]] the loop',
-              '- average time to form a habit in one study: [[66|sixty-six]] days',
+              '- the payoff makes the brain [[remember]] the sequence',
+              '- in one experiment, the typical wait until an action felt natural: [[66|sixty-six]] days',
             ],
             [
-              ['around forty per cent of what we do each day is habitual', 'Habitual rather than a conscious decision.'],
-              ['to deal with new or difficult problems', 'Habits free up the brain.'],
-              ['the front of the brain, which handles planning, is very active', 'Later, activity shifts to the basal ganglia.'],
-              ['a feeling such as boredom', 'Cues can be places, times or feelings.'],
-              ['the loop is worth remembering', 'The reward tells the brain to remember it. “Remember” and “remembering” are the same word.'],
-              ['the average time for it to become automatic was sixty-six days', 'Not twenty-one days, which has no scientific basis.'],
+              ['roughly forty per cent of what people do on a given day', 'It is repeated rather than decided.'],
+              ['things that are new or difficult', 'Routine actions run on autopilot.'],
+              ['which are responsible for planning', 'Later, activity moves to the basal ganglia.'],
+              ['Boredom is a very common one', 'Cues can also be places, times or people.'],
+              ['the signal that tells your brain: remember this', 'The reward is the third part of the loop.'],
+              ['that turned out to be sixty-six days', 'Twenty-one days is a myth with no science behind it.'],
             ],
           ),
+        ],
+      },
+      {
+        lines: `
+          prof: The same study produced another useful finding. People worried about breaking their streak, but missing the odd day hardly made any difference. What actually counted was doing it again and again in a consistent setting.
+          prof: This tells us something about changing habits, too. People who've just moved house often find it easier to break a bad habit, because so many of the old cues have simply vanished.
+          prof: Most of us can't move every time we want to change, of course. So the usual advice is not to fight the loop, but to work with it.
+          prof: One approach, sometimes called habit stacking, is to attach a new behaviour to an old one. For instance, you might do a few stretches every time you put the kettle on.
+          prof: Say you raid the biscuit tin whenever work gets stressful. Keep the trigger and the reward, but swap the biscuits for a quick walk round the block. You still get a break and a change of scene; you just get them in a different way.
+          prof: Finally, a word about willpower. We tend to admire people with strong self-control and assume they spend their days heroically saying no.
+          prof: But studies suggest they don't resist urges more often than the rest of us. Instead, they set up their lives so that they face fewer temptations in the first place.
+          prof: They don't keep sweets in the house, and they leave their phone in another room while they work. In other words, the most effective strategy isn't strength of character. It's design.
+          prof: I should add that none of this means personality is irrelevant, only that it matters rather less than we tend to assume.
+          prof: Next week, we'll look at how companies use exactly these principles to keep us coming back to their apps.
+        `,
+        groups: [
           sentences(
             limit(2),
             [
-              'In the study, what mattered most was repetition in a consistent [[setting]].',
-              'People who move house find it easier to change habits because many old [[cues]] disappear.',
-              'Someone who snacks under stress could take a short [[walk]] instead.',
-              'People with strong self-control arrange their lives to face fewer [[temptations]].',
+              'Success depended mostly on repeating the behaviour in an unchanging [[setting]].',
+              'A change of address helps people alter their behaviour since many familiar [[cues]] no longer exist.',
+              'Someone who eats snacks when under stress could replace this with a [[walk]].',
+              'People who seem disciplined simply arrange to meet fewer [[temptations]].',
             ],
             [
-              ['What mattered was repetition in a consistent setting', 'Missing a single day made little difference.'],
-              ['because many of the old cues are gone', 'Changing the environment removes cues.'],
-              ['might go for a short walk instead', 'The cue and reward stay the same; the routine changes.'],
-              ['they face fewer temptations in the first place', 'They do not resist temptation more often.'],
+              ['doing it again and again in a consistent setting', 'Missing the odd day hardly mattered.'],
+              ['so many of the old cues have simply vanished', 'Moving house removes old cues.'],
+              ['swap the biscuits for a quick walk round the block', 'Keep the trigger and reward; change the routine.'],
+              ['they face fewer temptations in the first place', 'They do not resist urges more often than others.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['it takes twenty-one days', 36, 'A myth; the study found sixty-six.'],
-      ["missing a single day didn't make much difference", 37, 'Not what mattered.'],
-      ["don't actually resist temptation more often", 40, 'They avoid temptations instead.'],
+      ['You may have heard it takes twenty-one days', 36, 'A myth; the study found sixty-six.'],
+      ['missing the odd day hardly made any difference', 37, 'Not what mattered.'],
+      ["they don't resist urges more often than the rest of us", 40, 'They avoid temptations instead.'],
     ],
   }),
 ])
