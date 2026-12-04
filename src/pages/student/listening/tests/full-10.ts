@@ -103,7 +103,7 @@ export default test('full-10', [
           dave: That's kind. Thank you. Will it be the same driver?
           agent: Probably not; it depends on the route. But they'll ring about half an hour before they arrive.
           agent: You'll get an email confirming all of this within the hour.
-          dave: Brilliant. Thanks for your help, Priya. You've been very patient.
+          dave: Brilliant. Thanks for your help, Priya. You've been very patient with me.
         `,
         groups: [
           notes(
