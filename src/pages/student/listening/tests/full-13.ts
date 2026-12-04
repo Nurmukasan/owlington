@@ -11,25 +11,31 @@ const prof = person('prof', 'Dr Rowe', 'Lecturer', 'f', 'en-GB', 'Xb7hH8MSUJpSbS
 export default test('full-13', [
   part({
     n: 1,
-    title: 'A school trip',
-    intro: 'You will hear a teacher phoning a youth hostel to book accommodation for a school trip.',
+    title: 'Booking a school trip to a hostel',
+    intro: 'You will hear a teacher phoning a youth hostel to book a school trip.',
     speakers: [warden, teacher],
     blocks: [
       {
         lines: `
-          warden: Hello, Glenmore Youth Hostel. Steve speaking.
-          teacher: Good morning. My name's Mrs Patel, and I'm a teacher at Hillside School. I'd like to book the hostel for a geography field trip.
-          warden: Lovely. When were you thinking of coming?
-          teacher: For three nights, from Monday the 12th of May. || For three nights, from Monday the twelfth of May.
-          warden: Let me check. Yes, we can do that. How many students?
-          teacher: Thirty-two, and four teachers.
-          warden: And how old are the students?
-          teacher: They're all fifteen.
-          warden: OK. For a group that size, we'd put the students in dormitories of eight, with two dormitories for boys and two for girls. The teachers get private rooms next to them.
-          teacher: Perfect. Is there somewhere the students can work in the evenings? They'll need to write up their notes.
-          warden: Yes, there's a classroom with tables and a projector. It's free for school groups.
-          teacher: Excellent. Could you give me the address for the coach driver?
-          warden: Sure. It's Glenmore Youth Hostel, Lochside Road, and the postcode is PH22 1QU. || Sure. It's Glenmore Youth Hostel, Lochside Road, and the postcode is P, H, two two, one, Q, U.
+          warden: Glenmore Youth Hostel, Steve speaking.
+          teacher: Good morning. My name's Mrs Patel, and I'd like to book a stay for a school group in May.
+          warden: Lovely. We get a lot of school groups in the spring. It's a great time to come, before the midges arrive. Which school are you calling from?
+          teacher: I brought a group from Oakfield a couple of years ago, when I worked there, but I've moved since. I'm at Hillside School now, in Dundee.
+          warden: Right, I'll set up a new booking. When were you thinking of coming?
+          teacher: We'd pencilled in the 5th, but the exam timetable's changed, so we've had to push it back a week. So it'd be from Monday the 12th of May, for three nights. || We'd pencilled in the fifth, but the exam timetable's changed, so we've had to push it back a week. So it'd be from Monday the twelfth of May, for three nights.
+          warden: That's fine; we've got space that week. And how many of you will there be?
+          teacher: Thirty-six altogether. That's 32 students and four members of staff. || Thirty-six altogether. That's thirty-two students and four members of staff.
+          warden: OK. For a group that size, the staff get private rooms, and the students go in dormitories that sleep eight, with their own showers.
+          teacher: That's fine. Boys and girls in separate rooms, I assume?
+          warden: Of course, on separate corridors, too.
+          teacher: And is there somewhere the students can meet in the evenings?
+          warden: There's a common room with games and a big fire, and a drying room for wet boots.
+          teacher: Great. Could you give me the full address? I need it for the parents' letter.
+          warden: Sure. It's Glenmore Youth Hostel, Lochside Road. Not Loch Road; that's in the next village, and people do get them mixed up. Then Aviemore, and the postcode is PH22 1QU. || Sure. It's Glenmore Youth Hostel, Lochside Road. Not Loch Road; that's in the next village, and people do get them mixed up. Then Aviemore, and the postcode is P H two two, one Q U.
+          teacher: Thanks. And how do we get to you? We'll be coming by coach.
+          warden: The coach can drive right up to the front door. There's a turning area, so the driver won't have any trouble.
+          teacher: Is there a shop nearby? The students will want sweets, I'm sure.
+          warden: There's a small one in the village, about ten minutes' walk, but it closes at five.
         `,
         groups: [
           form(
@@ -43,29 +49,41 @@ export default test('full-13', [
               'Address: Lochside Road, postcode [[PH22 1QU|PH221QU]]',
             ],
             [
-              ["I'm a teacher at Hillside School", 'The school name.'],
-              ['from Monday the 12th of May', 'For three nights.'],
-              ['Thirty-two, and four teachers', 'The number of students, not the total.'],
-              ['we\'d put the students in dormitories of eight', 'Teachers get private rooms.'],
-              ['the postcode is PH22 1QU', 'Letters and numbers read separately.'],
+              ["I'm at Hillside School now", 'Oakfield was her previous school.'],
+              ['from Monday the 12th of May', 'The 5th was the original plan.'],
+              ["That's 32 students and four members of staff", 'Thirty-six is the total.'],
+              ['the students go in dormitories that sleep eight', 'Staff get private rooms.'],
+              ['the postcode is PH22 1QU', 'Letters and numbers read in groups.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          teacher: Now, could you tell me about meals?
-          warden: Of course. Breakfast is included in the price. We can also provide packed lunches for the days out, and an evening meal.
-          teacher: What do those cost?
-          warden: Packed lunches are five pounds fifty each, and evening meals are eight pounds fifty.
-          teacher: We'll have both, please, for all three days.
-          warden: Fine. And there are some activities we can arrange for groups. There's a guided walk on the first evening, which is free.
-          teacher: That sounds good.
-          warden: We also have canoeing on the loch. It's normally twenty pounds per person, but for schools it's fifteen.
-          teacher: I'll ask the students. What about the mountain bike hire?
-          warden: That's ten pounds a day, but the students must bring their own helmets.
-          teacher: I don't think we'll have time for that. But we'd definitely like the night-time star-gazing session.
-          warden: Oh, that's very popular. It's run by a local astronomer, and it costs three pounds a head. It's held on the hill behind the hostel, so bring warm clothes.
+          teacher: Now, meals. What do you offer?
+          warden: Breakfast is included. Most groups also order a packed lunch for their days out. That was four ninety-five last year, but it's gone up, I'm afraid. It's £5.50 now. || Breakfast is included. Most groups also order a packed lunch for their days out. That was four ninety-five last year, but it's gone up, I'm afraid. It's five pounds fifty now.
+          teacher: That's fine. And dinner?
+          warden: Evening meals are eight pounds fifty, and they're proper hot meals, two courses.
+          teacher: We'll have those too.
+          warden: Just let us know about any allergies a week before you come, so the cook can plan.
+          teacher: Two students are vegetarian, and one can't eat nuts.
+          warden: That's no problem at all. What about activities?
+          teacher: Yes, what do you offer?
+          warden: On your first evening, one of our staff takes everyone round the loch, so the students get their bearings. There's no charge for that.
+          teacher: Lovely. We were hoping to do some canoeing.
+          warden: We can arrange that with the outdoor centre next door. The usual price is twenty pounds a head, but they do a special rate for schools, which is fifteen.
+          teacher: Good. And I've heard you do bike hire?
+          warden: We do, at ten pounds a day, but the roads round here are quite busy for young cyclists.
+          teacher: Then we'll leave the bikes. Anything else?
+          warden: If the sky's clear, I'd really recommend the star-gazing. A local astronomer brings his telescopes along, and it costs three pounds each.
+          teacher: Where does that happen?
+          warden: It takes place up on the hill, just behind the hostel, away from the lights. It's a short walk, but tell the students to bring warm clothes; it gets cold up there, even in May.
+          teacher: That sounds wonderful. I'll put all of that in the letter.
+          warden: Great. I'll email you a booking form this afternoon.
+          teacher: Do you need a deposit?
+          warden: Ten per cent when you return the form, and the rest a month before you arrive.
+          teacher: Perfect. Thanks so much, Steve. The students are going to love it; most of them have never been to the Highlands before.
+          warden: Then they're in for a treat. We look forward to meeting them.
         `,
         groups: [
           table(
@@ -74,92 +92,97 @@ export default test('full-13', [
             ['Item', 'Cost per person', 'Notes'],
             [
               ['packed lunch', '£[[5.50]]', 'for days out'],
-              ['evening meal', '£8.50', '—'],
-              ['guided walk', 'free', 'on the [[first evening]]'],
-              ['canoeing', '£[[15|fifteen]] for schools', 'on the loch'],
-              ['star-gazing', '£3', 'run by a local [[astronomer]]; on the [[hill]] behind the hostel'],
+              ['evening meal', '£8.50', 'two courses'],
+              ['guided walk', 'no charge', 'happens on the [[first evening]]'],
+              ['canoeing', '£[[15|fifteen]] (school rate)', 'arranged with a nearby centre'],
+              ['star-gazing', '£3', 'led by an [[astronomer]]; takes place on a [[hill]]'],
             ],
             [
-              ['Packed lunches are five pounds fifty each', 'Evening meals are £8.50.'],
-              ["There's a guided walk on the first evening", 'The walk is free.'],
-              ["but for schools it's fifteen", 'The normal price is £20.'],
-              ["It's run by a local astronomer", 'The session costs £3 a head.'],
-              ["It's held on the hill behind the hostel", 'Students should bring warm clothes.'],
+              ["It's £5.50 now", 'It was £4.95 last year.'],
+              ['On your first evening, one of our staff takes everyone round the loch', 'The walk is free.'],
+              ['they do a special rate for schools, which is fifteen', 'The normal price is £20.'],
+              ['A local astronomer brings his telescopes along', 'It costs £3 each.'],
+              ['It takes place up on the hill, just behind the hostel', 'Students need warm clothes.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['Thirty-two, and four teachers', 3, 'Write only the number of students.'],
-      ["It's normally twenty pounds per person", 8, 'The price for schools is lower.'],
-      ["That's ten pounds a day", 8, 'Bike hire, which they will not take.'],
+      ['I brought a group from Oakfield', 1, 'Her previous school.'],
+      ["We'd pencilled in the 5th", 2, 'The date changed.'],
+      ['Thirty-six altogether', 3, 'Write only the number of students.'],
+      ['Not Loch Road', 5, 'Lochside Road.'],
+      ['That was four ninety-five last year', 6, 'The old price.'],
+      ['The usual price is twenty pounds a head', 8, 'The school rate is lower.'],
+      ['at ten pounds a day', 8, 'Bike hire, which they will not take.'],
     ],
   }),
 
   part({
     n: 2,
-    title: 'Marshfield Wetland Centre',
-    intro: 'You will hear the manager of a wetland centre talking to a group of visitors.',
+    title: 'A wetland nature reserve',
+    intro: 'You will hear the manager of a wetland nature reserve talking to visitors.',
     speakers: [ranger],
     blocks: [
       {
         lines: `
-          ranger: Hi, everyone, and welcome to Marshfield Wetland Centre. I'm Lucy, the centre manager.
-          ranger: Twenty years ago, this whole area was a gravel quarry. When the quarry closed, the pits filled with water, and a wildlife charity bought the land. Now it's one of the most important wetlands in the region.
-          ranger: Wetlands are often thought of as wasteland, but they're incredibly valuable. Apart from wildlife, they help prevent flooding, because they soak up water like a sponge during heavy rain and release it slowly.
-          ranger: Our visitor numbers have grown a lot recently, and the main reason, we think, is our webcams. People can watch the birds nesting online, and then they want to come and see them in person.
-          ranger: The best time to visit depends on what you want to see. In winter, thousands of ducks and geese arrive from the Arctic. But if you want to hear birdsong, come in spring, early in the morning.
-          ranger: And just so you know, dogs aren't allowed on the reserve, except assistance dogs, because they disturb ground-nesting birds.
+          ranger: Hi, everyone, and welcome to Marsh End Wetland Centre. I'm Lucy, the manager, and I'll give you a quick introduction before you head out. The reserve covers about two hundred hectares, and there are just over eight kilometres of paths, so you won't see it all today.
+          ranger: It's hard to believe now, but fifty years ago, men were digging gravel out of the ground right where you're standing. When the company moved on, the pits filled with water, and nature did the rest. Within ten years, the first reed beds had appeared, and the herons followed soon after. Some visitors assume it was a rubbish dump, because of the smell that sometimes drifts across from the water treatment works next door, but that's never been part of the reserve. And the fields around us are still farmed, as they always have been.
+          ranger: People often think of wetlands as wasteland, somewhere useless that ought to be drained. In fact, they're incredibly valuable. In heavy rain, they soak it up like a sponge, and then let it out gradually over the following weeks, which protects the town downstream. They also filter pollution out of the water before it reaches the river. They don't do anything for the coast, of course; we're sixty miles inland.
+          ranger: Our visitor numbers have doubled in the last three years. We did open some new paths, but numbers were already rising before that, and school visits have stayed about the same. What's really made the difference is that people can watch the herons nesting, live, on our website, and then they want to see them for real.
+          ranger: When's the best time to come? In winter, thousands of ducks and geese arrive from the Arctic, which is spectacular. Summer afternoons tend to be quiet. But if it's songbirds you're after, get here at dawn in April or May; the noise is incredible.
+          ranger: Finally, a request. We don't allow dogs, apart from assistance dogs. I know that disappoints some people. But several of our rarest species lay their eggs on the ground, and even a dog on a lead can scare them off the nest.
         `,
         groups: [
           mcq([
             [
-              'What was the site used for before?',
+              'What was the site used for before it became a reserve?',
               ['farming', 'a quarry', 'a rubbish tip'],
               'B',
-              'this whole area was a gravel quarry',
-              'The pits filled with water when it closed.',
+              'men were digging gravel out of the ground right where you\'re standing',
+              'The fields around it are farmed, and the smell comes from a water treatment works.',
             ],
             [
               'How do wetlands help to prevent flooding?',
-              ['They hold water and release it slowly.', 'They direct water into rivers.', 'They protect the coast from waves.'],
+              ['They store water and discharge it slowly.', 'They direct water into rivers.', 'They protect the coast from waves.'],
               'A',
-              'they soak up water like a sponge during heavy rain and release it slowly',
-              'Wetlands are often wrongly thought of as wasteland.',
+              'they soak it up like a sponge, and then let it out gradually',
+              'The centre is sixty miles inland.',
             ],
             [
               'Why have visitor numbers grown recently?',
-              ['because of new paths', 'because of the webcams', 'because of school visits'],
+              ['new paths', 'online live footage', 'more school visits'],
               'B',
-              'the main reason, we think, is our webcams',
-              'People watch nesting birds online and then visit.',
+              'people can watch the herons nesting, live, on our website',
+              'Numbers were rising before the paths opened; school visits are steady.',
             ],
             [
-              'When is the best time to hear birdsong?',
-              ['winter evenings', 'spring mornings', 'summer afternoons'],
+              'When should people visit to hear birdsong?',
+              ['winter evenings', 'early in the day in spring', 'summer afternoons'],
               'B',
-              'come in spring, early in the morning',
-              'Winter is for ducks and geese.',
+              'get here at dawn in April or May',
+              'Winter is for ducks and geese; summer afternoons are quiet.',
             ],
             [
               'Why are dogs not allowed?',
-              ['They frighten visitors.', 'They disturb birds that nest on the ground.', 'They damage the paths.'],
+              ['They frighten visitors.', 'They upset birds that breed at ground level.', 'They damage the paths.'],
               'B',
-              'they disturb ground-nesting birds',
-              'Assistance dogs are the exception.',
+              'several of our rarest species lay their eggs on the ground',
+              'Even a dog on a lead can scare them off the nest.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          ranger: Now, we have five hides around the lakes, where you can watch birds without being seen. Let me tell you a little about each one.
-          ranger: Heron Hide is the closest to the visitor centre. It has a ramp and wide doors, so it's the one we recommend for wheelchair users.
-          ranger: Kingfisher Hide is beside the stream. It's very small, only room for four people, but if you're patient you may see a kingfisher diving for fish.
-          ranger: Reed Hide is the oldest. It's due to be replaced next year, but it's still the best place to see otters, usually around dusk.
-          ranger: Lake View Hide is on two floors, and the top floor has telescopes you can use free of charge.
-          ranger: And finally, Woodland Hide, which isn't by the water at all. It looks out over feeders in the trees, so it's the best place to see small birds like finches and woodpeckers. Children love it.
+          ranger: Let me tell you about the hides, so you can plan your route. There are five around the reserve, and each one's a bit different.
+          ranger: Heron Hide is the closest to the visitor centre, just two minutes along the boardwalk. It has a ramp and extra-wide doors, so it's the one we recommend if you use a wheelchair.
+          ranger: Kingfisher Hide is my personal favourite, but it only seats four, so you may have to wait your turn on a busy day. It's right on the edge of the stream, and if you're patient, you'll see a flash of blue.
+          ranger: Reed Hide is the best place to see otters, especially in winter, when they're more active during the day. But it's past its best, I'm afraid, and it'll be replaced with a brand-new one next year, once the otters' breeding season is over.
+          ranger: Lake View Hide is the big two-storey building on the far side of the main lake. Groups often ask to reserve it, but we can't do that, because it's the most popular. On the top floor there are telescopes, which you're welcome to use free of charge.
+          ranger: And Woodland Hide is a little different, because it looks out over the trees rather than the water. The feeders there attract blue tits, finches and woodpeckers, and youngsters just can't get enough of it. It's also the warmest hide, as it's sheltered from the wind.
+          ranger: Maps are on the table by the door, and there's a sightings board in the café, so please add anything interesting you see. The café's open until four, and the shop sells bird food, books and local honey. Enjoy your visit, and do come and tell me what you've seen on your way out.
         `,
         groups: [
           matching(
@@ -175,154 +198,179 @@ export default test('full-13', [
               'can be booked by groups',
             ],
             [
-              ['Heron Hide', 'B', "it's the one we recommend for wheelchair users", 'It has a ramp and wide doors.'],
-              ['Kingfisher Hide', 'C', 'only room for four people', 'It is very small.'],
-              ['Reed Hide', 'E', "It's due to be replaced next year", 'It is the best place to see otters.'],
-              ['Lake View Hide', 'A', 'the top floor has telescopes you can use free of charge', 'Telescopes are free to use.'],
-              ['Woodland Hide', 'D', 'Children love it', 'Small birds visit the feeders.'],
+              ['Heron Hide', 'B', "it's the one we recommend if you use a wheelchair", 'It has a ramp and wide doors.'],
+              ['Kingfisher Hide', 'C', 'it only seats four', 'You may have to wait your turn.'],
+              ['Reed Hide', 'E', "it'll be replaced with a brand-new one next year", 'It is not closed in winter; that is when otters are active.'],
+              ['Lake View Hide', 'A', "there are telescopes, which you're welcome to use free of charge", 'Groups cannot reserve it.'],
+              ['Woodland Hide', 'D', "youngsters just can't get enough of it", 'Small birds visit the feeders.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['Wetlands are often thought of as wasteland', 12, 'A misconception.'],
+      ['Some visitors assume it was a rubbish dump', 11, 'It was not.'],
+      ['People often think of wetlands as wasteland', 12, 'A misconception.'],
+      ['We did open some new paths', 13, 'Not the main reason.'],
       ['In winter, thousands of ducks and geese arrive', 14, 'Not the best time for birdsong.'],
       ['Heron Hide is the closest to the visitor centre', 16, 'Its feature is wheelchair access.'],
+      ['Groups often ask to reserve it', 19, 'Not possible.'],
     ],
   }),
 
   part({
     n: 3,
     title: 'Natural dyes',
-    intro: 'You will hear two fashion students, Amira and Jon, discussing their project on natural dyes with their tutor.',
+    intro: 'You will hear two textile students, Amira and Jon, discussing their project on natural dyes with their tutor, Dr Grey.',
     speakers: [tutor, amira, jon],
     blocks: [
       {
         lines: `
-          tutor: So, how's the project on natural dyes going?
-          amira: Really well. We've been experimenting with dyes made from plants and food waste.
-          jon: Our best result so far is from onion skins. They give a lovely golden yellow, and they cost nothing.
-          tutor: What about avocado? I've heard that gives a pink colour.
-          amira: It does, from the stones, but it took us ages to get a strong colour. The onion skins were much quicker.
-          tutor: And how well do the colours last?
-          jon: That's the main problem. Some of them fade quickly in sunlight. We tested samples on a windowsill for two weeks, and the blueberry dye almost disappeared.
-          tutor: Have you tried using a mordant? That's a substance that fixes the dye to the fibre.
-          amira: Yes, we used alum, which is a kind of salt. It made a big difference to the yellow, but not much to the blueberry.
-          tutor: Interesting. Which fabrics have you been dyeing?
-          jon: Mainly wool and cotton. Wool takes the colour much better. Cotton needs a lot more preparation.
-          tutor: That's typical. Animal fibres like wool and silk absorb natural dyes more easily than plant fibres.
+          tutor: Come in, both of you. So, how's the natural dye project going?
+          tutor: I saw some of your samples in the lab last week, and the colours looked promising.
+          amira: Thanks. We've been experimenting with food waste: onion skins, avocado stones and blueberries.
+          tutor: And which has worked best?
+          jon: For me, onion skins, without a doubt. They give a lovely golden yellow, and we get them from the canteen for nothing. They do fade a bit in sunlight, though.
+          amira: We've collected about three kilos so far.
+          amira: I'd heard avocado stones give pink, which is why we tried them.
+          tutor: And did they?
+          amira: Eventually. Once we got there, it was a really strong, rich colour, and it survived the washing test perfectly. But we had to leave the stones simmering for three days before the pink was anything like deep enough.
+          tutor: That's typical. Avocado needs time; some dyers leave it for a week. What about the light test?
+          jon: We put samples of each on the windowsill for a fortnight. The onion yellow faded a little. But the blueberry sample was barely there at the end; you could hardly tell it had ever been dyed.
+          amira: Which was disappointing, because it looked gorgeous when it first came out of the pot.
+          tutor: Did you use a mordant?
+          amira: Yes, alum, like you suggested. It transformed the onion colour, but it hardly changed the blueberry at all.
+          tutor: Interesting. What fabrics did you use?
+          jon: Mostly cotton, because it's cheap. But the colours were quite pale.
+          tutor: That's not surprising. Wool and silk take up natural colours much more readily than cotton or linen, because of their protein structure. Polyester barely takes them at all. Cotton needs a lot more preparation.
+          amira: So that's why the silk sample was so much brighter.
+          tutor: Exactly. It's worth explaining that in the presentation; the audience will find it interesting.
         `,
         groups: [
           mcq([
             [
               'Why does Jon prefer onion skins?',
-              ['They produce a pink colour.', 'They are free and give good results.', 'They do not fade.'],
+              ['They produce a pink colour.', 'They cost nothing and work well.', 'They do not fade.'],
               'B',
-              'They give a lovely golden yellow, and they cost nothing',
-              'Avocado stones produce pink.',
+              'They give a lovely golden yellow, and we get them from the canteen for nothing',
+              'Avocado stones produce pink, and the onion colour does fade a little.',
             ],
             [
               'What problem did the students have with avocado stones?',
-              ['The colour was weak.', 'It took a long time to get a strong colour.', 'The colour changed when washed.'],
+              ['The colour was weak.', 'It was a slow process.', 'The colour changed when washed.'],
               'B',
-              'it took us ages to get a strong colour',
-              'Onion skins were much quicker.',
+              'we had to leave the stones simmering for three days',
+              'The final colour was strong and survived washing.',
             ],
             [
               'What happened to the blueberry dye in the light test?',
-              ['It darkened.', 'It nearly disappeared.', 'It turned yellow.'],
+              ['It darkened.', 'It was barely visible afterwards.', 'It turned yellow.'],
               'B',
-              'the blueberry dye almost disappeared',
-              'They tested it on a windowsill for two weeks.',
+              'the blueberry sample was barely there at the end',
+              'The onion yellow faded only a little.',
             ],
             [
               'What effect did the mordant have?',
-              ['It improved all the colours.', 'It improved the yellow dye.', 'It had no effect.'],
+              ['It improved all the colours.', 'It mainly helped the onion dye.', 'It had no effect.'],
               'B',
-              'It made a big difference to the yellow, but not much to the blueberry',
+              'It transformed the onion colour, but it hardly changed the blueberry at all',
               'The mordant was alum.',
             ],
             [
               'According to the tutor, which fabrics absorb natural dyes most easily?',
-              ['animal fibres', 'plant fibres', 'synthetic fibres'],
+              ['fibres from animals', 'plant fibres', 'synthetic fibres'],
               'A',
-              'Animal fibres like wool and silk absorb natural dyes more easily',
-              'Cotton, a plant fibre, needs more preparation.',
+              'Wool and silk take up natural colours much more readily than cotton or linen',
+              'Cotton is a plant fibre and needs more preparation; polyester barely takes them.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          tutor: What are you planning for the final presentation?
-          amira: We want to show a small collection of scarves, all dyed with food waste, to show what's possible.
-          jon: And we'll bring the samples from the light test, so people can see the fading for themselves.
-          tutor: Good. What about the wider context? The fashion industry's a huge polluter.
-          amira: Yes, we're going to talk about water pollution from synthetic dyes. In some countries, rivers near factories change colour.
-          jon: But we don't want to suggest natural dyes are the whole answer. They need a lot of land to grow the plants, and they're hard to produce on a large scale.
-          tutor: That's a balanced view. I'd also mention cost. Natural dyes are generally more expensive for manufacturers.
-          amira: We'll add that.
-          tutor: Any problems working together?
-          jon: Not really. We meet twice a week. The only issue was booking the dye lab, because it's always full.
-          amira: Yes, we've been coming in at weekends to use it.
-          tutor: I'll see if I can reserve some time for you.
+          tutor: Now, the presentation. What are you planning to show?
+          jon: We've dyed six silk scarves with different kitchen waste, so we'll hang those up at the front. They look amazing, if I say so myself.
+          tutor: Make sure they're labelled with the source of each colour.
+          amira: And we'll pass round the swatches that sat on the windowsill, so people can see the fading for themselves.
+          tutor: What about the photographs of polluted rivers I mentioned?
+          amira: We'd love to, but we couldn't get permission to use them. And we tried filming the dyeing process, but the lab lighting was so awful you couldn't see anything.
+          jon: We'll mention costs briefly, but we're not doing a chart. We'll also have a short handout with the recipes, in case anyone wants to try at home.
+          tutor: Fine. And you need to be balanced. What are the drawbacks of natural dyes? Natural dyes are generally more expensive for manufacturers, for a start.
+          jon: Yes, and growing enough plants for the whole fashion industry would take up farmland we need for food. I don't want to suggest they're the whole answer.
+          amira: And scaling it up to factory level is really hard. Every batch comes out slightly different.
+          tutor: What about the workers?
+          amira: It's actually synthetic dyes that cause most of the health problems for workers. And natural dyes are much kinder to rivers, so we're not putting pollution as a disadvantage. We read a report on dye factories in South Asia, and it was quite shocking.
+          jon: They do work on cotton too, by the way. It just takes more preparation.
+          tutor: Good. And how's the teamwork going? Any problems?
+          amira: Not really. We meet twice a week, and we've split everything fifty-fifty.
+          jon: The only headache has been getting into the dye lab. Every slot in the week is taken, so we've been going in on Saturdays. It's fine, but the building's freezing at weekends.
+          tutor: I'll see if I can find you an extra slot. Well done, both of you. Remember, it's ten minutes, plus five for questions.
+          jon: We'll practise on Thursday, and time ourselves properly this time.
         `,
         groups: [
           choose2(
             'Which TWO things will the students show in their presentation?',
-            ['a collection of scarves', 'photographs of polluted rivers', 'samples from the light test', 'a film of the dyeing process', 'a chart of costs'],
+            ['a display of scarves', 'photographs of polluted rivers', 'samples from the light test', 'a film of the dyeing process', 'a chart of costs'],
             ['A', 'C'],
             [
-              ['We want to show a small collection of scarves', 'All dyed with food waste.'],
-              ["we'll bring the samples from the light test", 'So people can see the fading.'],
+              ["We've dyed six silk scarves with different kitchen waste", 'They will hang them at the front.'],
+              ['the swatches that sat on the windowsill', 'So people can see the fading.'],
             ],
           ),
           choose2(
             'Which TWO disadvantages of natural dyes do the students mention?',
-            ['They need a lot of land.', 'They are harmful to workers.', 'They are difficult to produce in large quantities.', 'They cause water pollution.', 'They only work on silk.'],
+            ['They require large areas for crops.', 'They are harmful to workers.', 'They are difficult to manufacture in bulk.', 'They cause water pollution.', 'They only work on silk.'],
             ['A', 'C'],
             [
-              ['They need a lot of land to grow the plants', 'Jon does not want to suggest they are the whole answer.'],
-              ["they're hard to produce on a large scale", 'Mass production is difficult.'],
+              ['would take up farmland we need for food', 'Jon does not want to suggest they are the whole answer.'],
+              ['scaling it up to factory level is really hard', 'Every batch is slightly different.'],
             ],
           ),
           mcq([
             [
-              'What problem have the students had working together?',
-              ['arranging meetings', 'getting access to the lab', 'sharing the work fairly'],
+              'What problem have the students had?',
+              ['arranging meetings', 'getting time in a specialist room', 'sharing the work fairly'],
               'B',
-              "The only issue was booking the dye lab, because it's always full",
-              'They have been using it at weekends.',
+              'The only headache has been getting into the dye lab',
+              'They meet twice a week and share the work equally.',
             ],
           ]),
         ],
       },
     ],
     traps: [
-      ["I've heard that gives a pink colour", 21, 'Avocado, not onion.'],
+      ["I'd heard avocado stones give pink", 21, 'Avocado, not onion.'],
+      ['They do fade a bit in sunlight', 21, 'Not why Jon prefers them.'],
+      ['it survived the washing test perfectly', 22, 'Not the problem.'],
+      ['The onion yellow faded a little', 23, 'Not the blueberry.'],
+      ['we couldn\'t get permission to use them', 26, 'No photos.'],
       ['Natural dyes are generally more expensive for manufacturers', 28, 'The tutor’s point, not the students’.'],
+      ["It's actually synthetic dyes that cause most of the health problems", 28, 'Not a disadvantage of natural dyes.'],
       ['We meet twice a week', 30, 'Meetings are not the problem.'],
     ],
   }),
 
   part({
     n: 4,
-    title: 'Animal navigation',
-    intro: 'You will hear a lecture about how animals find their way during migration.',
+    title: 'How animals navigate',
+    intro: 'You will hear a lecture about how migrating animals find their way.',
     speakers: [prof],
     blocks: [
       {
         lines: `
-          prof: Every year, billions of animals make long journeys between breeding and feeding grounds. Today, I want to look at a question that has fascinated scientists for centuries: how do they find their way?
-          prof: Let's start with birds. Many birds use the sun as a compass. But the sun moves across the sky during the day, so birds must also have an internal clock to make allowances for the time.
-          prof: Birds that migrate at night use the stars. In a famous experiment, young birds were raised in a planetarium, where the artificial sky could be rotated. The birds learnt to treat the centre of rotation as north, which showed that they're not born knowing the stars; they learn them.
-          prof: But what about cloudy nights? Here, the Earth's magnetic field seems to be crucial. Birds can detect the direction of the field and possibly its strength, which changes from the equator to the poles. This could give them a kind of map.
-          prof: How birds sense magnetism is still debated. One theory is that a chemical reaction in the eye allows birds to actually see the magnetic field, perhaps as a pattern of light and dark.
-          prof: Sea turtles provide some of the most remarkable evidence. Female turtles return to lay their eggs on the same beach where they hatched, sometimes decades later. Researchers believe the young turtles remember the magnetic signature of their home beach.
-          prof: Salmon, too, use magnetism to find their way back to the coast. But once they reach the river, they switch to a different sense: smell. Each river has a unique chemical signature, which the fish remember from when they were young.
-          prof: Finally, some insects migrate too. Monarch butterflies travel up to four thousand kilometres from North America to forests in Mexico. Remarkably, no individual makes the whole round trip. The journey north takes several generations, so the butterflies that arrive in Mexico have never been there before.
-          prof: Human activity is making navigation more difficult. Artificial light confuses birds that migrate at night, and many thousands die each year by flying into lit buildings. Some cities now ask office buildings to switch off their lights during migration seasons.
+          prof: Good morning, everyone. Every year, billions of animals travel thousands of kilometres, often to exactly the same spot they left months before. Today I want to look at how they do it, starting with birds. Some of these journeys are astonishing. The bar-tailed godwit flies from Alaska to New Zealand, more than eleven thousand kilometres, without stopping to eat or drink.
+          prof: Many birds use the sun as a compass.
+          prof: But because the sun moves across the sky during the day, a bird also needs a sense of time, an internal clock, to work out where it should be at any given moment. Experiments in which birds' daily rhythms were shifted by a few hours showed that they then flew off in the wrong direction.
+          prof: Birds that migrate at night use the stars instead. In a famous series of experiments in a planetarium, researchers showed that young birds aren't born knowing the constellations.
+          prof: They learn them, by watching which part of the night sky rotates least, and treating that point as north.
+          prof: The third tool is magnetism. Birds can detect the Earth's magnetic field, and use it like a compass even when the sky is cloudy.
+          prof: The Earth's magnetic field also gets stronger as you move from the equator towards the poles.
+          prof: So in principle, it could give them a kind of map as well, telling them roughly how far north or south they are.
+          prof: How do they sense it? We're still not sure. One theory involves tiny particles of iron in the beak. But the leading idea at the moment is that a light-sensitive chemical reaction lets them actually see the field, perhaps as patches of light and shade across their vision, and that this happens in the eye.
+          prof: Birds aren't the only animals that use magnetism. Sea turtles hatch on the sand, scramble into the sea, and may spend twenty or thirty years wandering the oceans.
+          prof: Female turtles seem to memorise the magnetic signature of the stretch of coast where they hatched, and decades later, they come back to the very same beach to lay their eggs.
+          prof: Salmon, too, use magnetism at sea to find their way back to the right stretch of coast.
+          prof: But once they reach the mouth of their river, they switch to a different sense: smell. Every river has its own chemical signature, and they follow it upstream, sometimes for hundreds of kilometres.
         `,
         groups: [
           notes(
@@ -330,45 +378,57 @@ export default test('full-13', [
             limit(1),
             [
               '# Birds',
-              '- birds using the sun also need an internal [[clock]]',
-              '- planetarium experiment: birds [[learn]] the stars',
-              '- the strength of the magnetic field could provide a kind of [[map]]',
-              '- birds may be able to see the magnetic field because of a reaction in the [[eye]]',
+              '- the sun compass requires a built-in [[clock]]',
+              '- star patterns are something they must [[learn]]',
+              '- magnetism may also serve as a [[map]]',
+              '- detection might happen inside the [[eye]]',
               '# Other animals',
-              '- young turtles remember the magnetic signature of their [[beach]]',
-              '- salmon use [[smell]] to find their river',
-              '- each river has a unique chemical signature',
+              '- female turtles navigate back to their birth [[beach]]',
+              '- in rivers, salmon rely on [[smell]]',
             ],
             [
-              ['must also have an internal clock', 'The sun moves across the sky.'],
-              ["they're not born knowing the stars; they learn them", 'They treated the centre of rotation as north.'],
-              ['This could give them a kind of map', 'Field strength changes from equator to poles.'],
-              ['a chemical reaction in the eye', 'They might see the field as light and dark.'],
-              ['the magnetic signature of their home beach', 'Females return to where they hatched.'],
-              ['they switch to a different sense: smell', 'Once salmon reach the river.'],
+              ['an internal clock', 'The sun moves across the sky during the day.'],
+              ['They learn them', 'Young birds are not born knowing the constellations.'],
+              ['it could give them a kind of map as well', 'Field strength changes between the equator and the poles.'],
+              ['this happens in the eye', 'A light-sensitive chemical reaction.'],
+              ['they come back to the very same beach to lay their eggs', 'They memorise its magnetic signature.'],
+              ['they switch to a different sense: smell', 'At sea they use magnetism.'],
             ],
           ),
+        ],
+      },
+      {
+        lines: `
+          prof: Insects migrate too, and the most famous example is the monarch butterfly.
+          prof: Each autumn, monarchs travel up to four thousand kilometres from Canada and the United States to forests in central Mexico, where millions of them spend the winter clustered on the same trees. Scientists still don't fully understand how they find them, though the sun and magnetism probably both play a part.
+          prof: What makes this extraordinary is the return. It's made in relays, by several generations, so no individual butterfly ever sees both ends of the journey. Yet somehow, each autumn, a new set finds its way back to the very same forests. Each of the summer broods lives only a few weeks, except the last one, which can live for up to eight months.
+          prof: Finally, I want to say something about the threats that humans pose to migration. Habitat loss is the biggest single problem, as wetlands and forests along migration routes disappear.
+          prof: Artificial light confuses migrants that travel after dark, and huge numbers die every year after flying into lit buildings, particularly in big cities that lie on major migration routes. On a single night in 2023, nearly a thousand birds were killed at one building in Chicago.
+          prof: The solution here is surprisingly simple. Chicago and Toronto, among others, now ask office towers to switch off their lights during the spring and autumn migrations, and the number of dead birds found at the foot of skyscrapers has fallen sharply. Switching them off saves money, too, so it's an easy argument to win.
+          prof: Next week, we'll look at the effect of climate change on the timing of migration. Please read chapter nine before then.
+        `,
+        groups: [
           sentences(
             limit(2, true),
             [
-              'Monarch butterflies fly up to [[4,000|4000|four thousand]] kilometres to Mexico.',
-              'The journey north takes several [[generations]].',
-              'Many birds die after flying into [[lit buildings|buildings]].',
-              'Some cities ask offices to switch off their [[lights]] during migration.',
+              'Monarchs may cover up to [[4,000|4000|four thousand]] kilometres when they fly south.',
+              'Getting back to the north requires a succession of [[generations]].',
+              'Large numbers die when they crash into [[lit buildings|buildings]].',
+              'Several cities encourage businesses to turn off [[lights]] at key times of year.',
             ],
             [
-              ['travel up to four thousand kilometres from North America', 'To forests in Mexico.'],
-              ['The journey north takes several generations', 'No individual makes the round trip.'],
-              ['flying into lit buildings', 'Artificial light confuses night migrants.'],
-              ['switch off their lights during migration seasons', 'Some cities ask office buildings to do this.'],
+              ['monarchs travel up to four thousand kilometres from Canada and the United States', 'To forests in central Mexico.'],
+              ["It's made in relays, by several generations", 'No individual makes the round trip.'],
+              ['after flying into lit buildings', 'Artificial light confuses them.'],
+              ['ask office towers to switch off their lights', 'During the spring and autumn migrations.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['Many birds use the sun as a compass', 31, 'The sun alone is not enough.'],
-      ['Salmon, too, use magnetism to find their way back to the coast', 36, 'At sea, not in the river.'],
+      ['One theory involves tiny particles of iron in the beak', 34, 'Not the leading idea.'],
+      ['Salmon, too, use magnetism at sea', 36, 'At sea, not in the river.'],
     ],
   }),
 ])
