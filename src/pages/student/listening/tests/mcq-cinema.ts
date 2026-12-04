@@ -11,82 +11,96 @@ export default test('mcq-cinema', [
     blocks: [
       {
         lines: `
-          host: This week on Town Talk, I'm at the Regal, the art deco cinema on Bridge Street, which reopened last month after being closed for nearly twelve years.
-          host: The Regal was built in 1936, and at its peak it could seat over a thousand people. It finally closed when a big multiplex opened on the edge of town. People often assume it closed because of television, but the building was actually full most weekends until the multiplex arrived. || The Regal was built in nineteen thirty-six, and at its peak it could seat over a thousand people. It finally closed when a big multiplex opened on the edge of town. People often assume it closed because of television, but the building was actually full most weekends until the multiplex arrived.
-          host: It's been saved by a group of local volunteers, who formed a charity and raised the money to buy it. They expected most of the money to come from a lottery grant, but in the end the lottery gave less than a quarter. The rest came from local people, many of whom gave just a few pounds.
-          host: The restoration wasn't simple. The original seats had been removed, and the roof was leaking. But the biggest challenge, according to the volunteers, was finding builders who knew how to repair the plasterwork on the ceiling, which is covered in decorative patterns.
-          host: The new Regal is smaller. There are now two screens instead of one, with about two hundred seats in each. And there's a bar upstairs, which the volunteers hope will bring in money between films.
-          host: What about the programme? The Regal doesn't try to compete with the multiplex for new blockbusters. Instead, it shows older classic films, foreign-language films and documentaries, along with films made by local schools.
-          host: Ticket prices are lower than at the multiplex, and on Tuesdays all tickets are half price. There are also special screenings on Wednesday mornings for parents with babies, where the lights are kept low and nobody minds a bit of crying.
-          host: The volunteers say the most rewarding thing has been seeing older residents come back. Many of them remember coming to the Regal as children, and some even had their first date there.
-          host: If you'd like to help, the Regal is looking for volunteers. You don't need any experience, but you do need to be able to commit to at least two shifts a month.
+          host: This week on Town Talk, I'm at the Regal, the art deco cinema on Bridge Street, which reopened last month after standing empty for nearly twelve years.
+          host: The Regal was built in 1936, and in its heyday more than a thousand people could watch a film here at once. || The Regal was built in nineteen thirty-six, and in its heyday more than a thousand people could watch a film here at once.
+          host: There's a popular myth that television killed it off. And it's true that the council inspected the roof in the nineties, and there was talk of it being dangerous, but it passed.
+          host: What really finished the Regal was the twelve-screen complex out by the ring road. Within two years, audiences here had halved.
+          host: It's been rescued by a group of local volunteers, who set up a charity to buy the building.
+          host: They'd pinned their hopes on a lottery grant, but in the end that covered less than a quarter of the price.
+          host: A film distributor did offer to help, but only if the Regal agreed to show its films, and the volunteers turned that down.
+          host: The bulk came from ordinary people in the town, many of them giving just a few pounds each.
+          host: The restoration was a huge job. The seats had been ripped out and sold years ago, and the roof was letting in water.
+          host: But what nearly defeated them was the ceiling. It's covered in decorative plaster, and they spent eight months trying to track down craftsmen who still knew how to do that kind of work.
+          host: The new Regal has two smaller screens instead of one big one, and upstairs there's a bar.
+          host: Some people assumed that was to attract a younger crowd, and they do hold the odd quiz night up there.
+          host: But really it's about keeping the place going. The profit on drinks pays for the heating, which in a building this size is no small thing.
+          host: As for what's on, the Regal doesn't try to compete with the multiplex for the latest Hollywood hits.
+          host: Instead, you'll find classics, foreign-language films and documentaries, and short films made by students at the local schools.
+          host: Tickets are half price on Tuesdays, and school groups come in on Thursday afternoons.
+          host: And midweek, on Wednesday mornings, the Regal runs screenings where the lights stay half up and nobody minds a bit of crying. They're aimed at new mums and dads.
+          host: I asked the chair of the charity, Margaret Doyle, what's been the best part. She said it isn't the films, lovely as they are, and it isn't the schools, though she loves having them.
+          host: It's seeing pensioners who came here as children walking back through the doors. Some of them even had their first date in the back row.
+          host: If you'd like to get involved, the Regal is always looking for helpers. You don't need any experience, because they'll train you, and you don't need to know anyone there.
+          host: But they do ask you to give up a couple of evenings every month, as a minimum, so they can plan the rotas.
         `,
         groups: [
           mcq([
             [
               'Why did the Regal close?',
-              ['People preferred to watch television.', 'A larger cinema opened nearby.', 'The building was unsafe.'],
+              ['People preferred to watch television.', 'A competitor opened on the edge of town.', 'The building was found to be unsafe.'],
               'B',
-              'It finally closed when a big multiplex opened on the edge of town',
-              'People assume it was television, but it was full until the multiplex arrived.',
+              'the twelve-screen complex out by the ring road',
+              'Television is a myth, and the roof passed its inspection.',
             ],
             [
-              'Where did most of the money to buy the cinema come from?',
-              ['a lottery grant', 'local people', 'a film company'],
+              'Where did the largest share of the purchase price come from?',
+              ['a lottery grant', 'individual residents', 'a film company'],
               'B',
-              'The rest came from local people',
-              'The lottery gave less than a quarter.',
+              'The bulk came from ordinary people in the town',
+              'The lottery covered less than a quarter, and the distributor’s offer was refused.',
             ],
             [
-              'What was the biggest challenge in restoring the building?',
-              ['replacing the seats', 'repairing the roof', 'finding skilled builders'],
+              'What was the hardest part of the restoration?',
+              ['replacing the seats', 'repairing the roof', 'locating specialist workers'],
               'C',
-              'the biggest challenge, according to the volunteers, was finding builders who knew how to repair the plasterwork',
-              'The seats and roof were problems, but not the biggest one.',
+              'trying to track down craftsmen who still knew how to do that kind of work',
+              'The seats and the roof were problems, but the ceiling nearly defeated them.',
             ],
             [
-              'What is the purpose of the new bar?',
-              ['to raise extra income', 'to attract younger people', 'to provide space for events'],
+              'What is the main purpose of the new bar?',
+              ['to help cover running costs', 'to attract a younger audience', 'to provide space for events'],
               'A',
-              'the volunteers hope will bring in money between films',
-              'The bar is upstairs.',
+              'The profit on drinks pays for the heating',
+              'Younger people and quiz nights are mentioned, but the real reason is money.',
             ],
             [
-              'What kind of films does the Regal NOT show?',
-              ['new blockbusters', 'documentaries', 'films made by schools'],
+              'Which type of film does the Regal avoid showing?',
+              ['recent big-budget releases', 'documentaries', 'work by local pupils'],
               'A',
-              "The Regal doesn't try to compete with the multiplex for new blockbusters",
-              'It shows classics, foreign-language films, documentaries and school films.',
+              'the latest Hollywood hits',
+              'It leaves those to the multiplex; documentaries and school films are shown.',
             ],
             [
-              'What happens on Wednesday mornings?',
-              ['All tickets are half price.', 'There are screenings for parents with babies.', 'Schools visit the cinema.'],
+              'What is special about Wednesday mornings?',
+              ['Tickets are cheaper.', 'There are showings for people with very young children.', 'Schools visit the cinema.'],
               'B',
-              'special screenings on Wednesday mornings for parents with babies',
-              'Half-price tickets are on Tuesdays.',
+              "They're aimed at new mums and dads",
+              'Half price is on Tuesdays and school groups come on Thursdays.',
             ],
             [
-              'What have the volunteers found most rewarding?',
-              ['the return of older residents', 'the support of local schools', 'the quality of the films'],
+              'What does the chair of the charity find most rewarding?',
+              ['the return of people who knew the cinema long ago', 'the involvement of local schools', 'the range of films on offer'],
               'A',
-              'the most rewarding thing has been seeing older residents come back',
-              'Many remember the Regal from childhood.',
+              'seeing pensioners who came here as children walking back through the doors',
+              'She says it is not the films or the schools.',
             ],
             [
-              'What do new volunteers need?',
-              ['experience of working in a cinema', 'time for at least two shifts a month', 'a recommendation from a member'],
+              'What do new helpers need?',
+              ['experience of working in a cinema', 'a willingness to work regularly', 'a recommendation from a member'],
               'B',
-              'you do need to be able to commit to at least two shifts a month',
-              'No experience is needed.',
+              'give up a couple of evenings every month',
+              'No experience is needed, and they do not need to know anyone.',
             ],
           ]),
         ],
       },
     ],
     traps: [
-      ['People often assume it closed because of television', 11, 'A common belief, not the reason.'],
-      ['They expected most of the money to come from a lottery grant', 12, 'The lottery gave less than a quarter.'],
-      ['on Tuesdays all tickets are half price', 16, 'Tuesday, not Wednesday.'],
+      ["There's a popular myth that television killed it off", 11, 'A myth, not the reason.'],
+      ["They'd pinned their hopes on a lottery grant", 12, 'It covered less than a quarter.'],
+      ['the roof was letting in water', 13, 'Not the biggest problem.'],
+      ['Some people assumed that was to attract a younger crowd', 14, 'Not the real purpose.'],
+      ['Tickets are half price on Tuesdays', 16, 'Tuesday, not Wednesday.'],
       ["You don't need any experience", 18, 'Experience is not required.'],
     ],
   }),
