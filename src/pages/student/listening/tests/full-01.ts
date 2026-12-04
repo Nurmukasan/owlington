@@ -43,27 +43,29 @@ export default test('full-01', [
     blocks: [
       {
         lines: `
-          sophie: Good morning, Seaview Cottages, Sophie speaking. How can I help you?
-          peter: Oh, hi. I saw your website and I'm interested in renting one of your cottages this summer.
-          sophie: Lovely. Do you have a particular cottage in mind?
-          peter: Yes, the one called Gull Cottage. The one with the blue door in the photos.
-          sophie: Gull Cottage, yes, that's one of our most popular. Let me take a few details first. Could I have your name, please?
-          peter: Sure. It's Peter Halloran.
-          sophie: Could you spell your surname for me?
-          peter: Yeah, it's H-A-L-L-O-R-A-N. || Yeah, it's H, A, double L, O, R, A, N.
-          sophie: Thank you. And is a mobile number the best way to contact you?
-          peter: Yes, it is. It's 07812 334906. || Yes, it is. It's oh seven eight one two, three three four, nine oh six.
-          sophie: 07812 334906. Thanks. Now, when were you hoping to arrive? || Oh seven eight one two, three three four, nine oh six. Thanks. Now, when were you hoping to arrive?
-          peter: Well, ideally on Saturday the 7th of July.
-          sophie: Let me look. Oh, I'm sorry, Gull Cottage is already booked that week. But it's free from the following Saturday, the 14th.
-          peter: The 14th. OK, that should still work for us. We'll take that.
-          sophie: And how many nights would you like?
-          peter: We were thinking of a week, but as we're arriving later, could we make it ten nights?
-          sophie: Ten nights is fine. The cottage is free until the end of the month.
-          peter: Great.
-          sophie: And who will be staying?
-          peter: Me, my wife and our son. Oh, and we'd like to bring our dog, if that's allowed.
-          sophie: Yes, Gull Cottage is one of the few where pets are welcome. A cat would be fine too, but most people bring dogs.
+          sophie: Good morning, Seaview Cottages, Sophie speaking.
+          peter: Oh, hello there. I'm ringing about one of the cottages on your website, for some time in July.
+          sophie: Lovely. Did you have one in mind, or would you like me to suggest a few?
+          peter: We'd really like Gull Cottage, the one with the blue door. My wife fell in love with the photos.
+          sophie: Ah, yes, that one gets booked up very quickly. Let me just open a new enquiry. Can I take your name?
+          peter: Yep, it's Peter Halloran.
+          sophie: And how do you spell the surname?
+          peter: H-A-L-L-O-R-A-N. || H, A, double L, O, R, A, N.
+          sophie: Thanks. And what's the best number to reach you on?
+          peter: Probably my mobile. It's 07812 339406. Oh, hang on, no, that's my old one, I keep giving it out. The new one's 07812 334906. || Probably my mobile. It's oh seven eight one two, three three nine, four oh six. Oh, hang on, no, that's my old one, I keep giving it out. The new one's oh seven eight one two, three three four, nine oh six.
+          sophie: Got it. Now, dates. When were you hoping to come down?
+          peter: The kids break up from school on the Friday, so ideally we'd drive down the next morning, Saturday the 7th.
+          sophie: Let me have a look. Oh, that's a shame. Someone's got Gull that week, I'm afraid. The Saturday after, the 14th, it's completely clear, though.
+          peter: Hmm. Well, I suppose a week's delay isn't the end of the world. Yes, let's go for that.
+          sophie: And how long would you want it for? Most people do a week.
+          peter: That was the plan. But seeing as we're starting a bit later than we'd wanted, could we stretch it to ten nights?
+          sophie: There's nothing else booked in after you until the start of August, so that's no problem at all.
+          peter: Brilliant.
+          sophie: And it'll be how many of you?
+          peter: Just three. Me, my wife and our son, who's nine.
+          sophie: Lovely. And any animals coming with you? Some of our cottages don't take them.
+          peter: Well, we've got a cat, but the neighbours feed her when we're away. The dog would definitely come, though, if that's allowed. He goes everywhere with us.
+          sophie: That's fine. Gull is one of the ones where we're happy to have a well-behaved pet.
         `,
         groups: [
           form(
@@ -75,68 +77,69 @@ export default test('full-01', [
               'Mobile: [[07812 334906]]',
               'Arrival: Saturday [[14|14th]] July',
               'Length of stay: [[10|ten]] nights',
-              'Pet: one [[dog]]',
+              'Bringing: one [[dog]]',
             ],
             [
-              ['H-A-L-L-O-R-A-N', 'The surname is spelt out. Double letters are said as “double L”: write both.'],
-              ["It's 07812 334906", 'Phone numbers are read in groups. Spaces in your answer do not matter, but every digit does.'],
-              ['free from the following Saturday, the 14th', 'He wanted the 7th, but the cottage is booked that week, so he takes the 14th.'],
-              ['could we make it ten nights', 'A week was the first plan; because they arrive later, he asks for ten nights.'],
-              ['we\'d like to bring our dog', 'A cat is mentioned only as something that would also be allowed.'],
+              ['H-A-L-L-O-R-A-N', 'The surname is spelt out. “Double L” means you write both letters.'],
+              ["The new one's 07812 334906", 'The first number he gives is his old one; he corrects it straight away.'],
+              ['The Saturday after, the 14th', 'He wanted the 7th, but the cottage is taken that week, so he accepts the following Saturday.'],
+              ['could we stretch it to ten nights', 'A week was the original plan; because they arrive later, he asks for ten nights.'],
+              ['The dog would definitely come', 'The cat stays at home with the neighbours feeding her.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          peter: Can I ask a few things about the cottage itself?
-          sophie: Of course.
-          peter: The photos show a small yard. Is there any outdoor space for the dog?
-          sophie: Actually, the yard you saw is at Puffin Cottage next door. Gull Cottage has a large garden at the back, with a fence all the way round, so it's perfect for a dog.
-          peter: Oh, that's good to know. What about shops? We won't have a car for the first couple of days.
-          sophie: There's a supermarket in the town, but that's a twenty-minute walk. The nearest shop is a small grocer's next to the harbour, only about five minutes away. It sells most of the basics.
-          peter: Perfect. Now, do we need to bring our own sheets and towels?
-          sophie: You can, but we can also provide them. Bedding and towels cost £18 per person for the whole stay. || You can, but we can also provide them. Bedding and towels cost eighteen pounds per person for the whole stay.
-          peter: Eighteen pounds each. Hmm, I think we'll bring our own towels, but we'll have the bedding.
-          sophie: Bedding only is £12 per person. I'll note that down. || Bedding only is twelve pounds per person. I'll note that down.
-          peter: Thanks. And is it possible to hire bikes nearby? My son's very keen on cycling.
-          sophie: The bike shop in town closed last year, unfortunately. But the campsite on the coast road hires out bikes by the day, and they're very reasonable.
-          peter: The campsite. Great. And finally, how do we get the key? Will someone meet us?
-          sophie: Our office closes at five on Saturdays, so we leave the keys with the café on the corner of Harbour Street. Just give them your name.
-          peter: That's easy. Thank you so much for your help.
-          sophie: You're welcome. I'll email you the booking confirmation this afternoon.
+          peter: Can I ask you a few things about the place itself?
+          sophie: Of course, go ahead.
+          peter: In one of the pictures there's a little paved yard. Is that at the back?
+          sophie: Ah, people often ask about that. That photo's actually of Puffin, next door. Gull's got a lot more room. There's a big garden behind it with a fence all the way round, so you won't have to worry about the dog running off.
+          peter: Oh, even better. And we're coming by train, so we won't have the car for the first day or two. How far is it to get some groceries in?
+          sophie: Well, the big supermarket's up in the town centre, but honestly that's a good twenty minutes uphill. Most guests just pop down to the little grocer's by the harbour. It's only five minutes on foot and it's got bread, milk, that sort of thing.
+          peter: That'll do us. Now, sheets and towels. Do we need to bring our own?
+          sophie: You can, or we can supply them. The full set, bedding and towels, is eighteen pounds per guest for the whole stay. || The full set, bedding and towels, is eighteen pounds per guest for the whole stay.
+          peter: Mm. We've got plenty of beach towels, so we'll pack those. Could we have just the bedding?
+          sophie: Yes. If it's just the bedding, it's £12 a head. I'll add that to the enquiry. || Yes. If it's just the bedding, it's twelve pounds a head. I'll add that to the enquiry.
+          peter: Great. And my son's mad about cycling. Is there anywhere he could get hold of a bike?
+          sophie: There used to be a shop on the high street, but it shut down last spring, unfortunately. Your best bet is the campsite out on the coast road. They hire them out by the day, and they've got children's sizes.
+          peter: Perfect, we'll look into that. And the last thing: we probably won't arrive until about seven. Will there be anyone around?
+          sophie: Our office closes at five on Saturdays, so we leave the keys at the café on the corner of Quay Street. They're open until ten. Just give your name at the counter.
+          peter: That's easy enough. Thanks, Sophie, you've been really helpful.
+          sophie: My pleasure. I'll send the confirmation to you by email later today, along with the deposit details.
         `,
         groups: [
           notes(
             'Gull Cottage: information',
             limit(1, true),
             [
-              '- has a large fenced [[garden]]',
-              '- nearest shop: next to the [[harbour]]',
-              '- bedding: £[[12]] per person (they will bring their own towels)',
-              '- bikes can be hired from the [[campsite]]',
-              '- collect the key from the [[café|cafe]]',
+              '- outside: an enclosed [[garden]]',
+              '- closest food shop: near the [[harbour]]',
+              '- sheets (no towels): £[[12]] per person',
+              '- bicycles for rent at the [[campsite]]',
+              '- arriving after 5 pm: collect keys from a [[café|cafe]]',
             ],
             [
-              ['Gull Cottage has a large garden at the back', 'The yard in the photos belongs to the cottage next door.'],
-              ['a small grocer\'s next to the harbour', 'The supermarket is in the town, but it is not the nearest shop.'],
-              ['Bedding only is £12 per person', '£18 covers bedding and towels; they only want bedding, so the price is £12.'],
-              ['the campsite on the coast road hires out bikes', 'The bike shop in town closed last year.'],
-              ['we leave the keys with the café', 'The office is closed when they arrive, so the keys are left at the café.'],
+              ["There's a big garden behind it with a fence all the way round", 'The paved yard in the photo belongs to the cottage next door.'],
+              ["the little grocer's by the harbour", 'The supermarket is twenty minutes away in the town centre, so it is not the closest.'],
+              ["If it's just the bedding, it's £12 a head", '£18 is the price with towels; they are bringing their own towels.'],
+              ['the campsite out on the coast road', 'The bike shop on the high street has closed.'],
+              ['we leave the keys at the café', 'The office closes at five, before they arrive.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['Saturday the 7th of July', 3, 'The cottage is booked that week.'],
-      ['We were thinking of a week', 4, 'They change the plan to ten nights.'],
-      ['A cat would be fine too', 5, 'Only a possibility, not their pet.'],
-      ['the yard you saw is at Puffin Cottage', 6, 'The yard belongs to the cottage next door.'],
-      ["There's a supermarket in the town", 7, 'Not the nearest shop.'],
-      ['Bedding and towels cost £18 per person', 8, 'They only take bedding.'],
-      ['The bike shop in town closed last year', 9, 'It no longer exists.'],
-      ['Our office closes at five', 10, 'The key is not collected from the office.'],
+      ['07812 339406', 2, 'His old number.'],
+      ['Saturday the 7th', 3, 'The cottage is booked that week.'],
+      ['Most people do a week', 4, 'They change the plan to ten nights.'],
+      ["we've got a cat", 5, 'The cat stays at home.'],
+      ["That photo's actually of Puffin", 6, 'The yard belongs to the cottage next door.'],
+      ["the big supermarket's up in the town centre", 7, 'Twenty minutes away, not the closest.'],
+      ['eighteen pounds per guest', 8, 'That price includes towels.'],
+      ['There used to be a shop on the high street', 9, 'It has closed.'],
+      ['Our office closes at five', 10, 'Keys are not collected from the office.'],
     ],
   }),
 
@@ -148,78 +151,78 @@ export default test('full-01', [
     blocks: [
       {
         lines: `
-          guide: Good morning, everyone, and welcome to the Riverside Museum. My name's Mark, and I'm one of the guides here. It's wonderful to see so many people on our first weekend back.
-          guide: As some of you will know, the museum has been closed for nearly two years. Many people assumed this was because of the flood in the basement a few winters ago, but that damage was actually repaired within a couple of months.
-          guide: The real reason for the long closure was the roof. The old glass roof over the Main Hall had become unsafe, and replacing it turned out to be a much bigger job than anyone expected.
-          guide: While the builders were here, we also took the opportunity to make some other changes. The thing most visitors notice first is the lighting. We've replaced all the old lamps in the galleries, which means the colours in our paintings look much closer to how the artists intended.
-          guide: We had hoped to open a rooftop terrace as well, but unfortunately that will have to wait until we can raise more money.
-          guide: Now, a few practical points. Entry to the permanent collection is still free for everyone, as it always has been. The special exhibitions do have a charge, but there's no charge at all for children under twelve, and students get half price if they show a card.
-          guide: Some of you have asked about guided tours. These run every day at eleven and at three. They're very popular, so I'd recommend booking a place in advance. Please don't wait at the main entrance for the tour; the guides meet each group by the shop, where it's quieter.
+          guide: Good morning, everyone, and welcome back to the Riverside Museum. My name's Mark, and I'll be around all day if you've got any questions. It's wonderful to see the place full of people again after such a long time.
+          guide: Now, I know a lot of you have been wondering why we were shut for almost two years. Most people seem to have assumed it was because of the flooding a few winters ago, when the river came up and the basement stores were under water. That was a nasty shock, but it was all dried out and repaired within a couple of months.
+          guide: What actually kept us closed was overhead. The old glass covering the Main Hall was found to be unsafe during a routine inspection, and in the end every single panel had to come out and be renewed. It's a Victorian structure, so the work had to be done very carefully, and that took far longer than any of us expected.
+          guide: Of course, with the builders already here, we made some other improvements at the same time. The shop has almost doubled in size, though I must say hardly anyone seems to have noticed that. What almost everybody comments on as soon as they walk into the galleries is how different the paintings look. That's because we've put in a completely new system of lamps throughout, and the colours are now far closer to what the artists would have seen.
+          guide: We'd also very much hoped to open a terrace on top of the building, with views across the river. Sadly, the money ran out, so that's still on the wish list.
+          guide: A word about tickets. The permanent collection hasn't changed: you can still walk in without paying, as you always could. The temporary shows upstairs do carry a charge, I'm afraid, but youngsters under twelve go in without paying, and students and the over-sixty-fives get a reduction of about a third.
+          guide: Several people have asked me about guided tours. We do two a day, one at eleven and one at three, and they're limited to twenty people, so it's worth putting your name down at the desk. And please don't wait by the front doors at tour time. It gets very crowded there, so your guide will come and collect you from just outside the shop. You can also get a coffee in the café while you wait, of course.
         `,
         groups: [
           mcq([
             [
-              'Why was the museum closed for nearly two years?',
-              ['A flood damaged the basement.', 'The roof had to be replaced.', 'A terrace was being built on the roof.'],
+              'Why was the museum closed for almost two years?',
+              ['Water had damaged the basement.', 'The roof needed to be replaced.', 'A terrace was being added.'],
               'B',
-              'The real reason for the long closure was the roof',
-              '“Many people assumed” the flood was the reason, but that was repaired within months. “The real reason” signals the answer.',
+              'every single panel had to come out and be renewed',
+              'The flood damage was repaired within a couple of months. The glass covering the hall (its roof) had to be completely renewed, and that took the time.',
             ],
             [
-              'What change do visitors notice first?',
-              ['the new lighting', 'the rooftop terrace', 'the larger shop'],
+              'What do most visitors notice first?',
+              ['the improved lighting', 'the bigger shop', 'the view from the top floor'],
               'A',
-              'The thing most visitors notice first is the lighting',
-              'The terrace has not been built yet, and the shop is not described as larger.',
+              "we've put in a completely new system of lamps throughout",
+              'Visitors comment on how different the paintings look because of the new lamps. Hardly anyone notices the bigger shop, and the terrace was never built.',
             ],
             [
-              'Who can visit the special exhibitions free of charge?',
-              ['students with a card', 'everyone', 'children under twelve'],
+              'Who does not have to pay to see the temporary exhibitions?',
+              ['students', 'visitors over 65', 'young children'],
               'C',
-              "there's no charge at all for children under twelve",
-              'Students get half price, not free entry; the permanent collection (not the special exhibitions) is free for everyone.',
+              'youngsters under twelve go in without paying',
+              'Students and over-65s only get a reduction. Everyone gets into the permanent collection free, but not the temporary shows.',
             ],
             [
-              'Where do the guided tours start?',
-              ['at the main entrance', 'by the shop', 'in the Main Hall'],
-              'B',
-              'the guides meet each group by the shop',
-              '“Please don’t wait at the main entrance” rules out A.',
+              'Where should visitors meet for a guided tour?',
+              ['at the front entrance', 'at the information desk', 'beside the shop'],
+              'C',
+              'your guide will come and collect you from just outside the shop',
+              'People are asked not to wait by the front doors. The desk is where you book, not where you meet.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          guide: Now, if you look at the plan of the ground floor, I'll show you where everything is. We're standing at the main entrance, at the bottom of the plan.
-          guide: The first thing you'll probably want is the cloakroom, for coats and bags. As you come in through the main entrance, the cloakroom is immediately on your left, in the lobby, before you go into the Main Hall.
-          guide: On the left-hand side of the building, the room in the corner is the shop, which you can see on your plan. If you walk past the shop, the next room along that side is our new Children's Discovery Room, full of things to touch and try.
-          guide: People often ask about the room in the top left-hand corner. That used to be the library, but it's now used as offices, so it isn't open to the public.
-          guide: If you walk straight through the Main Hall to the far end, directly opposite the entrance, you'll come to the lecture theatre, where we hold talks every Thursday evening.
-          guide: The café is in the top right-hand corner of the building. It used to be next to the shop, but it's moved so that it gets more light in the afternoons.
-          guide: On the right-hand side of the Main Hall, the middle room on that side is where we put on our temporary exhibitions. At the moment it's showing photographs of the river from the last hundred years.
-          guide: And finally, the toilets. They're in the bottom right-hand corner of the building, so if you turn right as you come in, they're just beyond the lobby.
-          guide: Right, I'll let you explore. Enjoy your visit.
+          guide: If you've picked up one of our new floor plans, I'll take you round the ground floor quickly. We're standing just inside the main entrance, at the bottom of the plan.
+          guide: You'll probably want to get rid of heavy coats and bags first. There's no need to go any further for that: the cloakroom's right here in the lobby, on the left as you come in through the doors.
+          guide: Now, if you go into the Main Hall and look over to your left, you'll see the shop in the corner nearest to us. Carry on past it, along the left-hand side of the hall, and the room after it is something we're very proud of, the new Children's Discovery Room, where everything is meant to be touched.
+          guide: The room beyond that, up in the far left-hand corner, was the old library. It's been turned into offices, so I'm afraid there's nothing to see in there.
+          guide: The lecture theatre is easy to find: walk straight ahead the whole length of the Main Hall, and it's the room facing you at the very end. We have free talks there on Thursday evenings.
+          guide: For anyone who's been here before, the café is no longer beside the shop. It's moved to the far end of the building on the right, in the corner, which gets the afternoon sun.
+          guide: Coming back down the right-hand side of the hall towards us, the room in the middle of that side is where you'll find our temporary exhibitions. The current one is photographs of the river over the last hundred years, and it's well worth a look.
+          guide: And the toilets are in the corner on the right, closest to the entrance, so they're the first door you reach if you turn right out of the lobby.
+          guide: Right, that's everything from me. Enjoy your visit, and do come and find me if you get lost.
         `,
         groups: [
           map(MUSEUM, [
-            ['Cloakroom', 'G', 'the cloakroom is immediately on your left, in the lobby', 'Coming in through the entrance, it is on your left, in the lobby: G.'],
-            ["Children's Discovery Room", 'A', "the next room along that side is our new Children's Discovery Room", 'Past the shop on the left-hand side, the next room is A. B is the old library, now offices.'],
-            ['Lecture theatre', 'C', 'directly opposite the entrance, you\'ll come to the lecture theatre', 'Straight through the Main Hall to the far end: C.'],
-            ['Café', 'D', 'The café is in the top right-hand corner of the building', 'It used to be next to the shop, but it has moved to the top right-hand corner: D.'],
-            ['Temporary exhibitions', 'E', 'the middle room on that side is where we put on our temporary exhibitions', 'On the right-hand side, the middle room: E.'],
-            ['Toilets', 'F', "They're in the bottom right-hand corner of the building", 'Bottom right-hand corner: F.'],
+            ['Cloakroom', 'G', "the cloakroom's right here in the lobby, on the left as you come in", 'It is in the lobby, to the left of the entrance: G.'],
+            ["Children's Discovery Room", 'A', "the room after it is something we're very proud of, the new Children's Discovery Room", 'Past the shop on the left-hand side, the next room is A. B, in the far corner, is now offices.'],
+            ['Lecture theatre', 'C', "it's the room facing you at the very end", 'Straight ahead the whole length of the Main Hall: C.'],
+            ['Café', 'D', "It's moved to the far end of the building on the right, in the corner", 'It used to be beside the shop; now it is in the far right-hand corner: D.'],
+            ['Temporary exhibitions', 'E', 'the room in the middle of that side is where you\'ll find our temporary exhibitions', 'The middle room on the right-hand side: E.'],
+            ['Toilets', 'F', 'the toilets are in the corner on the right, closest to the entrance', 'The right-hand corner nearest the entrance: F.'],
           ]),
         ],
       },
     ],
     traps: [
-      ['because of the flood in the basement', 11, 'The flood damage was repaired quickly.'],
-      ['We had hoped to open a rooftop terrace', 12, 'It has not been built.'],
-      ['students get half price', 13, 'Half price is not free.'],
-      ["don't wait at the main entrance", 14, 'Tours do not start there.'],
-      ['That used to be the library', 16, 'Room B is offices, not open to the public.'],
-      ['It used to be next to the shop', 18, 'The café has moved.'],
+      ['because of the flooding a few winters ago', 11, 'The flood damage was repaired quickly.'],
+      ['The shop has almost doubled in size', 12, 'Hardly anyone notices it.'],
+      ['students and the over-sixty-fives get a reduction', 13, 'A reduction, not free entry.'],
+      ["please don't wait by the front doors", 14, 'Tours do not start there.'],
+      ['was the old library', 16, 'Room B is now offices.'],
+      ['the café is no longer beside the shop', 18, 'The café has moved.'],
     ],
   }),
 
@@ -231,105 +234,109 @@ export default test('full-01', [
     blocks: [
       {
         lines: `
-          emma: So, Raj, we need to decide on the focus of our project. I was thinking about city beekeeping, since there's so much about it in the news.
-          raj: Yes, I'm happy with that. I read that the number of hives on rooftops in some cities has more than doubled in the last ten years.
-          emma: Right. But what actually interested me was a claim I came across that city bees produce more honey than bees in the countryside.
-          raj: I've heard that too. Apparently it's because cities have such a variety of flowers in parks and gardens, all flowering at different times, whereas in the countryside a lot of farmland has only one crop.
-          emma: Mm. Though I also read that if there are too many hives in one area, the bees run out of flowers, and wild bees suffer because they're competing for the same food.
-          raj: That's a good point. Maybe that should be the main question in our project: whether adding more hives in cities actually harms wild bees.
-          emma: Yes, I like that much better than just describing how to keep bees. It gives us something to argue about.
-          raj: OK. So how are we going to collect our data? I suppose we could count bees in different parks.
-          emma: I'd thought about that, but we'd need to identify dozens of species of wild bee, and neither of us is an expert. I think it would be more realistic to interview beekeepers and the people who manage the city's parks.
-          raj: That makes sense. We could still do some observation, but just counting how many flowers are available in each park, rather than counting bees.
-          emma: Good idea. That's something we can actually do accurately.
-          raj: What about the presentation? Dr Patel said we could either give a talk or make a poster.
-          emma: I'd prefer a talk, but she also said that groups doing posters get more time to discuss their work with the examiners, didn't she?
-          raj: She did. And a poster would let us show the maps of the parks. I think that's the deciding factor.
-          emma: Fine, a poster it is.
+          emma: So, Raj, we really need to pin down a focus for this project. I keep coming back to beekeeping in cities. It's in the news all the time.
+          raj: I'm happy with that. Did you see that piece saying the number of rooftop hives in some cities has more than doubled in ten years?
+          emma: I did, but to be honest that's not what got me hooked. It was something I read last term, that urban hives can actually be more productive than rural ones. More honey from a hive on an office block than one on a farm. That seemed so unlikely that I wanted to know if it was true.
+          raj: Mm, there's a logic to it, though. Parks and gardens have dozens of different plants, flowering one after another all year, while a lot of farmland is just one crop that flowers for a couple of weeks.
+          emma: Right. But then I found a study saying that when too many hives go up in one area, the flowers run out, and the wild bees lose out because they're competing for the same food.
+          raj: That's much more interesting. Rather than writing a guide to keeping bees on your roof, we could ask whether all these new hives are actually bad news for wild species.
+          emma: Yes, that gives us an argument, not just a description. Let's go with that.
+          raj: OK. Data, then. My first thought was that we could go round a few parks and count the bees.
+          emma: I wondered about that, but think about what it would involve. There are something like two hundred types of wild bee in this country, and we'd have to tell them apart. Neither of us could do that reliably, and we haven't got time to learn.
+          raj: Fair enough. So what instead?
+          emma: I think we talk to the people who know: beekeepers, and the people who manage the parks. We could do maybe ten interviews.
+          raj: And we could still do some fieldwork, just something simpler. We could record how many plants are in flower in each park at different times of year. That doesn't need an expert.
+          emma: Good, I like that.
+          raj: And the last thing is how we present it. Dr Patel said it's up to us, a talk or a poster.
+          emma: My instinct is a talk. I'm much more comfortable speaking than designing things.
+          raj: Me too, but remember what she said about the poster sessions? The examiners walk round and stop at each poster, so you end up with a much longer conversation with them than you'd get in the question time after a talk.
+          emma: Oh, that's true. That could make a real difference to the mark. And I suppose we could put the park maps on it as well.
+          raj: Exactly. So, poster?
+          emma: Poster.
         `,
         groups: [
           mcq([
             [
               'What first made Emma interested in city beekeeping?',
-              ['the rise in the number of rooftop hives', 'a claim about honey production', 'news reports about wild bees'],
+              ['the increase in rooftop hives', 'a claim that city bees make more honey', 'a study of wild bees in parks'],
               'B',
-              'what actually interested me was a claim I came across that city bees produce more honey',
-              'Raj mentions the rise in hives, and Emma mentions the news generally, but what “actually interested” her was the claim about honey.',
+              'urban hives can actually be more productive than rural ones',
+              'Raj mentions the rise in rooftop hives, and the study about wild bees came later. What got Emma interested was the claim about honey yields.',
             ],
             [
-              'What do the students decide will be the main question of their project?',
-              ['how to keep bees successfully in a city', 'why city bees produce more honey', 'whether more hives in cities harm wild bees'],
+              'What will the students’ project investigate?',
+              ['how to keep bees successfully on buildings', 'the reasons for differences in honey production', 'the effect of city beekeeping on other species'],
               'C',
-              'whether adding more hives in cities actually harms wild bees',
-              'Emma prefers this to “just describing how to keep bees”.',
+              'whether all these new hives are actually bad news for wild species',
+              'They reject writing a guide to keeping bees, and the honey question is only background.',
             ],
             [
               'Why does Emma reject the idea of counting bees?',
-              ['They would need to identify too many species.', 'It would take too long.', 'The parks would not give permission.'],
+              ['They lack the skills to identify them.', 'It would take too many visits.', 'They would need permission from the parks.'],
               'A',
-              "we'd need to identify dozens of species of wild bee, and neither of us is an expert",
-              'Her reason is the number of species and their lack of expertise.',
+              "Neither of us could do that reliably, and we haven't got time to learn",
+              'They would have to tell about two hundred types apart, which neither can do.',
             ],
             [
-              'Why do the students choose to make a poster?',
-              ['It is easier to prepare than a talk.', 'They will have more time to discuss it with examiners.', 'Dr Patel recommended it.'],
+              'Why do they decide to make a poster?',
+              ['They are better at design than at speaking.', 'It allows more discussion with the examiners.', 'Their tutor advised them to.'],
               'B',
-              'groups doing posters get more time to discuss their work with the examiners',
-              'Raj calls this “the deciding factor”. Showing maps is a second advantage. Dr Patel only gave them the choice.',
+              "you end up with a much longer conversation with them than you'd get in the question time after a talk",
+              'Both prefer speaking, and Dr Patel left the choice to them. The longer talk with the examiners decides it; the maps are just an extra.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          raj: Now, Dr Patel gave us a list of sources. Should we go through them and decide which ones to use?
-          emma: Yes. The first one is the government report on pollinators.
-          raj: That's very detailed, and it's up to date. I think we should rely on it more than anything else. It can be our main source.
-          emma: Agreed. Next is the website of the City Beekeepers' Club.
-          raj: It's interesting, but they obviously want more people to keep bees, so they're not exactly neutral. We could use it to explain how city beekeeping works, but only as background.
-          emma: Fine. Then there's the newspaper article about the honey festival.
-          raj: Hmm, that's mostly about the festival itself. I don't think it tells us anything useful for our question. Let's leave it out.
-          emma: OK. And the last one is the university study on wild bees in London parks.
-          raj: That one's exactly on our topic. But it's twelve years old, and there are far more hives now. I'd use it, but only for background, to show how things were before.
-          emma: Yes, we can't treat it as our main evidence. So that's one main source, two for background and one rejected.
-          raj: Before we finish, I wanted to mention two things that went wrong last term, so we don't repeat them.
-          emma: Go on.
-          raj: Well, first, we left the writing of the conclusion until the night before the deadline, and it showed. This time let's write it together, a week early.
-          emma: Definitely. And the other?
-          raj: We forgot to check that all our references were in the right format, and we lost marks for that.
-          emma: True. Though I don't think the length was a problem; we were well within the word limit. And our graphs were fine.
-          raj: Yes, the tutor actually praised the graphs.
+          raj: Next job: Dr Patel's reading list. There are four sources, so shall we decide what to do with each?
+          emma: Go on, then. First, the government report on pollinators.
+          raj: That's the most thorough thing on the list, and it only came out last year. I think the whole project should be built on it.
+          emma: Agreed. Then there's the City Beekeepers' Club website.
+          raj: Hmm. It's useful for explaining how hives are set up and looked after, but they're hardly neutral, are they? They want everyone to keep bees. I'd only use it to give readers some context at the start.
+          emma: Fine. What about the newspaper article on the honey festival?
+          raj: I read it last night. It's really about the festival, the stalls and the cooking competition. There's nothing in it about wild bees at all. I wouldn't bother with it.
+          emma: OK, it's out. And finally, the university study on wild bees in London parks.
+          raj: Now, that's the one that's closest to our question, so at first I thought it should be central. But the data's twelve years old. There were maybe a third of the hives there are now.
+          emma: So it can show what the situation used to be, but it can't carry the argument.
+          raj: Exactly. Context, not evidence.
+          emma: Right. While we're planning, can we talk about what went wrong last time? I don't want to make the same mistakes.
+          raj: Definitely. For me the worst thing was the ending. We were still writing the last section at two in the morning before the deadline, and it was obvious to anyone reading it.
+          emma: Yes, that was painful. This time let's get that bit drafted at least a week before. The other thing I remember is the bibliography. Half our sources were listed in a different style from the rest, and we lost marks for it.
+          raj: That's right. It wasn't the length, at least. We were under the word count. And the tutor actually said our charts were the best part.
+          emma: So, the conclusion and the references. Let's write those on the plan.
         `,
         groups: [
           matching(
-            'What do the students decide about each source? Choose the correct letter, A, B or C.',
+            'What do the students decide to do with each source? Choose the correct letter, A, B or C.',
             'Decisions',
-            ['use as the main source', 'use only for background', 'do not use'],
+            ['use it as their main source', 'use it only for background', 'not use it at all'],
             [
-              ['the government report', 'A', 'It can be our main source', 'It is detailed and up to date, so they will rely on it most.'],
-              ["the Beekeepers' Club website", 'B', 'only as background', 'It is not neutral, so it can only explain how city beekeeping works.'],
-              ['the newspaper article', 'C', "Let's leave it out", 'It is about the festival, not their question.'],
-              ['the university study', 'B', "I'd use it, but only for background", 'It is on their topic but twelve years old, so it only shows how things were before.'],
+              ['the government report', 'A', 'I think the whole project should be built on it', 'It is thorough and recent, so it will be the basis of the project.'],
+              ["the Beekeepers' Club website", 'B', "I'd only use it to give readers some context at the start", 'It is not neutral, so it can only explain how hives work.'],
+              ['the newspaper article', 'C', "I wouldn't bother with it", 'It is about the festival and says nothing about wild bees.'],
+              ['the university study', 'B', 'Context, not evidence', 'It is on their topic but twelve years old, so it only shows what the situation used to be.'],
             ],
           ),
           choose2(
             'Which TWO problems from their last project do the students want to avoid?',
-            ['writing the conclusion too late', 'going over the word limit', 'using the wrong format for references', 'producing unclear graphs', 'choosing too broad a topic'],
+            ['finishing the final section too late', 'going over the word count', 'inconsistent referencing', 'unclear charts', 'choosing too broad a topic'],
             ['A', 'C'],
             [
-              ['we left the writing of the conclusion until the night before the deadline', 'The conclusion was rushed, so this time they will write it a week early.'],
-              ['We forgot to check that all our references were in the right format', 'They lost marks for references. Length and graphs were not problems.'],
+              ['We were still writing the last section at two in the morning before the deadline', 'The ending was rushed, so this time they will draft it a week early.'],
+              ['Half our sources were listed in a different style from the rest', 'They lost marks for the bibliography. Length and charts were not problems.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['the number of hives on rooftops', 21, 'Raj’s fact, not what interested Emma.'],
-      ['just describing how to keep bees', 22, 'Rejected as the focus.'],
-      ["That one's exactly on our topic", 28, 'On topic, but too old to be the main source.'],
-      ["I don't think the length was a problem", 29, 'They stayed within the limit.'],
-      ['the tutor actually praised the graphs', 30, 'Graphs were a strength.'],
+      ['the number of rooftop hives in some cities has more than doubled', 21, 'Raj’s point, not what interested Emma.'],
+      ['Rather than writing a guide to keeping bees on your roof', 22, 'Rejected as the focus.'],
+      ['My instinct is a talk', 24, 'They choose a poster.'],
+      ['at first I thought it should be central', 28, 'The study is too old to be their main source.'],
+      ["It wasn't the length, at least", 29, 'They were under the word count.'],
+      ['our charts were the best part', 30, 'The charts were a strength.'],
     ],
   }),
 
@@ -341,62 +348,62 @@ export default test('full-01', [
     blocks: [
       {
         lines: `
-          lecturer: Good morning. Today I want to look at a material we use every day without really thinking about it: glass.
-          lecturer: Glass is made mainly from sand, heated with other substances until it melts. Natural glass actually exists: when lightning strikes sand, or when a volcano erupts, glass can form. People were using natural volcanic glass for sharp tools long before anyone knew how to make it.
-          lecturer: The first glass made by people seems to have appeared in Mesopotamia, around four and a half thousand years ago. At first it was used not for windows or containers but for beads, which were valued as highly as precious stones.
-          lecturer: Making a glass container was extremely difficult. Early craftsmen formed glass around a core made of clay and dung, and then removed the core once the glass had cooled. Because the process was so slow, glass vessels were luxury objects, owned only by the wealthy.
-          lecturer: Everything changed in the first century BCE, with the invention of glass-blowing, probably somewhere on the eastern coast of the Mediterranean. By blowing air through a hollow tube into a ball of molten glass, a worker could make a vessel in minutes rather than days. Glass suddenly became cheap enough for ordinary people, and the Romans spread the technique throughout their empire.
-          lecturer: The Romans were also the first to use glass in windows, although Roman window glass was thick and cloudy, and it let in light without allowing people to see clearly through it.
-          lecturer: Moving forward to the Middle Ages, the most spectacular use of glass was in the stained-glass windows of European cathedrals. Colour was added by mixing metals into the glass while it was melted; for example, copper could produce green or red, depending on how it was heated. These windows were designed to tell religious stories to people who could not read.
-          lecturer: In the fifteenth century, the island of Murano, near Venice, became the most famous glass-making centre in the world. The Venetian government moved all the glass furnaces there, officially because of the risk of fire in the city. But it also made it easier to control the glass-makers, who were not allowed to leave and take their secrets abroad.
-          lecturer: Murano's most important achievement was a very clear glass, almost like rock crystal. This made possible high-quality mirrors, which were extremely expensive at first.
-          lecturer: Clear glass also led to a major scientific development: the lens. Spectacles appeared in Italy in the late thirteenth century, and by the seventeenth century lenses had been combined to make the first telescopes and microscopes, which transformed our understanding of both the heavens and the human body.
-          lecturer: Finally, the industrial age brought mass production. In the early twentieth century, machines that could produce thousands of bottles an hour were developed, and in the 1950s a new process was invented in which molten glass was floated on a bath of liquid tin. This produced perfectly flat sheets, and it's still how almost all window glass is made today.
-          lecturer: Next week, we'll look at how glass is recycled, and why it can be melted down and reused again and again without losing quality.
+          lecturer: Good morning, everyone. Today we're turning to a material that's so much a part of daily life that we rarely give it a second thought: glass.
+          lecturer: Chemically, glass is mostly silica, in other words sand, which has been heated together with other substances until it melts and then allowed to cool without forming crystals. And it doesn't always need people to make it. When lightning hits a sandy beach, or when lava cools very rapidly, a natural glass can form. The best known is obsidian, a black volcanic glass, and long before anyone had learnt to manufacture glass, people were chipping it into blades, knives and arrowheads, because when it fractures it gives an edge sharper than steel. It was one of the earliest materials for tools anywhere in the world.
+          lecturer: Deliberate glass-making seems to begin in Mesopotamia, roughly four and a half thousand years ago. And interestingly, the first objects weren't practical at all. Archaeologists have found almost nothing in the way of cups or windows from this period. What they find instead are beads, small, brightly coloured and clearly treasured as much as gemstones.
+          lecturer: Hollow objects came a little later, and they were extremely laborious to produce. The craftsman would build a shape out of clay and dung, coat it in molten glass, let it harden, and then scrape the inner shape away. A single small bottle could take days. So for over a thousand years glass vessels stayed in the hands of the wealthy. They were the kind of thing a king might give to another king.
+          lecturer: The turning point came in the first century BCE, somewhere on the eastern shores of the Mediterranean, when someone discovered that you could take a blob of molten glass on the end of a hollow pipe and inflate it. Suddenly a worker could produce a jug or a bowl in a matter of minutes. Prices collapsed, and glass went from luxury to everyday object. The Romans picked up the technique and spread it across their empire.
+          lecturer: They were also the first to put glass in windows. But don't imagine Roman windows like ours. The panes were thick and uneven, and while they kept out the wind and let daylight in, you couldn't really see anything through them; the view was cloudy at best.
+          lecturer: If we jump forward to medieval Europe, the great showpiece was stained glass. The rich reds, blues and greens were produced by stirring small quantities of metals, such as copper, cobalt or gold, into the melt. And these windows weren't just decoration: in a world where most people couldn't read, they told Bible stories in pictures.
+          lecturer: In the fifteenth century the centre of the glass world was Murano, a small island in the Venetian lagoon. In 1291 the Venetian authorities had ordered every furnace out of the city itself. The official explanation was safety: Venice was a crowded city of wooden buildings, and a single furnace could start a fire that destroyed whole districts. But historians suspect another motive. On an island, the glass-makers were much easier to keep an eye on, and they were forbidden to leave the republic with their secrets.
+          lecturer: Murano's great breakthrough was a glass so pure and colourless that it resembled rock crystal. And that clarity had important consequences. It allowed the Venetians to produce mirrors of a quality nobody had seen before, and for a time they were among the most expensive objects you could buy in Europe.
+          lecturer: Clear glass also changed science. Spectacles had appeared in Italy in the late thirteenth century, but by the early seventeenth century people had discovered what happened when you combined two lenses. The result was the telescope, which opened up the night sky, and, shortly afterwards, the microscopes that revealed bacteria and the structure of living cells.
+          lecturer: Finally, industrialisation. By the early twentieth century, machines could turn out thousands of bottles an hour. And in the 1950s a British company found a way to make perfectly flat sheets by pouring molten glass onto a bath of liquid tin, where it spreads out and cools with a mirror-smooth surface. Practically every window you look through today was made that way.
+          lecturer: Next week, we'll look at what happens to glass after we've finished with it, and why it can be recycled endlessly without losing quality.
         `,
         groups: [
           notes(
             'The history of glass',
             limit(1),
             [
-              '# Early history',
-              '- natural volcanic glass was used to make sharp [[tools]]',
-              '- first glass made in Mesopotamia was used for [[beads]]',
-              '- early containers formed around a core of clay and dung; only owned by the [[wealthy]]',
-              '# Glass-blowing',
-              '- invented in the first century BCE; a vessel took [[minutes]] to make',
-              '- Roman window glass was thick and [[cloudy]]',
-              '# Middle Ages and Murano',
-              '- colours created by adding [[metals]]',
-              '- windows told religious stories to people who could not read',
-              '- furnaces moved to Murano because of the risk of [[fire]]',
-              '- clear glass made it possible to produce [[mirrors]]',
+              '# Before glass was manufactured',
+              '- obsidian from eruptions was shaped into cutting [[tools]]',
+              '# Mesopotamia',
+              '- earliest man-made items were decorative [[beads]]',
+              '- containers were time-consuming to create, so they belonged to the [[wealthy]]',
+              '# Glass-blowing (1st century BCE)',
+              '- an item could now be made in [[minutes]]',
+              '- Roman glazing let light through but was [[cloudy]]',
+              '# Medieval Europe and Venice',
+              '- colours came from adding [[metals]]',
+              '- production was relocated to Murano officially to avoid [[fire]]',
+              '- its transparent glass led to high-quality [[mirrors]]',
               '# Science and industry',
-              '- lenses led to telescopes and [[microscopes]]',
-              '- since the 1950s, flat glass made by floating it on liquid [[tin]]',
+              '- optical instruments: first for astronomy, soon after [[microscopes]]',
+              '- since the 1950s, flat panes cooled while floating on [[tin]]',
             ],
             [
-              ['People were using natural volcanic glass for sharp tools', 'Volcanic glass was used for tools long before glass could be made.'],
-              ['it was used not for windows or containers but for beads', 'Windows and containers are mentioned only to say what it was not used for.'],
-              ['owned only by the wealthy', 'Because the process was slow, vessels were luxury objects.'],
-              ['make a vessel in minutes rather than days', 'Days is how long it took before glass-blowing.'],
-              ['Roman window glass was thick and cloudy', 'It let in light, but you could not see clearly through it.'],
-              ['Colour was added by mixing metals into the glass', 'Copper is an example of one of these metals.'],
-              ['officially because of the risk of fire in the city', 'The official reason was fire; controlling the glass-makers was a second motive.'],
-              ['This made possible high-quality mirrors', 'Mirrors depended on Murano’s very clear glass.'],
-              ['to make the first telescopes and microscopes', 'Spectacles came first; then lenses were combined into telescopes and microscopes.'],
-              ['floated on a bath of liquid tin', 'The float process uses liquid tin to make perfectly flat sheets.'],
+              ['It was one of the earliest materials for tools anywhere in the world', 'Obsidian is a natural volcanic glass; people chipped it into blades, knives and arrowheads.'],
+              ['What they find instead are beads', 'Cups and windows are mentioned only as things archaeologists do not find.'],
+              ['glass vessels stayed in the hands of the wealthy', 'Each vessel took days to make, so only the rich had them.'],
+              ['produce a jug or a bowl in a matter of minutes', '“Days” describes the older method, before blowing.'],
+              ['the view was cloudy at best', 'The panes let daylight in, but you could not see through them clearly.'],
+              ['stirring small quantities of metals', 'Copper, cobalt and gold are examples; the gap needs the general word.'],
+              ['a single furnace could start a fire', 'Safety from fire was the official reason; controlling the glass-makers was a suspected second motive.'],
+              ['It allowed the Venetians to produce mirrors', 'Murano’s very clear glass made top-quality mirrors possible.'],
+              ['the microscopes that revealed bacteria', 'The telescope came first; microscopes followed shortly afterwards.'],
+              ['onto a bath of liquid tin', 'The float process: molten glass spreads out on liquid tin and cools perfectly flat.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['not for windows or containers', 32, 'Glass was first used for beads.'],
-      ['rather than days', 34, 'Before glass-blowing.'],
-      ['copper could produce green or red', 36, 'An example metal, but the gap needs the general word.'],
-      ['But it also made it easier to control the glass-makers', 37, 'Not the official reason.'],
-      ['Spectacles appeared in Italy', 39, 'Spectacles came before telescopes and microscopes.'],
+      ['almost nothing in the way of cups or windows', 32, 'The first objects were beads.'],
+      ['A single small bottle could take days', 34, 'Before glass-blowing.'],
+      ['such as copper, cobalt or gold', 36, 'Examples; the gap needs the general word.'],
+      ['But historians suspect another motive', 37, 'Not the official reason.'],
+      ['Spectacles had appeared in Italy', 39, 'Spectacles came before telescopes and microscopes.'],
     ],
   }),
 ])
