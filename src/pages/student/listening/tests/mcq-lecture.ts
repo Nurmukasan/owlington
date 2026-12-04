@@ -11,68 +11,86 @@ export default test('mcq-lecture', [
     blocks: [
       {
         lines: `
-          prof: Today I want to look at something we all experience but rarely think about: queuing. Researchers in economics and psychology have studied queues for decades, and some of their findings are surprising.
-          prof: The first is that how long we actually wait matters less than how long we feel we've waited. In one well-known case, passengers at an airport complained constantly about waiting for their luggage. The airport hired more staff, which cut the wait to eight minutes, but the complaints continued.
-          prof: The solution was not to make the luggage faster. Instead, the airport moved the arrival gates further from the baggage hall, so passengers spent six minutes walking and only two minutes standing still. Complaints almost disappeared.
-          prof: This tells us that unoccupied time feels longer than occupied time. That's why many businesses put mirrors next to lifts, or screens in waiting areas.
-          prof: A second finding concerns uncertainty. A wait feels much longer when we don't know how long it will last. Telling people the expected waiting time, even if it's long, makes them more patient. But there's a risk: if you overestimate, people are pleased; if you underestimate, they become angry.
-          prof: Third, people care a great deal about fairness. Studies show that customers are more upset by someone pushing in than by the length of the wait itself. This is why many banks and post offices use a single line feeding several counters, rather than a separate line for each. With a single line, nobody can choose the wrong queue and watch others being served first.
-          prof: Interestingly, a single line isn't always faster overall, but customers prefer it because it seems fairer.
-          prof: Finally, some businesses deliberately create queues. A restaurant with a line outside appears popular, which attracts more customers. Some theme parks, on the other hand, now sell tickets that let people skip the queue. This raises income, but researchers have found it can make the other visitors feel the system is unfair, which may affect how they rate their whole day.
+          prof: Today I want to look at something we all experience almost every day but rarely stop to think about, and that's queuing.
+          prof: Economists and psychologists have been studying queues for decades, and some of what they've found is genuinely counter-intuitive.
+          prof: Let's start with a well-known case from an airport in the United States. Passengers there complained constantly about how long it took to get their luggage.
+          prof: So the airport did the obvious thing. It took on more baggage handlers, and the average wait fell to around eight minutes, which is well within the industry standard.
+          prof: And yet the number of complaints barely changed.
+          prof: When managers looked more closely, they found that passengers were walking for about a minute from the plane and then standing at the carousel for seven.
+          prof: They considered putting television screens in the baggage hall to entertain people, but in the end they did something rather bolder.
+          prof: The answer wasn't to speed up the bags at all. Instead, the airport moved the arrival gates away from the main building and sent the luggage to the furthest carousel.
+          prof: Passengers now walked for six minutes and stood still for only two. Complaints almost vanished.
+          prof: The lesson is that empty time feels longer than busy time, which is why you so often find mirrors beside lifts in hotels.
+          prof: A second factor is uncertainty. A wait of unknown length feels far longer than one where you know what to expect.
+          prof: Announcing how long the wait will be, even when it's long, makes people noticeably calmer.
+          prof: Some managers believe this only works when the wait is short, but the research suggests otherwise.
+          prof: The danger is getting the estimate wrong in one direction. Guess too high, and people are pleasantly surprised. Guess too low, and they get angry.
+          prof: This is why some theme parks routinely display waiting times slightly longer than they expect.
+          prof: Third, and perhaps most important, is fairness. What really makes people's blood boil isn't the length of the wait, or even a slow cashier.
+          prof: It's watching someone sneak in ahead of them.
+          prof: That explains the popularity of the single snake-shaped line that feeds several counters, which you'll see in many banks and post offices.
+          prof: Is it quicker? Not necessarily. Overall it can even be slightly slower. It does save a bit of floor space in a small shop, but that's not why customers like it.
+          prof: They like it because nobody can be unlucky and pick the slow line. Everyone's treated the same.
+          prof: Finally, a word about priority passes, which many theme parks now sell, so that people can go straight to the front.
+          prof: They bring in a great deal of money, and they're very popular with the people who buy them, obviously.
+          prof: But researchers found that other visitors, who had to watch these people walk past them, rated their whole day lower, even if their own wait was no longer than usual.
+          prof: So the extra income may come at a cost. Next week, we'll look at how online queues work, which raise some quite different questions.
         `,
         groups: [
           mcq([
             [
-              'What happened when the airport employed more staff?',
-              ['Complaints stopped.', 'Complaints continued.', 'Luggage arrived more slowly.'],
+              'What was the effect of hiring extra baggage handlers?',
+              ['Passengers stopped complaining.', 'Passengers remained dissatisfied.', 'Luggage arrived more slowly.'],
               'B',
-              'the complaints continued',
-              'The wait was cut to eight minutes, but people still complained.',
+              'the number of complaints barely changed',
+              'The wait fell to about eight minutes, but people still complained.',
             ],
             [
               'How did the airport finally solve the problem?',
-              ['by making passengers walk further', 'by putting screens in the baggage hall', 'by delivering luggage faster'],
+              ['by increasing the distance passengers had to cover', 'by installing screens in the baggage hall', 'by delivering luggage more quickly'],
               'A',
-              'moved the arrival gates further from the baggage hall',
-              'Passengers walked for six minutes and stood for only two.',
+              'the airport moved the arrival gates away from the main building',
+              'Screens were considered, and the speed of the bags was not changed.',
             ],
             [
-              'According to the lecturer, telling people the expected waiting time',
-              ['should only be done for short waits.', 'helps them be more patient.', 'often makes them angry.'],
+              'According to the lecturer, giving an estimate of the wait',
+              ['is only useful for short waits.', 'increases people’s tolerance.', 'often causes anger.'],
               'B',
-              'makes them more patient',
-              'Only an underestimate makes people angry.',
+              'makes people noticeably calmer',
+              'It works for long waits too; only an estimate that is too low causes anger.',
             ],
             [
-              'What upsets customers most?',
-              ['long waits', 'others pushing in', 'slow staff'],
+              'What causes customers the most annoyance?',
+              ['the length of the wait', 'people jumping the line', 'slow staff'],
               'B',
-              'customers are more upset by someone pushing in than by the length of the wait itself',
-              'Fairness matters more than length.',
+              "It's watching someone sneak in ahead of them",
+              'The lecturer says it is not the length of the wait or a slow cashier.',
             ],
             [
-              'Why do customers prefer a single queue?',
-              ['It is always faster.', 'It seems fairer.', 'It takes up less space.'],
+              'Why do customers prefer a single line feeding several counters?',
+              ['It is always quicker.', 'It is perceived as more equal.', 'It takes up less room.'],
               'B',
-              'customers prefer it because it seems fairer',
-              'It is not always faster overall.',
+              "Everyone's treated the same",
+              'It can be slower, and the space saved is not the reason.',
             ],
             [
-              'What does the lecturer say about tickets that let people skip queues?',
-              ['They reduce income.', 'They may make other visitors less satisfied.', 'They are popular with all visitors.'],
+              'What does the lecturer say about priority passes?',
+              ['They reduce a park’s income.', 'They can spoil the experience of other customers.', 'They are popular with all visitors.'],
               'B',
-              'it can make the other visitors feel the system is unfair',
-              'This may affect how they rate their whole day.',
+              'rated their whole day lower',
+              'They earn money and are popular only with those who buy them.',
             ],
           ]),
         ],
       },
     ],
     traps: [
-      ['which cut the wait to eight minutes', 31, 'Shorter waits did not stop complaints.'],
-      ['if you underestimate, they become angry', 33, 'Only underestimates cause anger.'],
-      ["a single line isn't always faster overall", 35, 'Speed is not the reason.'],
-      ['This raises income', 36, 'Income goes up, not down.'],
+      ['the average wait fell to around eight minutes', 31, 'Shorter waits did not stop complaints.'],
+      ['They considered putting television screens in the baggage hall', 32, 'An idea that was not used.'],
+      ['Some managers believe this only works when the wait is short', 33, 'The research suggests otherwise.'],
+      ['Guess too low, and they get angry', 33, 'Only underestimates cause anger.'],
+      ['It does save a bit of floor space', 35, 'Not the reason customers like it.'],
+      ['They bring in a great deal of money', 36, 'Income goes up, not down.'],
     ],
   }),
 ])
