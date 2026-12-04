@@ -253,7 +253,7 @@ export default test('full-12', [
           ruby: And the solutions? There were quite a few.
           finn: Banning synthetic clothes would never happen; people wouldn't stand for it. Fitting something to washing machines that catches the fibres seemed the most realistic to me. France is going to make it compulsory in new machines.
           ruby: That makes sense. It's cheap, and it doesn't ask people to change their habits.
-          finn: And unlike most of the other ideas, it could start next year.
+          finn: And unlike most of the other ideas, it could start as early as next year.
         `,
         groups: [
           mcq([
@@ -369,7 +369,7 @@ export default test('full-12', [
           prof: The real revolution came in 1935, when an English publisher called Allen Lane launched Penguin Books.
           prof: The story goes that he was stuck at a station in Devon, looking for something decent to read on the train home, and found nothing but magazines and trashy fiction. His idea was to sell good books, serious literature and non-fiction, at a price anyone could afford. Whether the story is entirely true is another matter, but it's certainly a good one, and Lane told it many times.
           prof: He priced them at sixpence each, the same as a packet of cigarettes, which was a very deliberate comparison. At the time, an ordinary new novel might cost seven shillings and sixpence.
-          prof: Other publishers were horrified. They thought that if good books were that cheap, nobody would buy hardbacks any more, and the whole industry would collapse. Many refused to sell him the rights to their titles. One even described cheap editions as a threat to civilisation.
+          prof: Other publishers were horrified. They thought that if good books were that cheap, nobody would buy hardbacks any more, and the whole industry would collapse. Many refused to sell him the rights to their titles. One even described cheap editions as a threat to civilisation, and others simply waited for him to fail.
           prof: Bookshops weren't interested either; there wasn't enough profit in a sixpenny book. What saved him was an order for more than sixty thousand copies from Woolworths, which ran department stores all over the country. The first ten titles included novels by Ernest Hemingway and Agatha Christie, and within a year Penguin had sold three million copies.
           prof: The covers were also new. Instead of pictures, they used simple colour-coded bands, so readers could see at a glance what kind of book it was.
           prof: Orange meant fiction, dark blue meant biography, and green meant crime. The penguin logo itself was sketched by a junior member of staff who was sent to London Zoo to draw the birds.
