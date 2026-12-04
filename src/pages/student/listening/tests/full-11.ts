@@ -73,7 +73,7 @@ export default test('full-11', [
           school: Just an apron, and a plastic box or some kind of container, so you can take home what you've cooked. Most people have it for dinner the next day.
           leo: Brilliant. Is there parking?
           school: There's a small car park behind the building, but it fills up quickly. There's a bus stop right outside, though, and the buses run until midnight.
-          leo: I'll come by bus, then. I haven't got a car at the moment anyway. Thanks, Hannah, you've been really helpful.
+          leo: I'll come by bus, then. I haven't got a car at the moment anyway, and parking in town is a nightmare. Thanks, Hannah, you've been really helpful.
           school: You're welcome. We'll send you a confirmation email with a map. See you on Monday the sixth. Try to arrive about ten minutes early on the first night, so we can show you around.
         `,
         groups: [
@@ -278,7 +278,7 @@ export default test('full-11', [
           tutor: How many are you hoping for?
           ian: At least two hundred. There are about two thousand first-years, so that's ten per cent.
           tutor: Good. Send me the draft questionnaire before you test it, and we'll meet again in a fortnight.
-          sofia: Thanks, Dr Moore. We'll email it to you by the end of the week, once we've cut it down to twelve.
+          sofia: Thanks, Dr Moore. We'll email it to you by the end of the week, once we've cut it down to twelve, and then we'll book a time to see you again.
         `,
         groups: [
           mcq([
@@ -352,7 +352,7 @@ export default test('full-11', [
           prof: Of course, Roman concrete has its disadvantages. It's much weaker than modern concrete when it's new, so you couldn't build a skyscraper with it. And it takes a long time to harden, weeks rather than days, which would make modern construction schedules impossible. The right volcanic material is also hard to find outside a few regions, although researchers are experimenting with substitutes.
           prof: So why are engineers interested? Partly because of climate change. Today's cement industry is responsible for roughly eight per cent of all the carbon dioxide humans release, partly because it involves heating limestone in kilns to around fourteen hundred degrees.
           prof: The Roman recipe can be produced at much lower temperatures, so it releases considerably less carbon, and since much of its strength comes from slow chemical reactions rather than intense heat, it needs less energy overall.
-          prof: Nobody's suggesting we replace modern concrete altogether. But one promising application is in sea defences, where strength over centuries matters more than speed of construction, and where seawater would actually help rather than harm the material. With sea levels rising, that could be very valuable indeed. Several European research groups are already testing Roman-style blocks in harbours in Italy and Spain.
+          prof: Nobody's suggesting we replace modern concrete altogether; for most buildings it's still the obvious choice. But one promising application is in sea defences, where strength over centuries matters more than speed of construction, and where seawater would actually help rather than harm the material. With sea levels rising, that could be very valuable indeed. Several European research groups are already testing Roman-style blocks in harbours in Italy and Spain.
           prof: Next week we'll look at another ancient technology that's being rediscovered: lime plaster. Please read the article on the course website before then, and bring your questions.
         `,
         groups: [
