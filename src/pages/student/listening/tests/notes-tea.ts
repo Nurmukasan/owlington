@@ -11,52 +11,69 @@ export default test('notes-tea', [
     blocks: [
       {
         lines: `
-          prof: Today's lecture is about tea, the most widely drunk beverage in the world after water.
-          prof: Tea comes from a single plant, a type of camellia, which originally grew wild in the mountains of south-west China. All the different types, green, black and white, come from the same leaves; the difference lies in how they're processed.
-          prof: For centuries, tea was used in China mainly as a medicine. It only became an everyday drink around the eighth century, when a writer called Lu Yu produced the first book about it, describing how tea should be grown, prepared and served.
-          prof: Tea was originally sold in pressed blocks, or bricks, which were easy to transport and could even be used as money in some regions.
-          prof: Tea reached Europe in the early seventeenth century, brought by Dutch traders. At first it was extremely expensive, and wealthy families kept it in locked boxes so that servants couldn't take it.
-          prof: In Britain, tea became popular partly because of a royal marriage. A Portuguese princess who married the English king brought her love of tea with her, and it became fashionable at court.
-          prof: Because China controlled the supply, Britain had a huge trade problem. Chinese merchants would only accept silver, and Britain was running out. This eventually led to conflict.
-          prof: The British then began growing tea in India, in a region called Assam, where a local variety of the plant was discovered. Later, plantations spread to Sri Lanka and East Africa. Today, Kenya is one of the world's biggest exporters of tea.
-          prof: The way tea is drunk has also changed. The tea bag was invented almost by accident in the early twentieth century, when an American merchant sent samples in small silk bags, and customers put the bags straight into the pot.
-          prof: In the last few decades, tea has been through a revival, with specialist cafés and interest in rare varieties. Bubble tea, which contains balls made from tapioca, has become particularly popular among young people.
+          prof: Good afternoon. Today's lecture is about tea, which, after water, is the most widely consumed drink on the planet.
+          prof: Let's begin with the plant itself. Every cup of tea you've ever had, whether it was green, black or white, came from a single species of camellia, which originally grew wild in the mountains of south-west China.
+          prof: Many people assume these are different plants, but they aren't. What separates them is what happens to the leaves after they're picked: how long they're left to dry, whether they're crushed, and so on.
+          prof: In other words, how they're processed.
+          prof: Now, there's a popular image of ancient Chinese emperors sipping tea for pleasure. But for many centuries, it was drunk mainly as a medicine, for headaches, tiredness and stomach complaints.
+          prof: It only became an everyday drink in about the eighth century, and one man had a lot to do with that.
+          prof: By then, tea houses were opening in Chinese cities, and drinking it had become a social activity, with its own rules and its own equipment.
+          prof: A scholar called Lu Yu produced the first book entirely devoted to tea, setting out how it should be grown, prepared and even served.
+          prof: In those days, tea wasn't sold as loose leaves. It was pressed into hard bricks, which were easy to carry over long distances, and in parts of Tibet and Mongolia, these bricks were accepted as money right into the twentieth century.
+          prof: Tea reached Europe at the start of the seventeenth century, brought by Dutch traders.
+          prof: Coffee arrived at around the same time, and for a while the two drinks competed for customers in the coffee houses of London and Amsterdam.
+          prof: At first it was so expensive that wealthy households kept it in locked boxes, and only the lady of the house had the key, so the servants couldn't help themselves.
+          prof: In England, tea became fashionable at court partly because of a royal marriage.
+          prof: In 1662, Charles the Second married a Portuguese princess, Catherine of Braganza, who had grown up drinking tea and brought the habit with her. || In sixteen sixty-two, Charles the Second married a Portuguese princess, Catherine of Braganza, who had grown up drinking tea and brought the habit with her.
+          prof: As demand grew, Britain ran into a serious problem. China had almost no interest in British goods, so the tea had to be paid for some other way.
+          prof: Chinese merchants wanted silver and nothing else, and by the late eighteenth century, Britain was running short of it.
+          prof: The attempts to solve this problem eventually led to war, which we'll come back to next week.
+          prof: For now, the important point is that Britain's dependence on a single foreign supplier made it very keen to find another source.
+          prof: Meanwhile, the British looked for a way to grow tea themselves. In the 1820s, a variety of the plant was found growing wild in Assam, in the north-east of India, and the first British-owned estates were set up there. || Meanwhile, the British looked for a way to grow tea themselves. In the eighteen twenties, a variety of the plant was found growing wild in Assam, in the north-east of India, and the first British-owned estates were set up there.
+          prof: Production later spread to Sri Lanka, and in the twentieth century to East Africa. Today, Kenya exports more black tea than any other country.
+          prof: The way we make tea has changed too. According to the usual story, the tea bag was invented by accident in New York in the early nineteen hundreds.
+          prof: A merchant sent samples to his customers in little bags sewn from silk, and instead of opening them, they dropped the bags straight into the pot.
+          prof: Paper bags came later, and by the nineteen-fifties they had taken over most of the market. In Britain, well over ninety per cent of the tea drunk today is made with tea bags, which would have horrified the tea drinkers of earlier centuries.
+          prof: Finally, in the last few decades, tea has enjoyed something of a revival, with specialist cafés and a new interest in rare varieties.
+          prof: And of course there's bubble tea, which began in Taiwan in the nineteen-eighties. The chewy balls at the bottom of the cup are made from tapioca, and it's become hugely popular with young people all over the world.
         `,
         groups: [
           notes(
             'The history of tea',
             limit(1),
             [
-              '- all types of tea come from one plant; differences come from how it is [[processed]]',
-              '- first used in China as a [[medicine]]',
-              '- Lu Yu wrote the first [[book]] about tea',
-              '- tea was sold in pressed blocks and was even used as [[money]]',
-              '- in Europe, wealthy families kept tea in locked [[boxes]]',
-              '- became fashionable in Britain after a royal [[marriage]]',
-              '- Chinese merchants only accepted [[silver]]',
-              '- Britain grew tea in Assam, in [[India]]',
-              '- tea bags: first samples were sent in bags made of [[silk]]',
-              '- bubble tea contains balls made from [[tapioca]]',
+              '- one species; varieties differ in how they are [[processed]]',
+              '- in early China, drunk chiefly as a [[medicine]]',
+              '- 8th century: Lu Yu wrote the earliest [[book]] on the subject',
+              '- compressed tea even served as [[money]]',
+              '- so costly in Europe it was stored in locked [[boxes]]',
+              '- the English upper class adopted it after a king’s [[marriage]]',
+              '- China accepted no form of payment except [[silver]]',
+              '- first British-run estates: Assam, [[India]]',
+              '- early tea bags: [[silk]]',
+              '- Taiwanese drink with pearls made of [[tapioca]]',
             ],
             [
-              ["the difference lies in how they're processed", 'Green, black and white tea come from the same leaves.'],
-              ['tea was used in China mainly as a medicine', 'For centuries, before it became an everyday drink.'],
-              ['produced the first book about it', 'Around the eighth century.'],
-              ['could even be used as money in some regions', 'Bricks of tea were easy to transport.'],
-              ['kept it in locked boxes', 'So servants could not take it.'],
-              ['partly because of a royal marriage', 'A Portuguese princess married the English king.'],
-              ['Chinese merchants would only accept silver', 'Britain was running out.'],
-              ['began growing tea in India, in a region called Assam', 'A local variety was discovered there.'],
-              ['sent samples in small silk bags', 'Customers put the bags straight into the pot.'],
-              ['balls made from tapioca', 'Popular among young people.'],
+              ["how they're processed", 'Green, black and white tea all come from one plant.'],
+              ['it was drunk mainly as a medicine', 'Not for pleasure, for many centuries.'],
+              ['produced the first book entirely devoted to tea', 'In about the eighth century.'],
+              ['these bricks were accepted as money', 'In parts of Tibet and Mongolia.'],
+              ['kept it in locked boxes', 'So the servants could not take it.'],
+              ['partly because of a royal marriage', 'Catherine of Braganza married Charles II in 1662.'],
+              ['Chinese merchants wanted silver and nothing else', 'Britain was running short of it.'],
+              ['in the north-east of India', 'Sri Lanka and Kenya came later.'],
+              ['little bags sewn from silk', 'Paper bags came later.'],
+              ['are made from tapioca', 'It began in Taiwan in the 1980s.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['brought by Dutch traders', 35, 'Not a gap.'],
-      ["Today, Kenya is one of the world's biggest exporters of tea", 38, 'Assam is in India.'],
+      ['Many people assume these are different plants', 31, 'They are one plant.'],
+      ["there's a popular image of ancient Chinese emperors sipping tea for pleasure", 32, 'It was mainly a medicine.'],
+      ['Today, Kenya exports more black tea than any other country', 38, 'The first estates were in India.'],
+      ['Paper bags came later', 39, 'The first bags were silk.'],
     ],
   }),
 ])

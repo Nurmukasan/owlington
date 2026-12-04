@@ -11,7 +11,7 @@ export default test('notes-volcanoes', [
     blocks: [
       {
         lines: `
-          prof: Good morning. Around eight hundred million people live within a hundred kilometres of an active volcano. That's roughly one person in ten on the planet.
+          prof: Good morning, everyone. Let's begin with a number. Around eight hundred million people live within a hundred kilometres of an active volcano. That's roughly one person in ten on the planet.
           prof: Today I want to ask why so many people choose to live with that risk, and how scientists try to keep them safe.
           prof: You might expect the answer to be minerals, and it's true that some volcanic regions are mined for sulphur. But for most people, the real draw is farming.
           prof: When volcanic ash is exposed to rain and air for a few decades, it turns into extraordinarily fertile soil.
