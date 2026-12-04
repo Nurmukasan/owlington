@@ -12,51 +12,61 @@ export default test('match-seminar', [
     blocks: [
       {
         lines: `
-          ivy: Shall we go through the cities for the seminar? We've each read about some of them.
-          tom: Sure. Let's start with Copenhagen. The thing everyone talks about is the cycling, obviously.
-          ivy: Yes, but what I found interesting is how they did it. They didn't just paint lines on roads; they built cycle lanes that are physically separated from traffic. That's why people feel safe.
-          tom: OK. What about Bogotá?
-          ivy: Bogotá's famous for its bus system. Buses have their own lanes, and passengers pay before they get on, so it works almost like an underground railway but at a fraction of the cost.
-          tom: That's the key point, isn't it? It was much cheaper than building a metro.
-          ivy: Exactly. What did you find on Singapore?
-          tom: Singapore controls the number of cars directly. You have to buy a certificate before you can own a car, and the price can be more than the car itself.
-          ivy: Wow. And London?
-          tom: London's best known for the congestion charge, where drivers pay to enter the centre. But the article I read said the main effect wasn't less traffic, which went back up after a few years. It was the money raised, which was spent on buses.
-          ivy: Interesting. And Freiburg?
-          tom: That's the one in Germany. They designed a whole new district where houses don't have parking spaces. If you want a car, you have to pay for a space in a garage at the edge of the district, which is very expensive.
-          ivy: And Seoul? That was mine. They demolished a motorway that ran through the city centre and uncovered a river that had been buried underneath it. Now it's a park.
-          tom: And traffic didn't get worse?
-          ivy: Surprisingly, no. People changed their routes, or switched to public transport.
+          ivy: Shall we go through the cities before the seminar? We've each read about three of them, so we'd better make sure we're not saying the same thing.
+          tom: Good idea. Let's start with Copenhagen. Everyone knows about the cycling there, obviously.
+          ivy: Yes, but the article I read was about how they actually got people onto bikes. It wasn't the hire schemes, which came quite late.
+          ivy: It was that they stopped just painting a white line at the edge of the road. Most of their lanes have a kerb between the bikes and the cars, so even nervous riders feel safe.
+          tom: Makes sense. My mum won't cycle here for exactly that reason. What about Bogotá?
+          ivy: Well, Bogotá's also famous for closing main roads to cars every Sunday so people can walk and cycle, but that wasn't really the focus.
+          ivy: The article was about the buses. They have their own lanes, and you pay at the station before you get on, so they move almost like trains.
+          tom: And the point was that it cost the city a fraction of what a metro would have.
+          ivy: Exactly. They got most of the benefits for something like a tenth of the price. What did you find on Singapore?
+          tom: Singapore's quite extreme. Before you're allowed to own a car at all, you have to buy a permit, and the government decides how many to issue each year.
+          tom: The permit sometimes costs more than the car itself.
+          ivy: Wow. That wouldn't go down well here. And London?
+          tom: London's congestion charge, where drivers pay to enter the centre. You'd think the story would be that it cut traffic.
+          tom: And it did at first, but within a few years the traffic was almost back to where it started, partly because of roadworks.
+          tom: What the article said really made a difference was that by law the income has to go back into transport, and most of it went into improving the bus network.
+          ivy: That's a good contrast with Singapore. Freiburg was yours too, wasn't it?
+          tom: Yes. There's a district called Vauban, built on an old army base. The houses there simply don't come with anywhere to leave a car.
+          tom: If you really want one, you have to buy a space in a garage at the edge of the district, and it costs thousands, so most people don't bother.
+          ivy: I like that. And Seoul was mine. In the middle of the city there was an elevated motorway built on top of an old stream.
+          ivy: In 2003, the mayor had it pulled down and opened the stream up again. Now it's a long park, and people eat their lunch by the water. || In two thousand and three, the mayor had it pulled down and opened the stream up again. Now it's a long park, and people eat their lunch by the water.
+          tom: And the traffic didn't get worse?
+          ivy: That's what surprised everyone. It didn't. People found other routes or switched to the buses.
+          tom: I was going to add Tallinn, where public transport is free for residents, but I think six cities is plenty.
+          ivy: Agreed. Let's keep it to six and do it properly.
         `,
         groups: [
           matching(
             'Which policy is described for each city? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 21–26.',
             'Policies',
             [
-              'removing a major road',
-              'limiting car ownership',
-              'separating bicycles from traffic',
-              'using charges to fund public transport',
-              'building a cheap alternative to a metro',
-              'housing without parking',
+              'getting rid of an urban highway',
+              'restricting the number of private vehicles',
+              'protected routes for cyclists',
+              'reinvesting driver payments in public transport',
+              'a low-cost substitute for an underground railway',
+              'homes built without space for cars',
               'free public transport',
-              'banning cars at weekends',
+              'banning cars on certain days',
             ],
             [
-              ['Copenhagen', 'C', 'cycle lanes that are physically separated from traffic', 'This is why cyclists feel safe.'],
-              ['Bogotá', 'E', 'It was much cheaper than building a metro', 'A bus system that works like an underground railway.'],
-              ['Singapore', 'B', 'You have to buy a certificate before you can own a car', 'Car numbers are controlled directly.'],
-              ['London', 'D', 'It was the money raised, which was spent on buses', 'Traffic went back up after a few years.'],
-              ['Freiburg', 'F', "a whole new district where houses don't have parking spaces", 'Parking is only available in an expensive garage.'],
-              ['Seoul', 'A', 'They demolished a motorway that ran through the city centre', 'It is now a park beside a river.'],
+              ['Copenhagen', 'C', 'Most of their lanes have a kerb between the bikes and the cars', 'Not painted lines, and not the hire schemes.'],
+              ['Bogotá', 'E', 'it cost the city a fraction of what a metro would have', 'The Sunday road closures were not the focus of the article.'],
+              ['Singapore', 'B', 'the government decides how many to issue each year', 'A permit is needed before owning a car.'],
+              ['London', 'D', 'by law the income has to go back into transport', 'The fall in traffic did not last.'],
+              ['Freiburg', 'F', "The houses there simply don't come with anywhere to leave a car", 'Parking is only in an expensive garage at the edge.'],
+              ['Seoul', 'A', 'the mayor had it pulled down', 'The motorway was removed and the stream uncovered.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ["the main effect wasn't less traffic", 24, 'Traffic reduction did not last.'],
-      ['passengers pay before they get on', 22, 'A detail; the key point is cost.'],
+      ["Bogotá's also famous for closing main roads to cars every Sunday", 22, 'Not the policy discussed.'],
+      ['You\'d think the story would be that it cut traffic', 24, 'The traffic reduction did not last.'],
+      ['I was going to add Tallinn', 26, 'Free transport is in Tallinn, which is not one of the six.'],
     ],
   }),
 ])
