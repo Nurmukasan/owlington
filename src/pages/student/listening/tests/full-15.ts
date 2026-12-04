@@ -41,20 +41,34 @@ export default test('full-15', [
     blocks: [
       {
         lines: `
-          club: Good afternoon, Little Explorers After-School Club. Ellie speaking.
-          mark: Hi. I'd like to enrol my son for next term, please.
-          club: Of course. What's his name?
-          mark: Theo Whitcombe. That's W-H-I-T-C-O-M-B-E. || Theo Whitcombe. That's W, H, I, T, C, O, M, B, E.
-          club: And how old is Theo?
-          mark: He's seven. He's in Year Three at Parkside Primary.
-          club: Thank you. Which days would you like?
-          mark: Mondays, Wednesdays and Thursdays. His grandmother collects him on Tuesdays and Fridays.
-          club: OK, three days. Does Theo have any medical conditions?
-          mark: He has asthma, but it's mild. He keeps an inhaler in his school bag.
-          club: Fine, I'll note that. And who will usually collect him?
-          mark: Usually me, but sometimes my partner, Jo. The club closes at six, doesn't it?
-          club: That's right. And we'll need an emergency contact number.
-          mark: My mobile is 07946 381 552. || My mobile is oh seven nine four six, three eight one, five five two.
+          club: Good afternoon, Little Explorers After-School Club, Ellie speaking.
+          mark: Oh, hi. I'm ringing about a place for my son next term. A friend from work said you might still have a few spaces?
+          club: We do, though they're going quite quickly at the moment. Can I take some details?
+          mark: Sure, go ahead.
+          club: What's your son's name?
+          mark: It's Theo Whitcombe. That's W-H-I-T-C-O-M-B-E. || It's Theo Whitcombe. That's W, H, I, T, C, O, M, B, E.
+          club: Lovely. And how old is he?
+          mark: He's seven. Oh, no, sorry, he had his birthday last month. He's eight now. I keep forgetting.
+          club: That happens to everyone! Which school does he go to?
+          mark: Well, he was at Hillcrest until the summer, but we moved house in August, so he's just started at Parkside.
+          club: That's handy. We're actually based at that school, so he won't need to go anywhere when lessons finish. One of our staff collects the children from their classrooms.
+          mark: That was one of the reasons I called you, to be honest. I didn't want him walking anywhere on his own.
+          club: Now, which days are you looking for?
+          mark: I was going to say Tuesdays as well, but his grandmother's offered to have him that afternoon. So it'd be Mondays, Wednesdays and Thursdays.
+          club: That's no problem. We've got room on all three of those.
+          mark: Great. How many children are there usually?
+          club: It varies, but we never have more than ten children for each adult, and on most days it's fewer than that.
+          club: Next, does he have any allergies, or any medical conditions we should know about?
+          mark: No allergies. He's got asthma, though it's not serious.
+          mark: There's an inhaler in the front pocket of his school bag, and he knows how to use it.
+          club: OK. All our staff are first-aid trained, so that won't be a problem.
+          mark: Good to know.
+          club: Then I need a phone number we can use in an emergency.
+          mark: Right. Our home number's 01632 960 534, but nobody's in during the day. || Right. Our home number's oh one six three two, nine six oh, five three four, but nobody's in during the day.
+          mark: So you're better off with my mobile. That's 07946 381 552. || So you're better off with my mobile. That's oh seven nine four six, three eight one, five five two.
+          club: Got it. And who'll be picking him up?
+          mark: Mostly me. Sometimes my partner, Jo, if I'm working late. You close at six, don't you?
+          club: Six o'clock, yes. If you're ever going to be late, just give us a ring, and we'll keep him busy.
         `,
         groups: [
           form(
@@ -62,60 +76,78 @@ export default test('full-15', [
             limit(1, true),
             [
               'Child’s name: Theo [[Whitcombe]]',
-              'Age: [[7|seven]]',
+              'Age: [[8|eight]]',
               'School: [[Parkside]] Primary',
-              'Days: Monday, Wednesday and [[Thursday]]',
-              'Medical: mild [[asthma]] (inhaler in bag)',
-              'Emergency number: [[07946 381 552|07946381552]]',
+              'Days required: Monday, [[Wednesday|Wednesdays]], Thursday',
+              'Medical: [[asthma]] (mild; reliever kept in bag)',
+              'Emergency contact (mobile): [[07946 381 552|07946381552]]',
             ],
             [
-              ['W-H-I-T-C-O-M-B-E', 'The surname is spelt out.'],
-              ["He's seven", 'He is in Year Three.'],
-              ["He's in Year Three at Parkside Primary", 'The school name.'],
-              ['Mondays, Wednesdays and Thursdays', 'His grandmother collects him on Tuesdays and Fridays.'],
-              ["He has asthma, but it's mild", 'He has an inhaler in his school bag.'],
-              ['My mobile is 07946 381 552', 'The number is read in groups.'],
+              ["Theo Whitcombe. That's W-H-I-T-C-O-M-B-E", 'The surname is spelt out letter by letter.'],
+              ["He's eight now", 'He first says seven, then remembers his recent birthday.'],
+              ["so he's just started at Parkside", 'He moved there from Hillcrest after the summer.'],
+              ["So it'd be Mondays, Wednesdays and Thursdays", 'Tuesday is dropped because his grandmother will have him.'],
+              ["He's got asthma, though it's not serious", 'He has no allergies but keeps an inhaler in his bag.'],
+              ["That's 07946 381 552", 'The home number is no use because nobody is in during the day.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          mark: Could you tell me what the children do at the club?
-          club: Sure. Each day has a different focus. On Mondays it's sport. We have the use of the school hall, so the children play team games.
-          mark: Theo will love that.
-          club: Wednesday is cooking day. The children make a simple snack, and they take a recipe card home.
-          mark: And Thursdays?
-          club: Thursday is our nature club. If the weather's good, we go into the school garden and look for insects, plant seeds and so on.
-          mark: And if it rains?
-          club: Then we do art instead, using natural materials like leaves and pine cones.
-          mark: Great. What does it cost?
-          club: It's eleven pounds a session, and that includes a hot meal at four o'clock.
+          mark: Can you tell me a bit about what they actually do? Theo gets bored quite easily.
+          club: Sure. Every afternoon has its own theme. Mondays are for sport.
+          club: We used to take them out to the playing field, but it turns into a swamp in winter.
+          club: So now we're allowed to use the hall instead, and they play team games: dodgeball, relay races, that sort of thing.
+          mark: He'll be in his element.
+          club: On Wednesdays we cook. Nothing complicated: pizza toast, fruit kebabs, flapjacks.
+          club: They eat most of it before they leave, to be honest, but each child goes home with a card that shows how to make it again.
+          mark: So I might get some flapjacks at the weekend?
+          club: If you're lucky! Then Thursday is nature club. When the weather's decent, we're out in the school garden, hunting for minibeasts, planting bulbs, filling the bird feeders.
+          mark: And when it isn't?
+          club: We did try board games on wet afternoons, but the kids found them a bit dull.
+          club: So now, if it's pouring, they stay in and do art, making pictures and collages out of leaves, twigs and pine cones, whatever they collected the week before.
+          mark: Sounds messy.
+          club: It is, very! We provide aprons, though, so his uniform should survive.
+          mark: And what about the fees?
+          club: Well, it was eleven pounds a session until January, but our costs have gone up.
+          club: So it's now twelve. That covers a hot meal at four, too, so you won't need to feed him when he gets home.
+          mark: That's a big help. What sort of food?
+          club: Things like pasta bake, shepherd's pie, curry and rice. There's always a vegetarian option, and fruit for afterwards.
+          mark: Perfect. Is there anything else I need to do?
+          club: I'll email you a registration pack this evening. Just sign it and bring it in on his first day.
+          mark: Brilliant. Thanks so much, Ellie.
+          club: You're welcome. We look forward to meeting him.
         `,
         groups: [
           table(
             'Weekly activities',
-            limit(2, true),
+            limit(1, true),
             ['Day', 'Activity', 'Details'],
             [
-              ['Monday', 'sport', 'team games in the school [[hall]]'],
-              ['Wednesday', 'cooking', 'children take home a recipe [[card]]'],
-              ['Thursday', 'nature club', 'in the school garden; if it rains, [[art]] instead'],
-              ['Cost', '£[[11|eleven]] per session', 'includes a hot meal at 4 pm'],
+              ['Monday', 'sport', 'indoor team games in the [[hall]]'],
+              ['Wednesday', 'cooking', 'recipe instructions given out on a [[card]]'],
+              ['Thursday', 'nature club', 'wet-weather alternative: [[art]]'],
+              ['Fee', '£[[12|twelve]] per session', 'includes a hot meal'],
             ],
             [
-              ['We have the use of the school hall', 'The children play team games.'],
-              ['they take a recipe card home', 'They make a simple snack.'],
-              ['Then we do art instead', 'Using natural materials.'],
-              ["It's eleven pounds a session", 'This includes a hot meal.'],
+              ["now we're allowed to use the hall instead", 'The playing field gets too muddy in winter.'],
+              ['each child goes home with a card', 'The card shows how to make the snack again.'],
+              ['they stay in and do art', 'Board games were tried but the children found them dull.'],
+              ["So it's now twelve", 'It used to be eleven pounds before January.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['His grandmother collects him on Tuesdays and Fridays', 4, 'Not club days.'],
-      ['The club closes at six', 6, 'Closing time, not part of the number.'],
+      ["He's seven", 2, 'He corrects himself: he has just had a birthday.'],
+      ['he was at Hillcrest until the summer', 3, 'His old school, before the move.'],
+      ['I was going to say Tuesdays as well', 4, 'His grandmother will have him on Tuesdays.'],
+      ["but nobody's in during the day", 6, 'The home number is not the one to use.'],
+      ['We used to take them out to the playing field', 7, 'The field is no longer used.'],
+      ['We did try board games on wet afternoons', 9, 'The children found them dull, so they were dropped.'],
+      ['it was eleven pounds a session until January', 10, 'The old price.'],
     ],
   }),
 
@@ -127,58 +159,80 @@ export default test('full-15', [
     blocks: [
       {
         lines: `
-          farmer: Morning, all, and welcome to Willowbrook Farm. I'm Bill, and my family has farmed here for four generations.
-          farmer: We hold the open day every year so people can see where their food comes from. A lot of children have never seen a cow up close, and some of them think milk comes from the supermarket.
-          farmer: We've made some big changes in the last ten years. We used to grow only wheat, but now we've got a dairy herd, an orchard and a farm shop. Diversifying like this means we don't depend on one crop.
-          farmer: We've also planted over a kilometre of new hedges. They give shelter to birds and insects, and they help stop soil being blown away.
-          farmer: And we've installed solar panels on the barn roof, which provide all the electricity for the milking parlour.
+          farmer: Morning, everyone, and welcome to Willowbrook Farm. I'm Bill. My great-grandfather bought this place back in the nineteen twenties, so we've been here a while now.
+          farmer: We started doing open days about six years ago. The idea was simple: a lot of people, especially kids, have no real idea where their food comes from. I had one little boy last year who was amazed that potatoes grow underground.
+          farmer: Now, if you'd come here ten years ago, you'd have seen a very different place. Back then, there wasn't a single animal on the farm. It was all crops.
+          farmer: Wheat's still our main crop, mind you, and it pays most of the bills. But relying on one thing is risky. A wet harvest or a bad year for prices, and you're in real trouble.
+          farmer: So we decided to spread our bets.
+          farmer: These days we milk about ninety head of cattle, twice a day, every day of the year, Christmas included.
+          farmer: And five years ago we converted the old stables, so that people could buy straight from us. You'll find it later on.
+          farmer: A lot of you have asked about a café. We'd love to have one, and we've drawn up plans, but the council still hasn't said yes, so for now it's a flask of tea, I'm afraid.
+          farmer: People also ask whether we've grown. The answer is not really. We rent a couple of fields from the neighbour now and then, but land round here costs a fortune, so buying more isn't something we can do.
+          farmer: Something else you might notice as you walk round is the hedges. In my grandfather's day, the government actually paid farmers to rip them out, to make the fields bigger for the machines.
+          farmer: We've gone the other way, and planted well over a kilometre of new ones.
+          farmer: People assume they're there to stop the cows wandering off, but no, we use electric fencing for that.
+          farmer: And some farmers cut theirs back for firewood, but ours are far too young for that yet.
+          farmer: What they do is give birds somewhere to nest, and insects somewhere to spend the winter. We've counted twice as many kinds of butterfly since they went in.
+          farmer: The other big thing is the wind. Before the crop comes up in spring, the fields are bare.
+          farmer: And on a blowy day you used to see the topsoil lifting off and drifting across the road. With the hedges breaking up the wind, that's pretty much stopped.
+          farmer: As for making the place look pretty for visitors, well, nobody comes to a farm to look at a hedge, do they?
+          farmer: Oh, and you'll see the solar panels on the barn roof. Those went up last year, and they run the whole milking parlour.
         `,
         groups: [
           choose2(
             'Which TWO changes has the farm made in the last ten years?',
-            ['It has started keeping cows.', 'It has stopped growing wheat.', 'It has opened a shop.', 'It has built a café.', 'It has bought more land.'],
+            ['It now produces milk.', 'It no longer grows wheat.', 'It sells its produce directly to customers.', 'It has opened a café.', 'It has bought extra land.'],
             ['A', 'C'],
             [
-              ["now we've got a dairy herd", 'A dairy herd means cows.'],
-              ['an orchard and a farm shop', 'The farm has diversified.'],
+              ['These days we milk about ninety head of cattle', 'Ten years ago there were no animals at all.'],
+              ['so that people could buy straight from us', 'The old stables were converted five years ago.'],
             ],
           ),
           choose2(
             'Which TWO benefits of the new hedges does Bill mention?',
-            ['They attract visitors.', 'They provide shelter for wildlife.', 'They produce fruit.', 'They reduce soil loss.', 'They keep animals in the fields.'],
+            ['They make the farm look attractive to visitors.', 'They provide a habitat for wildlife.', 'They are a source of firewood.', 'They protect the land from erosion.', 'They keep livestock in the fields.'],
             ['B', 'D'],
             [
-              ['They give shelter to birds and insects', 'Over a kilometre of new hedges.'],
-              ['they help stop soil being blown away', 'Hedges reduce wind erosion.'],
+              ['give birds somewhere to nest, and insects somewhere to spend the winter', 'There are now twice as many kinds of butterfly.'],
+              ['you used to see the topsoil lifting off', 'The hedges break up the wind, so this has mostly stopped.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          farmer: Right, let me show you on the map where everything is. We're in the car park, in the bottom left-hand corner.
-          farmer: First, if you need to buy tickets for the tractor rides, there's a ticket hut right next to the car park, on its north side.
-          farmer: In the orchard, in the top left-hand corner, you can pick your own apples. Bags are provided.
-          farmer: The barn, north of the farmhouse, is where we'll be doing the sheep-shearing demonstration, at eleven and at two.
-          farmer: If you'd like a picnic, there are tables by the bridge over the stream. It's a lovely spot.
-          farmer: The farm shop is right beside the farmhouse, on the east side. It sells our own milk, cheese and apple juice.
-          farmer: And the tractor rides start from the corner where the track turns north, down in the bottom right of the map.
+          farmer: Right, let me show you where everything is. Have a look at the map. We're standing in the car park, down in the bottom left-hand corner.
+          farmer: First things first. If anyone gets hurt, there's a medical tent just as you come out of the car park, on the side nearest the orchard.
+          farmer: Lost children, by the way, will be taken there, not to the farmhouse, so please make sure yours know that.
+          farmer: Now, the sheep-shearing. Last year we did it out in the field, but it rained all day and the fleeces got soaked.
+          farmer: So this year it'll be under cover, in the big building just behind the farmhouse, to the north of it. There are demonstrations at eleven and at two.
+          farmer: If you've brought a picnic, you'll probably head for the bridge over the stream. Everyone does, and it gets very crowded.
+          farmer: So this year we've put the tables a little way upstream, on the bank, north of the bridge. It's quieter, and there's more shade.
+          farmer: The farm shop is attached to the farmhouse, on the side facing the fields. Everything in it comes from this farm: milk, cheese, apple juice, even the honey.
+          farmer: You're welcome to wander through the orchard, top left, but please don't pick anything. The apples won't be ready for another month.
+          farmer: For the children, and the adults who are still children at heart, there's a maize maze. It's in the field furthest from where we're standing, so it's quite a walk. Give yourself at least half an hour inside.
+          farmer: And the tractor rides. You might think they'd start here in the car park, but the trailers are too wide to turn round here.
+          farmer: So they leave from the point where the track bends and heads north, right down in the bottom right-hand corner.
+          farmer: Rides go every twenty minutes, and the last one's at four. Right, enjoy your day, and mind where you step in the fields!
         `,
         groups: [
           map(FARM, [
-            ['Ticket hut', 'A', "there's a ticket hut right next to the car park, on its north side", 'North of the car park: A.'],
-            ['Pick-your-own apples', 'B', 'In the orchard, in the top left-hand corner', 'In the orchard: B.'],
-            ['Sheep-shearing', 'C', 'The barn, north of the farmhouse', 'Inside the barn: C.'],
-            ['Picnic tables', 'D', 'there are tables by the bridge over the stream', 'At the bridge: D.'],
-            ['Farm shop', 'E', 'The farm shop is right beside the farmhouse, on the east side', 'East of the farmhouse: E.'],
-            ['Start of tractor rides', 'G', 'the corner where the track turns north', 'The south-east bend: G.'],
+            ['First-aid post', 'A', "there's a medical tent just as you come out of the car park", 'On the orchard side of the car park, so north of it: A.'],
+            ['Sheep-shearing', 'C', 'in the big building just behind the farmhouse', 'Under cover in the barn, north of the farmhouse: C.'],
+            ['Picnic tables', 'H', "we've put the tables a little way upstream", 'On the bank north of the bridge, not at the bridge itself: H.'],
+            ['Farm shop', 'E', 'on the side facing the fields', 'The fields are to the east of the farmhouse: E.'],
+            ['Maize maze', 'F', "It's in the field furthest from where we're standing", 'The field furthest from the south-west car park is in the north-east: F.'],
+            ['Start of tractor rides', 'G', 'the point where the track bends and heads north', 'The bend in the south-east corner: G.'],
           ]),
         ],
       },
     ],
     traps: [
-      ['We used to grow only wheat', 12, 'They have not stopped growing wheat; they no longer grow only wheat.'],
-      ['which provide all the electricity for the milking parlour', 14, 'Solar panels, not hedges.'],
+      ["Wheat's still our main crop", 11, 'They still grow wheat; they just no longer grow only crops.'],
+      ["the council still hasn't said yes", 11, 'The café has not opened yet.'],
+      ['we use electric fencing for that', 13, 'The hedges are not what keeps the cows in.'],
+      ['Last year we did it out in the field', 16, 'This year the shearing is under cover.'],
+      ["you'll probably head for the bridge over the stream", 17, 'The tables have been moved away from the bridge.'],
     ],
   }),
 
@@ -190,70 +244,89 @@ export default test('full-15', [
     blocks: [
       {
         lines: `
-          tutor: Hi, Noah. You wanted to talk about your experiment on colour and taste?
-          noah: Yes. I've finished collecting the data, and the results are quite interesting.
-          tutor: Remind me what you did.
-          noah: I gave volunteers the same orange drink, but in cups of different colours: red, blue, white and clear glass. Then I asked them to rate how sweet it was.
-          tutor: And?
-          noah: The drink from the red cups was rated sweetest, by quite a long way. The blue cups made it seem less sweet.
-          tutor: That fits with earlier research. Did anything surprise you?
-          noah: Yes. I expected the clear glass to be rated the most natural, but people said the white cup tasted most natural.
-          tutor: Interesting. How many volunteers did you have?
-          noah: Forty. I wanted more, but it was hard to find people during the exam period.
-          tutor: Forty is acceptable for a student project. Did the volunteers know what you were testing?
-          noah: No. I told them it was a study about drinks, but not about colour. Otherwise they might have tried to guess what I wanted.
-          tutor: Good. That's an important control.
+          tutor: Come in, Noah. You wanted to talk about your colour and taste project?
+          noah: Yes, thanks. I've finished collecting the data, and I've made a start on the analysis.
+          tutor: Good. Remind me what the set-up was.
+          noah: So, everyone got exactly the same orange drink, but served in cups of different colours: red, blue, white, and plain clear glass.
+          tutor: And what did you ask them?
+          noah: Originally I was going to ask how much they liked it, but enjoyment's so personal, it's hard to compare between people.
+          noah: So in the end they just gave each drink a sweetness score, from one to ten.
+          tutor: That seems sensible.
+          noah: I did think about asking how fruity it tasted as well, but the questionnaire was getting too long.
+          tutor: And what did you find?
+          noah: Well, the blue cups made the drink seem less sweet, which I'd expected from what I'd read.
+          noah: And the red ones got the highest scores, by quite a margin, which also matches earlier studies.
+          tutor: So nothing unexpected?
+          noah: Actually, there was one thing. At the end I asked which drink seemed the most natural, and I was sure it would be the clear glass, because there's no colour at all.
+          noah: But it was the white cup that came out on top, and quite clearly, too.
+          tutor: Hm, that's interesting. You could discuss that in your report. How many people took part in the end?
+          noah: Forty. I was hoping for sixty.
+          tutor: What went wrong? Was it money?
+          noah: No, the drinks only cost about twenty pounds altogether. And nobody dropped out, either.
+          noah: The problem was that I ran it in May, when everyone's revising. Most people just didn't have half an hour to spare.
+          tutor: Well, forty is perfectly acceptable for a project of this size. Did the participants know what you were looking at?
+          noah: No. I just told them it was a study about soft drinks. The ethics committee were fine with that, as long as I explained everything afterwards, which I did.
+          tutor: And why not tell them at the start?
+          noah: It wasn't to save time, or anything like that.
+          noah: If they'd known it was about the cups, some of them would have tried to work out what I was hoping for, and given me that.
+          tutor: Exactly. That's an important control, and you should explain it clearly in your method section.
         `,
         groups: [
           mcq([
             [
-              'Which cup made the drink seem sweetest?',
-              ['red', 'blue', 'white'],
-              'A',
-              'The drink from the red cups was rated sweetest',
-              'The blue cups made it seem less sweet.',
-            ],
-            [
-              'What surprised Noah?',
-              ['the effect of the blue cups', 'which cup was rated most natural', 'how sweet the drink was'],
+              'What were the volunteers finally asked to rate?',
+              ['how much they enjoyed the drink', 'how much sugar it seemed to contain', 'how strongly it tasted of fruit'],
               'B',
-              'people said the white cup tasted most natural',
-              'He expected the clear glass to be rated most natural.',
+              'they just gave each drink a sweetness score',
+              'Enjoyment was rejected as too personal, and fruitiness would have made the questionnaire too long.',
             ],
             [
-              'Why did Noah have fewer volunteers than he wanted?',
-              ['He ran out of money.', 'It was during exams.', 'The drink was unpopular.'],
+              'What surprised Noah about the results?',
+              ['the effect of the blue cups', 'which cup people found least artificial', 'the size of the lead for the red cups'],
               'B',
-              'it was hard to find people during the exam period',
-              'He had forty volunteers.',
+              'it was the white cup that came out on top',
+              'He expected the clear glass to seem most natural; the blue and red results matched earlier studies.',
             ],
             [
-              'Why did Noah not tell volunteers about the colour?',
-              ['They might try to guess the expected result.', 'He was not allowed to.', 'He forgot to.'],
-              'A',
-              'Otherwise they might have tried to guess what I wanted',
-              'He said it was a study about drinks.',
+              'Why did Noah have fewer participants than he had planned?',
+              ['He could not afford more drinks.', 'Some people withdrew from the study.', 'He collected the data at a busy time.'],
+              'C',
+              "I ran it in May, when everyone's revising",
+              'The drinks were cheap and nobody dropped out.',
+            ],
+            [
+              'Why did Noah not reveal the aim of the study at the start?',
+              ['to make the sessions shorter', 'because the ethics committee required it', 'to stop people adjusting their answers'],
+              'C',
+              'some of them would have tried to work out what I was hoping for',
+              'It was not about time, and the ethics committee only asked him to explain afterwards.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          tutor: Now, let's think about how to explain the results. What are the possible explanations?
-          noah: Well, one idea is that red is associated with ripe fruit, so our brains expect something sweet.
-          tutor: I think that's the strongest explanation. There's good evidence for it in other studies.
-          noah: I agree. Another idea is that people simply prefer red, so they enjoy the drink more.
-          tutor: I'm less convinced by that. People's favourite colours vary a lot.
-          noah: Yes, but in my questionnaire, most people chose red as their favourite.
-          tutor: Then you could mention it. What about cultural factors?
-          noah: I think they're important. In some countries, blue is used for medicines, so people may associate it with a bitter taste.
-          tutor: Maybe, but you didn't collect data on that, so you can't really say.
-          noah: True. And the last idea is that the experiment was affected by the lighting in the room.
-          tutor: I don't think that's likely. You used the same room for everyone, didn't you?
-          noah: Yes, I did. And about the practical applications? I think food companies could use this to reduce sugar.
-          tutor: That's an excellent point. If a red package makes food seem sweeter, they could add less sugar. You should definitely include that.
-          noah: And what about restaurants? They could use coloured plates.
-          tutor: Possibly, but there isn't much research on that yet.
+          tutor: Right. Let's think about how you'll explain the results. What ideas have you got?
+          noah: Well, the first is the fruit idea. In nature, red often means ripe, so our brains have learnt to expect sugar when we see it.
+          tutor: I'd go along with that. It's the explanation with the most evidence behind it.
+          noah: Yes, I think so too.
+          noah: Then there's the possibility that people just like red, so they enjoy the drink more and rate it higher.
+          tutor: Hmm, I'm not sure. Favourite colours are very personal, and they vary so much.
+          noah: True, but in my questionnaire, red was the most popular favourite by a long way, so I think it could be part of it.
+          tutor: Then mention it, but be careful how strongly you put it.
+          tutor: What about culture? In some countries, blue is closely linked to medicine, and medicine is bitter. I think that could be quite significant.
+          noah: Maybe. But nearly all my volunteers grew up here, so I doubt it made much difference in my study.
+          tutor: Fair enough, though it's worth a sentence in the discussion.
+          noah: The other thing that worries me is the room. The lab has a big window, so the light changed a lot during the day.
+          noah: That might have affected how people saw the colours.
+          tutor: I really wouldn't worry about that. Every colour was tested at every time of day, so any effect would cancel out.
+          noah: OK. Then there's practical uses. I was thinking food manufacturers could take advantage of this.
+          noah: If a red label makes a product taste sweeter, they could put less sugar in it, and customers wouldn't notice.
+          tutor: Yes, that's a really valuable point, especially with all the concern about sugar at the moment.
+          tutor: One more thing. All your volunteers were students, weren't they?
+          tutor: I think you'd get a more convincing result if you repeated it with older and younger people.
+          noah: I'm not convinced age would change much, to be honest. Taste is pretty basic.
+          tutor: Possibly, but you can't know that until you test it. Anyway, send me a draft when you're ready.
         `,
         groups: [
           matching(
@@ -261,20 +334,23 @@ export default test('full-15', [
             'People',
             ['Noah only', 'the tutor only', 'both Noah and the tutor'],
             [
-              ['Red is linked with ripe fruit.', 'C', "I think that's the strongest explanation", 'Noah agrees: “I agree.”'],
-              ['Colour preference may explain the result.', 'A', "I'm less convinced by that", 'Noah proposes it; the tutor doubts it.'],
-              ['Culture may affect how colours are tasted.', 'A', "I think they're important", 'The tutor says he has no data on it.'],
-              ['Lighting is unlikely to explain the results.', 'B', "I don't think that's likely", 'The tutor dismisses lighting because the same room was used.'],
-              ['Food companies could use the findings to reduce sugar.', 'C', "That's an excellent point", 'Noah suggests it and the tutor agrees strongly.'],
-              ['Coloured plates could help restaurants.', 'A', 'They could use coloured plates', 'The tutor says there is little research yet.'],
+              ['Red is associated with fruit that is ready to eat.', 'C', "I'd go along with that", 'Noah suggests it and agrees again: “I think so too.”'],
+              ['Liking for a colour may affect the score.', 'A', 'so I think it could be part of it', 'The tutor doubts it because favourite colours vary so much.'],
+              ['Cultural links with colours could matter.', 'B', 'I think that could be quite significant', 'Noah doubts it, since nearly all his volunteers grew up locally.'],
+              ['Daylight changes may have influenced the findings.', 'A', 'That might have affected how people saw the colours', 'The tutor says any effect would cancel out.'],
+              ['Manufacturers could use the results to cut sugar.', 'C', "that's a really valuable point", 'Noah suggests it and the tutor agrees strongly.'],
+              ['The experiment should include a wider range of ages.', 'B', "you'd get a more convincing result if you repeated it with older and younger people", 'Noah is not convinced that age would change much.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['I expected the clear glass to be rated the most natural', 22, 'His expectation, not the result.'],
-      ['I wanted more', 23, 'He had forty.'],
+      ['Originally I was going to ask how much they liked it', 21, 'He changed his mind about this question.'],
+      ['I was sure it would be the clear glass', 22, 'His expectation, not the result.'],
+      ['nobody dropped out, either', 23, 'Withdrawal was not the reason.'],
+      ['The ethics committee were fine with that', 24, 'The committee did not require it.'],
+      ["I really wouldn't worry about that", 28, 'The tutor rejects the idea about the light.'],
     ],
   }),
 
@@ -286,53 +362,77 @@ export default test('full-15', [
     blocks: [
       {
         lines: `
-          prof: Today we're going to look at one of the most valuable sources of information about past climates: ice cores.
-          prof: In places like Antarctica and Greenland, snow has fallen year after year for hundreds of thousands of years without melting. Each layer is pressed down by the snow above it, until it becomes solid ice.
-          prof: Scientists drill down into this ice and remove long cylinders, called cores. The deepest cores are more than three kilometres long, and the oldest ice is around eight hundred thousand years old.
-          prof: How do we know how old the ice is? Near the surface, you can count the layers, rather like the rings in a tree. Summer snow and winter snow look slightly different. Deeper down, the layers are too thin to see, so scientists use computer models and chemical markers.
-          prof: Ice cores are useful because they contain tiny bubbles of air, trapped when the snow turned to ice. These bubbles are actual samples of the ancient atmosphere, so we can measure how much carbon dioxide it contained.
-          prof: The ice itself also tells us about temperature. The chemistry of the water changes slightly depending on how cold it was when the snow fell.
-          prof: What have we learnt? The cores show that the Earth has gone through regular cycles of ice ages and warmer periods, about every hundred thousand years. And throughout this time, carbon dioxide and temperature have risen and fallen together.
-          prof: Most importantly, carbon dioxide levels today are far higher than at any time in the entire ice core record.
-          prof: Ice cores also record other events. Layers of ash show when large volcanoes erupted, and dust levels show when the climate was dry and windy.
-          prof: There's an urgent problem, though. Some glaciers in mountain areas are melting so fast that the information they contain is being lost. An international project is now collecting cores from these glaciers and storing them in Antarctica, in a cave dug into the ice, where they'll be kept frozen for future scientists.
+          prof: Good morning. Today I want to look at one of the most valuable records we have of the Earth's past climate, and that's ice cores.
+          prof: In the interior of Antarctica and Greenland, it's so cold that the snow which falls in winter doesn't melt in summer.
+          prof: So it builds up, year after year, over immense periods of time.
+          prof: As each new layer is added, its weight squeezes the older snow beneath it, and gradually that snow turns into solid ice, in places several kilometres thick.
+          prof: To study it, scientists drill down and bring up long cylinders of ice, which we call cores.
+          prof: The deepest have gone down more than three kilometres.
+          prof: And the longest continuous record from a single core goes back around eight hundred thousand years, though a new European project hopes to push that back beyond a million.
+          prof: So how do we know how old a particular piece of ice is?
+          prof: In the upper part of a core, it's relatively straightforward. Snow that falls in summer looks slightly different from winter snow, so each year leaves a visible band.
+          prof: That means you can simply count back, much as you would with the rings of a tree.
+          prof: Further down, though, the ice has been squeezed so much that the bands become too thin to see.
+          prof: There, dating depends on computer models of how ice flows, combined with chemical markers, which can be matched against other records.
+          prof: Why are cores so valuable? First, when snow is compressed into ice, small pockets of air get sealed inside.
+          prof: If you hold a slice of a core up to the light, the ice is full of tiny bubbles.
+          prof: Each one is a genuine sample of the atmosphere at the moment it was trapped, so we can measure directly how much carbon dioxide and methane the air contained in the distant past.
+          prof: Second, the ice itself acts as a kind of thermometer.
+          prof: Water molecules come in slightly different forms, some heavier than others, and the share of heavy ones in the snow depends on how cold it was when the snow fell.
+          prof: So by analysing the chemistry of the ice, we can work out the temperature, layer by layer.
+          prof: So, what have we learned? The cores show that the climate has swung back and forth between ice ages and milder periods.
+          prof: Ocean sediments tell us that before about a million years ago, these swings came roughly every forty-one thousand years.
+          prof: But throughout the period the ice covers, a full cycle has lasted about 100,000 years. || But throughout the period the ice covers, a full cycle has lasted about one hundred thousand years.
+          prof: And here's the striking part. Throughout that whole period, carbon dioxide and how warm the planet was have gone up and down together.
+          prof: When the world warmed, carbon dioxide rose; when it cooled, carbon dioxide fell.
+          prof: But never, in the entire record, did carbon dioxide come anywhere near the level it's at today. The current concentration is about forty per cent higher than the highest value in the cores.
+          prof: Cores also record sudden events.
+          prof: After a large volcanic eruption, the ice from that year often contains a thin layer of ash, and sometimes sulphur, which can be used to date the eruption precisely.
+          prof: And when the world was colder, it was also drier and windier, so more dust was blown onto the ice sheets from deserts thousands of kilometres away.
+          prof: Finally, a warning. Ice cores aren't only drilled in the polar regions. Mountain glaciers in the Alps, the Andes and the Himalayas hold their own records.
+          prof: But many of these glaciers are now melting so fast that meltwater is running through the ice and destroying the chemical signals inside it.
+          prof: Some scientists suggested storing cores from these glaciers in freezers in European laboratories, but a single power cut could wipe out decades of work.
+          prof: So an international project has started taking samples from the most threatened glaciers and shipping them south.
+          prof: In Antarctica, they'll be kept in a cave dug into the snow beside a research station, at around minus fifty degrees, without any need for electricity.
+          prof: The idea is that future researchers, with techniques we can't yet imagine, will still be able to study them long after the glaciers themselves have gone.
+          prof: Next week, we'll turn to another natural archive: the growth layers inside coral.
         `,
         groups: [
           notes(
             'Ice cores',
             limit(1, true),
             [
-              '- layers of snow are pressed down until they become [[ice]]',
-              '- deepest cores: over [[3|three]] km long',
-              '- near the surface, layers can be counted like rings in a [[tree]]',
-              '- deeper down: computer models and chemical [[markers]]',
-              '- air [[bubbles]] contain samples of the ancient atmosphere',
-              '- the chemistry of the water shows the [[temperature]]',
-              '- ice ages happen about every 100,000 years',
-              '- CO₂ and temperature have changed [[together]]',
-              '- layers of [[ash]] show volcanic eruptions',
-              '- [[dust]] levels show dry, windy periods',
-              '- cores from melting glaciers are stored in a [[cave]] in Antarctica',
+              '- longest samples reach over [[3|three]] km',
+              '- upper ice: yearly bands read like the growth rings of a [[tree]]',
+              '- lower ice: age found from simulations plus chemical [[markers]]',
+              '- minute air [[bubbles]] preserve samples of the ancient atmosphere',
+              '- proportion of heavier molecules indicates past [[temperature]]',
+              '- warm and cold phases recur on a [[100,000|100000]]-year cycle',
+              '- greenhouse gas levels and warmth have moved [[together]]',
+              '- major eruptions leave bands of [[ash]]',
+              '- heavy [[dust]] deposits point to arid, stormy conditions',
+              '- samples from at-risk mountain ice will go into an Antarctic [[cave]]',
             ],
             [
-              ['until it becomes solid ice', 'Each layer is pressed down by the snow above.'],
-              ['more than three kilometres long', 'The deepest cores.'],
-              ['rather like the rings in a tree', 'Summer and winter snow look different.'],
-              ['computer models and chemical markers', 'Deeper layers are too thin to see.'],
-              ['they contain tiny bubbles of air', 'Trapped when the snow turned to ice.'],
-              ['The ice itself also tells us about temperature', 'The water chemistry changes with temperature.'],
-              ['have risen and fallen together', 'Throughout the ice core record.'],
-              ['Layers of ash show when large volcanoes erupted', 'Volcanic events are recorded.'],
-              ['dust levels show when the climate was dry and windy', 'Dust is another record.'],
-              ['in a cave dug into the ice', 'Kept frozen for future scientists.'],
+              ['The deepest have gone down more than three kilometres', 'The 800,000 years is the age of the record, not the depth.'],
+              ['much as you would with the rings of a tree', 'Summer and winter snow look different, so each year leaves a band.'],
+              ['combined with chemical markers', 'Deeper bands are too thin to see, so computer models are used too.'],
+              ['the ice is full of tiny bubbles', 'Each one is a real sample of the ancient atmosphere.'],
+              ['we can work out the temperature', 'The share of heavy water molecules depends on how cold it was.'],
+              ['a full cycle has lasted about 100,000 years', 'The 41,000-year rhythm is older and comes from ocean sediments.'],
+              ['have gone up and down together', 'When the world warmed, carbon dioxide rose.'],
+              ['contains a thin layer of ash', 'Sometimes sulphur too, which helps date the eruption.'],
+              ['so more dust was blown onto the ice sheets', 'Colder periods were also drier and windier.'],
+              ["they'll be kept in a cave dug into the snow", 'Freezers in Europe were rejected because of the risk of power cuts.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['around eight hundred thousand years old', 32, 'The age, not the length.'],
-      ['far higher than at any time', 37, 'Today’s level, not how they changed.'],
+      ['around eight hundred thousand years', 31, 'The age of the record, not the length of the core.'],
+      ['roughly every forty-one thousand years', 36, 'The older pattern, before the period the ice covers.'],
+      ['in freezers in European laboratories', 40, 'This idea was rejected.'],
     ],
   }),
 ])
