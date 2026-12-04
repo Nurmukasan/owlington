@@ -35,25 +35,30 @@ const prof = person('prof', 'Dr Okafor', 'Lecturer', 'f', 'en-GB', 'IbXTsH7MlHi5
 export default test('full-07', [
   part({
     n: 1,
-    title: 'A walking holiday',
-    intro: 'You will hear a man phoning a company that organises walking holidays.',
+    title: 'Booking a walking holiday',
+    intro: 'You will hear a man phoning a holiday company about a walking holiday in the Lake District.',
     speakers: [clerk, neil],
     blocks: [
       {
         lines: `
-          clerk: Good morning, Footpath Holidays. Grace speaking.
-          neil: Hello. I'm interested in the five-day walking holiday in the Lake District. Could you tell me a bit more about it?
-          clerk: Of course. It's a self-guided holiday, so you walk on your own, but we book the hotels and carry your luggage from one hotel to the next.
-          neil: That sounds good. What's the route like?
-          clerk: On day one you start in Ambleside and walk to Grasmere. It's an easy day, only about eight miles, and it goes past two lakes.
-          neil: And day two?
-          clerk: Day two is the hardest. You go from Grasmere over the mountains to Patterdale. It's thirteen miles, and there's a steep climb, so you need to be fit. If the weather's bad, there's a lower route through the valley, which we'll show you on the map.
-          neil: OK. And then?
-          clerk: Day three is a rest day in Patterdale. Lots of people take the boat across the lake, which is very relaxing.
-          neil: Lovely.
-          clerk: Day four you walk from Patterdale to a village called Bampton, about eleven miles. That one goes through an area that's famous for its wildlife, especially red deer, so bring your binoculars.
-          neil: And the last day?
-          clerk: Day five is a short walk to Penrith, where there's a railway station for your journey home.
+          clerk: Good morning, Fellside Holidays, Grace speaking.
+          neil: Oh, hello. I'm interested in your five-day walking holiday in the Lakes. I've got the brochure, but my wife and I wanted to know a bit more about the route before we book.
+          clerk: Of course. It's one of our most popular trips. You walk from inn to inn, and we move your luggage for you each day.
+          neil: That sounds civilised. How fit do we need to be?
+          clerk: Reasonably. If you can walk for five or six hours with a break for lunch, you'll be fine. We do say it's not suitable for children under twelve. And every inn is right on the route, so you never have to go into a town at the end of the day to find your bed.
+          neil: Good. So where do we start?
+          clerk: Day one is from Ambleside to Grasmere. It's a gentle introduction, really. It's only about eight miles, and most of it's fairly flat, alongside Rydal Water.
+          neil: Good. We're not exactly mountain goats.
+          clerk: Day two's the tough one, I'm afraid. Grasmere to Patterdale is thirteen miles, with a long climb up to a pass. In good weather the views are spectacular. If it's wet or windy, though, there's a lower path along the valley floor, and your guidebook shows you where to turn off.
+          neil: Right. And day three?
+          clerk: That's a rest day in Patterdale. You can hire bikes there, but the roads are very steep. Most guests hop on the boat across Ullswater instead and have a wander round Howtown.
+          neil: Lovely. Then what?
+          clerk: Day four takes you over the moors. The route used to end at Haweswater, but the hotel there closed, so now you finish in a little village called Bampton. That's B-A-M-P-T-O-N. || That's B, A, M, P, T, O, N.
+          neil: And is there anything to see on the moors?
+          clerk: Keep your eyes open as you cross the high ground, because there's a herd of red deer up there. If you're lucky, you'll see them in the early morning.
+          neil: My wife will love that. She's a keen photographer, so she'll be stopping every five minutes.
+          clerk: Then I'd recommend setting off early each day. It stays light until late in summer, but some of the inns stop serving food quite early in the evening.
+          clerk: And on day five it's a short walk down to Penrith, where you can catch a train home.
         `,
         groups: [
           table(
@@ -61,40 +66,43 @@ export default test('full-07', [
             limit(2, true),
             ['Day', 'Route', 'Notes'],
             [
-              ['1', 'Ambleside to Grasmere', 'easy: about [[8|eight]] miles; passes two lakes'],
-              ['2', 'Grasmere to Patterdale', 'steep climb; lower route through the [[valley]] in bad weather'],
-              ['3', 'Rest day', 'many people take a [[boat]] across the lake'],
-              ['4', 'Patterdale to [[Bampton]]', 'look out for red [[deer]]'],
+              ['1', 'Ambleside to Grasmere', 'not demanding: roughly [[8|eight]] miles'],
+              ['2', 'Grasmere to Patterdale', 'hard climb; if conditions are poor, follow the [[valley]] instead'],
+              ['3', 'Rest day', 'popular option: a [[boat]] trip on the lake'],
+              ['4', 'Patterdale to [[Bampton]]', 'chance to spot red [[deer]]'],
               ['5', 'to Penrith', 'short walk to the railway station'],
             ],
             [
-              ['only about eight miles', 'Day one is an easy day.'],
-              ["there's a lower route through the valley", 'An alternative if the weather is bad.'],
-              ['Lots of people take the boat across the lake', 'Day three is a rest day.'],
-              ['a village called Bampton', 'Day four ends in Bampton.'],
-              ['especially red deer', 'The area is famous for its wildlife.'],
+              ["It's only about eight miles", 'Day one is a gentle introduction.'],
+              ["there's a lower path along the valley floor", 'The alternative if it is wet or windy.'],
+              ['Most guests hop on the boat across Ullswater instead', 'Bikes can be hired, but the roads are steep.'],
+              ['now you finish in a little village called Bampton', 'The hotel at Haweswater closed.'],
+              ["there's a herd of red deer up there", 'Best seen in the early morning.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          neil: That all sounds great. What does it cost?
-          clerk: It's four hundred and sixty pounds per person, which includes bed and breakfast in all the hotels.
-          neil: Does that include evening meals?
-          clerk: No, but every hotel has a restaurant, or there are pubs nearby.
-          neil: Fine. I'd like to book for two people, me and my wife, starting on the 12th of June. || Fine. I'd like to book for two people, me and my wife, starting on the twelfth of June.
-          clerk: Let me just check. Yes, that's fine. Can I have your name?
-          neil: Neil Pritchard. P-R-I-T-C-H-A-R-D. || Neil Pritchard. P, R, I, T, C, H, A, R, D.
-          clerk: And your address?
-          neil: 27 Elm Grove, Chester. || Twenty-seven Elm Grove, Chester.
-          clerk: Thank you. Will you be arriving by car?
-          neil: No, by train.
-          clerk: Then you'll need to get the bus from Windermere station to Ambleside. It takes about twenty minutes. We'll send you a timetable.
-          neil: And what if one of us is ill and we have to cancel?
-          clerk: We strongly recommend travel insurance. If you cancel more than six weeks before, you lose only the deposit of fifty pounds each.
-          neil: I see. Is there anything special I should pack?
-          clerk: A waterproof jacket, definitely, even in summer. And we'll give you a guidebook, so you don't need to buy one.
+          neil: That sounds perfect. What does it cost?
+          clerk: For bed and breakfast, it's £460 per person. If you'd like dinner included as well, it goes up to five hundred and forty. || For bed and breakfast, it's four hundred and sixty pounds per person. If you'd like dinner included as well, it goes up to five hundred and forty.
+          neil: Most of the inns do food anyway, don't they? We'll just have breakfast and choose somewhere each evening.
+          clerk: That's what most couples do. There are some lovely pubs along the way, and it means you're not tied to the inn.
+          clerk: Fine. There's a deposit of fifty pounds each to secure the booking. When would you like to start?
+          neil: We'd thought about the 5th of June, but that's my nephew's wedding. Could we start a week later? || We'd thought about the fifth of June, but that's my nephew's wedding. Could we start a week later?
+          clerk: Let me check. Yes, that's fine. I'll put you down for the 12th, for two people. || Let me check. Yes, that's fine. I'll put you down for the twelfth, for two people.
+          neil: Great.
+          clerk: Can I have your surname?
+          neil: Pritchard. P-R-I-T-C-H-A-R-D. || Pritchard. P, R, I, T, C, H, A, R, D.
+          clerk: And your address, so I can post the route maps?
+          neil: It's 27 Elm Grove, in Chester. Elm like the tree. || It's twenty-seven Elm Grove, in Chester. Elm like the tree.
+          clerk: Thank you. Will you be driving up?
+          neil: No, we'll come by train. We'd rather not leave the car somewhere for five days.
+          clerk: Then you'll come into Windermere station. A taxi to Ambleside costs about twenty-five pounds, but honestly there's no need. The number 555 bus goes from right outside the station every twenty minutes, and it only takes a quarter of an hour.
+          neil: We'll do that, then. Do we need to bring anything special?
+          clerk: Good boots, waterproofs and a small daypack. We send a full kit list with the confirmation.
+          neil: Lovely. Thanks, Grace, you've been very helpful.
+          clerk: My pleasure. I'll email you the confirmation today, and the route maps should reach you by post within about a week.
         `,
         groups: [
           form(
@@ -108,113 +116,131 @@ export default test('full-07', [
               'Travel from Windermere station: by [[bus]]',
             ],
             [
-              ['four hundred and sixty pounds per person', 'Evening meals are not included.'],
-              ['starting on the 12th of June', 'For two people.'],
+              ["it's £460 per person", 'Dinner would make it £540; they choose bed and breakfast.'],
+              ["I'll put you down for the 12th", 'The 5th is the nephew’s wedding.'],
               ['P-R-I-T-C-H-A-R-D', 'The surname is spelt out.'],
-              ['27 Elm Grove, Chester', 'The street name; the number and town are printed.'],
-              ["you'll need to get the bus from Windermere station to Ambleside", 'They are coming by train, not car.'],
+              ["It's 27 Elm Grove, in Chester", 'The number and town are printed.'],
+              ['The number 555 bus goes from right outside the station', 'A taxi is possible but unnecessary.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['It\'s thirteen miles', 1, 'Day two, not day one.'],
-      ['the deposit of fifty pounds each', 6, 'The deposit, not the cost.'],
-      ['Will you be arriving by car?', 10, 'They come by train, then bus.'],
+      ['Grasmere to Patterdale is thirteen miles', 1, 'Day two, not day one.'],
+      ['You can hire bikes there', 3, 'The roads are steep; most take the boat.'],
+      ['The route used to end at Haweswater', 4, 'The hotel closed.'],
+      ['it goes up to five hundred and forty', 6, 'With dinner; they choose B&B.'],
+      ['the 5th of June', 7, 'The nephew’s wedding.'],
+      ['A taxi to Ambleside costs about twenty-five pounds', 10, 'Not necessary.'],
     ],
   }),
 
   part({
     n: 2,
     title: 'Brookfield Science Park',
-    intro: 'You will hear an education officer welcoming a group of teachers to a science park.',
+    intro: 'You will hear an education officer talking to teachers about school visits to a science park.',
     speakers: [guide],
     blocks: [
       {
         lines: `
-          guide: Morning, everyone, and welcome to Brookfield Science Park. I'm Tom, and I organise school visits here.
-          guide: The park opened six years ago on the site of an old brick factory. Our aim is to get children doing science outdoors as well as indoors.
-          guide: Before I show you round, a few practical points. School groups must have at least one adult for every eight children. Lunch can be eaten in the Main Hall if it rains, but most groups prefer to eat outside.
-          guide: Teachers often ask what makes our visits different from a normal science museum. Two things. First, every activity is led by a trained scientist, not a volunteer. And second, each child takes home a record of their results, so the work can continue in the classroom.
-          guide: We've also recently added two features that teachers have been asking for. There's now a quiet room for children who find the noise and crowds difficult, and we've introduced a free online booking system, so you can see exactly which dates are available.
+          guide: G'day, everyone, and thanks for coming along to our teachers' open evening. I'm Tom, and I organise the school visits here at Brookfield. I've been here since the day it opened, so I've watched it grow from almost nothing.
+          guide: A bit of background first. People often assume the site used to be farmland, because of all the fields around it. And the visitor centre looks a lot like an old school building. In fact, for nearly a hundred years this ground was where the town's bricks were made, and the visitor centre was the office block. When the works closed, the land was cleaned up, and the science park opened six years ago.
+          guide: So what makes a visit here different from a trip to a museum? Unlike most museums round here, we do charge, I'm afraid, although it's only four pounds a child. But every activity is run by someone who does science for a living, not by volunteers reading from a card. They're all researchers from the university next door, and they bring their real equipment.
+          guide: The other big difference is what happens afterwards. Each child goes home with a booklet of their own measurements, so teachers can carry on the work in class over the following weeks.
+          guide: We get asked about sleepovers all the time, but we haven't got the facilities, sadly. And there's a short film about the site in the Main Hall, but we only show it if it's raining.
+          guide: Now, a couple of things that are new this year. Feedback from teachers told us that some children found the day overwhelming, so we've set aside a room where anyone who finds the crowds too much can take a break with a member of staff.
+          guide: And you no longer have to phone us. Teachers can now check which dates are free and book a visit through our website, any time of day.
+          guide: We did look into running a minibus to collect schools, but the insurance was far too expensive. The café is the same size, but it serves hot meals now. And we're hoping to extend the car park next year, though that depends on funding.
         `,
         groups: [
           mcq([
             [
               'What was the site used for in the past?',
-              ['a farm', 'a factory', 'a school'],
+              ['agricultural land', 'a manufacturing site', 'an educational establishment'],
               'B',
-              'on the site of an old brick factory',
-              'The park opened six years ago on the factory site.',
+              "for nearly a hundred years this ground was where the town's bricks were made",
+              'People assume it was farmland, and the visitor centre was offices, not a school.',
             ],
           ]),
           choose2(
             'Which TWO things make the visits different from a normal museum?',
-            ['Activities are led by scientists.', 'Visits are free of charge.', 'Children keep a record of their results.', 'Groups can stay overnight.', 'Every visit includes a film.'],
+            ['Sessions are run by working researchers.', 'There is no admission charge.', 'Pupils take their findings back to school.', 'Groups can stay overnight.', 'A film is shown on every visit.'],
             ['A', 'C'],
             [
-              ['every activity is led by a trained scientist', 'Not by volunteers.'],
-              ['each child takes home a record of their results', 'So the work can continue in the classroom.'],
+              ['every activity is run by someone who does science for a living', 'Not volunteers.'],
+              ['Each child goes home with a booklet of their own measurements', 'Teachers continue the work in class.'],
             ],
           ),
           choose2(
             'Which TWO new features does Tom mention?',
-            ['a larger café', 'a quiet room', 'a minibus service', 'online booking', 'a new car park'],
+            ['an enlarged café', 'a calm space', 'transport from schools', 'a way to reserve visits on the internet', 'more parking'],
             ['B', 'D'],
             [
-              ["There's now a quiet room", 'For children who find the noise and crowds difficult.'],
-              ["we've introduced a free online booking system", 'Teachers can see which dates are available.'],
+              ["we've set aside a room where anyone who finds the crowds too much can take a break", 'For children who find the day overwhelming.'],
+              ['book a visit through our website', 'Teachers no longer need to phone.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          guide: Right, let's look at the map. We're at the main gate, at the bottom.
-          guide: Just inside the gate, on your left, there's a small building where groups register. Please come there first when you arrive, so we know you're here.
-          guide: At the top of the pond, on the north shore, is the pond-dipping platform, where children catch and identify water creatures. It has a rail all round, so it's quite safe.
-          guide: In the woods, in the north-west corner, there's the bug hotel, a large wooden structure where we study insects. Children love it.
-          guide: Behind the Main Hall, directly to the north, is the weather station. It's on a slightly raised area, so it gets the wind from every direction.
-          guide: Then over to the east of the Main Hall, between the hall and the car park, is the solar garden, with panels that children can adjust to see how much power they produce.
-          guide: The field in the north-east is used for rocket launches, but that's only in the summer term. Oh, and the coach drop-off point is on the north side of the car park, so the children don't have to cross the road.
+          guide: Let me show you round the grounds on the map. We're at the main gate on the south side.
+          guide: When your coach arrives, it'll stop on the north side of the car park, over to your right. The children walk from there to the registration building, which is just inside the gate, on the left of the path as you walk up it. That's where they get their name badges.
+          guide: Most groups start with pond dipping. There used to be a platform on the south-west edge of the pond, but it was rotting, so we built a new one on the opposite side, along the top of the pond, facing the hall.
+          guide: Beyond the pond, the north-west corner of the site is all woodland, and right in the middle of the trees you'll find our bug hotel. It's a big stack of logs and bricks, and the children love looking for beetles in it.
+          guide: The field in the north-east corner is where we do the kite activity on windy days.
+          guide: Back at the Main Hall, if you walk round to the back of the building, straight up the path, you'll come to the weather station. The children take readings there every hour.
+          guide: And finally, on the other side of the hall from the pond, in the space between the hall and the car park, is the solar garden, with panels the children can move to see how the angle affects the power.
+          guide: Oh, and one more thing. All visits finish by half past two, so you'll be back at school before the end of the day. If you'd like to stay on for a picnic, the area by the field is fine, as long as you take your rubbish home with you.
+          guide: Right, any questions before we walk round?
         `,
         groups: [
           map(SCIENCE, [
-            ['Registration building', 'A', 'Just inside the gate, on your left', 'On the west side of the path just inside the gate: A.'],
-            ['Pond-dipping platform', 'B', 'At the top of the pond, on the north shore', 'The north shore of the pond: B.'],
-            ['Bug hotel', 'C', "In the woods, in the north-west corner, there's the bug hotel", 'In the wooded area: C.'],
-            ['Weather station', 'D', 'Behind the Main Hall, directly to the north', 'North of the Main Hall: D.'],
-            ['Solar garden', 'F', 'between the hall and the car park, is the solar garden', 'East of the Main Hall: F.'],
+            ['Registration building', 'A', 'just inside the gate, on the left of the path as you walk up it', 'West of the path just inside the gate: A.'],
+            ['Pond-dipping platform', 'B', 'we built a new one on the opposite side, along the top of the pond', 'Opposite the old south-west platform (H): the north shore, B.'],
+            ['Bug hotel', 'C', "right in the middle of the trees you'll find our bug hotel", 'The woods in the north-west corner: C.'],
+            ['Weather station', 'D', "if you walk round to the back of the building, straight up the path, you'll come to the weather station", 'North of the Main Hall: D.'],
+            ['Solar garden', 'F', 'in the space between the hall and the car park, is the solar garden', 'East of the hall: F.'],
           ]),
         ],
       },
     ],
     traps: [
-      ['Lunch can be eaten in the Main Hall if it rains', 11, 'A practical point, not about the site.'],
-      ['not a volunteer', 12, 'Activities are led by scientists.'],
-      ['the coach drop-off point is on the north side of the car park', 20, 'G is the coach drop-off, not the solar garden.'],
+      ['People often assume the site used to be farmland', 11, 'It was a brick works.'],
+      ['we do charge', 12, 'Visits are not free.'],
+      ['We get asked about sleepovers all the time', 12, 'No facilities.'],
+      ['We did look into running a minibus', 14, 'Too expensive.'],
+      ['There used to be a platform on the south-west edge of the pond', 17, 'H is the old platform.'],
+      ["it'll stop on the north side of the car park", 20, 'G is the coach stop.'],
     ],
   }),
 
   part({
     n: 3,
-    title: 'River fieldwork',
-    intro: 'You will hear two geography students, Lena and Sam, discussing a fieldwork trip to a river.',
+    title: 'Planning river fieldwork',
+    intro: 'You will hear two geography students, Lena and Sam, planning a day of fieldwork on a river.',
     speakers: [lena, sam],
     blocks: [
       {
         lines: `
-          lena: So, Sam, the fieldwork's next Thursday. Shall we decide who does what?
-          sam: Good idea. There are five tasks on the sheet. I'm happy to do the water speed measurements. I did them last year, so I know how the flow meter works.
-          lena: Great. I'll take the photographs, then. I've got a decent camera, and I can label them afterwards.
-          sam: What about measuring the width and depth? That needs two people, really.
-          lena: Let's do that together. One of us can hold the tape while the other writes.
-          sam: Fine. And the sediment samples? Collecting stones from the river bed and measuring them?
-          lena: Could you do that? I'm hopeless at that kind of detailed work.
-          sam: Sure. And the last task is the questionnaire for people walking along the river.
-          lena: Actually, our tutor said we should ask Professor Grant about that, because we need ethical approval for questionnaires. So neither of us should start that until he's agreed.
-          sam: OK. Let's leave it to him to decide.
+          lena: Right, Sam, we need to sort out who's doing what on the river day. There's quite a list.
+          sam: Go on, then.
+          lena: First, the water speed. I don't mind doing that, if you like.
+          sam: Well, I used the flow meter on the field trip last year, and it's quite fiddly to set up. It might be quicker if I do it.
+          lena: Then it's all yours. What about photographs? We need one at every site, pointing upstream.
+          sam: I could use my phone.
+          lena: Your phone's got a cracked lens, hasn't it? My camera's much better, and I've got a waterproof case for it. Leave that to me.
+          sam: Fair enough. Then there's width and depth.
+          lena: That needs one person on each bank holding the tape, and someone with the measuring pole in the middle.
+          sam: There are only two of us, so we'll have to share that one between us and just take it in turns with the pole.
+          lena: Yes, there's no other way. And sediment samples: picking up stones from the riverbed and measuring them. I'm going to be honest, I hate sticking my hands in freezing water. Would you mind?
+          sam: I'll survive. I've got thick gloves somewhere.
+          lena: Thank you. There's also the questionnaire for people walking along the river, but Dr Hale said that was optional, so let's see how much time we've got.
+          sam: Agreed. If we finish early, we'll do it.
+          lena: And we mustn't forget the first-aid kit. The department won't let us go without one.
+          sam: I'll pick it up from the office on Thursday, along with the tape and the pole.
+          lena: Great. I think that covers the jobs, then.
         `,
         groups: [
           matching(
@@ -222,102 +248,118 @@ export default test('full-07', [
             'People',
             ['Lena', 'Sam', 'both Lena and Sam'],
             [
-              ['measuring water speed', 'B', "I'm happy to do the water speed measurements", 'Sam has used the flow meter before.'],
-              ['taking photographs', 'A', "I'll take the photographs, then", 'Lena has a good camera.'],
-              ['measuring width and depth', 'C', "Let's do that together", 'The task needs two people.'],
-              ['collecting sediment samples', 'B', 'Could you do that?', 'Sam agrees: “Sure.”'],
+              ['measuring water speed', 'B', 'It might be quicker if I do it', 'Sam has used the flow meter before; Lena agrees.'],
+              ['taking photographs', 'A', 'Leave that to me', 'Lena’s camera is better than Sam’s cracked phone.'],
+              ['measuring width and depth', 'C', "we'll have to share that one between us", 'They take turns with the pole.'],
+              ['collecting sediment samples', 'B', "I'll survive. I've got thick gloves somewhere", 'Lena hates cold water, so Sam agrees to do it.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          sam: What do you think we'll find? Our hypothesis is that the river gets wider and deeper as you go downstream.
-          lena: That's what the textbook says. But I'm not sure it'll be true for this river. There's a dam about halfway along, isn't there?
-          sam: Yes, the old mill dam. You're right, it might affect the results below it.
-          lena: Maybe we should make the dam part of the project. It'd make our work more original.
-          sam: Good thinking. The tutor did say we'd get extra marks for something unexpected.
-          lena: And what's the biggest risk on the day? I'm a bit worried about the weather.
-          sam: The forecast's fine, actually. What worries me more is that if it's rained the day before, the water could be too high to stand in safely.
-          lena: Then we'll need a back-up plan. If the water's high, we could just do the questionnaires and the photos.
-          sam: Yes. And let's take spare batteries for the flow meter. Last year it stopped working halfway through.
-          lena: Good point. What about writing it up? When's the deadline?
-          sam: The end of next month. I suggest we write the introduction before we go, while the background reading is fresh.
-          lena: That makes sense. And the analysis afterwards, obviously.
-          sam: One more thing. Which part of the river should we start at?
-          lena: Let's start at the source and work downstream. It's easier to get to the car park at the end that way.
+          sam: Now, the hypothesis. The textbook says rivers get faster as you go downstream, and we're supposed to test that.
+          lena: I'm not sure it'll work on the Brook, though. The textbook's quite old, but that's not really the issue; rivers don't change that fast. It's that there's an old mill dam about halfway down, and below it the water's much slower than you'd expect.
+          sam: And the river's only twelve kilometres long.
+          lena: That's plenty for our purposes. But the dam could mess up the whole pattern.
+          sam: So should we pick a different river?
+          lena: I'd say we make the dam part of the project. Nobody else in the group will have thought of it, so it'd make ours stand out.
+          sam: Dr Hale did mention there are marks for spotting something unexpected, although she never said anything about dams. It's quite awkward to get to, mind you. There's no path on that side.
+          lena: We'll manage. What are you most worried about on the day?
+          sam: Not the weather, for once. The forecast's fine. But if it's rained a lot the week before, we might not be able to wade in at all.
+          lena: Let's check the river levels online the night before. And equipment?
+          sam: The department's insured it, so I'm not bothered about breaking anything. But last year the meter died halfway through the day, so let's bring a pack of AA cells for it.
+          lena: Good idea. They only let each group borrow one meter, so we can't take a backup. What about recording the data? Should we buy waterproof notebooks?
+          sam: They're really expensive. We'll just put ordinary ones in plastic folders.
+          lena: Fine. And the write-up. I normally leave the introduction to the end.
+          sam: So do I, but I think this time we should get the background written while the reading's still fresh in our minds, so before we set off.
+          lena: You're right. Last, where do we start? The car park's at the bottom end, which would be handy for unloading.
+          sam: But then we'd be walking upstream with all the kit, and starting at the dam makes no sense either. Let's begin up at the spring where the river rises and follow it down.
+          lena: OK, that's settled. I'll book the minibus, and I'll message Dr Hale to tell her what we've decided about the dam.
+          sam: Good. I think she'll be pleased.
         `,
         groups: [
           mcq([
             [
               'Why does Lena doubt the hypothesis?',
-              ['The textbook is out of date.', 'A dam may affect the river.', 'The river is too short.'],
+              ['The textbook is out of date.', 'A man-made barrier could alter the results.', 'The river is too short.'],
               'B',
-              "There's a dam about halfway along, isn't there?",
-              'The old mill dam may affect results below it.',
+              "there's an old mill dam about halfway down",
+              'The textbook is old, but that is not the issue; the length is “plenty”.',
             ],
             [
               'Why do the students decide to include the dam in the project?',
-              ['to make the project more original', 'because the tutor asked them to', 'because it is easy to reach'],
+              ['to make their work distinctive', 'because the tutor asked them to', 'because it is easy to reach'],
               'A',
-              "It'd make our work more original",
-              'The tutor also mentioned extra marks for something unexpected.',
+              "so it'd make ours stand out",
+              'The tutor never mentioned dams, and it is awkward to get to.',
             ],
             [
               'What is Sam most worried about?',
-              ['bad weather on the day', 'the river being too deep', 'losing their equipment'],
+              ['bad weather on the day', 'the river being unsafe to enter', 'damage to their equipment'],
               'B',
-              'the water could be too high to stand in safely',
-              'The forecast is fine; the worry is high water after rain.',
+              'we might not be able to wade in at all',
+              'The forecast is fine and the equipment is insured.',
             ],
             [
               'What will the students take with them?',
-              ['spare batteries', 'a second flow meter', 'waterproof notebooks'],
+              ['replacement batteries', 'a second flow meter', 'waterproof notebooks'],
               'A',
-              "let's take spare batteries for the flow meter",
-              'Last year the meter stopped working.',
+              "let's bring a pack of AA cells for it",
+              'They can only borrow one meter, and waterproof notebooks are too expensive.',
             ],
             [
               'When will they write the introduction?',
-              ['before the trip', 'on the day of the trip', 'after the analysis'],
+              ['before the fieldwork', 'on the day of the trip', 'after the analysis'],
               'A',
-              'I suggest we write the introduction before we go',
-              'While the background reading is fresh.',
+              'so before we set off',
+              'Both normally leave it to the end, but not this time.',
             ],
             [
               'Where will the students start their fieldwork?',
-              ['at the dam', 'at the source of the river', 'at the car park'],
+              ['at the dam', 'at its source', 'at the car park'],
               'B',
-              "Let's start at the source and work downstream",
-              'The car park is at the end, which is convenient.',
+              'Let\'s begin up at the spring where the river rises and follow it down',
+              'The car park would mean carrying kit upstream.',
             ],
           ]),
         ],
       },
     ],
     traps: [
-      ['the questionnaire for people walking along the river', 24, 'The questionnaire is not one of the four tasks asked about.'],
-      ["I'm a bit worried about the weather", 27, 'Lena’s worry, not Sam’s.'],
-      ["It's easier to get to the car park at the end that way", 30, 'Not the starting point.'],
+      ["I don't mind doing that, if you like", 21, 'Sam does it instead.'],
+      ['I could use my phone', 22, 'Lena takes the photographs.'],
+      ['There are only two of us', 23, 'They share the task.'],
+      ['the questionnaire for people walking along the river', 24, 'Not one of the four tasks asked about.'],
+      ["The textbook's quite old", 25, 'Not the issue.'],
+      ['Not the weather, for once', 27, 'The forecast is fine.'],
+      ["The car park's at the bottom end", 30, 'Not the starting point.'],
     ],
   }),
 
   part({
     n: 4,
-    title: 'Building with bamboo',
-    intro: 'You will hear a lecture about the use of bamboo as a building material.',
+    title: 'Bamboo as a building material',
+    intro: 'You will hear a lecture about the use of bamboo in construction.',
     speakers: [prof],
     blocks: [
       {
         lines: `
-          prof: In today's lecture, I'll be talking about bamboo, a material that's been used for building for thousands of years, and which architects are now taking much more seriously.
-          prof: Although bamboo looks like a tree, it's actually a type of grass. That explains one of its most remarkable features: its speed of growth. Some species can grow almost a metre in a single day, and a bamboo plant can be harvested after three to five years, compared with several decades for most trees used for timber.
-          prof: Bamboo is also extremely strong. In relation to its weight, it can be stronger than steel when it's being stretched, and it performs well under compression too. This combination of strength and lightness makes it particularly suitable in areas where earthquakes are common, because light, flexible buildings are less likely to collapse.
-          prof: Environmentally, bamboo has a lot going for it. Because it grows so fast, it absorbs large amounts of carbon dioxide, and when the stems are cut, the roots stay in the ground and new shoots appear, so there's no need to replant. The roots also help hold soil together, which reduces erosion on hillsides.
-          prof: So why isn't bamboo used everywhere? There are several problems. The first is durability. Untreated bamboo is attacked by insects, because the stems contain sugar, and it can rot quickly if it stays wet. Traditionally, builders soaked the stems in water for several weeks to remove the sugar; today, they're usually treated with a natural salt solution.
-          prof: The second problem is that every stem is different. Bamboo isn't produced in standard sizes like steel or concrete, so engineers find it hard to calculate how much weight a structure can carry. This is one reason building regulations in many countries don't yet include bamboo.
-          prof: A third challenge is joining the stems. Because they're hollow, they can split if you put nails in them. Builders in Colombia developed a solution: they fill the ends of the stems with cement before bolting them together.
-          prof: Finally, there's the question of image. In many places, bamboo is seen as a material for poor people, and families who can afford it often prefer concrete. Some architects are trying to change this by designing high-quality public buildings, such as schools, entirely from bamboo.
+          prof: Good morning. Today I'm going to talk about a material that has been used in construction for thousands of years, and is now attracting a great deal of attention from engineers: bamboo. I'll look at why it's attracting interest, what its strengths are, and then the obstacles that have so far prevented its wider use.
+          prof: Let's begin with the plant itself. Despite its appearance, bamboo isn't a tree at all. It's a giant grass, and that explains a lot about how it behaves. There are more than a thousand species, growing naturally on every continent except Europe and Antarctica, from sea level right up to the snowline in the Himalayas.
+          prof: Some species can grow almost a metre in a single day, which makes them among the fastest-growing plants on earth. More importantly for builders, a stem can be harvested when it's somewhere between three and five years old, whereas a hardwood tree takes decades to reach a usable size.
+          prof: Now to its mechanical properties. Bamboo is hollow, and you might expect that to make it weak. In fact, pound for pound, in other words relative to its weight, it can actually beat steel when it's being stretched. Its ability to resist being squashed is also impressive, roughly comparable to that of concrete.
+          prof: It also bends a great deal before it breaks. That makes it a natural choice in regions prone to earthquakes, because a light, flexible house is far less likely to come down on the people inside it.
+          prof: There are environmental advantages too. Growing bamboo absorbs large quantities of carbon dioxide. Some estimates suggest that a plantation captures more carbon per hectare than a young forest, although the figures vary widely depending on the species and the climate.
+          prof: And when you cut a stem, the plant simply sends up new shoots from its root system, so you never have to replant.
+          prof: The dense mat of roots also binds the soil on steep slopes, which cuts down erosion, a serious problem in many of the regions where bamboo grows.
+          prof: So why isn't it used everywhere? There are several problems. The first is durability. The stems are full of sugar, and beetles and termites love it. Untreated bamboo can be destroyed within two or three years. In humid climates, fungi are an additional threat, especially where the stems touch the ground.
+          prof: Traditionally, builders left the stems standing in water for several weeks, which washed out some of the starch, but it was slow and only partly effective. Nowadays the usual method is to treat them with a natural salt solution based on boron, which is cheap and makes the bamboo unattractive to insects. Treated properly, a bamboo building can last half a century or more.
+          prof: The second problem is that, unlike steel beams or concrete blocks, bamboo doesn't come in standard sizes. Every stem has a slightly different diameter and wall thickness, so engineers struggle with their calculations, and most building codes simply leave it out. Several countries, including Peru and India, have now written their own codes for bamboo, but these are still the exception rather than the rule.
+          prof: Finally, there's the question of joints. Hollow stems can split if you put nails in them, so you can't simply join them the way you would join timber.
+          prof: One elegant solution comes from Colombia, where builders pour cement into the hollow ends before bolting the pieces together. This spreads the load and stops the stems from cracking.
+          prof: Using this method, Colombian architects have built bridges and even large public halls entirely from bamboo, and some of them have stood for more than twenty years. The most famous, a pavilion built for an exhibition in Mexico, was taken apart afterwards and put back together in Colombia, where it's still in use today.
+          prof: In the next session, we'll look at a few of those buildings in detail, and consider whether bamboo could ever be used on a large scale in Europe.
         `,
         groups: [
           notes(
@@ -325,32 +367,32 @@ export default test('full-07', [
             limit(1, true),
             [
               '# Growth',
-              '- bamboo is a kind of [[grass]], not a tree',
-              '- can be harvested after three to [[five|5]] years',
+              '- botanically, it belongs to the [[grass]] family',
+              '- stems cut at an age of 3 to [[five|5]] years',
               '# Strength',
-              '- in relation to its [[weight]], it can be stronger than steel',
-              '- suitable where [[earthquakes]] are common',
+              '- may outperform steel if its [[weight]] is taken into account',
+              '- light, bendy structures cope well with [[earthquakes]]',
               '# Environment',
               '- absorbs a lot of carbon dioxide',
-              '- no need to [[replant]] after cutting',
-              '- roots reduce [[erosion]] on hillsides',
+              '- harvesting leaves it alive: no need to [[replant]]',
+              '- root network holds soil and limits [[erosion]]',
               '# Problems',
-              '- insects are attracted by the [[sugar]] in the stems',
-              '- today, stems are treated with a natural [[salt]] solution',
-              '- no standard [[sizes]], so it is not in many building regulations',
-              '- in Colombia, stem ends are filled with [[cement]] before bolting',
+              '- pests are drawn to the [[sugar]] it contains',
+              '- modern protection uses a mineral [[salt]]',
+              '- regulations rarely cover it as it lacks uniform [[sizes]]',
+              '- Colombian technique: the cavities are filled with [[cement]]',
             ],
             [
-              ["it's actually a type of grass", 'It looks like a tree.'],
-              ['harvested after three to five years', 'Trees take several decades.'],
-              ['In relation to its weight, it can be stronger than steel', 'When it is being stretched.'],
-              ['particularly suitable in areas where earthquakes are common', 'Light, flexible buildings are less likely to collapse.'],
-              ["so there's no need to replant", 'New shoots grow from the roots.'],
-              ['which reduces erosion on hillsides', 'The roots hold the soil together.'],
-              ['because the stems contain sugar', 'Untreated bamboo is attacked by insects.'],
-              ['treated with a natural salt solution', 'Traditionally, stems were soaked in water.'],
-              ["Bamboo isn't produced in standard sizes like steel or concrete", 'Engineers find calculations hard.'],
-              ['they fill the ends of the stems with cement before bolting them together', 'Nails can split hollow stems.'],
+              ["It's a giant grass", 'It looks like a tree, but it is not one.'],
+              ["somewhere between three and five years old", 'Hardwood trees take decades.'],
+              ['relative to its weight, it can actually beat steel', 'When it is being stretched.'],
+              ['a natural choice in regions prone to earthquakes', 'Light, flexible houses are less likely to collapse.'],
+              ['so you never have to replant', 'New shoots grow from the roots.'],
+              ['which cuts down erosion', 'The roots bind the soil on steep slopes.'],
+              ['The stems are full of sugar, and beetles and termites love it', 'Untreated bamboo is quickly destroyed.'],
+              ['treat them with a natural salt solution based on boron', 'Soaking in water was the slow, traditional method.'],
+              ["doesn't come in standard sizes", 'So most building codes leave it out.'],
+              ['builders pour cement into the hollow ends before bolting the pieces together', 'Nails can split hollow stems.'],
             ],
           ),
         ],
@@ -358,8 +400,8 @@ export default test('full-07', [
     ],
     traps: [
       ['Some species can grow almost a metre in a single day', 32, 'Growth speed, not harvest time.'],
-      ['builders soaked the stems in water for several weeks', 38, 'The traditional method.'],
-      ['they can split if you put nails in them', 40, 'The problem, not the solution.'],
+      ['builders left the stems standing in water for several weeks', 38, 'The traditional method.'],
+      ['Hollow stems can split if you put nails in them', 40, 'The problem, not the solution.'],
     ],
   }),
 ])
