@@ -39,23 +39,30 @@ export default test('full-03', [
     blocks: [
       {
         lines: `
-          clerk: Lost property, Central Station. Rob speaking.
-          lucy: Oh, hello. I left a bag on a train yesterday, and I'm hoping someone handed it in.
-          clerk: I'll take the details and have a look. Which train were you on?
-          lucy: The ten forty from Oxford. I got off here at about half past eleven.
-          clerk: And can you describe the bag?
-          lucy: It's a small backpack. It's dark green, with a brown leather strap on the front.
-          clerk: Any name or label on it?
-          lucy: There's a luggage label with my name on it, Lucy Penrose.
-          clerk: Penrose. Is that P-E-N-R-O-S-E? || Penrose. Is that P, E, N, R, O, S, E?
-          lucy: That's right.
-          clerk: And what was inside it?
-          lucy: Let me think. My laptop wasn't in it, thank goodness, I had that with me. But there was a book, a pair of glasses in a red case, and my camera. That's the thing I'm most worried about.
-          clerk: Was the camera expensive?
-          lucy: Not really, but it has all my photos from a trip to Scotland on it.
-          clerk: I understand. Anything else?
-          lucy: Oh, yes, a scarf. A blue one. And I think there was an umbrella, but I'm not sure. I might have left that at home.
-          clerk: I'll put the scarf down, then, and not the umbrella.
+          clerk: Lost property, Central Station, Rob speaking.
+          lucy: Oh, hi. I'm calling because I left a bag on one of your trains yesterday, and I'm really hoping someone's handed it in.
+          clerk: Well, let's see what we can do. I'll need to fill in a report first. Do you remember which service you were on?
+          lucy: It was the Oxford train. I got here at about half eleven, so it must have been the 10.40. I remember running for it and thinking I'd only just make it. || It was the Oxford train. I got here at about half eleven, so it must have been the ten forty. I remember running for it and thinking I'd only just make it.
+          clerk: And do you know which carriage you were in? It sometimes helps the cleaners.
+          lucy: Somewhere near the front, I think. It was the quiet coach, because I remember someone being told off for talking on the phone.
+          clerk: That's useful. Bags left in the quiet coach usually get found pretty quickly, because there are fewer people moving around.
+          clerk: OK. And what sort of bag is it?
+          lucy: It's one of those little rucksacks, you know, a small backpack, not a proper hiking one.
+          clerk: Colour?
+          lucy: Dark green. And it's got a brown leather strap across the front pocket, which is a bit unusual. That's probably the easiest way to spot it.
+          clerk: That's helpful. Is there anything on it with your name?
+          lucy: Yes, there's a luggage label tied to the top. It says Lucy Penrose.
+          clerk: How do you spell your surname?
+          lucy: P-E-N-R-O-S-E. || P, E, N, R, O, S, E.
+          clerk: Thanks. And can you tell me what was in it?
+          lucy: Let me think. Not my laptop, thank goodness. I'd taken that out to work on the train. There was a novel I'd just started, my reading glasses in a red case, and my camera, which is what I'm really upset about.
+          clerk: Is it a valuable one?
+          lucy: Not especially, but it's got every photo from my holiday in Scotland on it, and I hadn't backed them up.
+          clerk: Ah, that's a shame. Anything else at all?
+          lucy: Oh, yes, a scarf. A blue woollen one. I thought there was an umbrella too, but actually, now I think about it, I'm pretty sure that's at home in the hall.
+          clerk: OK, I'll leave the umbrella off, then. If something turns up that isn't yours, it just slows things down.
+          lucy: Is it likely to have been handed in, do you think? I've heard people say things just disappear on trains.
+          clerk: You'd be surprised. Most things do turn up, especially bags. People are more honest than you'd think, and the cleaning staff check every carriage at the end of the line. Valuables like phones go missing more often, but a bag full of books and clothes isn't much use to anyone else.
         `,
         groups: [
           notes(
@@ -63,66 +70,73 @@ export default test('full-03', [
             limit(2, true),
             [
               '# Journey',
-              'Train: the [[10.40|10:40|ten forty]] from Oxford',
+              'Departed from Oxford at [[10.40|10:40]]',
               '# Description of bag',
-              'Type: small [[backpack]]',
-              'Colour: dark green with a brown leather [[strap]]',
-              'Owner’s name on luggage label: Lucy [[Penrose]]',
+              'Kind: small [[backpack]]',
+              'Easy to recognise by its [[strap]]',
+              'Name on tag: Lucy [[Penrose]]',
               '# Contents',
-              'a book, glasses in a red case, a [[camera]] and a blue [[scarf]]',
+              'a book, glasses (red case), a [[camera]] and a woollen [[scarf]]',
             ],
             [
-              ['The ten forty from Oxford', 'Half past eleven is when she got off, not the train time.'],
-              ["It's a small backpack", 'The bag type comes before the colour.'],
-              ['with a brown leather strap on the front', 'The strap is brown leather; the bag is green.'],
-              ['P-E-N-R-O-S-E', 'The clerk checks the spelling, and she confirms it.'],
+              ['so it must have been the 10.40', 'Half past eleven is when she arrived, not when the train left Oxford.'],
+              ['a small backpack', 'She says it is not a hiking rucksack, just a small backpack.'],
+              ["it's got a brown leather strap across the front pocket", 'The strap is the easiest way to recognise it.'],
+              ['P-E-N-R-O-S-E', 'The surname is spelt letter by letter.'],
               ['and my camera', 'Her laptop was not in the bag.'],
-              ['a scarf. A blue one', 'The umbrella is not listed because she may have left it at home.'],
+              ['a scarf. A blue woollen one', 'The umbrella is left off: she thinks it is at home.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          clerk: Right. I'm checking the system now. Hmm, nothing matching yet, but items from the Oxford trains often take a day or two to reach us.
-          lucy: Oh, I see.
-          clerk: Can I take a phone number so we can contact you?
-          lucy: Yes, it's 0161 496 0723. || Yes, it's oh one six one, four nine six, oh seven two three.
-          clerk: Thanks. If we find the bag, you can collect it from this office. We're open from seven in the morning until eight at night, except on Sundays, when we close at four.
-          lucy: And is there a charge?
-          clerk: There's a small handling fee of three pounds for each item. If you can't come in person, we can post it to you, but then you'd pay the postage as well.
-          lucy: I'll come and collect it. I work near the station. When you phone, do I need to bring anything?
-          clerk: Yes, some kind of photo identification. A passport or a driving licence is best. And please bring the reference number I'm about to give you.
-          lucy: OK, I've got a pen.
+          clerk: Right, I'm looking on the system now. Nothing matching yet, I'm afraid, but bags from the Oxford line usually take a day or two to get to us, so don't give up.
+          lucy: OK. Should I ring again tomorrow?
+          clerk: No need. Let me take a number and we'll call you if it arrives.
+          lucy: It's 0161 496 0723. || It's oh one six one, four nine six, oh seven two three.
+          clerk: Great. If it does come in, you can pick it up from this office. We're here from seven in the morning till eight at night, Monday to Saturday. Sunday we shut early, at 4. || Great. If it does come in, you can pick it up from this office. We're here from seven in the morning till eight at night, Monday to Saturday. Sunday we shut early, at four.
+          lucy: And is there a fee?
+          clerk: There's a handling charge of three pounds an item. We can post things out, too, but then there's the postage on top.
+          lucy: Oh, I'll come in. I work five minutes away. Is there anything I need to bring?
+          clerk: We'll need to see some ID with your photo on. Most people bring a passport, but if you'd rather not carry that around, a driving licence is fine.
+          lucy: I'll bring that, then. I never carry my passport.
+          clerk: And you'll need your reference. Have you got a pen?
+          lucy: Yes, go ahead.
           clerk: It's LP 3847. || It's L, P, three eight four seven.
-          lucy: LP 3847. Thank you so much. || L, P, three eight four seven. Thank you so much.
+          lucy: Lovely. Thanks so much for your help.
+          clerk: No problem. Fingers crossed it turns up.
+          lucy: One more thing. If it doesn't come in, is there anyone else I should contact?
+          clerk: The train company has its own office at the other end of the line, so it's worth giving them a ring as well. But give it a few days first. We get most things eventually.
         `,
         groups: [
           notes(
             'Collecting the bag',
             limit(2, true),
             [
-              'Phone number: [[0161 496 0723]]',
-              'Office closes at [[4|four|4 pm]] pm on Sundays',
-              'Handling fee: £3 per item',
-              'Bring: photo identification, e.g. passport or [[driving licence|driving license]]',
-              'Reference number: [[LP 3847|LP3847]]',
+              'Contact number: [[0161 496 0723]]',
+              'Sunday closing time: [[4|4 pm]] pm',
+              'Charge: £3 per item',
+              'ID with photo, e.g. [[driving licence|driving license]]',
+              'Reference: [[LP 3847|LP3847]]',
             ],
             [
-              ["Yes, it's 0161 496 0723", 'Write all eleven digits; spaces do not matter.'],
-              ["except on Sundays, when we close at four", 'On other days the office closes at eight.'],
-              ['A passport or a driving licence is best', 'Two kinds of photo ID are mentioned; the passport is printed already.'],
-              ["It's LP 3847", 'Letters and numbers together count as one reference.'],
+              ["It's 0161 496 0723", 'All eleven digits are needed; spaces do not matter.'],
+              ['Sunday we shut early, at 4', 'On other days the office is open until eight.'],
+              ['a driving licence is fine', 'She will not bring her passport.'],
+              ["It's LP 3847", 'Letters and numbers together make the reference.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['about half past eleven', 1, 'When she arrived, not the train.'],
-      ['My laptop wasn\'t in it', 5, 'She had the laptop with her.'],
-      ['I think there was an umbrella', 6, 'She is not sure.'],
-      ['from seven in the morning until eight at night', 8, 'Weekday hours.'],
+      ['I got here at about half eleven', 1, 'When she arrived, not when the train left.'],
+      ['not a proper hiking one', 2, 'It is a small backpack.'],
+      ['Not my laptop', 5, 'She had taken the laptop out.'],
+      ['I thought there was an umbrella too', 6, 'It is at home.'],
+      ['from seven in the morning till eight at night', 8, 'Monday to Saturday hours.'],
+      ['Most people bring a passport', 9, 'She will bring her driving licence.'],
     ],
   }),
 
@@ -134,65 +148,69 @@ export default test('full-03', [
     blocks: [
       {
         lines: `
-          warden: Welcome to Gull Island, everyone. I'm Gareth, the warden here, and I'll be looking after you during your volunteer week.
-          warden: First, some background. The island was farmed for about two hundred years, but the last family left in the nineteen sixties, and the land was bought by a wildlife charity twenty years later. Today it's one of the most important breeding sites for seabirds on this coast.
-          warden: You'll be doing a range of jobs this week. Some of you were expecting to spend your time counting birds, and you will do a little of that, but the most urgent work is repairing the stone walls. Sheep from the farm used to keep the grass short, and now that they've gone, the walls are being damaged by plants growing through them.
-          warden: A few rules. Please stay on the paths during May and June, because birds nest on the ground and the nests are almost impossible to see. Fires aren't allowed anywhere on the island. And although the water from the taps in the farmhouse is perfectly safe, please don't drink from the lake.
-          warden: Meals will be in the farmhouse kitchen. We take turns to cook, and there's a list on the wall, so check it each morning to see whether it's your turn.
+          warden: Morning, everyone, and welcome to Gull Island. I'm Gareth, I'm the warden, and I'll be working alongside you all week.
+          warden: Just a bit of history first. People farmed this island for something like two hundred years, but it was never an easy life, and the last family packed up and left in the nineteen sixties. For the next two decades nobody really knew what to do with the place. Then a wildlife charity raised the money and took it over, and that's when it became a reserve. It's now one of the most important breeding sites for seabirds anywhere on this coast.
+          warden: Now, I know from your application forms that a lot of you are hoping to spend the week with binoculars, counting birds. You will get some of that, I promise, especially in the evenings. But what really can't wait any longer is the stonework. The walls that divide up the old fields are falling apart. While the farm had sheep, they kept the grass and the brambles down, but since they went, roots have been pushing between the stones and whole sections are collapsing.
+          warden: A few rules, which I'm afraid are non-negotiable. In May and June, please keep to the marked paths at all times. Most of our seabirds don't build nests in trees; they lay their eggs in a shallow scrape in the grass, and they're so well camouflaged that you could step on one without ever knowing it was there.
+          warden: No fires anywhere, not even on the beach. The tap water in the farmhouse comes from our own spring and it's perfectly safe, but the lake is a different matter, so please don't drink from it, however clear it looks.
+          warden: Oh, and there's no mobile signal on most of the island, so if you need to make a call, the best spot is up by the lighthouse. There's also a radio in the farmhouse for emergencies.
+          warden: We all eat together in the farmhouse kitchen, and everyone takes a turn at cooking. There's a rota pinned up by the door, so have a look at it when you get up so you know whether it's your day.
         `,
         groups: [
           mcq([
             [
-              'When did the wildlife charity buy the island?',
-              ['about two hundred years ago', 'in the 1960s', 'about twenty years after the last family left'],
+              'When did the island become a nature reserve?',
+              ['about two hundred years ago', 'in the 1960s', 'once the island had been empty for a generation'],
               'C',
-              'bought by a wildlife charity twenty years later',
-              'The family left in the 1960s; the charity bought it twenty years after that.',
+              'For the next two decades nobody really knew what to do with the place',
+              'The last family left in the 1960s; the charity took it over two decades later.',
             ],
             [
-              'What is the most urgent work for the volunteers?',
-              ['counting birds', 'repairing walls', 'cutting the grass'],
+              'What is the most urgent task for the volunteers?',
+              ['recording bird numbers', 'rebuilding field boundaries', 'clearing brambles'],
               'B',
-              'the most urgent work is repairing the stone walls',
-              'Counting birds is something they will do “a little of”.',
+              'But what really can\'t wait any longer is the stonework',
+              'Bird counting will happen “in the evenings”, but the collapsing walls cannot wait.',
             ],
             [
-              'Why must volunteers stay on the paths in May and June?',
-              ['to avoid damaging nests', 'because the paths are safer', 'to protect rare plants'],
+              'Why must volunteers avoid walking off the paths in early summer?',
+              ['Eggs on the ground are hard to see.', 'The paths are safer for walkers.', 'Rare plants grow beside them.'],
               'A',
-              'birds nest on the ground and the nests are almost impossible to see',
-              'Nests on the ground could be stepped on.',
+              "they're so well camouflaged that you could step on one without ever knowing it was there",
+              'The birds lay eggs in the grass, not in trees.',
             ],
           ]),
         ],
       },
       {
         lines: `
-          warden: Now, let me show you on the map where everything is. We're standing on the jetty, where the ferry comes in, at the bottom of the map.
-          warden: If you look to your right, just along the coast from the jetty, you'll see a small wooden hut. That's the tool store, where you'll collect your equipment every morning.
-          warden: The main path goes straight up the middle of the island to the farmhouse, where you'll be sleeping. On the left-hand side of the farmhouse, the west side, there's a garden with a picnic table, which we call the courtyard. That's where we'll meet each morning at eight.
-          warden: If you carry on along the path past the farmhouse, right at the end, before it turns towards the lighthouse, you'll find the bird hide. It's a great place to watch the seabirds without disturbing them.
-          warden: On the western side of the island there's the lake. You'll see there's a little wooden platform on the eastern shore of the lake; that's where we test the water quality each week, so please don't swim from there.
-          warden: The lighthouse itself is closed to visitors, but next to it is a small weather station, and one of your jobs will be to record the readings every evening.
-          warden: In the south-west, there's the wood. People sometimes ask about camping there, but it isn't allowed. On the southern edge of the wood, at the end of the beach path, is the compost toilet, which is the only toilet outside the farmhouse.
-          warden: And finally, the beaches on the east coast are where the seals come ashore. Along the beach, roughly halfway up, there's an observation point with information boards about the seals. Please keep at least fifty metres away from the animals.
+          warden: Right, you should all have a map. We're standing on the jetty, where the ferry comes in, at the bottom of the island.
+          warden: Look east along the shore, so to your right, and you'll see a little wooden hut, about a hundred metres away. That's where you'll pick up your gloves and tools every morning.
+          warden: The main track runs straight up the middle of the island to the farmhouse, which is where you'll be sleeping. On the west side of the house there's an old walled garden with a picnic table, and that's our meeting point. We'll gather there at eight every morning.
+          warden: If you keep going on the track beyond the farmhouse, just before it bends off to the right towards the lighthouse, there's a wooden shelter with slits in the walls. That's the bird hide, and from there you can watch the cliffs without the birds knowing you're there.
+          warden: Over to the west is the lake. On the side nearest the farmhouse, there's a small wooden platform at the water's edge. That's where we take our water samples every Thursday, so please don't use it for swimming.
+          warden: The lighthouse is closed to the public, but just beside it there's a small weather station, and one of your evening jobs will be to note down the readings.
+          warden: In the south-west corner of the island there's a wood. Some of you have asked about camping in there; I'm afraid it's not permitted. But right on the edge of the wood, at the end nearest the shore, is the compost toilet. It's the only one outside the farmhouse, so it's worth knowing where it is.
+          warden: Finally, the east coast. That's where the seals come up onto the sand to rest. About halfway along the beach there's a viewing point with some boards explaining their behaviour. Please stay at least fifty metres from the animals.
         `,
         groups: [
           map(ISLAND, [
-            ['Tool store', 'F', "just along the coast from the jetty, you'll see a small wooden hut", 'To the right (east) of the jetty, on the coast: F.'],
-            ['Courtyard', 'G', 'On the left-hand side of the farmhouse, the west side', 'Next to the farmhouse on its west side: G.'],
-            ['Bird hide', 'C', "right at the end, before it turns towards the lighthouse, you'll find the bird hide", 'At the north end of the path, past the farmhouse: C.'],
-            ['Water testing platform', 'B', 'a little wooden platform on the eastern shore of the lake', 'On the eastern shore of the lake: B.'],
-            ['Weather station', 'D', 'next to it is a small weather station', 'Beside the lighthouse: D.'],
-            ['Compost toilet', 'A', 'On the southern edge of the wood', 'At the southern edge of the wood: A. Camping in the wood (H) is not allowed.'],
-            ['Seal observation point', 'E', "Along the beach, roughly halfway up, there's an observation point", 'Halfway up the east-coast beach: E.'],
+            ['Tool store', 'F', "you'll see a little wooden hut, about a hundred metres away", 'East of the jetty along the shore: F.'],
+            ['Meeting point', 'G', "On the west side of the house there's an old walled garden with a picnic table", 'Beside the farmhouse, on its west side: G.'],
+            ['Bird hide', 'C', 'just before it bends off to the right towards the lighthouse', 'At the end of the track, past the farmhouse: C.'],
+            ['Water sampling platform', 'B', "On the side nearest the farmhouse, there's a small wooden platform at the water's edge", 'The lake’s east shore faces the farmhouse: B.'],
+            ['Weather station', 'D', "just beside it there's a small weather station", 'Next to the lighthouse: D.'],
+            ['Compost toilet', 'A', 'right on the edge of the wood, at the end nearest the shore', 'The southern edge of the wood: A. Camping in the wood (H) is not allowed.'],
+            ['Seal viewing point', 'E', "About halfway along the beach there's a viewing point", 'Halfway along the east-coast beach: E.'],
           ]),
         ],
       },
     ],
     traps: [
-      ['Some of you were expecting to spend your time counting birds', 12, 'Only a little bird counting.'],
-      ['People sometimes ask about camping there', 19, 'Camping is not allowed; H is not used.'],
+      ['the last family packed up and left in the nineteen sixties', 11, 'The reserve came two decades later.'],
+      ['hoping to spend the week with binoculars, counting birds', 12, 'Only in the evenings.'],
+      ["Most of our seabirds don't build nests in trees", 13, 'The eggs are on the ground.'],
+      ['Some of you have asked about camping in there', 19, 'Camping is not allowed; H is not used.'],
     ],
   }),
 
@@ -204,60 +222,71 @@ export default test('full-03', [
     blocks: [
       {
         lines: `
-          hannah: Ben, have you had a chance to look at the notes I sent about the early bicycles?
-          ben: Yes, thanks. I hadn't realised the first ones had no pedals at all. You just pushed yourself along with your feet.
-          hannah: I know. I think that's a good way to start the presentation, actually. Show a picture and ask the audience how they think it worked.
-          ben: Good idea. It gets people involved straight away. So what do you think the key points of the talk should be? We've only got fifteen minutes.
-          hannah: Well, I think we should definitely explain why bicycles became so popular in the late nineteenth century. It wasn't just about transport, was it? For a lot of people, especially women, the bicycle meant freedom to travel on their own.
-          ben: Absolutely. And it changed fashion too. Women started wearing much more practical clothes for cycling.
-          hannah: Right. I'd also like to include something about safety. The early bikes with a huge front wheel were incredibly dangerous.
-          ben: True, but we can't cover everything. I'd rather leave out the racing history, which is interesting but doesn't really fit, and spend the time on how the design changed.
-          hannah: Agreed. What about the materials? You said you'd found some information on frames.
-          ben: Yes, I've got quite a lot on the move from wood to steel, and later aluminium. But I don't think the audience will find the details of the chemistry very exciting, so I'll keep it short.
-          hannah: That makes sense. Do we need to say anything about the future?
-          ben: I think so. Electric bikes are a big part of the story now. And maybe bike-sharing schemes in cities.
-          hannah: Let's just do electric bikes. Bike-sharing is more about cities than about design.
+          hannah: Ben, did you get a chance to read through what I sent you about the early bicycles?
+          ben: I did. I had no idea the very first ones didn't even have pedals. You just sat on it and pushed off the ground with your feet, like a child's balance bike.
+          hannah: Mad, isn't it? I thought we could open with a picture of one and ask everyone how they think you rode it.
+          ben: Yeah, that'd get people's attention. So, content. We've only got fifteen minutes, so we can't do everything. What do you see as the main points?
+          hannah: Well, for me the big story is the eighteen nineties, when suddenly everyone wanted one. And it wasn't really about getting from A to B. For women especially, it was the first time they could go wherever they liked without a chaperone or a horse and carriage.
+          ben: Definitely include that. And it had a knock-on effect on what women wore, didn't it? Long skirts and cycling don't really go together.
+          hannah: Exactly, that's when you get the first divided skirts and shorter hemlines. There were cartoons in the papers about it.
+          ben: Some people claim the bike took horses off the streets, but I'm not convinced. Cars did that, really, twenty years later.
+          hannah: True, let's not go there. What about the penny-farthing, with the giant front wheel? People were always falling off those.
+          ben: I think the safety story has to stay in, because it explains why the design changed. But I'd happily drop all the racing material I found. Some of it's great, but it's a separate subject really.
+          hannah: Fair enough. What about frames? You said you'd found loads on materials.
+          ben: I have, from wood through to steel and then aluminium and carbon fibre. But honestly, the chemistry behind it would send most people to sleep. I'll just give the headlines and move on.
+          hannah: Good. And should we finish with the future?
+          ben: Probably. E-bikes are the obvious thing. And maybe the city hire schemes.
+          hannah: I'd keep it to e-bikes. The hire schemes are more about town planning than design.
+          ben: That's fair. Although we could mention them in one sentence at the end, if there's time.
+          hannah: Let's see how long the rest takes first. My guess is we'll be struggling to fit everything in as it is.
         `,
         groups: [
           choose2(
-            'Which TWO effects of the bicycle in the late nineteenth century will the students mention?',
+            'Which TWO effects of the bicycle in the 1890s will the students include?',
             [
-              'It gave women more independence.',
-              'It reduced the number of horses in cities.',
-              'It led to new styles of clothing.',
-              'It made train travel less popular.',
-              'It created jobs in factories.',
+              'Women could travel more independently.',
+              'There were fewer horses on city streets.',
+              'Fashions changed.',
+              'Railways lost passengers.',
+              'New factory jobs were created.',
             ],
             ['A', 'C'],
             [
-              ['the bicycle meant freedom to travel on their own', 'For many women, the bicycle meant the freedom to travel alone.'],
-              ['Women started wearing much more practical clothes for cycling', 'Fashion changed: more practical clothes.'],
+              ['it was the first time they could go wherever they liked without a chaperone or a horse and carriage', 'For women, the bicycle meant independence.'],
+              ["that's when you get the first divided skirts and shorter hemlines", 'Clothing changed because of cycling.'],
             ],
           ),
           choose2(
-            'Which TWO topics do the students agree to leave out or keep brief?',
-            ['early bicycles without pedals', 'the history of bicycle racing', 'the safety of early bicycles', 'the chemistry of frame materials', 'electric bicycles'],
+            'Which TWO topics do the students decide to omit or deal with briefly?',
+            ['bicycles with no pedals', 'competitive cycling', 'accidents on early bicycles', 'the science of frame materials', 'electric bicycles'],
             ['B', 'D'],
             [
-              ["I'd rather leave out the racing history", 'It is interesting, but does not fit their focus on design.'],
-              ["I don't think the audience will find the details of the chemistry very exciting, so I'll keep it short", 'The chemistry of materials will be kept short.'],
+              ["I'd happily drop all the racing material I found", 'Racing is a separate subject.'],
+              ["I'll just give the headlines and move on", 'The chemistry of frame materials will be kept short.'],
             ],
           ),
         ],
       },
       {
         lines: `
-          ben: Now, we need to divide up the work. Shall we go through the sections?
-          hannah: OK. The opening, with the picture of the early bike, should be you, since you found the picture.
-          ben: Fine. Then the section on social changes. You know much more about that than I do.
-          hannah: Yes, I'll take that one. And for the design changes, why don't we do it together? We could take turns describing each model.
-          ben: Good, that'll keep it lively. Then materials is mine, obviously.
-          hannah: And the section on electric bikes?
-          ben: Hmm. Neither of us knows much about it yet. Shall we ask Dr Lewis if one of the engineering students could help?
-          hannah: I'd rather we did it ourselves. Why don't I research it this week, and if I struggle, you can help me.
-          ben: OK, it's yours for now.
+          ben: OK, we'd better split the sections up. Shall we just go through them in order?
+          hannah: Fine. The intro with the picture of the old bike. You found that picture, so I think that's got to be you.
+          ben: Fair enough, I don't mind starting.
+          hannah: Then the social history. I've done most of the reading on that, so I'll present it.
+          ben: Great. Then the design changes. There are about six different models to get through.
+          hannah: What if we alternate? You do one model, I do the next. It'd stop it getting monotonous.
+          ben: I like that. And the materials section, I've basically written already.
+          hannah: That's yours, then. Now, the e-bike part. I'm a bit worried about that one, because neither of us really understands the motors.
+          ben: Could we ask Dr Lewis to find an engineering student to come and talk for a couple of minutes?
+          hannah: Hmm, I'd rather we didn't rely on someone else. Let me spend this week reading up on it. If I get stuck, I'll shout.
+          ben: OK, if you're sure.
           hannah: And the conclusion?
-          ben: Let's write that together at the end, once we know what we've actually said.
+          ben: I think we should write that between us right at the end, once we know what we've actually ended up saying.
+          hannah: Agreed. Shall we meet on Thursday to rehearse?
+          ben: Thursday's good. Shall we book one of the seminar rooms so we can practise with the projector?
+          hannah: Good idea. Last time the laptop wouldn't connect and we lost ten minutes. I'll email the office this afternoon.
+          ben: And let's time ourselves properly. Fifteen minutes goes much faster than you think, and Dr Lewis cuts people off if they run over.
+          hannah: Yes, I remember. Poor Sam's group didn't even get to their conclusion.
         `,
         groups: [
           matching(
@@ -265,20 +294,22 @@ export default test('full-03', [
             'Presenters',
             ['Hannah', 'Ben', 'both Hannah and Ben'],
             [
-              ['the opening', 'B', 'should be you, since you found the picture', 'Hannah says Ben should do it, and he agrees.'],
-              ['social changes', 'A', "Yes, I'll take that one", 'Hannah knows more about this topic.'],
-              ['design changes', 'C', "why don't we do it together", 'They will take turns describing each model.'],
-              ['materials', 'B', 'Then materials is mine, obviously', 'Ben found the information on frames.'],
-              ['electric bikes', 'A', "OK, it's yours for now", 'Ben suggests asking an engineering student, but Hannah takes it on.'],
-              ['the conclusion', 'C', "Let's write that together at the end", 'They will do the conclusion together.'],
+              ['the introduction', 'B', "I don't mind starting", 'Ben found the picture, so he will open.'],
+              ['social history', 'A', "I'll present it", 'Hannah has done most of the reading.'],
+              ['design changes', 'C', 'What if we alternate?', 'They will take turns with each model.'],
+              ['materials', 'B', "That's yours, then", 'Ben has already written this section.'],
+              ['electric bikes', 'A', 'Let me spend this week reading up on it', 'Ben suggests an engineering student, but Hannah prefers to do it herself.'],
+              ['the conclusion', 'C', 'we should write that between us right at the end', 'They will write it together.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['maybe bike-sharing schemes in cities', 24, 'They drop bike-sharing, not electric bikes.'],
-      ['ask Dr Lewis if one of the engineering students could help', 29, 'Hannah prefers to do it herself.'],
+      ['Some people claim the bike took horses off the streets', 21, 'Ben does not accept this, and they leave it out.'],
+      ['the safety story has to stay in', 23, 'Safety is kept.'],
+      ['And maybe the city hire schemes', 24, 'The hire schemes are dropped, but they were not one of the options.'],
+      ['Could we ask Dr Lewis to find an engineering student', 29, 'Hannah will do it herself.'],
     ],
   }),
 
@@ -290,15 +321,21 @@ export default test('full-03', [
     blocks: [
       {
         lines: `
-          oli: Today I want to talk about the most neglected of our senses: smell. For a long time, scientists believed that humans had a poor sense of smell compared with other mammals. It was often claimed that we could distinguish only about ten thousand different smells.
-          oli: That figure turns out to have had no real basis. A study published in 2014 tested volunteers with mixtures of chemicals and estimated that people can, in theory, tell apart more than a trillion different smells. The exact number has been debated, but it's clear that the old figure was far too low.
-          oli: So how does smell work? When we breathe in, molecules from the air reach a small patch of tissue high up inside the nose. This contains millions of nerve cells, each carrying receptors that respond to particular molecules. Humans have around four hundred different types of receptor, and the brain identifies a smell from the pattern of receptors that are activated, rather like recognising a chord in music from the combination of notes.
-          oli: Smell is unusual among the senses in one important way. Signals from the nose travel directly to the parts of the brain involved in emotion and memory, without first passing through the area that processes most other sensory information. This may explain why a smell can bring back a memory so vividly, often from early childhood.
-          oli: Smell also plays a much larger role in taste than most people realise. Our tongues detect only a few basic tastes, such as sweet, salty and bitter. Most of what we think of as flavour actually comes from smell, which is why food seems tasteless when we have a cold.
-          oli: Our sense of smell changes over our lives. It tends to be at its best between the ages of about thirty and sixty, and then gradually declines. Smoking speeds up this decline. Interestingly, women on average perform slightly better than men in smell tests, although the reasons for this are not fully understood.
-          oli: The loss of smell has received much more attention since the recent pandemic, when millions of people lost the sense, some of them for many months. People who lose their sense of smell often report that it affects their enjoyment of food and their relationships with others, and some become depressed. There are also safety risks: without smell, people may not notice smoke or food that has gone bad.
-          oli: One promising treatment is called smell training. Patients sniff a set of strong smells, such as rose, lemon and eucalyptus, twice a day for several months. Many patients improve, although it's hard to know how many would have recovered anyway.
-          oli: Finally, researchers are exploring whether smell could help to diagnose disease. A decline in the sense of smell can be one of the earliest signs of some conditions that affect the brain, appearing years before other symptoms, so a simple smell test might one day be used for early diagnosis.
+          oli: Today I want to talk about what is probably the most neglected of our senses, and that's smell. Ask people which sense they'd give up if they had to, and smell is almost always the first to go. By the end of this session, I hope you'll think that's a mistake.
+          oli: For most of the twentieth century, scientists assumed that humans had a rather feeble sense of smell compared with other mammals. You'll still see it stated in textbooks that we can distinguish about ten thousand odours.
+          oli: Nobody seems to know where that number came from. When a team in New York tested it properly in 2014, using carefully controlled mixtures of chemicals, they concluded that the average person can, in principle, discriminate more than a trillion of them. That estimate has been challenged, but even the critics agree the old number was far too low.
+          oli: So how does the system work? When you breathe in, airborne molecules reach a small patch of tissue at the very top of the nasal cavity.
+          oli: That tissue contains several million specialised nerve cells, and on the surface of each one are receptors, proteins that bind to particular molecules.
+          oli: We have about four hundred types of these receptors, which isn't many. The trick is that a single odour activates a whole set of them at once, and the brain reads the overall pattern, rather in the way you'd recognise a musical chord rather than the individual notes.
+          oli: What makes this sense unusual is the route the signals take. Information from the eyes and ears passes through a kind of relay station in the brain before it reaches anywhere else. Signals from the nose skip that step and go straight to regions that handle emotion and memory.
+          oli: That's probably why a particular smell, a certain soap or a grandmother's kitchen, can transport you back decades in a fraction of a second.
+          oli: It's also far more important for eating than most people realise. The tongue on its own registers only a handful of basic tastes: sweet, sour, salty, bitter and savoury. Everything else, the difference between a strawberry and a raspberry, say, comes from molecules travelling up the back of the throat to the nose. It's the reason food seems so dull when you've got a cold. In other words, much of what we call flavour is really smell.
+          oli: Our ability changes across our lifetime. It peaks somewhere between our thirties and sixties and then starts to fall away. Smoking makes that deterioration considerably faster, and there's also a small but consistent difference between the sexes, with women tending to outperform men, although nobody is entirely sure why.
+          oli: Loss of smell became a much more widely discussed problem during the recent pandemic, when millions of people suddenly couldn't smell anything, in some cases for many months. Patients describe meals becoming joyless and say they feel cut off from people, and a significant number become depressed.
+          oli: There's also a safety dimension. Someone who can't smell won't notice a gas leak, food that's gone off, or smoke from a fire in another room.
+          oli: As for treatment, one approach with promising results is what's called smell training. Patients are given four strongly scented oils, typically rose, lemon, clove and eucalyptus, and they sniff each one carefully, twice a day, for several months. A good proportion improve, though we can't yet be sure how many would have recovered anyway.
+          oli: It's worth adding that some people are born without any sense of smell at all, a condition known as anosmia. Many of them don't realise anything is missing until they're teenagers, because you can't miss something you've never experienced.
+          oli: Finally, there's growing interest in smell as an early warning. In certain neurological conditions, such as Parkinson's disease, the ability to detect odours often fades years before any problems with movement appear. So a cheap, quick test of this sense might eventually become a routine tool in diagnosis.
         `,
         groups: [
           notes(
@@ -306,40 +343,41 @@ export default test('full-03', [
             limit(1),
             [
               '# Research',
-              '- old claim: humans can tell apart only about 10,000 smells',
-              '- 2014 study: possibly more than a [[trillion]] smells',
+              '- earlier belief: about 10,000 different smells',
+              '- 2014 study: perhaps over a [[trillion]]',
               '# How smell works',
-              '- receptors are found on [[nerve]] cells high in the nose',
-              '- brain recognises the [[pattern]] of activated receptors, like a chord in music',
-              '- signals go straight to areas of the brain linked with emotion and [[memory]]',
-              '- most of what we call [[flavour|flavor]] comes from smell',
+              '- detectors are located on [[nerve]] cells',
+              '- smells are identified by their [[pattern]] of signals',
+              '- signals go directly to areas dealing with feelings and [[memory]]',
+              '- eating: what we perceive as [[flavour|flavor]] is largely a matter of aroma',
               '# Changes and loss',
-              '- best between about 30 and 60; the decline is speeded up by [[smoking]]',
-              '- loss of smell can lead to people becoming [[depressed]]',
-              '- risk of not noticing [[smoke]] or bad food',
+              '- decline in later life is accelerated by [[smoking]]',
+              '- people without the sense may become [[depressed]]',
+              '- danger of missing [[smoke]], gas or spoiled food',
               '# Treatment and diagnosis',
-              '- smell training: sniffing strong smells such as rose, lemon and [[eucalyptus]]',
-              '- loss of smell may be an early sign of diseases affecting the [[brain]]',
+              '- therapy involves daily exposure to aromas, e.g. [[eucalyptus]]',
+              '- testing for loss may assist medical [[diagnosis]] in future',
             ],
             [
-              ['more than a trillion different smells', 'The 10,000 figure had no real basis.'],
-              ['millions of nerve cells, each carrying receptors', 'The receptors are carried by nerve cells.'],
-              ['the brain identifies a smell from the pattern of receptors', 'Like recognising a chord from its notes.'],
-              ['involved in emotion and memory', 'This may explain why smells bring back memories.'],
-              ['Most of what we think of as flavour actually comes from smell', 'The tongue detects only a few basic tastes.'],
-              ['Smoking speeds up this decline', 'The sense declines after about sixty, and smoking makes it decline faster.'],
-              ['some become depressed', 'Loss of smell can affect mood.'],
-              ['people may not notice smoke', 'A safety risk of losing smell.'],
-              ['such as rose, lemon and eucalyptus', 'Three example smells are given.'],
-              ['some conditions that affect the brain', 'A smell test might help early diagnosis.'],
+              ['more than a trillion of them', 'The 10,000 figure had no real basis.'],
+              ['several million specialised nerve cells', 'The receptors are on the surface of these cells.'],
+              ['the brain reads the overall pattern', 'Like recognising a chord rather than single notes.'],
+              ['regions that handle emotion and memory', 'This is why smells bring back the past so quickly.'],
+              ['much of what we call flavour is really smell', 'The tongue registers only five basic tastes.'],
+              ['Smoking makes that deterioration considerably faster', 'It speeds up the decline after the sixties.'],
+              ['a significant number become depressed', 'Meals become joyless and people feel cut off.'],
+              ['smoke from a fire in another room', 'A safety risk for people who cannot smell.'],
+              ['rose, lemon, clove and eucalyptus', 'Four strongly scented oils are used.'],
+              ['a routine tool in diagnosis', 'Loss of smell can appear years before other symptoms.'],
             ],
           ),
         ],
       },
     ],
     traps: [
-      ['only about ten thousand different smells', 31, 'The old, wrong figure.'],
-      ['the area that processes most other sensory information', 34, 'Smell bypasses this area.'],
+      ['we can distinguish about ten thousand odours', 31, 'The old figure.'],
+      ['passes through a kind of relay station', 34, 'Smell skips this step.'],
+      ['with women tending to outperform men', 36, 'A difference between the sexes, not what speeds the decline.'],
     ],
   }),
 ])
