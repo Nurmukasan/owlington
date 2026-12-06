@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Жеке кабинет — ServiceHub</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header><div class="container"><a class="logo" href="/">⚙️ ServiceHub</a><nav></nav></div></header>
+<main class="container">
+  <h1 id="hello" style="margin-top:32px"></h1>
+  <div id="profile" class="muted"></div>
+
+  <!-- Клиент: жаңа өтінім -->
+  <section id="newReq" class="card hidden" style="margin-top:24px">
+    <h2 style="margin-top:0">Жаңа өтінім</h2>
+    <form id="reqForm">
+      <div class="row">
+        <div><label for="service">Қызмет түрі</label><select id="service" name="service" required></select></div>
+        <div><label for="preferredDate">Қалаған күні</label><input id="preferredDate" name="preferredDate" type="datetime-local"></div>
+      </div>
+      <label for="title">Не істеу керек?</label>
+      <input id="title" name="title" required maxlength="120" placeholder="Мысалы: Ванна бөлмесінде су ағып тұр">
+      <label for="address">Мекенжай</label>
+      <input id="address" name="address" required placeholder="Қала, көше, үй, пәтер">
+      <label for="description">Толығырақ</label>
+      <textarea id="description" name="description" rows="3" maxlength="1000"></textarea>
+      <div id="reqMsg" class="msg"></div>
+      <button class="btn" style="margin-top:14px">Өтінім жіберу</button>
+    </form>
+  </section>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="list" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+</main>
+
+<!-- Бағалау терезесі -->
+<dialog id="reviewDlg" style="border:0;border-radius:14px;padding:24px;max-width:400px;width:90%">
+  <h3 style="margin-top:0">Жұмысты бағалаңыз</h3>
+  <div class="star-pick" id="starPick"></div>
+  <label for="comment">Пікір</label>
+  <textarea id="comment" rows="3" maxlength="500"></textarea>
+  <div id="revMsg" class="msg"></div>
+  <div class="actions" style="margin-top:14px">
+    <button class="btn" id="sendReview">Жіберу</button>
+    <button class="btn ghost" onclick="reviewDlg.close()">Жабу</button>
+  </div>
+</dialog>
+
+<script src="/js/common.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

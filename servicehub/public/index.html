@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ServiceHub — қызметке өтінім беру</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header><div class="container"><a class="logo" href="/">⚙️ ServiceHub</a><nav></nav></div></header>
+<main class="container">
+  <section class="hero">
+    <h1>Шебер керек пе? ServiceHub көмектеседі</h1>
+    <p>Қызмет түрін таңдаңыз, өтінім қалдырыңыз — маман қабылдап, орындайды. Статусты онлайн бақылап, жұмысты бағалаңыз.</p>
+    <a class="btn" href="/register.html">Тіркелу</a>
+    <a class="btn ghost" href="/login.html">Кіру</a>
+  </section>
+
+  <h2>Қызмет түрлері</h2>
+  <div class="grid" id="services"></div>
+
+  <h2>Үздік мамандар</h2>
+  <div class="grid" id="specialists"></div>
+
+  <h2>Статистика (MongoDB aggregation)</h2>
+  <div class="grid" id="stats"></div>
+</main>
+<footer>ServiceHub · 6-топ · «Деректерді басқарудың заманауи технологиялары» · MongoDB</footer>
+<script src="/js/common.js"></script>
+<script>
+(async () => {
+  renderNav();
+  const services = await api('/api/services');
+  document.getElementById('services').innerHTML = services.map(s => `
+    <div class="card"><div class="icon">${esc(s.icon)}</div><h3>${esc(s.name)}</h3>
+    <div class="muted">${esc(s.description)}</div><div class="muted">бастап ${s.basePrice.toLocaleString()} ₸</div></div>`).join('')
+    || '<p class="muted">Қызметтер жоқ. <code>npm run seed</code> іске қосыңыз.</p>';
+
+  const specs = await api('/api/services/specialists');
+  document.getElementById('specialists').innerHTML = specs.slice(0, 8).map(u => `
+    <div class="card"><h3>${esc(u.fullName)}</h3>
+    <div class="stars">${stars(u.specialistInfo.ratingAvg)}</div>
+    <div class="muted">${u.specialistInfo.ratingAvg || 0} · ${u.specialistInfo.ratingCount || 0} пікір · ${u.specialistInfo.experienceYears || 0} жыл тәжірибе</div>
+    <div class="muted">${u.specialistInfo.services.map(s => esc(s.icon + ' ' + s.name)).join(', ')}</div></div>`).join('')
+    || '<p class="muted">Әзірге мамандар жоқ.</p>';
+
+  const st = await api('/api/stats');
+  const total = st.byStatus.reduce((a, b) => a + b.count, 0);
+  const cnt = (arr, id) => (arr.find(x => x._id === id) || {}).count || 0;
+  document.getElementById('stats').innerHTML = `
+    <div class="card"><div class="stat-num">${total}</div><div class="muted">Барлық өтінім</div></div>
+    <div class="card"><div class="stat-num">${cnt(st.byStatus, 'done')}</div><div class="muted">Орындалған</div></div>
+    <div class="card"><div class="stat-num">${cnt(st.users, 'client')}</div><div class="muted">Клиенттер</div></div>
+    <div class="card"><div class="stat-num">${cnt(st.users, 'specialist')}</div><div class="muted">Мамандар</div></div>
+    <div class="card"><h3>Сұранысқа ие</h3>${st.byService.slice(0, 3).map(s => `<div>${esc(s.icon)} ${esc(s.name)} — ${s.count}</div>`).join('') || '<div class="muted">—</div>'}</div>`;
+})();
+</script>
+</body>
+</html>

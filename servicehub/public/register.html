@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тіркелу — ServiceHub</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header><div class="container"><a class="logo" href="/">⚙️ ServiceHub</a><nav></nav></div></header>
+<main class="container">
+<div class="card form-wrap">
+  <h1>Тіркелу</h1>
+  <form id="form" novalidate>
+    <label>Кім ретінде тіркелесіз?</label>
+    <div class="roles">
+      <label><input type="radio" name="role" value="client" checked> 🙋 <b>Клиент</b><br><span class="muted">Қызметке өтінім беремін</span></label>
+      <label><input type="radio" name="role" value="specialist"> 🧰 <b>Маман</b><br><span class="muted">Өтінімдерді орындаймын</span></label>
+    </div>
+
+    <label for="fullName">Аты-жөні (ФИО)</label>
+    <input id="fullName" name="fullName" required minlength="3" placeholder="Мысалы: Тұрсын Аян Айдарұлы">
+
+    <div class="row">
+      <div><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="name@mail.kz"></div>
+      <div><label for="phone">Телефон</label><input id="phone" name="phone" required placeholder="+7 701 123 4567"></div>
+    </div>
+
+    <label for="city">Қала</label>
+    <select id="city" name="city">
+      <option>Алматы</option><option>Астана</option><option>Шымкент</option><option>Қарағанды</option>
+      <option>Ақтөбе</option><option>Тараз</option><option>Павлодар</option><option>Өскемен</option>
+    </select>
+
+    <div id="specFields" class="hidden">
+      <label>Қызмет түрлері</label>
+      <div class="checks" id="services"></div>
+      <label for="experienceYears">Тәжірибе (жыл)</label>
+      <input id="experienceYears" name="experienceYears" type="number" min="0" max="60" value="0">
+      <label for="about">Өзіңіз туралы</label>
+      <textarea id="about" name="about" rows="3" maxlength="500" placeholder="Қандай жұмыстар атқарасыз?"></textarea>
+    </div>
+
+    <div class="row">
+      <div><label for="password">Құпиясөз</label><input id="password" name="password" type="password" minlength="6" required></div>
+      <div><label for="password2">Құпиясөзді қайталаңыз</label><input id="password2" name="password2" type="password" required></div>
+    </div>
+
+    <div id="msg" class="msg"></div>
+    <button class="btn" style="width:100%;margin-top:16px">Тіркелу</button>
+    <p class="muted" style="text-align:center">Аккаунтыңыз бар ма? <a href="/login.html">Кіру</a></p>
+  </form>
+</div>
+</main>
+<script src="/js/common.js"></script>
+<script>
+renderNav();
+const form = document.getElementById('form'), msg = document.getElementById('msg');
+api('/api/services').then(list => {
+  document.getElementById('services').innerHTML = list.map(s =>
+    `<label><input type="checkbox" name="services" value="${s._id}"> ${esc(s.icon)} ${esc(s.name)}</label>`).join('');
+});
+form.role.forEach(r => r.onchange = () =>
+  document.getElementById('specFields').classList.toggle('hidden', form.role.value !== 'specialist'));
+
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const fd = new FormData(form);
+  const body = Object.fromEntries(fd);
+  body.services = fd.getAll('services');
+  // Клиент жағындағы тексеру (сервер де қайта тексереді)
+  if (body.fullName.trim().length < 3) return showMsg(msg, 'Аты-жөніңізді толық жазыңыз');
+  if (!/^\S+@\S+\.\S+$/.test(body.email)) return showMsg(msg, 'Email дұрыс емес');
+  if (!/^\+?7\d{10}$/.test(body.phone.replace(/[\s()-]/g, ''))) return showMsg(msg, 'Телефон: +7XXXXXXXXXX');
+  if (body.role === 'specialist' && !body.services.length) return showMsg(msg, 'Кемінде бір қызмет түрін таңдаңыз');
+  if (body.password.length < 6) return showMsg(msg, 'Құпиясөз кемінде 6 таңба');
+  if (body.password !== body.password2) return showMsg(msg, 'Құпиясөздер сәйкес емес');
+  try {
+    await api('/api/auth/register', { method: 'POST', body });
+    showMsg(msg, 'Сәтті тіркелдіңіз! Жеке кабинетке өтудеміз...', true);
+    setTimeout(() => location.href = '/dashboard.html', 700);
+  } catch (err) { showMsg(msg, err.message); }
+};
+</script>
+</body>
+</html>
