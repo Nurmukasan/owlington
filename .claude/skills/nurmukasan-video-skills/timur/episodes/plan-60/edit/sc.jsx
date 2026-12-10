@@ -285,19 +285,18 @@ shot(ES + 0.08, ({ at, dur }) => (
 // 28 results in the order they are read: L 7.5, R 7.5, S 7.0, W 6.5 -> 7.125 -> 7.0
 shot(T.result, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="sky" zoom={[1.0, 1.04]}>
-    <BigTitle at={0.05} dur={dur - 0.05} y={200} text="РЕЗУЛЬТАТ" size={40} />
+    <BigTitle at={0.05} dur={rel(at, 'plus15') - 0.1} y={200} text="РЕЗУЛЬТАТ" size={40} />
+    <BigTitle at={rel(at, 'plus15') - 0.05} dur={dur - rel(at, 'plus15') + 0.05} y={200} text="+1.5 ЗА 60 ДНЕЙ" size={30} color={C.mintL} under={C.ink} />
     <Scores5 at={0.2} dur={dur - 0.2} rows={[['LISTENING', 6.0, 7.5, SK.L], ['READING', 5.5, 7.5, SK.R], ['SPEAKING', 5.5, 7.0, SK.S], ['WRITING', 5.0, 6.5, SK.W]]}
       times={[rel(at, 'rL') - 0.2, rel(at, 'rR') - 0.2, rel(at, 'rS') - 0.2, rel(at, 'rW') - 0.2]} />
     <Layer at={rel(at, 'o7') - 0.05} dur={dur - rel(at, 'o7') + 0.05} centre animate={popScale(0.35)}>{box(170, 708, 380, 110, C.gold, C.navy1)}{Tx(190, 748, 200, 22, C.white, 'ОБЩИЙ')}{Tx(360, 734, 170, 52, C.gold, '7.0', 'right')}</Layer>
   </Scene>
 ))
-// 29 +1.5 in two months is a lot; more than that is magic
-shot(T.plus15, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="end" zoom={[1.04, 1.1]} swaps={blinks('end_b', [1.3, 3.9])}>
-    <BigTitle at={0.05} dur={dur - 0.05} y={262} text="+1.5" size={60} />
-    <Chip at={0.4} dur={dur - 0.4} x={70} y={346} text="ЗА 60 ДНЕЙ = ОЧЕНЬ МНОГО" color={C.mint} fg={C.ink} size={15} />
-    <Chip at={rel(at, 'more')} dur={dur - rel(at, 'more')} x={70} y={412} text="ОБЕЩАЮТ БОЛЬШЕ?" color={C.grey2} size={16} />
-    <Chip at={rel(at, 'magic')} dur={dur - rel(at, 'magic')} x={70} y={478} text="ЭТО МАГИЯ" color={C.red} size={18} />
+// 29 the results stay on screen through "+1.5 in two months is a lot"; then: promised more? that is magic
+shot(T.more, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="end" zoom={[1.04, 1.1]} swaps={blinks('end_b', [1.1])}>
+    <Chip at={0.05} dur={dur - 0.05} x={70} y={262} text="ОБЕЩАЮТ БОЛЬШЕ?" color={C.grey2} size={18} />
+    <Chip at={rel(at, 'magic')} dur={dur - rel(at, 'magic')} x={70} y={336} text="ЭТО МАГИЯ" color={C.red} size={22} />
   </Sc>
 ))
 // 30 the recipe without magic
