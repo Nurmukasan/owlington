@@ -1,0 +1,36 @@
+{
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Narration fix: fix1",
+    "stability": 0.4,
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5",
+    "dialogue": [
+     {
+      "text": "[explaining, brisk] Новое правило Конохи: Хокаге обязан знать английский.",
+      "voice_type": "preset",
+      "voice_id": "7c2133e5-68ab-511f-9aed-9a67664382b1"
+     }
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Narration fix: fix2",
+    "stability": 0.4,
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5",
+    "dialogue": [
+     {
+      "text": "[excited, fast] Четвёртый болтает по-английски с сенсеем Ирукой.",
+      "voice_type": "preset",
+      "voice_id": "7c2133e5-68ab-511f-9aed-9a67664382b1"
+     }
+    ]
+   }
+  }
+ ]
+}
