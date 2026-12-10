@@ -156,7 +156,7 @@ export function IOCard({ at, dur, tOut, tWords, tBlock }) {
       <rect x={x + 20} y={y + 172} width={540} height={4} fill={C.grey2} />
       {words.map(([s, d], i) => (
         <Layer {...fit(tWords + d, dur, dur)}
-          animate={[{ property: 'offsetX', keyframes: [{ at: 0, value: -260 }, { at: Math.max(0.2, tBlock - tWords - d), value: 0, easing: 'ease-out' }] }, { property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.1, value: 1 }] }]}>
+          animate={[{ property: 'offsetX', keyframes: [{ at: 0, value: -30 }, { at: Math.max(0.2, tBlock - tWords - d), value: 0, easing: 'ease-out' }] }, { property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.15, value: 1 }] }]}>
           <rect x={x + 40} y={y + 196 + i * 56} width={s.length * 15 + 24} height={40} fill={C.ink} />
           <rect x={x + 43} y={y + 199 + i * 56} width={s.length * 15 + 18} height={34} fill="#fff3b0" />
           {Tx(x + 52, y + 209 + i * 56, 300, 14, C.ink, s)}

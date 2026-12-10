@@ -119,7 +119,7 @@ shot(T.twist, ({ at, dur }) => (
 // 09 then Timur remembered Naruto (the ninja poster on his wall)
 shot(T.then, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="idea" zoom={[1.04, 1.1]} swaps={[['idea_b', rel(at, 'remem'), dur]]}>
-    <BigTitle at={rel(at, 'remem')} dur={dur - rel(at, 'remem')} y={342} text="ИДЕЯ!" size={48} />
+    <BigTitle at={rel(at, 'remem')} dur={dur - rel(at, 'remem')} y={560} text="ИДЕЯ!" size={48} />
   </Sc>
 ))
 // 10 the jutsu: anime lines, the hand sign, the shout
@@ -163,7 +163,7 @@ shot(T.xp, ({ at, dur }) => (
 ))
 // 14 day 30: Listening and Reading 6.5, Writing and Speaking still 5.5
 shot(T.d30, ({ at, dur }) => {
-  const a = rel(at, 'L30'), b = rel(at, 'R30'), c = rel(at, 'too') + 0.3
+  const a = rel(at, 'L30'), b = rel(at, 'R30'), c = rel(at, 'R30') + 0.35
   return (
     <Sc at={at} dur={dur} base="orig_f" zoom={[1.0, 1.06]} swaps={blinks('orig_fb', [1.9])}>
       {hud('ДЕНЬ 30', 3)}
@@ -312,7 +312,7 @@ shot(T.moral, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="end" zoom={[1.0, 1.06]}>
     <BigTitle at={0.05} dur={dur - 0.05} y={252} text="ВСЁ СРАЗУ —" size={36} />
     <BigTitle at={rel(at, 'notsim')} dur={dur - rel(at, 'notsim')} y={318} text="НЕ ОДНОВРЕМЕННО," size={26} color={C.white} under={C.blue2} />
-    <BigTitle at={rel(at, 'together')} dur={dur - rel(at, 'together')} y={372} text="А ВМЕСТЕ" size={44} />
+    <BigTitle at={rel(at, 'together')} dur={dur - rel(at, 'together')} y={530} text="А ВМЕСТЕ" size={44} />
   </Sc>
 ))
 // 26 how: no clones — one topic a day, 20 minutes of each
