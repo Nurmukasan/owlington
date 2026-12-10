@@ -22,6 +22,7 @@ function face({ eyes = 'open', mouth = 'closed', ink = C.ink, lip = '#b0604f', x
     else if (eyes === 'half') o.push([dx - 1 + x, 7, 2, 1, ink, 1], [dx + x, 8, 1, 1, ink, 1])
     else if (eyes === 'down') o.push([dx + x, 8, 1, 1, ink, 1])
     else if (eyes === 'fierce') o.push([dx - 1 + x, 6, 2, 1, ink, 1], [dx + x, 7, 1, 2, ink, 1])
+    else if (eyes === 'x') o.push([dx - 1 + x, 6, 1, 1, ink, 1], [dx + 1 + x, 6, 1, 1, ink, 1], [dx + x, 7, 1, 1, ink, 1], [dx - 1 + x, 8, 1, 1, ink, 1], [dx + 1 + x, 8, 1, 1, ink, 1])
     else if (eyes === 'swirl') o.push([dx - 1 + x, 6, 3, 1, ink, 1], [dx + 1 + x, 7, 1, 2, ink, 1], [dx - 1 + x, 8, 2, 1, ink, 1], [dx - 1 + x, 7, 1, 1, ink, 1])
     else o.push([dx + x, 7, 1, 2, ink, 1])
   }
@@ -85,8 +86,9 @@ function timParts({ mode = 'stand', mouth = 'closed', eyes = 'open', phones = fa
       [1, 13, 2, 5, red], [1, 17, 3, 2, red], [3, 17, 3, 2, SKIN], [5, 14, 1, 4, '#2e51a6'], [5, 13, 1, 1, '#f4f0e8'])
   } else if (mode === 'seal') {
     // the shadow-clone hand sign: both hands meet in front of the chest, index and middle fingers crossed (a plus)
-    parts.push([1, 13, 2, 4, red], [13, 13, 2, 4, red], [2, 16, 3, 2, red], [11, 16, 3, 2, red],
-      [5, 15, 2, 3, SKIN], [9, 15, 2, 3, SKIN], [7, 11, 2, 6, SKIN], [4, 13, 8, 2, SKIN], [7, 16, 2, 2, SKIN])
+    // upper arms down the sides, forearms bent in, two fists touching at the chest, two fingers up and two across (a small plus)
+    parts.push([1, 13, 2, 3, red], [13, 13, 2, 3, red], [2, 15, 4, 2, red], [10, 15, 4, 2, red],
+      [5, 14, 3, 3, SKIN], [8, 14, 3, 3, SKIN], [7, 11, 2, 3, SKIN], [6, 12, 4, 1, SKIN], [8, 14, 1, 3, SKIND, 1])
     legs()
   } else if (mode === 'gesture') {
     parts.push([13, 12, 2, 8, red], [13, 20, 2, 2, SKIN], [0, 12, 2, 5, red], [-1, 9, 3, 3, SKIN]); legs()
@@ -196,7 +198,7 @@ const cS = ({ owl = 'open', ...o } = {}) => [bedroomNight(), Tim({ x: 250, y: 54
 // --- the shadow clone jutsu -------------------------------------------------------------------------------------
 const jutsu = (o = {}) => [focus(72, 108), Tim({ x: 248, y: 380, p: 14, mode: 'seal', ninja: true, eyes: 'fierce', mouth: 'shout', ...o })]
 // four in a row on the focus lines (the original is the second); poof: smoke where the other three appear
-const XS = [36, 204, 372, 540]
+const XS = [30, 182, 334, 486]
 const line4 = ({ who = [0, 1, 2, 3], puffs = [], faces = [], ...o } = {}) => [
   focus(72, 140),
   ...who.map((i) => Tim({ x: XS[i], y: 600, p: 9, mode: 'seal', ninja: true, eyes: 'fierce', mouth: 'grin', ...o, ...(faces[i] || {}) })),
@@ -230,7 +232,7 @@ export const PLATES = {
   fresh: room({ day: true, eyes: 'open', mouth: 'smile', mode: 'arms' }), fresh_b: room({ day: true, eyes: 'closed', mouth: 'smile', mode: 'arms' }),
   plan: room({ day: true, eyes: 'fierce', mouth: 'grin', mode: 'arms' }),
   band: band(), band_t: band({ mouth: 'wide' }), band_c: band({ mouth: 'closed' }), band_b: band({ eyes: 'closed', mouth: 'open' }),
-  fried: room({ eyes: 'swirl', mouth: 'wavy', bags: true, smokeOn: true, phones: true, owl: 'sad', mode: 'arms', props: [() => sheet(1), () => deskBook(70)] }),
+  fried: room({ eyes: 'x', mouth: 'wavy', bags: true, smokeOn: true, phones: true, owl: 'sad', mode: 'arms', props: [() => sheet(1), () => deskBook(70)] }),
   fried_b: room({ eyes: 'closed', mouth: 'wavy', bags: true, smokeOn: true, phones: true, owl: 'sad', mode: 'arms', props: [() => sheet(1), () => deskBook(70)] }),
   idea: room({ poster: true, eyes: 'up', mouth: 'grin', mode: 'arms', owl: 'open' }), idea_b: room({ poster: true, eyes: 'fierce', mouth: 'grin', mode: 'arms', owl: 'open' }),
   // the jutsu and the clones
