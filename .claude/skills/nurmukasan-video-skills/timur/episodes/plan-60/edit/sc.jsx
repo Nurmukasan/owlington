@@ -77,9 +77,9 @@ shot(T.day0, ({ at, dur }) => (
 shot(T.overall0, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="res0" zoom={[1.02, 1.08]} swaps={blinks('res0_b', [1.5])}>
     {hud('ДЕНЬ 0')}{sk(0.3, NA)}{sk(dur, S0, 0.3, [[0, 0], [1, 0], [2, 0], [3, 0]])}
-    <MockCard at={0.05} dur={dur - 0.05} title="ПРОБНИК · ДЕНЬ 0" rows={[['L', '6.0', 0.15], ['R', '5.5', 0.25], ['W', '5.0', 0.35, '#c8202a'], ['S', '5.5', 0.45]]} mark={['5.5', 0.55]} />
+    <MockCard at={0.05} dur={dur - 0.05} title="ТЕСТ · ДЕНЬ 0" rows={[['L', '6.0', 0.15], ['R', '5.5', 0.25], ['W', '5.0', 0.35, '#c8202a'], ['S', '5.5', 0.45]]} mark={['5.5', 0.55]} />
     <Layer at={rel(at, 'weak') - 0.05} dur={dur - rel(at, 'weak') + 0.05} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.1, value: 1 }] }]}>
-      <rect x={82} y={414} width={356} height={28} fill="#00000000" strokeColor={C.red} strokeWidth={4} />
+      <rect x={86} y={391} width={348} height={32} fill="#00000000" strokeColor={C.red} strokeWidth={4} />
     </Layer>
     <Chip at={rel(at, 'weak')} dur={dur - rel(at, 'weak')} x={70} y={512} text="СЛАБОЕ МЕСТО: ПИСЬМО" color={C.red} size={16} />
   </Sc>
@@ -200,7 +200,7 @@ shot(T.d30, ({ at, dur }) => {
       {hud('ДЕНЬ 30', 3)}
       {sk(a, S0)}{sk(b, ['7.0', '5.5', '5.0', '5.5'], a, [[0, 0]])}{sk(c, ['7.0', '6.5', '5.0', '5.5'], b, [[1, 0]])}{sk(d, ['7.0', '6.5', '5.0', '6.0'], c, [[3, 0]])}{sk(dur, S30, d, [[2, 0]])}
       <BigTitle at={0.05} dur={Math.max(0.3, a - 0.3)} y={262} text="ДЕНЬ 30" size={52} />
-      <MockCard at={Math.max(0.3, a - 0.3)} dur={dur - Math.max(0.3, a - 0.3)} title="ПРОБНИК · ДЕНЬ 30" rows={[['L', '7.0', 0.3, '#2f8a4a'], ['R', '6.5', b - a + 0.3, '#2f8a4a'], ['S', '6.0', c - a + 0.3, '#2f8a4a'], ['W', '5.0', d - a + 0.5, '#c8202a']]} mark={['СНОВА', d - a + 0.8, C.red]} />
+      <MockCard at={Math.max(0.3, a - 0.3)} dur={dur - Math.max(0.3, a - 0.3)} title="ТЕСТ · ДЕНЬ 30" rows={[['L', '7.0', 0.3, '#2f8a4a'], ['R', '6.5', b - a + 0.3, '#2f8a4a'], ['S', '6.0', c - a + 0.3, '#2f8a4a'], ['W', '5.0', d - a + 0.5, '#c8202a']]} mark={['СНОВА', d - a + 0.8, C.red]} />
     </Sc>
   )
 })
