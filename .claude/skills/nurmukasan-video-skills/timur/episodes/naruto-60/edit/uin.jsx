@@ -55,6 +55,12 @@ export function Steps4({ at, dur, rows, tab = 'ЗАТО ЕСТЬ 1 ТЕМА В �
       <rect x={x + 16} y={y - 36} width={tab.length * 14 + 24} height={30} fill={C.mintL} />
       {Tx(x + 28, y - 28, 400, 14, C.ink, tab)}
       {box(x, y, w, h, C.mintL, C.navy1)}
+      {rows.map(([k, text], i) => [
+        <rect x={x + 20} y={y + 22 + i * 54} width={40} height={40} fill="#26264f" />,
+        Tx(x + 20, y + 34 + i * 54, 40, 16, '#4a4a7e', String(i + 1), 'center'),
+        <rect x={x + 76} y={y + 27 + i * 54} width={Math.min(380, text.length * 15)} height={10} fill="#22224a" />,
+        <rect x={x + 76} y={y + 48 + i * 54} width={SKN[k].length * 11} height={7} fill="#1e1e44" />,
+      ])}
       {rows.map(([k, text, t], i) => (
         <Layer {...fit(Math.max(0.05, t), dur, dur)} centre animate={popScale(0.18)}>
           <rect x={x + 20} y={y + 22 + i * 54} width={40} height={40} fill={SK[k]} />
