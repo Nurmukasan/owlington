@@ -90,6 +90,9 @@ function timParts({ mode = 'stand', mouth = 'closed', eyes = 'open', phones = fa
     parts.push([1, 13, 2, 3, red], [13, 13, 2, 3, red], [2, 15, 4, 2, red], [10, 15, 4, 2, red],
       [5, 14, 3, 3, SKIN], [8, 14, 3, 3, SKIN], [7, 11, 2, 3, SKIN], [6, 12, 4, 1, SKIN], [8, 14, 1, 3, SKIND, 1])
     legs()
+  } else if (mode === 'talk') {
+    // at the desk, the left hand (screen right) open toward the owl on the desk, the right forearm on the desk
+    parts.push([1, 13, 2, 7, red], [2, 19, 4, 2, SKIN], [13, 12, 2, 4, red], [14, 10, 2, 3, red], [15, 7, 3, 3, SKIN], [17, 6, 1, 2, SKIN])
   } else if (mode === 'gesture') {
     parts.push([13, 12, 2, 8, red], [13, 20, 2, 2, SKIN], [0, 12, 2, 5, red], [-1, 9, 3, 3, SKIN]); legs()
   } else if (mode === 'sit') {
@@ -192,8 +195,8 @@ const blanket = () => boxes([
 const cL = (o = {}) => [bedroomNight(), glow(360, 800, 240, '#5d99ea', 0.22), bedSet(), Tim({ x: 280, y: 640, p: 10, mode: 'podcast', ninja: true, phones: true, eyes: 'closed', mouth: 'smile', ...o }), blanket()]
 // W: at the desk, writing the essay
 const cW = (o = {}) => room({ ninja: true, eyes: 'down', props: [() => sheet(3), () => deskBook(70, '#3f9a5a')], owl: null, ...o })
-// S: standing in front of the window, talking to the owl on the sill
-const cS = ({ owl = 'open', ...o } = {}) => [bedroomNight(), Tim({ x: 250, y: 540, p: 10, mode: 'gesture', ninja: true, mouth: 'open', eyes: 'side', ...o }), Owl({ x: 94 * P, y: 74 * P, p: 5, eyes: owl })]
+// S: at the desk, talking to the owl, who came down from the sill and sits on the desk next to him
+const cS = ({ owl = 'open', ...o } = {}) => room({ ninja: true, mode: 'talk', mouth: 'open', eyes: 'side', owl: null, props: [() => Owl({ x: 470, y: 810, p: 5, eyes: owl, look: owl === 'open' ? -1 : 0 })], ...o })
 
 // --- the shadow clone jutsu -------------------------------------------------------------------------------------
 const jutsu = (o = {}) => [focus(72, 108), Tim({ x: 248, y: 380, p: 14, mode: 'seal', ninja: true, eyes: 'fierce', mouth: 'shout', ...o })]
