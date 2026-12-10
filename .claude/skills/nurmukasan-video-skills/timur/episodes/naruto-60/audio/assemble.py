@@ -43,7 +43,7 @@ def gap_mid(i):
 # the jutsu after "...лучше всех.", the speaking mock after "А потом — пробный спикинг.", Shikamaru after "...от облаков.",
 # the exam after "Пуф — и весь опыт у Наруто."
 cuts = []; pos = 0
-for seq, name, se in [(['ниже', 'семи'], 'easy', True), (['пересказывает'], 'band', True), (['лучше', 'всех'], 'jutsu', True),
+for seq, name, se in [(['ниже', ('семи', '7')], 'easy', True), (['пересказывает'], 'band', True), (['лучше', 'всех'], 'jutsu', True),
                       (['потом', 'пробный'], None, False), ([('спикинг', 'speaking', 'spiking')], 'mock', True), (['облаков'], 'shika', True), (['весь', 'опыт'], 'exam', True)]:
     i = find(seq, pos)
     if se: i = sent_end(i)
