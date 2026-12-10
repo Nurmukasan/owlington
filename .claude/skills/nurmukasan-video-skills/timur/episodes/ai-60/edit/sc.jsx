@@ -31,12 +31,12 @@ function ChatCard({ at, dur, user, ai, tAi, lines = 4, y = 262 }) {
     <Layer at={at} dur={dur} animate={popSlide()}>
       {box(x, y, w, 270, C.mint, C.navy1)}
       <rect x={x + 14} y={y + 14} width={10} height={10} fill={C.mintL} />
-      {Tx(x + 32, y + 13, 300, 12, C.grey3, 'ИИ-ЧАТ')}
+      {Tx(x + 32, y + 13, 300, 14, C.grey3, 'ИИ-ЧАТ')}
       <rect x={x + 120} y={y + 40} width={244} height={user.length > 18 ? 58 : 36} fill="#2f8a6a" />
-      {Tx(x + 132, y + 50, 224, 12, C.white, user, 'left', 1.5)}
+      {Tx(x + 132, y + 50, 224, 14, C.white, user, 'left', 1.5)}
       <Layer {...a} animate={popSlide(0.2)}>
         <rect x={x + 16} y={y + 112} width={300} height={140} fill="#26264f" />
-        {Tx(x + 28, y + 124, 280, 12, C.mintL, ai, 'left', 1.5)}
+        {Tx(x + 28, y + 124, 280, 14, C.mintL, ai, 'left', 1.5)}
         {Array.from({ length: lines }, (_, i) => (
           <Layer {...fit(0.25 + i * 0.12, d2, d2)}><rect x={x + 28} y={y + 168 + i * 18} width={[250, 230, 260, 170][i % 4]} height={7} fill="#4a4a7e" /></Layer>
         ))}
@@ -73,7 +73,7 @@ shot(T.mock0, ({ at, dur }) => (
 shot(T.rule, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="rule" zoom={[1.0, 1.06]} swaps={blinks('rule_b', [1.4])}>
     {hud('ДЕНЬ 0')}{sk(dur, S0)}
-    <PowerUp at={0.05} dur={dur - 0.05} icon="book" title="ТОЛЬКО ИИ" sub="БЕЗ РЕПЕТИТОРОВ И УЧЕБНИКОВ" tab="ПРАВИЛО" y={300} />
+    <PowerUp at={0.05} dur={dur - 0.05} icon="book" title="ТОЛЬКО ИИ" sub="БЕЗ УЧИТЕЛЕЙ И КНИГ" tab="ПРАВИЛО" y={300} />
   </Sc>
 ))
 // 05 day 1: "write me a band 9 essay" — ten seconds and it is done
@@ -127,7 +127,7 @@ shot(T.newrule, ({ at, dur }) => {
   return (
     <Sc at={at} dur={dur} base="self" zoom={[1.0, 1.06]} swaps={blinks('self_b', [2.0, 5.2])}>
       {hud('ДЕНЬ 16', 2)}{sk(dur, SW('5.0'))}
-      <PowerUp at={0.05} dur={s - 0.05} icon="book" title="ИИ ТОЛЬКО ПРОВЕРЯЕТ" sub="ПИШЕШЬ САМ" tab="НОВОЕ ПРАВИЛО" color={C.mint} y={300} />
+      <PowerUp at={0.05} dur={s - 0.05} icon="book" title="ИИ ПРОВЕРЯЕТ" sub="ПИШЕШЬ САМ" tab="НОВОЕ ПРАВИЛО" color={C.mint} y={300} />
       <ChatCard at={s} dur={dur - s} user="Проверь моё эссе" ai={'Task Response: 5\nты не ответил на вопрос'} tAi={0.6} lines={3} />
       <Chip at={rel(at, 'rewrite')} dur={dur - rel(at, 'rewrite')} x={70} y={556} text="→ ПЕРЕПИСАТЬ" color={C.gold} fg={C.ink} size={16} />
     </Sc>
@@ -144,6 +144,7 @@ shot(T.speak, ({ at, dur }) => (
 // 12 the twist: at the speaking club somebody interrupts him — he freezes; the AI never interrupted
 shot(T.twist, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="club" zoom={[1.0, 1.08]} swaps={talk('club_t', 0.2, dur, 0.24, 0.12)}>
+    <Layer at={0} dur={dur}>{Tx(110, 128, 500, 22, C.white, 'SPEAKING CLUB', 'center')}</Layer>
     <Glitch at={0} dur={0.3} />
     <BigTitle at={0.05} dur={rel(at, 'club') - 0.05} y={262} text="ПОВОРОТ!" size={48} />
     <Chip at={rel(at, 'freeze')} dur={dur - rel(at, 'freeze')} x={70} y={262} text="ЕГО ПЕРЕБИЛИ" color={C.red} size={18} />
@@ -153,6 +154,7 @@ shot(T.twist, ({ at, dur }) => (
 // 13 now once a week — real people: awkward but useful
 shot(T.live, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="clubok" zoom={[1.0, 1.06]} swaps={talk('clubok_t', 0.2, dur)}>
+    <Layer at={0} dur={dur}>{Tx(110, 128, 500, 22, C.white, 'SPEAKING CLUB', 'center')}</Layer>
     <Chip at={0.05} dur={dur - 0.05} x={70} y={262} text="РАЗ В НЕДЕЛЮ: ЖИВЫЕ ЛЮДИ" color={C.mint} fg={C.ink} size={14} />
   </Scene>
 ))
@@ -178,10 +180,10 @@ shot(T.d30, ({ at, dur }) => {
 // 16 day 60, the exam: paper, a pen, no AI — 280 words in 38 minutes. His own.
 shot(T.d60, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="hallw" zoom={[1.0, 1.08]} swaps={blinks('hallw_b', [1.8])}>
-    <BigTitle at={0.05} dur={rel(at, 'nopc') - 0.05} y={262} text="ДЕНЬ 60" size={48} />
-    <Chip at={rel(at, 'nopc')} dur={dur - rel(at, 'nopc')} x={70} y={262} text="БУМАГА · РУЧКА · БЕЗ ИИ" color={C.navy3} size={14} />
-    <Chip at={rel(at, 'w280')} dur={dur - rel(at, 'w280')} x={70} y={326} text="280 СЛОВ / 38 МИН" color={C.gold} fg={C.ink} size={16} />
-    <Chip at={rel(at, 'own')} dur={dur - rel(at, 'own')} x={70} y={390} text="СВОИХ" color={C.mint} fg={C.ink} size={20} />
+    <BigTitle at={0.05} dur={rel(at, 'nopc') - 0.05} y={400} text="ДЕНЬ 60" size={48} />
+    <Chip at={rel(at, 'nopc')} dur={dur - rel(at, 'nopc')} x={70} y={372} text="БУМАГА · РУЧКА · БЕЗ ИИ" color={C.navy3} size={14} />
+    <Chip at={rel(at, 'w280')} dur={dur - rel(at, 'w280')} x={70} y={436} text="280 СЛОВ / 38 МИН" color={C.gold} fg={C.ink} size={16} />
+    <Chip at={rel(at, 'own')} dur={dur - rel(at, 'own')} x={70} y={500} text="СВОИХ" color={C.mint} fg={C.ink} size={20} />
   </Sc>
 ))
 // 17 the result in the order it is read: W 7.0, S 6.5, R 6.5, L 6.5 -> 6.625 -> 6.5
@@ -197,7 +199,7 @@ shot(T.result, ({ at, dur }) => (
 shot(T.moral, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="end" zoom={[1.02, 1.08]} swaps={blinks('end_b', [1.2])}>
     <BigTitle at={0.05} dur={dur - 0.05} y={262} text="ИИ = ТРЕНЕР" size={40} />
-    <BigTitle at={1.0} dur={dur - 1.0} y={330} text="НЕ АВТОР ТВОИХ ЭССЕ" size={24} color={C.white} under={C.red} />
+    <Chip at={1.0} dur={dur - 1.0} x={70} y={340} text="НЕ АВТОР ТВОИХ ЭССЕ" color={C.red} size={16} />
   </Sc>
 ))
 // 19 the next episode over the night city
