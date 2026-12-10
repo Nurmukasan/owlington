@@ -127,7 +127,7 @@ shot(T.jutsu, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="jutsu" zoom={[1.0, 1.18]} swaps={[['jutsu_s', 0.1, dur]].concat(talk('jutsu_s2', 0.2, rel(at, 'jutsu_end'), 0.2, 0.1))}>
     <BigTitle at={0.12} dur={dur - 0.12} y={150} text="KAGE BUNSHIN" size={34} />
     <BigTitle at={0.4} dur={dur - 0.4} y={200} text="NO JUTSU!" size={34} />
-    <Chip at={0.7} dur={dur - 0.7} x={86} y={256} text="ТЕХНИКА ТЕНЕВОГО КЛОНИРОВАНИЯ" color={C.ink} fg={C.yellow} size={13} />
+    <Chip at={0.7} dur={dur - 0.7} x={86} y={266} text="ТЕХНИКА ТЕНЕВОГО КЛОНИРОВАНИЯ" color={C.ink} fg={C.yellow} size={13} />
   </Scene>
 ))
 // 11 poof: four skills — four Timurs
