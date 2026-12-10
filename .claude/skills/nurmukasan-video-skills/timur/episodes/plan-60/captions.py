@@ -59,7 +59,7 @@ for i, t in enumerate(toks):
         chunks.append(cur); cur = []
 if cur: chunks.append(cur)
 REP = [('комментах сова', 'комментах, сова')]
-HI = re.compile(r'\d|Speaking|Listening|Reading|IELTS|Сова|сова|клон|пробн|Пробн|критери|сна|сон|ловушк|другими|эссе|диктофон|фразами|проверял|проверку|обратной|магия|магии|Рецепт|письмо|Письмо')
+HI = re.compile(r'\d|растёт|застрял|ошибк|Speaking|Listening|Reading|IELTS|Сова|сова|клон|пробн|Пробн|критери|сна|сон|ловушк|другими|эссе|диктофон|фразами|проверял|проверку|обратной|магия|магии|Рецепт|письмо|Письмо')
 out = []
 for c in chunks:
     text = ' '.join(toks[i] for i in c)

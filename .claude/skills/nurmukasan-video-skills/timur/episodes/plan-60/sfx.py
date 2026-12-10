@@ -5,10 +5,14 @@ D = json.loads(re.search(r'export const D = (\{.*\})', _src).group(1))
 SR = 48000; DUR = T['END']
 out = np.zeros(int(SR * DUR))
 rng = np.random.default_rng(3)
-def sq(f, d, v=0.25, duty=0.5):
+def env(n, a=0.006, k=10.0):
+    e = np.exp(-np.arange(n) / SR * k); na = max(1, int(SR * a)); e[:na] *= np.linspace(0, 1, na); return e
+def tone(f, d, v=0.2, k=10.0, h2=0.25):
+    """a soft bell: sine + a little second harmonic, 6 ms attack, exponential decay (no square-wave edges)"""
     t = np.arange(int(SR * d)) / SR
-    w = np.where((t * f) % 1 < duty, 1.0, -1.0) * v
-    return w * np.minimum(1, (len(t) - np.arange(len(t))) / (SR * 0.02))
+    return (np.sin(2 * np.pi * f * t) + h2 * np.sin(4 * np.pi * f * t)) / (1 + h2) * v * env(len(t), k=k)
+def sq(f, d, v=0.25, duty=0.5):   # kept for the old names: now a soft bell, an octave lower above 1.4 kHz
+    return tone(f / 2 if f > 1400 else f, max(d, 0.06), v * 0.75, k=9)
 def tri(f, d, v=0.4, k=18):
     t = np.arange(int(SR * d)) / SR
     return (2 * np.abs(2 * ((t * f) % 1) - 1) - 1) * v * np.exp(-t * k)
@@ -17,59 +21,49 @@ def noise(d, v=0.3, k=0.04):
 def at(t, s):
     i = int(max(0, t) * SR); j = min(len(out), i + len(s)); out[i:j] += s[: j - i]
 cat = lambda parts: np.concatenate(parts)
-blip = lambda: sq(988, 0.05, 0.16)
-pop = lambda: sq(1318, 0.04, 0.12)
-power = lambda: cat([sq(f, 0.055, 0.15, 0.25) for f in (523, 659, 784, 1046, 1318)])
-tick = lambda: sq(1568, 0.025, 0.10)
-thud = lambda: tri(70, 0.25, 0.9) + np.pad(noise(0.08, 0.2), (0, int(SR * 0.25) - int(SR * 0.08)))
-whoosh = lambda: noise(0.18, 0.12)
-glitch = lambda: cat([sq(f, 0.03, 0.12, 0.3) for f in (1800, 300, 2400, 220, 1500, 900)])
-big = lambda: cat([sq(f, 0.07, 0.17, 0.5) for f in (392, 523, 659, 784)] + [sq(1046, 0.25, 0.15, 0.5)])
-down = lambda: cat([sq(f, 0.09, 0.15, 0.5) for f in (523, 440, 349, 262)])
-coin = lambda: cat([sq(988, 0.05, 0.14), sq(1318, 0.12, 0.14)])
-hoot = lambda: tri(420, 0.18, 0.6) + tri(380, 0.18, 0.4)
-ding = lambda: cat([sq(1318, 0.08, 0.13), sq(1760, 0.2, 0.12)])
-fanfare_sad = lambda: cat([sq(f, d, 0.13, 0.5) for f, d in ((523, 0.12), (494, 0.12), (466, 0.12), (440, 0.4))])
-levelup = lambda: cat([sq(f, 0.05, 0.14, 0.25) for f in (523, 659, 784, 1046, 1318, 1568)] + [sq(2093, 0.3, 0.12, 0.25)])
-buzz = lambda: sq(110, 0.35, 0.18, 0.35) + sq(117, 0.35, 0.12, 0.5)
-def sweep(d, f0, f1, v=0.13):
-    t = np.arange(int(SR * d)) / SR; f = f0 + (f1 - f0) * t / d; ph = np.cumsum(f) / SR
-    return np.where(ph % 1 < 0.5, 1.0, -1.0) * v
 def lowpass(x, n=40): return np.convolve(x, np.ones(n) / n, 'same')
-# the shadow-clone poof: a soft low-passed burst with a little thump
-def poof(v=1.0):
-    n = rng.uniform(-1, 1, int(SR * 0.45)); env = np.exp(-np.arange(len(n)) / (SR * 0.11)); env[: int(SR * 0.01)] *= np.linspace(0, 1, int(SR * 0.01))
-    return lowpass(n, 30) * env * 0.9 * v + np.pad(tri(90, 0.3, 0.55, 14), (0, len(n) - int(SR * 0.3))) * v
-# the jutsu: a rising sweep and a bright "shing"
-shing = lambda: sweep(0.35, 300, 2200, 0.08) * np.linspace(0.3, 1, int(SR * 0.35))
+blip = lambda: tone(784, 0.07, 0.12, k=14)
+pop = lambda: tone(988, 0.08, 0.11, k=16)
+power = lambda: cat([tone(f, 0.07, 0.11, k=14) for f in (392, 494, 587, 784)])
+tick = lambda: tone(880, 0.035, 0.06, k=70)
+thud = lambda: tri(70, 0.25, 0.7) + np.pad(lowpass(noise(0.08, 0.12), 12), (0, int(SR * 0.25) - int(SR * 0.08)))
+whoosh = lambda: lowpass(noise(0.24, 0.13, 0.07), 16)
+glitch = lambda: whoosh() * 0.6
+big = lambda: cat([tone(f, 0.08, 0.13, k=12) for f in (392, 523, 659)] + [tone(784, 0.35, 0.12, k=6)])
+down = lambda: cat([tone(f, 0.11, 0.12, k=10) for f in (523, 440, 349, 294)])
+coin = lambda: cat([tone(988, 0.06, 0.11, k=18), tone(1318, 0.18, 0.1, k=10)])
+hoot = lambda: tri(420, 0.18, 0.5) + tri(380, 0.18, 0.35)
+ding = lambda: tone(1046, 0.45, 0.12, k=6) + np.pad(tone(1568, 0.3, 0.05, k=8), (0, int(SR * 0.15)))
+fanfare_sad = lambda: cat([tone(f, d, 0.11, k=6) for f, d in ((523, 0.14), (494, 0.14), (466, 0.14), (440, 0.45))])
+levelup = lambda: cat([tone(f, 0.06, 0.1, k=14) for f in (523, 659, 784, 1046)] + [tone(1318, 0.35, 0.09, k=6)])
+buzz = lambda: tone(165, 0.22, 0.2, k=10) + tone(123, 0.28, 0.16, k=8)          # a soft low "bonk" for a wrong answer
+def sweep(d, f0, f1, v=0.13):
+    t = np.arange(int(SR * d)) / SR; ph = 2 * np.pi * np.cumsum(f0 + (f1 - f0) * t / d) / SR
+    return np.sin(ph) * v * 0.7 * env(len(t), a=0.02, k=3)
 def scribble(d):  # pen on paper: filtered noise bursts
     o = []
     while sum(len(x) for x in o) < SR * d:
-        n = rng.uniform(-1, 1, int(SR * (0.05 + rng.random() * 0.08))) * 0.07
-        n = np.convolve(n, np.ones(6) / 6, 'same'); o.append(n); o.append(np.zeros(int(SR * rng.random() * 0.04)))
+        n = rng.uniform(-1, 1, int(SR * (0.05 + rng.random() * 0.08))) * 0.05
+        n = np.convolve(n, np.ones(8) / 8, 'same'); o.append(n); o.append(np.zeros(int(SR * rng.random() * 0.04)))
     return cat(o)[: int(SR * d)]
-page = lambda: np.convolve(noise(0.12, 0.2, 0.05), np.ones(10) / 10, 'same')
-fanfare = lambda: cat([sq(f, 0.08, 0.15, 0.5) for f in (523, 659, 784, 1046)] + [sq(1318, 0.12, 0.15, 0.5), sq(1046, 0.08, 0.15, 0.5), sq(1318, 0.4, 0.15, 0.5)])
-stamp = lambda: thud() * 0.8
-
-chirp = lambda: cat([sweep(0.06, 2400, 3300, 0.035), sweep(0.05, 2700, 3500, 0.03)])
-ring = lambda: cat([sq(880, 0.12, 0.08), sq(660, 0.12, 0.08), sq(880, 0.12, 0.08), sq(660, 0.12, 0.08)])
-wt = lambda k, rx, n=0: [w[1] for w in D.get(k, []) if re.search(rx, w[0], re.I)][n]
-# 01 hook: title thud on frame 0; the two crossed-out chips (pop + buzz on the strike); the mint chip; the punch-in on "Тимур проверил"
-at(0.0, big()); at(0.02, thud())
-for k in ('nomag1', 'nomag2'): at(T[k] - 0.05, pop()); at(T[k] + 0.17, buzz())
-at(T['works'], ding()); at(T['checked'] - 0.08, whoosh()); at(T['checked'], thud())
+page = lambda: lowpass(noise(0.12, 0.16, 0.05), 12)
+fanfare = lambda: cat([tone(f, 0.1, 0.12, k=9) for f in (523, 659, 784)] + [tone(1046, 0.16, 0.12, k=8), tone(784, 0.1, 0.1, k=10), tone(1046, 0.5, 0.12, k=4)])
+stamp = lambda: thud() * 0.7
+# 01 hook: a soft thud on frame 0; "Тимур тоже застрял" a low note; the plan + the score; a low sting on "и ошибка"
+at(0.0, thud()); at(0.05, tone(220, 0.6, 0.1, k=3))
+at(T['h_stuck'] - 0.05, down())
+at(T['h_plan'] - 0.08, whoosh()); at(T['h_plan'], power()); at(T['h_score'], coin())
+at(T['h_err'] - 0.08, thud()); at(T['h_err'], tone(147, 0.9, 0.16, k=2.5) + np.pad(tone(139, 0.9, 0.1, k=2.5), (0, 0)))
 # day 0: the full mock (the textbook crossed out, the timer ticking), the result, the weak spot
 at(T['day0'] + 0.05, big()); at(T['first'], pop()); at(T['first'] + 0.35, buzz()); at(T['first'] + 1.0, coin())
-for k in range(5): at(T['timer'] + k * 0.45, tick())
+for k in range(3): at(T['timer'] + k * 0.5, tick())
 at(T['overall0'] - 0.05, whoosh())
-for k in range(4): at(T['overall0'] + 0.1 + k * 0.1, pop())
 at(T['overall0'] + 0.5, stamp()); at(T['weak'], down())
 # the criteria and the task weights
 at(T['crit'] - 0.05, page()); at(T['crit4'] - 1.15, whoosh()); at(T['vocab1'], ding()); at(T['task2'] - 0.1, whoosh()); at(T['double'] - 0.1, coin())
 # the plan: the timetable rows, the morning, the week, Sunday
 at(T['plan'] - 0.05, power())
-for i in range(5): at(T['every'] + i * 0.12, blip())
+at(T['every'], pop())
 at(T['hardest'], ding()); at(T['weekly'] - 0.05, whoosh()); at(T['sunday'], pop())
 # sleep -> the brain files the cards
 at(T['sleep'] - 0.05, sweep(0.7, 600, 260, 0.05)); at(T['memory'] - 0.08, whoosh())
@@ -82,7 +76,7 @@ at(tw, scribble(0.35)); at(tr, buzz()); at(tr + 0.25, scribble(0.5)); at(tr + 0.
 at(T['R'] - 0.08, whoosh()); at(T['qfirst'], pop()); at(T['meaning'] - 0.1, page()); at(T['synon'], ding()); at(T['synon'] + 0.5, pop())
 # writing: the plan rows, the pen
 at(T['W'] - 0.08, whoosh()); at(T['W'] + 0.2, scribble(1.6))
-for i in range(4): at(T['plan4'] + i * 0.18, blip())
+at(T['plan4'], pop())
 # speaking: REC, listen back; every "um" a low boop; 12
 at(T['S'] - 0.08, whoosh()); at(T['dict'], blip()); at(T['relisten'], pop())
 for w in D.get('um', []):
@@ -109,7 +103,7 @@ for k in ('w55', 'w60', 'w65'): at(T[k], coin())
 at(T['w65'] + 0.12, levelup())
 # dress rehearsals at nine; nothing new — the park; the test centre at dawn (birds)
 at(T['last10'] - 0.08, whoosh())
-for k in range(4): at(T['last10'] + 0.3 + k * 0.45, tick())
+for k in range(3): at(T['last10'] + 0.3 + k * 0.5, tick())
 at(T['nine'], ding())
 at(T['nonew'] - 0.08, whoosh())
 for k in range(3): at(T['walk'] + 0.2 + k * 0.6, chirp())

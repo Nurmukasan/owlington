@@ -36,22 +36,34 @@ const skillChip = (k, at, dur, y = 262) => <Chip at={at} dur={dur} x={70} y={y} 
 export const SHOTS = []
 const shot = (t, fn) => SHOTS.push([t > 0 ? t - 0.08 : 0, fn])
 
-// 01 hook — the title and the voice from frame 0: 5.5 -> 7.0 in 60 days; no clones, no 16 hours (crossed out), only what works
+// 01 hook — the viewer's pain on frame 0: thirty essays on the desk, the score does not move (title + voice from frame 0)
 shot(0, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="hook" zoom={[1.2, 1.08]} swaps={blinks('hook_b', [2.4, 5.9])}>
-    <Layer at={0} dur={dur}>{HookTitle({ y: 150, text: '5.5 → 7.0', size: 60 })}{HookTitle({ y: 236, text: 'IELTS ЗА 60 ДНЕЙ', size: 28, color: C.white, under: C.blue2 })}</Layer>
-    <Crossed at={rel(at, 'nomag1') - 0.05} dur={dur - rel(at, 'nomag1') + 0.05} x={70} y={318} text="КЛОНЫ" />
-    <Crossed at={rel(at, 'nomag2') - 0.05} dur={dur - rel(at, 'nomag2') + 0.05} x={264} y={318} text="16 Ч/ДЕНЬ" />
-    <Chip at={rel(at, 'works')} dur={dur - rel(at, 'works')} x={70} y={392} text="ТОЛЬКО ТО, ЧТО РАБОТАЕТ" color={C.mint} fg={C.ink} size={16} />
+  <Sc at={at} dur={dur} base="stack" zoom={[1.1, 1.04]} swaps={blinks('stack_b', [1.5])}>
+    <Layer at={0} dur={dur}>{HookTitle({ y: 150, text: 'БАЛЛ', size: 56 })}{HookTitle({ y: 228, text: 'НЕ РАСТЁТ?', size: 44, color: C.white, under: C.red })}</Layer>
+    <Chip at={0.35} dur={dur - 0.35} x={70} y={318} text="5.0 → 5.0 → 5.0" color={C.red} size={18} />
   </Sc>
 ))
-// 02 "Тимур проверил." — punch in on him
-shot(T.checked, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="hook" zoom={[1.3, 1.36]}>
-    <Chip at={0.1} dur={dur - 0.1} x={70} y={262} text="ТИМУР ПРОВЕРИЛ" color={C.red} size={20} />
+// 02 "Тимур тоже застрял." — punch in on him, eyes shut
+shot(T.h_stuck, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="stack_b" zoom={[1.24, 1.3]}>
+    <Chip at={0.08} dur={dur - 0.08} x={70} y={262} text="ТИМУР ТОЖЕ ЗАСТРЯЛ" color={C.grey2} size={18} />
   </Sc>
 ))
-// 03 day 0: not a textbook — a full mock, with a timer, in one sitting
+// 03 "Вот его план на 60 дней — с 5.5 до 7.0 по IELTS" — the morning, the plan face, the score lands on its words
+shot(T.h_plan, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="plan" zoom={[1.12, 1.04]} swaps={blinks('plan_b', [1.6])}>
+    <Layer at={0} dur={dur}>{HookTitle({ y: 150, text: 'ПЛАН НА 60 ДНЕЙ', size: 32, color: C.white, under: C.blue2 })}</Layer>
+    <BigTitle at={rel(at, 'h_score') - 0.05} dur={dur - rel(at, 'h_score') + 0.05} y={226} text="5.5 → 7.0" size={56} />
+  </Sc>
+))
+// 04 "И ошибка, которая чуть всё не испортила." — day 30's shock, darker, a red question
+shot(T.h_err, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="d30_s" zoom={[1.14, 1.24]}>
+    {darken(0.3, 0.25)}
+    <BigTitle at={0.1} dur={dur - 0.1} y={262} text="1 ОШИБКА?" size={48} color={C.red} under={C.ink} />
+  </Sc>
+))
+// 05 day 0: not a textbook — a full mock, with a timer, in one sitting
 shot(T.day0, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="mock0" zoom={[1.02, 1.08]} swaps={blinks('mock0_b', [2.2, 4.4])}>
     {hud('ДЕНЬ 0')}{sk(dur, NA)}
