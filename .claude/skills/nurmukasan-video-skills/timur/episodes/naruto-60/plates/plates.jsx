@@ -147,7 +147,7 @@ const Iruka = ({ x, y, p = P, ...o }) => outlined(irukaParts(o), x, y, p)
 const shikaParts = ({ mouth = 'flat', eyes = 'half' } = {}) => {
   const hair = '#1a1a24', sh = '#3a3a4a'
   return [
-    [3, 1, 10, 4, hair], [2, 3, 1, 3, hair], [13, 3, 1, 3, hair], [5, -2, 6, 3, hair], [4, -4, 2, 2, hair], [7, -5, 2, 3, hair], [10, -4, 2, 2, hair], [6, -1, 4, 1, '#2e2e3e', 1],
+    [3, 1, 10, 4, hair], [2, 3, 1, 3, hair], [13, 3, 1, 3, hair], [6, -1, 4, 2, hair], ...tri([4.4, -6], [5.6, 0], [8.2, 0], hair), ...tri([8, -7.5], [6.6, 0], [9.4, 0], hair), ...tri([11.6, -6], [7.8, 0], [10.4, 0], hair), [6, 0, 4, 1, '#c8402e', 1], [7, -4, 1, 3, '#3a3a4a', 1],
     [3, 4, 10, 7, '#e8b48c'], [3, 4, 10, 1, hair, 1], ...face({ eyes, mouth, lip: '#a0524a' }), [2, 8, 1, 1, '#ffd23f'], [13, 8, 1, 1, '#ffd23f'],
     [7, 11, 2, 1, '#c98c6a'],
     [3, 12, 10, 9, VEST], [4, 12, 8, 2, VESTL, 1], [7, 14, 2, 7, VESTD, 1], [4, 15, 3, 3, VESTD, 1], [9, 15, 3, 3, VESTD, 1],
@@ -285,12 +285,20 @@ const cL = (o = {}) => ['roofnight', glow(360, 820, 240, '#5d99ea', 0.18), Nar({
 // 8. the writing clone at the desk
 const cW = (o = {}) => room({ eyes: 'down', props: [() => sheet(3), () => deskBook(70, '#3f9a5a')], owl: null, gamaOn: false, ...o })
 // 9. Ichiraku Ramen: Naruto and Iruka on the stools behind the counter (seen from the kitchen), two steaming bowls
-const bowl = (x) => [[x, 152, 22, 8, '#c8402e'], [x - 1, 150, 24, 3, '#f4f0e8'], [x + 2, 149, 18, 2, '#ffd23f'], [x + 3, 148, 3, 1, '#f08a9a'], [x + 12, 148, 4, 1, '#3f9a5a'], [x + 18, 134, 1, 18, '#c8a878'], [x + 20, 134, 1, 18, '#c8a878']]
-const steam = (x) => [[x + 6, 136, 2, 6, '#ffffff'], [x + 11, 131, 2, 8, '#f4f0e8'], [x + 15, 137, 2, 5, '#ffffff']]
-const ichiraku = ({ nar = {}, iru = {}, hat = false } = {}) => ['ichiraku', glow(360, 640, 420, '#ffd88a', 0.25),
-  Nar({ x: 110, y: 600, p: 10, mode: 'talk', mouth: 'open', eyes: 'side', hat, ...nar }),
-  Iruka({ x: 440, y: 600, p: 10, mode: 'counter', mouth: 'smile', eyes: 'open', ...iru }),
-  boxes([[-20, 160, 190, 6, '#c08a55'], [-20, 160, 190, 1, '#e0b080'], [-20, 166, 190, 2, '#5a3a22'], ...bowl(20), ...steam(20), ...bowl(98), ...steam(98)]),
+const ramen = (x, y) => [
+  [x + 20, y - 4, 3, 5, '#1e3a2a'], [x + 21, y - 4, 1, 5, '#2e5a3a'],
+  [x, y, 26, 1, '#f4f0e8'], [x + 1, y + 1, 24, 3, '#d8a060'], [x + 2, y + 1, 22, 1, '#e8b878'],
+  [x + 3, y + 2, 5, 1, '#ffd23f'], [x + 4, y + 3, 4, 1, '#f2c040'], [x + 15, y + 2, 4, 1, '#ffd23f'], [x + 16, y + 3, 4, 1, '#f2c040'],
+  [x + 9, y + 1, 3, 2, '#ffffff'], [x + 10, y + 2, 1, 1, '#f08a9a'], [x + 12, y + 1, 3, 2, '#fff7ee'], [x + 13, y + 2, 1, 1, '#ffb627'],
+  [x + 1, y + 4, 24, 1, '#f4f0e8'], [x + 1, y + 5, 24, 4, '#c8402e'], [x + 6, y + 6, 2, 1, '#f4f0e8'], [x + 12, y + 6, 2, 1, '#f4f0e8'], [x + 18, y + 6, 2, 1, '#f4f0e8'],
+  [x + 3, y + 9, 20, 2, '#a8302a'], [x + 7, y + 11, 12, 1, '#5a1a1a'],
+  ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [x + 17 + i, y - 5 + i, 1, 1, '#c8a878']), ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [x + 18 + i, y - 5 + i, 1, 1, '#a8885a']),
+]
+const steamUp = (x, y) => [[x + 6, y - 4, 1, 2, '#f4f0e8'], [x + 7, y - 6, 1, 2, '#f4f0e8'], [x + 6, y - 8, 1, 2, '#f4f0e8'], [x + 12, y - 5, 1, 2, '#ffffff'], [x + 13, y - 7, 1, 2, '#ffffff'], [x + 12, y - 9, 1, 2, '#ffffff'], [x + 18, y - 9, 1, 2, '#f4f0e8'], [x + 19, y - 11, 1, 2, '#f4f0e8']]
+const ichiraku = ({ nar = {}, iru = {}, hat = false } = {}) => ['ichiraku', glow(360, 700, 420, '#ffd88a', 0.22),
+  Nar({ x: 200, y: 700, p: 10, mode: 'talk', mouth: 'open', eyes: 'side', hat, ...nar }),
+  Iruka({ x: 400, y: 700, p: 10, mode: 'counter', mouth: 'smile', eyes: 'open', ...iru }),
+  boxes([...ramen(43, 186), ...steamUp(43, 186), ...ramen(81, 186), ...steamUp(81, 186)]),
 ]
 // 10. Shikamaru on the hill under the clouds
 const hill = (o = {}) => ['hill', shadow(360, 892, 200), Shika({ x: 280, y: 650, p: 10, ...o })]
