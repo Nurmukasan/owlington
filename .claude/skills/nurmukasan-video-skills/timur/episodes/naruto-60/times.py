@@ -55,6 +55,9 @@ for key, seq, mode in A:
     T[key] = round(W[j]['s'], 2); pos = i + 1
 for k, (a, b) in TL['clips'].items(): T[k] = round(a, 2); T[k + '_end'] = round(b, 2)
 T['END'] = TL['dur']
+# the closing "Dattebayo!" (the user's meme sound) right after "Сова проверит." — the episode runs on for it
+T['tail'] = round(TL['narr'][-1]['e'] + 0.25, 2)
+T['END'] = round(max(TL['dur'], T['tail'] + 1.95), 2)
 D = {k: [[w['w'], w['s'], w['e']] for w in v] for k, v in TL['dwords'].items()}
 open('edit/times.jsx', 'w').write('export const T = ' + json.dumps(T) + '\nexport const D = ' + json.dumps(D, ensure_ascii=False) + '\n')
 print(json.dumps(T))

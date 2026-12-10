@@ -65,8 +65,8 @@ const narHair = () => [
   ...tri([1.6, 9.8], [1.4, 4.2], [3.3, 4.6], NH), ...tri([14.4, 9.8], [14.6, 4.2], [12.7, 4.6], NH),
   [7, -5, 1, 4, NHL, 1], [4, -3, 1, 2, NHL, 1], [11, -3, 1, 2, NHL, 1], [4, 0, 7, 1, NHL, 1], [9, -2, 1, 3, NHD, 1], [13, 0, 1, 2, NHD, 1], [2, 2, 1, 1, NHD, 1], [1, -1, 1, 1, NHD, 1],
 ]
-function narParts({ mode = 'stand', mouth = 'closed', eyes = 'open', phones = false, sweat = false, bags = false, hat = false, sitLegs = false } = {}) {
-  const legs = () => parts.push([4, 21, 8, 7, OR], [7, 23, 2, 5, ORD, 1], [4, 24, 8, 1, '#f4f0e8', 1], [3, 28, 4, 2, '#2e51a6'], [9, 28, 4, 2, '#2e51a6'], [3, 29, 4, 1, SKIN, 1], [9, 29, 4, 1, SKIN, 1])
+function narParts({ mode = 'stand', mouth = 'closed', eyes = 'open', phones = false, sweat = false, bags = false, hat = false, sitLegs = false, legsOn = true } = {}) {
+  const legs = () => legsOn && parts.push([4, 21, 8, 7, OR], [7, 23, 2, 5, ORD, 1], [4, 24, 8, 1, '#f4f0e8', 1], [3, 28, 4, 2, '#2e51a6'], [9, 28, 4, 2, '#2e51a6'], [3, 29, 4, 1, SKIN, 1], [9, 29, 4, 1, SKIN, 1])
   const parts = [
     ...narHair(),
     [3, 4, 10, 7, SKIN],
@@ -79,7 +79,8 @@ function narParts({ mode = 'stand', mouth = 'closed', eyes = 'open', phones = fa
     [11, 14, 2, 7, ORD, 1], [3, 14, 1, 7, ORL, 1], [4, 18, 8, 1, BLK, 1], [12, 13, 1, 1, '#c8402e', 1],
     ...headband(3),
   ]
-  if (hat) parts.push([-3, 2, 22, 2, '#f4f0e8'], [-3, 3, 22, 1, '#d4cede', 1], [1, -2, 14, 4, '#f4f0e8'], [6, -2, 4, 4, '#c8402e', 1], [7, -1, 2, 2, '#f4f0e8', 1], [4, -4, 8, 2, '#f4f0e8'], [6, -5, 4, 1, '#f4f0e8'], [-3, 4, 22, 1, '#c8402e', 1])
+  if (hat) parts.push(...tri([8, -9], [-4, 3.2], [20, 3.2], '#f4f0e8'), [-3, 2, 22, 1, '#d4cede', 1], [-2, 3, 20, 1, '#c8402e'], [5, -5, 1, 6, '#ffffff', 1],
+    [6, -3, 4, 4, '#c8402e', 1], [7, -3, 2, 1, '#f4f0e8', 1], [7, -2, 1, 2, '#f4f0e8', 1], [8, -1, 1, 1, '#f4f0e8', 1])
   if (phones) parts.push([3, -1, 10, 2, '#2e2a3c'], [4, -1, 6, 1, '#4a4660', 1], [2, 0, 2, 2, '#2e2a3c'], [12, 0, 2, 2, '#2e2a3c'], [1, 5, 2, 5, '#2e2a3c'], [13, 5, 2, 5, '#2e2a3c'], [1, 6, 1, 3, C.mint, 1], [14, 6, 1, 3, C.mint, 1])
   if (sweat) parts.push([14, 7, 1, 2, '#9fd3ff'], [14, 9, 1, 1, '#ffffff', 1])
   if (bags) parts.push([4, 9, 2, 1, '#a0708a', 1], [10, 9, 2, 1, '#a0708a', 1])
@@ -250,10 +251,10 @@ const BG = {}
 export const BGK = ['academy', 'roof', 'flat', 'training', 'library', 'roofnight', 'ichiraku', 'hill', 'sky']
 const shadow = (cx, y, w = 150) => <rect x={cx - w / 2} y={y - 10} width={w} height={20} fill={{ kind: 'radial', stops: [{ offset: 0, color: '#000000', opacity: 0.35 }, { offset: 1, color: '#000000', opacity: 0 }] }} />
 // a simple classroom desk with a failed test on it
-const schoolDesk = () => boxes([[8, 196, 128, 5, '#b07a45'], [8, 196, 128, 1, '#d8a870'], [10, 201, 124, 60, '#8a5a32'], [12, 206, 120, 2, '#7a4c2a'], [30, 190, 26, 7, '#1d1a28'], [29, 189, 26, 7, '#fbf8f0'],
-  [31, 190, 12, 1, '#9aa4c0'], [31, 192, 9, 1, '#9aa4c0'], [45, 190, 1, 1, C.red], [46, 191, 1, 1, C.red], [47, 192, 1, 1, C.red], [48, 193, 1, 1, C.red], [48, 190, 1, 1, C.red], [47, 191, 1, 1, C.red], [46, 192, 1, 1, C.red], [45, 193, 1, 1, C.red]])
+const schoolDesk = (dy = -10) => boxes([[8, 196, 128, 5, '#b07a45'], [8, 196, 128, 1, '#d8a870'], [10, 201, 124, 60 - dy, '#8a5a32'], [12, 206, 120, 2, '#7a4c2a'], [30, 190, 26, 7, '#1d1a28'], [29, 189, 26, 7, '#fbf8f0'],
+  [31, 190, 12, 1, '#9aa4c0'], [31, 192, 9, 1, '#9aa4c0'], [45, 190, 1, 1, C.red], [46, 191, 1, 1, C.red], [47, 192, 1, 1, C.red], [48, 193, 1, 1, C.red], [48, 190, 1, 1, C.red], [47, 191, 1, 1, C.red], [46, 192, 1, 1, C.red], [45, 193, 1, 1, C.red]].map(([x, y, w, h, c]) => [x, y + dy, w, h, c]))
 // 1. the academy: the board with three failed tests; Naruto at a desk in front (the desk sits lower, so the tests stay visible)
-const academy = ({ eyes = 'wide', mouth = 'o', sweat = true } = {}) => ['academy', Nar({ x: 300, y: 790, p: 10, mode: 'arms', eyes, mouth, sweat }), schoolDesk()]
+const academy = ({ eyes = 'wide', mouth = 'o', sweat = true } = {}) => ['academy', Nar({ x: 300, y: 720, p: 10, mode: 'arms', eyes, mouth, sweat }), schoolDesk()]
 // 2. the rooftop at sunset with the Hokage Rock; the owl on the water tank brings the scroll
 const roofSunset = ({ eyes = 'happy', mouth = 'grin' } = {}) => ['roof',
   shadow(480, 992, 170), Nar({ x: 400, y: 690, p: 10, mode: 'thumb', eyes, mouth }),
@@ -270,7 +271,7 @@ const room = ({ props = [], owl = 'open', smokeOn = false, gamaOn = true, ...o }
 ]
 const band = (o = {}) => room({ mode: 'multi', phones: true, eyes: 'wide', sweat: true, mouth: 'open', props: [() => sheet(2), podPhone, () => gama(385, 865)], owl: 'wide', gamaOn: false, ...o })
 // 4. the jutsu on the anime focus lines (code)
-const jutsu = (o = {}) => [null, focus(72, 108), Nar({ x: 248, y: 380, p: 14, mode: 'seal', eyes: 'fierce', mouth: 'shout', ...o })]
+const jutsu = (o = {}) => [null, focus(72, 116), Nar({ x: 248, y: 420, p: 14, mode: 'seal', eyes: 'fierce', mouth: 'shout', ...o })]
 // 5. the training ground: four Narutos in a row on the grass, poof
 const XS = [30, 182, 334, 486]
 const line4 = ({ who = [0, 1, 2, 3], puffs = [], ...o } = {}) => ['training',
@@ -295,7 +296,7 @@ const ramen = (x, y) => [
 ]
 const steamUp = (x, y) => [[x + 6, y - 4, 1, 2, '#f4f0e8'], [x + 7, y - 6, 1, 2, '#f4f0e8'], [x + 6, y - 8, 1, 2, '#f4f0e8'], [x + 12, y - 5, 1, 2, '#ffffff'], [x + 13, y - 7, 1, 2, '#ffffff'], [x + 12, y - 9, 1, 2, '#ffffff'], [x + 18, y - 9, 1, 2, '#f4f0e8'], [x + 19, y - 11, 1, 2, '#f4f0e8']]
 const ichiraku = ({ nar = {}, iru = {}, hat = false } = {}) => ['ichiraku', glow(360, 700, 420, '#ffd88a', 0.22),
-  Nar({ x: 200, y: 700, p: 10, mode: 'talk', mouth: 'open', eyes: 'side', hat, ...nar }),
+  Nar({ x: 200, y: 700, p: 10, mode: 'talk', mouth: 'open', eyes: 'side', hat, legsOn: false, ...nar }),
   Iruka({ x: 400, y: 700, p: 10, mode: 'counter', mouth: 'smile', eyes: 'open', ...iru }),
   boxes([...ramen(43, 186), ...steamUp(43, 186), ...ramen(81, 186), ...steamUp(81, 186)]),
 ]

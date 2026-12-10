@@ -114,6 +114,7 @@ at(T['moral'], ding()); at(T['notsim'], pop()); at(T['together'], power())
 at(T['noclones2'], poof(0.5)); at(T['onetopic'], power())
 for k in ('a_read', 'a_listen', 'a_write', 'a_speak'): at(T[k], pop())
 at(T['cta'] + 0.1, whoosh()); at(T['cta'] + 0.3, hoot()); at(T['comments'], pop()); at(T['check'] + 0.5, cat([sq(1318, 0.06, 0.12), sq(1760, 0.18, 0.12)]))
+at(T['tail'] - 0.06, poof(0.6)); at(T['tail'] - 0.02, thud())
 out = np.clip(out, -1, 1)
 with wave.open('sfx.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype(np.int16).tobytes())
