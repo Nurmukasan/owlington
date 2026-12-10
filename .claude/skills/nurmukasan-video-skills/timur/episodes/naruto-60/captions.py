@@ -1,6 +1,12 @@
 import json, re, difflib
 TL = json.load(open('audio/timeline.json'))
 W = TL['narr']
+# whisper splits hyphenated words ("кошельку -легушке", "по -английски"): glue them back, and fix its spelling slips
+_W = []
+for w in W:
+    if _W and w['w'].startswith('-'): _W[-1] = dict(_W[-1], w=_W[-1]['w'] + w['w'], e=w['e'])
+    else: _W.append(dict(w))
+W = [dict(w, w=w['w'].replace('легушке', 'лягушке')) for w in _W]
 script = open('script.txt').read()
 spoken = re.sub(r'\[[^\]]*\]', '', script).replace('́', '')
 _M = {'лиснинг': 'listening', 'спикинг': 'speaking', 'spiking': 'speaking', 'ридинг': 'reading', 'райтинг': 'writing', 'мок': 'mock', 'листнинг': 'listening'}
