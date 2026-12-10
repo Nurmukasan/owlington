@@ -15,7 +15,7 @@ norm = lambda s: re.sub(r'[^0-9a-zа-яё]', '', s.lower()).replace('ё', 'е')
 tk = [norm(w['w']) for w in nw]
 def find(seq, after=0):
     for i in range(after, len(tk) - len(seq) + 1):
-        if all(tk[i + k].startswith(seq[k]) for k in range(len(seq))): return i + len(seq) - 1
+        if all(any(tk[i + k].startswith(a) for a in (seq[k] if isinstance(seq[k], tuple) else (seq[k],))) for k in range(len(seq))): return i + len(seq) - 1
     raise SystemExit(f'not found {seq}')
 def sent_end(i):
     while not re.search(r'[.?!]$', nw[i]['w']): i += 1
@@ -44,7 +44,7 @@ def gap_mid(i):
 # the exam after "Пуф — и весь опыт у Наруто."
 cuts = []; pos = 0
 for seq, name, se in [(['ниже', 'семи'], 'easy', True), (['пересказывает'], 'band', True), (['лучше', 'всех'], 'jutsu', True),
-                      (['потом', 'пробный'], None, False), (['спикинг'], 'mock', True), (['облаков'], 'shika', True), (['весь', 'опыт'], 'exam', True)]:
+                      (['потом', 'пробный'], None, False), ([('спикинг', 'speaking', 'spiking')], 'mock', True), (['облаков'], 'shika', True), (['весь', 'опыт'], 'exam', True)]:
     i = find(seq, pos)
     if se: i = sent_end(i)
     if name: cuts.append(('ins', gap_mid(i), name))
