@@ -50,6 +50,9 @@ def scribble(d):  # pen on paper: filtered noise bursts
 page = lambda: lowpass(noise(0.12, 0.16, 0.05), 12)
 fanfare = lambda: cat([tone(f, 0.1, 0.12, k=9) for f in (523, 659, 784)] + [tone(1046, 0.16, 0.12, k=8), tone(784, 0.1, 0.1, k=10), tone(1046, 0.5, 0.12, k=4)])
 stamp = lambda: thud() * 0.7
+chirp = lambda: cat([tone(1975, 0.05, 0.03, k=30), tone(2349, 0.06, 0.025, k=30)])
+ring = lambda: cat([tone(880, 0.12, 0.07, k=8), tone(698, 0.12, 0.07, k=8), tone(880, 0.12, 0.07, k=8), tone(698, 0.2, 0.07, k=6)])
+wt = lambda k, rx, n=0: [w[1] for w in D.get(k, []) if re.search(rx, w[0], re.I)][n]
 # 01 hook: a soft thud on frame 0; "Тимур тоже застрял" a low note; the plan + the score; a low sting on "и ошибка"
 at(0.0, thud()); at(0.05, tone(220, 0.6, 0.1, k=3))
 at(T['h_stuck'] - 0.05, down())
