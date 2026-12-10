@@ -4,7 +4,7 @@
 // recording on a mini tripod, a wall clock at 9:00; Margaret (the Edinburgh teacher) on the video call; Timur asleep in bed;
 // two AI pixel backgrounds (the park, the test centre) with code sprites on top. Rendered at 2x and used as stills.
 import { W, H, C, P, boxes, outlined } from './lib.jsx'
-import { Owl, Examiner, ExaminerBack, Margaret, Teacher, Person } from './chars.jsx'
+import { Owl, Examiner, ExaminerBack, Margaret, Teacher, Person, personParts } from './chars.jsx'
 import { bedroomNight, deskFront, lampGlow, disc, stars, bands, skyline, schoolDay, classroom, classDesks, examHall } from './sets.jsx'
 import { examRoom, examProps, laptopBack, clubHall } from './sets2.jsx'
 import { margaretRoom, margaretProps, paper, dayWindow } from './sets3.jsx'
@@ -197,14 +197,41 @@ const sky = () => [null, boxes(bands(['#070820', '#0b0c26', '#101236', '#16184a'
 
 export const BGK = []
 // the laptop on the desk (we see the back of its lid), its cold light on his face
-const laptop = () => [boxes([[48, DESK - 17, 50, 17, '#2e2a3c'], [49, DESK - 16, 48, 15, '#a9a8bb'], [50, DESK - 15, 46, 1, '#c8c6d6'], [70, DESK - 11, 6, 5, '#7bc188'], [44, DESK - 1, 58, 2, '#605f71']]), glow(360, 760, 200, '#9fd3ff', 0.22)]
-const room2 = ({ lap = true, ...o }) => { const r = room(o); return lap ? [...r, ...laptop()] : r }
+// the laptop stands beside him on the left of the desk, its lid (closer to a square, as a real 13-inch lid) towards us; the screen light falls on his face
+const laptopLid = () => boxes([[18, DESK - 1, 38, 2, '#605f71'], [22, DESK - 25, 30, 24, '#2e2a3c'], [23, DESK - 24, 28, 22, '#a9a8bb'], [24, DESK - 23, 26, 1, '#c8c6d6'],
+  [24, DESK - 22, 1, 19, '#bdbccd'], [35, DESK - 15, 4, 4, '#7bc188'], [36, DESK - 14, 2, 2, '#a6e0b0']])
+const room2 = ({ lap = true, props = [], ...o }) => { const r = room({ ...o, props: lap ? [laptopLid, ...props] : props }); return lap ? [...r, glow(360, 760, 200, '#9fd3ff', 0.22)] : r }
 const school = (o = {}) => [null, schoolDay(), Tim({ x: 290, y: 760, p: 9, mode: 'stand', eyes: 'happy', mouth: 'smile', ...o })]
 const klass = ({ tm = 'open', ...o } = {}) => [null, classroom(), Teacher({ x: 70, y: 731, p: 9, mouth: tm }), Tim({ x: 470, y: 730, p: 9, mode: 'arms', ...o }), classDesks()]
-const club = (o = {}) => [null, clubHall(),
-  Person({ x: 30, y: 620, p: 8, hair: '#d0a040', style: 'long', shirt: '#8a4aa0', mouth: o.girl || 'open' }),
-  Person({ x: 500, y: 620, p: 8, hair: '#2a1c18', shirt: '#3f7a5a', mouth: 'smile' }),
-  Tim({ x: 260, y: 640, p: 10, mode: 'arms', ...o.tim })]
+// a full-length person (head, shirt, both arms with hands, trousers, shoes) — the club needs whole people, not busts
+const personFull = ({ x, y, p = P, pants = '#3a3a5a', shoe = '#2e2a3c', skin = '#e8b48c', shirt = '#605f71', ...o }) => outlined([...personParts({ skin, shirt, ...o }),
+  [0, 12, 2, 8, shirt], [14, 12, 2, 8, shirt], [0, 20, 2, 2, skin], [14, 20, 2, 2, skin], [3, 22, 10, 7, pants], [7, 24, 2, 5, '#00000033', 1], [2, 29, 5, 2, shoe], [9, 29, 5, 2, shoe]], x, y, p)
+// the club room: a window with the evening city, a corkboard with flyers, a long table with tea and cookies, chairs, plants, two people at the table in the back
+const clubDecor = () => [boxes([
+  // window (right wall)
+  [104, 52, 34, 46, '#2e2a3c'], [106, 54, 30, 42, '#f2a07a'], [106, 54, 30, 14, '#f6c08a'], [106, 80, 30, 16, '#a86a7e'], [112, 74, 6, 22, '#6a4a70'], [120, 70, 8, 26, '#7a5a7e'], [128, 78, 6, 18, '#6a4a70'],
+  [114, 78, 1, 1, '#ffe7a8'], [122, 74, 1, 1, '#ffe7a8'], [124, 80, 1, 1, '#ffe7a8'], [130, 82, 1, 1, '#ffe7a8'], [120, 54, 2, 42, '#2e2a3c'], [106, 74, 30, 2, '#2e2a3c'], [102, 96, 38, 3, '#8a6a4a'],
+  // corkboard with flyers (left wall, under the chips)
+  [8, 80, 40, 28, '#2e2a3c'], [9, 81, 38, 26, '#c8905a'], [11, 83, 10, 12, '#fbf7ec'], [12, 85, 8, 1, '#2e51a6'], [12, 87, 6, 1, '#9aa8c8'], [12, 89, 7, 1, '#9aa8c8'],
+  [24, 84, 9, 9, '#ffd23f'], [25, 86, 7, 1, '#d8323c'], [25, 88, 5, 1, '#7a5232'], [35, 82, 10, 13, '#9fd3ff'], [36, 84, 8, 4, '#fbf7ec'], [36, 90, 6, 1, '#2e3a6a'], [14, 97, 14, 8, '#f08a9a'], [15, 99, 10, 1, '#fbf7ec'], [31, 97, 12, 8, '#7bc188'], [32, 99, 8, 1, '#fbf7ec'],
+  [15, 83, 1, 1, '#d8323c'], [28, 84, 1, 1, '#2e51a6'], [39, 82, 1, 1, '#d8323c'],
+  // the long table along the back wall with a cloth, a kettle, cups and a plate of cookies
+  [44, 110, 56, 4, '#fbf7ec'], [44, 114, 56, 10, '#e8e0d0'], [44, 114, 56, 1, '#c8c0b0'], [47, 124, 2, 8, '#5a3a22'], [95, 124, 2, 8, '#5a3a22'],
+  [52, 102, 8, 8, '#c8c6d6'], [53, 103, 6, 1, '#eeeef6'], [60, 104, 2, 3, '#c8c6d6'], [55, 100, 2, 2, '#2e2a3c'],
+  [66, 106, 4, 4, '#d8323c'], [72, 106, 4, 4, '#5d99ea'], [78, 106, 4, 4, '#ffd23f'], [86, 108, 10, 2, '#fbf7ec'], [87, 106, 2, 2, '#b07a45'], [90, 106, 2, 2, '#b07a45'], [93, 106, 2, 2, '#b07a45'],
+  // plants in the corners
+  [0, 108, 10, 10, '#c8402e'], [0, 108, 10, 2, '#e05a46'], [-2, 92, 6, 16, '#3f7a5a'], [3, 88, 6, 20, '#5a9a6a'], [7, 96, 5, 12, '#3f7a5a'],
+  [134, 112, 10, 10, '#c8402e'], [134, 112, 10, 2, '#e05a46'], [132, 98, 6, 14, '#3f7a5a'], [137, 94, 6, 18, '#5a9a6a'],
+]),
+  // two people having tea at the back table
+  personFull({ x: 270, y: 470, p: 4, hair: '#7a3a22', style: 'bun', shirt: '#d8a040', mouth: 'smile' }),
+  personFull({ x: 360, y: 470, p: 4, hair: '#1a1424', glasses: true, shirt: '#2e51a6', mouth: 'open' }),
+  boxes([[44, 116, 56, 8, '#e8e0d0'], [44, 116, 56, 1, '#c8c0b0']]),
+]
+const club = (o = {}) => [null, clubHall(), ...clubDecor(),
+  personFull({ x: 30, y: 600, p: 8, hair: '#d0a040', style: 'long', shirt: '#8a4aa0', pants: '#2e3a6a', mouth: o.girl || 'open' }),
+  personFull({ x: 560, y: 600, p: 8, hair: '#2a1c18', shirt: '#3f7a5a', pants: '#4a3a2a', mouth: 'smile' }),
+  Tim({ x: 288, y: 596, p: 9, mode: 'stand', ...o.tim })]
 const hallW = (o = {}) => [null, examHall(), Tim({ x: 280, y: 700, p: 10, mode: 'write', eyes: 'down', ...o }), boxes([[-2, DESK, 150, 5, '#b07a45'], [-2, DESK, 150, 1, '#d8a870'], [2, DESK + 5, 140, 60, '#8a5a32']]), sheet(3), boxes([[110, DESK - 9, 5, 9, '#cfe6f6'], [111, DESK - 6, 3, 5, '#9cc4f0']])]
 export const PLATES = {
   hook: () => room2({ win: 'night', mode: 'arms', eyes: 'wide', mouth: 'grin', owl: null }), hook_b: () => room2({ win: 'night', mode: 'arms', eyes: 'closed', mouth: 'grin', owl: null }),
