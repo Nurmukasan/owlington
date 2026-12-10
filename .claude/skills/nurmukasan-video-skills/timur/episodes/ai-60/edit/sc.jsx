@@ -32,7 +32,7 @@ function ChatCard({ at, dur, user, ai, tAi, lines = 4, y = 262 }) {
       {box(x, y, w, 270, C.mint, C.navy1)}
       <rect x={x + 14} y={y + 14} width={10} height={10} fill={C.mintL} />
       {Tx(x + 32, y + 13, 300, 14, C.grey3, 'ИИ-ЧАТ')}
-      <rect x={x + 120} y={y + 40} width={244} height={user.length > 18 ? 58 : 36} fill="#2f8a6a" />
+      <rect x={x + 120} y={y + 40} width={244} height={58} fill="#2f8a6a" />
       {Tx(x + 132, y + 50, 224, 14, C.white, user, 'left', 1.5)}
       <Layer {...a} animate={popSlide(0.2)}>
         <rect x={x + 16} y={y + 112} width={300} height={140} fill="#26264f" />
@@ -128,7 +128,7 @@ shot(T.newrule, ({ at, dur }) => {
     <Sc at={at} dur={dur} base="self" zoom={[1.0, 1.06]} swaps={blinks('self_b', [2.0, 5.2])}>
       {hud('ДЕНЬ 16', 2)}{sk(dur, SW('5.0'))}
       <PowerUp at={0.05} dur={s - 0.05} icon="book" title="ИИ ПРОВЕРЯЕТ" sub="ПИШЕШЬ САМ" tab="НОВОЕ ПРАВИЛО" color={C.mint} y={300} />
-      <ChatCard at={s} dur={dur - s} user="Проверь моё эссе" ai={'Task Response: 5\nты не ответил на вопрос'} tAi={0.6} lines={3} />
+      <ChatCard at={s} dur={dur - s} user="Проверь моё эссе" ai={'Task Response: 5\nне по теме'} tAi={0.6} lines={3} />
       <Chip at={rel(at, 'rewrite')} dur={dur - rel(at, 'rewrite')} x={70} y={556} text="→ ПЕРЕПИСАТЬ" color={C.gold} fg={C.ink} size={16} />
     </Sc>
   )
@@ -198,8 +198,8 @@ shot(T.result, ({ at, dur }) => (
 // 18 the moral: AI is a great coach — and a terrible author of your essays
 shot(T.moral, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="end" zoom={[1.02, 1.08]} swaps={blinks('end_b', [1.2])}>
-    <BigTitle at={0.05} dur={dur - 0.05} y={262} text="ИИ = ТРЕНЕР" size={40} />
-    <Chip at={1.0} dur={dur - 1.0} x={70} y={340} text="НЕ АВТОР ТВОИХ ЭССЕ" color={C.red} size={16} />
+    <BigTitle at={0.05} dur={dur - 0.05} y={262} text="ИИ = ТРЕНЕР" size={34} />
+    <Chip at={1.0} dur={dur - 1.0} x={70} y={340} text="НЕ АВТОР ТВОИХ ЭССЕ" color={C.red} size={20} />
   </Sc>
 ))
 // 19 the next episode over the night city
