@@ -242,7 +242,7 @@ export const PLATES = {
   idea: room({ poster: true, eyes: 'up', mouth: 'grin', mode: 'arms', owl: 'open' }), idea_b: room({ poster: true, eyes: 'fierce', mouth: 'grin', mode: 'arms', owl: 'open' }),
   // the jutsu and the clones
   jutsu: jutsu({ mouth: 'flat', eyes: 'closed' }), jutsu_s: jutsu(), jutsu_s2: jutsu({ mouth: 'wide' }),
-  poof: line4({ who: [1], puffs: [[0, 16], [2, 16], [3, 16]] }), poof2: line4({ puffs: [[0, 10], [2, 10], [3, 10]] }),
+  solo: line4({ who: [1] }), poof: line4({ who: [1], puffs: [[0, 16], [2, 16], [3, 16]] }), poof2: line4({ puffs: [[0, 10], [2, 10], [3, 10]] }),
   clones: line4(), clones_b: line4({ eyes: 'closed' }), clones_h: line4({ eyes: 'happy', mouth: 'smile' }),
   // cells
   cR: cR(), cR_b: cR({ eyes: 'closed' }), cR_h: cR({ eyes: 'happy', mouth: 'smile' }), cR_w: cR({ eyes: 'wide', mouth: 'o' }),
