@@ -41,7 +41,7 @@ shot(0, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="hook" zoom={[1.2, 1.08]} swaps={blinks('hook_b', [2.4, 5.9])}>
     <Layer at={0} dur={dur}>{HookTitle({ y: 150, text: '5.5 → 7.0', size: 60 })}{HookTitle({ y: 236, text: 'IELTS ЗА 60 ДНЕЙ', size: 28, color: C.white, under: C.blue2 })}</Layer>
     <Crossed at={rel(at, 'nomag1') - 0.05} dur={dur - rel(at, 'nomag1') + 0.05} x={70} y={318} text="КЛОНЫ" />
-    <Crossed at={rel(at, 'nomag2') - 0.05} dur={dur - rel(at, 'nomag2') + 0.05} x={268} y={318} text="16 Ч/ДЕНЬ" />
+    <Crossed at={rel(at, 'nomag2') - 0.05} dur={dur - rel(at, 'nomag2') + 0.05} x={264} y={318} text="16 Ч/ДЕНЬ" />
     <Chip at={rel(at, 'works')} dur={dur - rel(at, 'works')} x={70} y={392} text="ТОЛЬКО ТО, ЧТО РАБОТАЕТ" color={C.mint} fg={C.ink} size={16} />
   </Sc>
 ))
@@ -56,7 +56,7 @@ shot(T.day0, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="mock0" zoom={[1.02, 1.08]} swaps={blinks('mock0_b', [2.2, 4.4])}>
     {hud('ДЕНЬ 0')}{sk(dur, NA)}
     <BigTitle at={0.05} dur={rel(at, 'first') - 0.05} y={262} text="ДЕНЬ 0" size={56} />
-    <Crossed at={rel(at, 'first')} dur={dur - rel(at, 'first')} x={70} y={262} text="УЧЕБНИК" tStrike={0.35} />
+    <Crossed at={rel(at, 'first')} dur={dur - rel(at, 'first')} x={70} y={262} text="УЧЕБНИК" size={18} tStrike={0.35} />
     <Chip at={rel(at, 'first') + 1.0} dur={dur - rel(at, 'first') - 1.0} x={70} y={336} text="ПОЛНЫЙ ПРОБНИК" color={C.gold} fg={C.ink} size={18} />
     <Chip at={rel(at, 'timer')} dur={dur - rel(at, 'timer')} x={70} y={410} text="2 Ч 45 МИН, БЕЗ ПАУЗ" color={C.red} size={16} />
   </Sc>

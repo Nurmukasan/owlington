@@ -139,11 +139,11 @@ const DIG = { '0': ['111', '101', '101', '101', '111'], '1': ['010', '110', '010
 const digits = (s, x, y, col) => { const o = []; let cx = x; for (const ch of s) { const g = DIG[ch]; g.forEach((row, ry) => [...row].forEach((v, rx) => { if (v === '1') o.push([cx + rx, y + ry, 1, 1, col]) })); cx += g[0].length + 1 } return o }
 // the full-test timer on the desk, right of his hands (2:45 = the whole exam; 0:00 = time is up)
 const timer = (t = '2:45') => boxes([[94, DESK - 13, 17, 13, '#1d1a28'], [95, DESK - 12, 15, 9, '#2a0f14'], ...digits(t, 96, DESK - 10, '#ff4a4a'), [96, DESK - 2, 13, 1, '#3a3850'], [99, DESK - 15, 9, 2, '#605f71']])
-// thirty essays stacked on the left of the desk, none of them marked
+// thirty essays stacked at the far left of the desk (clear of his face), none of them marked
 const essayStack = () => {
   const o = []
-  for (let k = 0; k < 30; k++) { const dx = (k * 7) % 3 - 1; o.push([38 + dx, DESK - 2 - k, 28, 1, k % 2 ? '#f4f0e8' : '#e4dccb']) }
-  o.push([37, DESK - 33, 30, 1, '#c8c0b0'], [40, DESK - 33, 14, 1, '#9aa4c0'])
+  for (let k = 0; k < 30; k++) { const dx = (k * 7) % 3 - 1; o.push([5 + dx, DESK - 2 - k, 28, 1, k % 2 ? '#f4f0e8' : '#e4dccb']) }
+  o.push([4, DESK - 33, 30, 1, '#c8c0b0'], [7, DESK - 33, 14, 1, '#9aa4c0'])
   return boxes(o)
 }
 // a marked essay lying next to the new one (red lines = Margaret's comments)

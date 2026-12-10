@@ -3,7 +3,7 @@
 // (x 70-450) so the owl on the sill stays visible; full-width cards only over darkened or faceless plates.
 import { W, H, C, IMG, Layer, popScale, popSlide } from './lib.jsx'
 import { box, T as Tx } from './ui3.jsx'
-import { SK, SKN, fit, bigTick } from './ui9.jsx'
+import { SK, SKN, fit, bigTick, cross } from './ui9.jsx'
 
 const NAVY = '#26264f'
 const tab = (x, y, text, col, fg = C.ink, size = 14) => [
@@ -14,15 +14,17 @@ const tab = (x, y, text, col, fg = C.ink, size = 14) => [
 const pop = (t, dur, children, k = 0.18) => <Layer {...fit(Math.max(0.05, t), dur, dur)} centre animate={popScale(k)}>{children}</Layer>
 
 // a chip that gets crossed out with a thick red bar (the hook: no clones, no 16 hours)
-export function Crossed({ at, dur, x, y, text, size = 18, color = C.grey2, tStrike = 0.22 }) {
+export function Crossed({ at, dur, x, y, text, size = 20, color = '#3a3a6e', tStrike = 0.22 }) {
   const w = text.length * size + 36, h = size + 28
   return (
     <Layer at={at} dur={dur} centre animate={popScale(0.22)}>
       <rect x={x - 4} y={y - 4} width={w + 8} height={h + 8} fill={C.ink} />
       <rect x={x} y={y} width={w} height={h} fill={color} />
       {Tx(x + 18, y + 14, w, size, C.white, text)}
-      <Layer {...fit(tStrike, dur, dur)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.05, value: 1 }] }]}>
-        <rect x={x - 10} y={y + h / 2 - 5} width={w + 20} height={10} fill={C.red} />
+      <Layer {...fit(tStrike, dur, dur)} centre animate={popScale(0.16)}>
+        <rect x={x + 10} y={y + h / 2 - 2} width={w - 20} height={4} fill={C.red} />
+        <rect x={x + w - 22} y={y - 14} width={46} height={46} fill={C.ink} />
+        {cross(x + w - 17, y - 9, C.red, 7)}
       </Layer>
     </Layer>
   )
@@ -76,6 +78,7 @@ export function Schedule({ at, dur, tRows, tMorning }) {
     <Layer at={at} dur={dur} animate={popSlide()}>
       {box(x, y, w, h, C.mint, C.navy1)}
       {Tx(88, y + 18, 340, 15, C.white, '4 ЧАСА В ДЕНЬ')}
+      {SCHED.map(([t, name, m], i) => [<rect x={88} y={y + 54 + i * 40} width={14} height={14} fill="#3a3a6e" />, Tx(110, y + 54 + i * 40, 80, 13, '#4a4a7e', t), <rect x={190} y={y + 57 + i * 40} width={name.length * 13} height={8} fill="#2a2a5a" />])}
       {SCHED.map(([t, name, m, col], i) => pop(tRows + i * 0.12, dur, [
         <rect x={88} y={y + 54 + i * 40} width={14} height={14} fill={col} />,
         Tx(110, y + 54 + i * 40, 80, 13, C.grey3, t), Tx(190, y + 54 + i * 40, 150, 13, col, name), Tx(330, y + 54 + i * 40, 100, 13, C.white, m + ' МИН', 'right'),
@@ -154,6 +157,7 @@ export function EssayPlan({ at, dur, tRows }) {
     <Layer at={at} dur={dur} animate={popSlide()}>
       {box(x, y, w, h, SK.W, C.navy1)}
       {Tx(88, y + 18, 340, 13, C.white, '1 ЭССЕ В ДЕНЬ · 40 МИН')}
+      {rows.map((r, i) => [<rect x={88} y={y + 50 + i * 44} width={344} height={36} fill="#1e1e44" />, <rect x={108} y={y + 63 + i * 44} width={r.length * 13} height={8} fill="#2a2a5a" />])}
       {rows.map((r, i) => pop(tRows + i * 0.18, dur, [<rect x={88} y={y + 50 + i * 44} width={344} height={36} fill={i === 0 || i === 3 ? '#2a4a46' : NAVY} />, <rect x={88} y={y + 50 + i * 44} width={8} height={36} fill={SK.W} />, Tx(108, y + 61 + i * 44, 300, 13, C.white, r)]))}
     </Layer>
   )
