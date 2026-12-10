@@ -1,0 +1,135 @@
+{
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Narration: what if Naruto prepared for IELTS",
+    "stability": 0.4,
+    "dialogue": [
+     {
+      "text": "[intense, gripping, fast] Наруто трижды провалил экзамен в академии ниндзя. А теперь у него шестьдесят дней на а́йлтс. [explaining, brisk] Новое правило деревни Листа: Хокаге обязан знать английский. Общий балл — семь с половиной, и ни одного навыка ниже семи. [deadpan] День ноль. Пробный экзамен — четыре с половиной. [engaging storyteller, crisp clear diction, brisk pace] План Наруто: прокачать всё сразу. [deadpan] И он понял это буквально. [fast, comedic] В ушах — подкаст. В руках — книга. Ручка пишет эссе. А вслух он пересказывает всё это своему кошельку-лягушке. [deadpan] День десятый. Снова четыре с половиной. Наруто не запомнил ничего. [surprised] Поворот: мозг не умеет одновременно слушать одно и читать другое. Он прыгает туда-сюда — и теряет на этих прыжках до сорока процентов времени. [mischievous] Тогда Наруто сделал то, что умеет лучше всех. [excited, fast] Четыре навыка — четыре Наруто! Первый читает. Второй слушает. Третий пишет. Четвёртый болтает по-английски с Ирукой в Ичираку. [playful] А опыт клонов достаётся оригиналу. [excited] День тридцатый. Пробный ли́снинг — шесть с половиной! Ри́динг — тоже! [tense, slow] А потом — пробный спи́кинг. [deadpan] Ри́динг-клон знал слово «sustainable». Но вслух его не говорил никто. [thoughtful, clear] Слушать и читать — это вход. Говорить и писать — выход. Новые слова заходили, но до выхода не доходили. [engaging] И тут Шикамару, гений с ай-кью двести, оторвался от облаков. [determined] Сегодня — экология. Первый находит в статье «sustainable». Второй слышит его в подкасте. Третий вставляет в эссе. Четвёртый говорит вслух. [warm] Четыре встречи за день — и слово уже твоё. [excited, building momentum] День сороковой — шесть с половиной по всем. День пятидесятый — семь. [playful] День шестидесятый. На экзамен клонов не пускают. Пуф — и весь опыт у Наруто. [suspense] Результат: ли́снинг — восемь. Ри́динг — семь с половиной. Спи́кинг — семь. Ра́йтинг — тоже семь. [excited] Общий — семь с половиной! И ни одного ниже семи. [explaining, clear] Кстати, настоящие вузы требуют так же: общий балл плюс минимум по каждому навыку. [thoughtful] Так что прокачивать всё сразу — можно. Только не одновременно, а вместе. [warm] Клонов у тебя нет. Зато есть одна тема в день: прочитай статью и выпиши пять слов. Найди подкаст на ту же тему. Напиши абзац с этими словами — и две минуты расскажи о теме вслух. [playful, warm] А какая техника помогла тебе в английском? Пиши в комментах. Сова проверит.",
+      "voice_type": "preset",
+      "voice_id": "7c2133e5-68ab-511f-9aed-9a67664382b1"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Dialogue line: easy",
+    "stability": 0.3,
+    "dialogue": [
+     {
+      "text": "[cocky, loud, excited, grinning] English? Piece of cake! Dattebayo!",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Dialogue line: band",
+    "stability": 0.45,
+    "dialogue": [
+     {
+      "text": "[talking very fast, overwhelmed, losing track] Okay, so the podcast says... paragraph two... and in my essay... wait. What was I saying, dattebayo?!",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Dialogue line: jutsu",
+    "stability": 0.3,
+    "dialogue": [
+     {
+      "text": "[shouting, epic anime battle cry, dramatic] Kage Bunshin no Jutsu!",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Dialogue line: mock",
+    "stability": 0.45,
+    "dialogue": [
+     {
+      "text": "[calm, friendly British examiner] So, how can people protect the environment?",
+      "voice_type": "preset",
+      "voice_id": "3811e986-0891-47cf-a1f5-78a1d62a547a"
+     },
+     {
+      "text": "[nervous, long awkward pauses, searching for words] Uh... people should... um... be green. Very... green. Dattebayo.",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Dialogue line: shika",
+    "stability": 0.45,
+    "dialogue": [
+     {
+      "text": "[lazy, bored, long sigh, slow and unimpressed] What a drag... One topic a day. For all four of you.",
+      "voice_type": "preset",
+      "voice_id": "a7b8abe9-47f1-553e-a9df-87945a7e5bc8"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Dialogue line: exam",
+    "stability": 0.45,
+    "dialogue": [
+     {
+      "text": "[calm, friendly British examiner] So, how can people protect the environment?",
+      "voice_type": "preset",
+      "voice_id": "3811e986-0891-47cf-a1f5-78a1d62a547a"
+     },
+     {
+      "text": "[confident, fluent, natural, relaxed] Well, I think we need more sustainable transport. And governments should invest in renewable energy.",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  }
+ ],
+ "keys": [
+  "narr",
+  "easy",
+  "band",
+  "jutsu",
+  "mock",
+  "shika",
+  "exam"
+ ]
+}
