@@ -79,7 +79,7 @@ shot(T.overall0, ({ at, dur }) => (
     {hud('ДЕНЬ 0')}{sk(0.3, NA)}{sk(dur, S0, 0.3, [[0, 0], [1, 0], [2, 0], [3, 0]])}
     <MockCard at={0.05} dur={dur - 0.05} title="ТЕСТ · ДЕНЬ 0" rows={[['L', '6.0', 0.15], ['R', '5.5', 0.25], ['W', '5.0', 0.35, '#c8202a'], ['S', '5.5', 0.45]]} mark={['5.5', 0.55]} />
     <Layer at={rel(at, 'weak') - 0.05} dur={dur - rel(at, 'weak') + 0.05} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.1, value: 1 }] }]}>
-      <rect x={86} y={391} width={348} height={32} fill="#00000000" strokeColor={C.red} strokeWidth={4} />
+      <rect x={86} y={403} width={348} height={32} fill="#00000000" strokeColor={C.red} strokeWidth={4} />
     </Layer>
     <Chip at={rel(at, 'weak')} dur={dur - rel(at, 'weak')} x={70} y={512} text="СЛАБОЕ МЕСТО: ПИСЬМО" color={C.red} size={16} />
   </Sc>
