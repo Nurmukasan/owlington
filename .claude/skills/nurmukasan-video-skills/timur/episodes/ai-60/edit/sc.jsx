@@ -26,7 +26,7 @@ const Sc = ({ base, zoom = [1, 1.06], ...o }) => {
 
 // the AI chat on the laptop, as a card in the left column: his message, then the AI's answer line by line
 function ChatCard({ at, dur, user, ai, tAi, lines = 4, y = 262 }) {
-  const x = 70, w = 380
+  const x = 70, w = 380, a = fit(tAi, dur, dur), d2 = a.dur
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
       {box(x, y, w, 270, C.mint, C.navy1)}
@@ -34,11 +34,11 @@ function ChatCard({ at, dur, user, ai, tAi, lines = 4, y = 262 }) {
       {Tx(x + 32, y + 13, 300, 12, C.grey3, 'ИИ-ЧАТ')}
       <rect x={x + 120} y={y + 40} width={244} height={user.length > 18 ? 58 : 36} fill="#2f8a6a" />
       {Tx(x + 132, y + 50, 224, 12, C.white, user, 'left', 1.5)}
-      <Layer {...fit(tAi, dur, dur)} animate={popSlide(0.2)}>
+      <Layer {...a} animate={popSlide(0.2)}>
         <rect x={x + 16} y={y + 112} width={300} height={140} fill="#26264f" />
         {Tx(x + 28, y + 124, 280, 12, C.mintL, ai, 'left', 1.5)}
         {Array.from({ length: lines }, (_, i) => (
-          <Layer {...fit(0.25 + i * 0.12, dur, dur)}><rect x={x + 28} y={y + 168 + i * 18} width={[250, 230, 260, 170][i % 4]} height={7} fill="#4a4a7e" /></Layer>
+          <Layer {...fit(0.25 + i * 0.12, d2, d2)}><rect x={x + 28} y={y + 168 + i * 18} width={[250, 230, 260, 170][i % 4]} height={7} fill="#4a4a7e" /></Layer>
         ))}
       </Layer>
     </Layer>
