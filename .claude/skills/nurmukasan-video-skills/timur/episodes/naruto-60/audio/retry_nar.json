@@ -1,0 +1,94 @@
+{
+ "requests": [
+  {
+   "index": 1,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Dialogue line: easy",
+    "stability": 0.3,
+    "dialogue": [
+     {
+      "text": "[cocky, loud, excited, grinning] English? Piece of cake! Dattebayo!",
+      "voice_type": "preset",
+      "voice_id": "e18664a7-ee4f-5273-acf8-533eb24cd366"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Dialogue line: band",
+    "stability": 0.45,
+    "dialogue": [
+     {
+      "text": "[talking very fast, overwhelmed, losing track] Okay, so the podcast says... paragraph two... and in my essay... wait. What was I saying, dattebayo?!",
+      "voice_type": "preset",
+      "voice_id": "e18664a7-ee4f-5273-acf8-533eb24cd366"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Dialogue line: jutsu",
+    "stability": 0.3,
+    "dialogue": [
+     {
+      "text": "[shouting, epic anime battle cry, dramatic] Kage Bunshin no Jutsu!",
+      "voice_type": "preset",
+      "voice_id": "e18664a7-ee4f-5273-acf8-533eb24cd366"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Dialogue line: mock",
+    "stability": 0.45,
+    "dialogue": [
+     {
+      "text": "[calm, friendly British examiner] So, how can people protect the environment?",
+      "voice_type": "preset",
+      "voice_id": "3811e986-0891-47cf-a1f5-78a1d62a547a"
+     },
+     {
+      "text": "[nervous, long awkward pauses, searching for words] Uh... people should... um... be green. Very... green. Dattebayo.",
+      "voice_type": "preset",
+      "voice_id": "e18664a7-ee4f-5273-acf8-533eb24cd366"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "Dialogue line: exam",
+    "stability": 0.45,
+    "dialogue": [
+     {
+      "text": "[calm, friendly British examiner] So, how can people protect the environment?",
+      "voice_type": "preset",
+      "voice_id": "3811e986-0891-47cf-a1f5-78a1d62a547a"
+     },
+     {
+      "text": "[confident, fluent, natural, relaxed] Well, I think we need more sustainable transport. And governments should invest in renewable energy.",
+      "voice_type": "preset",
+      "voice_id": "e18664a7-ee4f-5273-acf8-533eb24cd366"
+     }
+    ],
+    "folder_id": "abd74583-6d81-4494-b1aa-1af6d76451f5"
+   }
+  }
+ ]
+}

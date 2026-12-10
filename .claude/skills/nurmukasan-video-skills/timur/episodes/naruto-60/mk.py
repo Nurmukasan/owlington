@@ -6,7 +6,7 @@
 # "Dattebayo"; Shikamaru: "What a drag..." — his English-dub catchphrase), with a Russian translation on the bubbles.
 # Pronunciation rules: never list the four skills in one breath; IELTS is written «а́йлтс»; stress marks on the skill names.
 import json, re
-A = '7c2133e5-68ab-511f-9aed-9a67664382b1'; NAR = '1ffcdbb3-078b-5491-959d-359e3021e917'; SHIKA = 'a7b8abe9-47f1-553e-a9df-87945a7e5bc8'; EXAM = '3811e986-0891-47cf-a1f5-78a1d62a547a'
+A = '7c2133e5-68ab-511f-9aed-9a67664382b1'; NAR = 'e18664a7-ee4f-5273-acf8-533eb24cd366'; SHIKA = 'a7b8abe9-47f1-553e-a9df-87945a7e5bc8'; EXAM = '3811e986-0891-47cf-a1f5-78a1d62a547a'
 N = ("[intense, gripping, fast] Наруто трижды провалил экзамен в академии ниндзя. А теперь у него шестьдесят дней на а́йлтс. "
 "[explaining, brisk] Новое правило деревни Листа: Хокаге обязан знать английский. Общий балл — семь с половиной, и ни одного навыка ниже семи. "
 "[deadpan] День ноль. Пробный экзамен — четыре с половиной. "
