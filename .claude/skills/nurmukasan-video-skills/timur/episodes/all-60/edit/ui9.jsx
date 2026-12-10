@@ -24,11 +24,14 @@ export function Skills4({ at = 0, dur, v, flash = [] }) {
           Tx(x + 166, y0 + 1, 58, 14, C.white, v[i], 'right'),
         ]
       })}
-      {flash.map(([i, ft]) => (
-        <Layer {...fit(ft, 0.5, dur)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0.9 }, { at: 0.5, value: 0 }] }]}>
-          <rect x={x} y={y + 7 + i * 26} width={w} height={22} fill={C.white} />
-        </Layer>
-      ))}
+      {flash.map(([i, ft]) => {
+        const f = fit(ft, 0.5, dur)
+        return (
+          <Layer {...f} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0.9 }, { at: f.dur, value: 0 }] }]}>
+            <rect x={x} y={y + 7 + i * 26} width={w} height={22} fill={C.white} />
+          </Layer>
+        )
+      })}
     </Layer>
   )
 }
@@ -69,17 +72,17 @@ export function Grid({ at, dur, cells, dim = [], glow = [], bg = true }) {
         )
       })}
       {dim.map(([i, t, d = 99, op = 0.62]) => {
-        const c = cells[i]
+        const c = cells[i], f = fit(t, d, dur)
         return (
-          <Layer {...fit(t, d, dur)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.2, value: 1 }] }]}>
+          <Layer {...f} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: Math.min(0.2, f.dur), value: 1 }] }]}>
             <rect x={c.x - 3} y={c.y - 3} width={S + 6} height={S + 6} fill="#05060f" opacity={op} />
           </Layer>
         )
       })}
       {glow.map(([i, t, d = 0.6]) => {
-        const c = cells[i]
+        const c = cells[i], f = fit(t, d, dur)
         return (
-          <Layer {...fit(t, d, dur)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 1 }, { at: d, value: 0 }] }]}>
+          <Layer {...f} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 1 }, { at: f.dur, value: 0 }] }]}>
             <rect x={c.x - 10} y={c.y - 10} width={S + 20} height={S + 20} fill="#00000000" strokeColor={C.white} strokeWidth={6} />
           </Layer>
         )
