@@ -72,7 +72,7 @@ function timParts({ mode = 'stand', mouth = 'closed', eyes = 'open', phones = fa
   } else if (mode === 'podcast') {
     // a phone held in both hands at the chest, its screen to us: a green waveform (the podcast)
     parts.push([1, 13, 2, 5, red], [13, 13, 2, 5, red], [2, 17, 3, 3, SKIN], [11, 17, 3, 3, SKIN], [5, 14, 6, 7, '#1a1424'], [6, 15, 4, 5, '#14243a', 1],
-      [6, 17, 1, 1, C.mint, 1], [7, 16, 1, 3, C.mintL, 1], [8, 16, 1, 2, C.mint, 1], [9, 17, 1, 1, C.mintL, 1], [7, 14, 2, 1, '#605f71', 1])
+      [6, 17, 1, 1, C.mint, 1], [7, 16, 1, 3, C.mintL, 1], [8, 15, 1, 5, C.mint, 1], [9, 16, 1, 3, C.mintL, 1], [7, 14, 2, 1, '#605f71', 1])
   } else if (mode === 'read') {
     // an open book held up in both hands in front of the chest (we see its blue back cover)
     parts.push([1, 13, 2, 4, red], [13, 13, 2, 4, red], [1, 16, 3, 2, red], [12, 16, 3, 2, red], [3, 15, 2, 3, SKIN], [11, 15, 2, 3, SKIN],
@@ -87,8 +87,10 @@ function timParts({ mode = 'stand', mouth = 'closed', eyes = 'open', phones = fa
   } else if (mode === 'seal') {
     // the shadow-clone hand sign: both hands meet in front of the chest, index and middle fingers crossed (a plus)
     // upper arms down the sides, forearms bent in, two fists touching at the chest, two fingers up and two across (a small plus)
-    parts.push([1, 13, 2, 3, red], [13, 13, 2, 3, red], [2, 15, 4, 2, red], [10, 15, 4, 2, red],
-      [5, 14, 3, 3, SKIN], [8, 14, 3, 3, SKIN], [7, 11, 2, 3, SKIN], [6, 12, 4, 1, SKIN], [8, 14, 1, 3, SKIND, 1])
+    // drawn as a small sprite on top of the suit with its own ink outline (auto outlines sit behind the torso and vanish)
+    parts.push([1, 13, 2, 3, red], [13, 13, 2, 3, red], [2, 15, 3, 2, red], [11, 15, 3, 2, red])
+    const SEAL = ['...oo...', '..oSSo..', 'ooSSSSoo', 'oSSSSSSo', 'ooSdSSoo', '.oSSdSo.', '.oSSSSo.', '..oooo..']
+    SEAL.forEach((row, ry) => [...row].forEach((ch, rx) => { if (ch !== '.') parts.push([4 + rx, 10 + ry, 1, 1, ch === 'o' ? C.ink : ch === 'd' ? SKIND : SKIN, 1]) }))
     legs()
   } else if (mode === 'talk') {
     // at the desk, the left hand (screen right) open toward the owl on the desk, the right forearm on the desk
