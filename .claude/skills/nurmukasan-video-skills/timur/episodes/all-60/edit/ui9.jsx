@@ -3,6 +3,8 @@
 import { W, H, C, FONT, IMG, Layer, popScale, popSlide, PText } from './lib.jsx'
 import { box, T as Tx } from './ui3.jsx'
 
+// keep a nested layer inside its parent's lifetime (the engine rejects children that outlive their frame)
+export const fit = (t, d, total) => { const a = Math.max(0, Math.min(t, total - 0.05)); return { at: a, dur: Math.max(0.04, Math.min(d, total - a)) } }
 // skill colours (Listening, Reading, Writing, Speaking) — the same everywhere in the episode
 export const SK = { L: C.blue3, R: C.gold, W: C.mintL, S: '#f08a9a' }
 export const SKN = { L: 'LISTENING', R: 'READING', W: 'WRITING', S: 'SPEAKING' }
@@ -23,7 +25,7 @@ export function Skills4({ at = 0, dur, v, flash = [] }) {
         ]
       })}
       {flash.map(([i, ft]) => (
-        <Layer at={ft} dur={0.5} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0.9 }, { at: 0.5, value: 0 }] }]}>
+        <Layer {...fit(ft, 0.5, dur)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0.9 }, { at: 0.5, value: 0 }] }]}>
           <rect x={x} y={y + 7 + i * 26} width={w} height={22} fill={C.white} />
         </Layer>
       ))}
@@ -52,13 +54,13 @@ export function Grid({ at, dur, cells, dim = [], glow = [], bg = true }) {
         const s = S / c.crop[2], ox = -c.crop[0] * s, oy = -c.crop[1] * s, a = c.at || 0
         const med = (k) => <media file={IMG[k]} x={ox} y={oy} width={W * s} height={H * s} fit="fill" />
         return (
-          <Layer at={a} dur={Math.max(0.05, dur - a)} animate={popSlide(0.22)}>
+          <Layer {...fit(a, dur - a, dur)} animate={popSlide(0.22)}>
             <rect x={c.x - 6} y={c.y - 6} width={S + 12} height={S + 12} fill={C.ink} />
             <rect x={c.x - 3} y={c.y - 3} width={S + 6} height={S + 6} fill={c.col} />
             <frame x={c.x} y={c.y} width={S} height={S} layout="none" clip={true}>
               {med(c.k)}
               {(c.swaps || []).filter(([k, t]) => t - a < dur - a - 0.02).map(([k, t, d]) => (
-                <Layer at={Math.max(0, t - a)} dur={Math.max(0.04, Math.min(d, dur - t))}>{med(k)}</Layer>
+                <Layer {...fit(t - a, d, dur - a)}>{med(k)}</Layer>
               ))}
             </frame>
             <rect x={c.x} y={c.y + S - 30} width={c.label.length * 12 + 20} height={30} fill={c.col} />
@@ -69,7 +71,7 @@ export function Grid({ at, dur, cells, dim = [], glow = [], bg = true }) {
       {dim.map(([i, t, d = 99, op = 0.62]) => {
         const c = cells[i]
         return (
-          <Layer at={t} dur={Math.max(0.05, Math.min(d, dur - t))} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.2, value: 1 }] }]}>
+          <Layer {...fit(t, d, dur)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.2, value: 1 }] }]}>
             <rect x={c.x - 3} y={c.y - 3} width={S + 6} height={S + 6} fill="#05060f" opacity={op} />
           </Layer>
         )
@@ -77,7 +79,7 @@ export function Grid({ at, dur, cells, dim = [], glow = [], bg = true }) {
       {glow.map(([i, t, d = 0.6]) => {
         const c = cells[i]
         return (
-          <Layer at={t} dur={Math.min(d, Math.max(0.05, dur - t))} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 1 }, { at: d, value: 0 }] }]}>
+          <Layer {...fit(t, d, dur)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 1 }, { at: d, value: 0 }] }]}>
             <rect x={c.x - 10} y={c.y - 10} width={S + 20} height={S + 20} fill="#00000000" strokeColor={C.white} strokeWidth={6} />
           </Layer>
         )
@@ -94,7 +96,7 @@ export function List4({ at, dur, title, rows, y = 262, w = 380, col = C.gold }) 
       {box(70, y, w, h, col, C.navy1)}
       {Tx(88, y + 16, w - 36, 14, C.grey3, title)}
       {rows.map(([k, label, text, t], i) => (
-        <Layer at={Math.max(0.05, t)} dur={Math.max(0.05, dur - t)} centre animate={popScale(0.18)}>
+        <Layer {...fit(Math.max(0.05, t), dur, dur)} centre animate={popScale(0.18)}>
           <rect x={88} y={y + 46 + i * 40} width={14} height={14} fill={SK[k]} />
           {Tx(112, y + 46 + i * 40, 120, 14, C.white, label)}
           {Tx(232, y + 46 + i * 40, w - 170, 14, SK[k], text)}
@@ -115,19 +117,19 @@ export function SwitchCard({ at, dur, tJump, t40 }) {
       {box(x, y, w, h, C.red, C.navy1)}
       {Tx(x, y + 18, w, 16, C.white, 'ОДНОВРЕМЕННО?', 'center')}
       {tiles.map(([tx, k, s]) => [<rect x={tx} y={y + 64} width={230} height={86} fill="#26264f" />, <rect x={tx} y={y + 64} width={10} height={86} fill={SK[k]} />, Tx(tx + 10, y + 98, 220, 18, SK[k], s, 'center')])}
-      <Layer at={0.25} dur={Math.max(0.05, tJump - 0.25)}>
+      <Layer {...fit(0.25, tJump - 0.25, dur)}>
         <rect x={104} y={y + 58} width={242} height={98} fill="#00000000" strokeColor={C.white} strokeWidth={5} />
         <rect x={374} y={y + 58} width={242} height={98} fill="#00000000" strokeColor={C.white} strokeWidth={5} />
         {Tx(x, y + 172, w, 13, C.grey3, 'ДВЕ ВЕЩИ СРАЗУ', 'center')}
       </Layer>
       {jumps.map(([t, i], n) => (
-        <Layer at={t} dur={Math.min(0.22, Math.max(0.05, dur - t))}>
+        <Layer {...fit(t, 0.22, dur)}>
           <rect x={i ? 374 : 104} y={y + 58} width={242} height={98} fill="#00000000" strokeColor={C.yellow} strokeWidth={6} />
           <rect x={i ? 104 : 374} y={y + 58} width={242} height={98} fill="#05060f" opacity={0.55} />
           {Tx(x, y + 172, w, 13, C.yellow, n % 2 ? 'ПРЫГ →' : '← ПРЫГ', 'center')}
         </Layer>
       ))}
-      <Layer at={t40} dur={Math.max(0.05, dur - t40)} centre animate={[{ property: 'scale', keyframes: [{ at: 0, value: 1.6 }, { at: 0.16, value: 0.95 }, { at: 0.26, value: 1 }] }, { property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.05, value: 1 }] }]}>
+      <Layer {...fit(t40, dur, dur)} centre animate={[{ property: 'scale', keyframes: [{ at: 0, value: 1.6 }, { at: 0.16, value: 0.95 }, { at: 0.26, value: 1 }] }, { property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.05, value: 1 }] }]}>
         {Tx(x, y + 210, w, 64, C.red, '-40%', 'center')}
         {Tx(x, y + 300, w, 14, C.white, 'ВРЕМЕНИ УХОДИТ НА ПРЫЖКИ', 'center')}
       </Layer>
@@ -144,20 +146,20 @@ export function IOCard({ at, dur, tOut, tWords, tBlock }) {
       {box(x, y, w, h, C.gold, C.navy1)}
       {Tx(x + 20, y + 18, 250, 16, C.mintL, 'ВХОД')}
       {skillTile(x + 20, y + 52, 'L', 230, 14)}{skillTile(x + 20, y + 106, 'R', 230, 14)}
-      <Layer at={tOut} dur={Math.max(0.05, dur - tOut)} centre animate={popScale(0.2)}>
+      <Layer {...fit(tOut, dur, dur)} centre animate={popScale(0.2)}>
         {Tx(x + 330, y + 18, 230, 16, '#f08a9a', 'ВЫХОД', 'right')}
         {skillTile(x + 330, y + 52, 'S', 230, 14)}{skillTile(x + 330, y + 106, 'W', 230, 14)}
       </Layer>
       <rect x={x + 20} y={y + 172} width={540} height={4} fill={C.grey2} />
       {words.map(([s, d], i) => (
-        <Layer at={tWords + d} dur={Math.max(0.05, dur - tWords - d)}
+        <Layer {...fit(tWords + d, dur, dur)}
           animate={[{ property: 'offsetX', keyframes: [{ at: 0, value: -260 }, { at: Math.max(0.2, tBlock - tWords - d), value: 0, easing: 'ease-out' }] }, { property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.1, value: 1 }] }]}>
           <rect x={x + 40} y={y + 196 + i * 56} width={s.length * 15 + 24} height={40} fill={C.ink} />
           <rect x={x + 43} y={y + 199 + i * 56} width={s.length * 15 + 18} height={34} fill="#fff3b0" />
           {Tx(x + 52, y + 209 + i * 56, 300, 14, C.ink, s)}
         </Layer>
       ))}
-      <Layer at={tBlock} dur={Math.max(0.05, dur - tBlock)} centre animate={popScale(0.2)}>
+      <Layer {...fit(tBlock, dur, dur)} centre animate={popScale(0.2)}>
         <rect x={x + 326} y={y + 186} width={16} height={180} fill={C.red} />
         {[0, 1, 2, 3, 4].map((i) => <rect x={x + 326} y={y + 196 + i * 36} width={16} height={8} fill="#9e1f2c" />)}
         {Tx(x + 360, y + 230, 200, 14, C.red, 'ДО ВЫХОДА', 'left')}
@@ -179,13 +181,13 @@ export function WordHub({ at, dur, word = 'SUSTAINABLE', ru = 'устойчив�
       {Tx(x, y + 42, w, 11, '#6a6070', ru, 'center')}
       {keys.map((k, i) => <rect x={x + 42 + i * 56} y={y + 64} width={44} height={16} fill="#d8cfb0" />)}
       {marks.map((t, i) => (
-        <Layer at={Math.max(0.05, t)} dur={Math.max(0.05, dur - t)} centre animate={popScale(0.18)}>
+        <Layer {...fit(Math.max(0.05, t), dur, dur)} centre animate={popScale(0.18)}>
           <rect x={x + 42 + i * 56} y={y + 64} width={44} height={16} fill={SK[keys[i]]} />
           <rect x={x + 42 + i * 56} y={y + 64} width={44} height={4} fill={C.white} opacity={0.5} />
         </Layer>
       ))}
       {gold != null ? (
-        <Layer at={gold} dur={Math.max(0.05, dur - gold)} centre animate={[{ property: 'scale', keyframes: [{ at: 0, value: 1 }, { at: 0.18, value: 1.25 }, { at: 0.32, value: 1.12 }] }]}>
+        <Layer {...fit(gold, dur, dur)} centre animate={[{ property: 'scale', keyframes: [{ at: 0, value: 1 }, { at: 0.18, value: 1.25 }, { at: 0.32, value: 1.12 }] }]}>
           <rect x={x - 6} y={y - 6} width={w + 12} height={h + 12} fill={C.ink} />
           <rect x={x} y={y} width={w} height={h} fill={C.yellow} />
           {Tx(x, y + 14, w, 20, C.ink, word, 'center')}
@@ -204,14 +206,14 @@ export function MockCard({ at, dur, title, rows, y = 292, mark = null }) {
       <rect x={76} y={y + 6} width={368} height={44 + rows.length * 34} fill="#f4ead2" />
       {Tx(94, y + 22, 340, 14, C.ink, title)}
       {rows.map(([k, val, t, col], i) => (
-        <Layer at={Math.max(0.05, t)} dur={Math.max(0.05, dur - t)}>
+        <Layer {...fit(Math.max(0.05, t), dur, dur)}>
           <rect x={94} y={y + 56 + i * 34} width={12} height={12} fill={SK[k]} />
           {Tx(116, y + 54 + i * 34, 200, 13, '#5a4a3a', SKN[k])}
           {Tx(300, y + 52 + i * 34, 120, 16, col || '#5a4a3a', val, 'right')}
         </Layer>
       ))}
       {mark ? (
-        <Layer at={mark[1]} dur={Math.max(0.05, dur - mark[1])} centre animate={[{ property: 'scale', keyframes: [{ at: 0, value: 2.4 }, { at: 0.15, value: 0.95 }, { at: 0.25, value: 1 }] }, { property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.05, value: 1 }] }]}>
+        <Layer {...fit(mark[1], dur, dur)} centre animate={[{ property: 'scale', keyframes: [{ at: 0, value: 2.4 }, { at: 0.15, value: 0.95 }, { at: 0.25, value: 1 }] }, { property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.05, value: 1 }] }]}>
           <rect x={318} y={y + 14} width={112} height={34} fill="#00000000" strokeColor={mark[2] || C.red} strokeWidth={5} />
           {Tx(318, y + 22, 112, 16, mark[2] || C.red, mark[0], 'center')}
         </Layer>
@@ -260,7 +262,7 @@ export function Profiles({ at, dur, tRight, tOverall, tW6, tLine, tStamp }) {
   return (
     <Layer at={at} dur={dur}>
       {cards.map((c, ci) => (
-        <Layer at={c.t} dur={Math.max(0.05, dur - c.t)} animate={popSlide()}>
+        <Layer {...fit(c.t, dur - c.t, dur)} animate={popSlide()}>
           {box(c.x, 262, 280, 440, c.col, C.navy1)}
           {Tx(c.x, 278, 280, 14, c.col, c.title, 'center')}{Tx(c.x, 302, 280, 14, c.col, c.sub, 'center')}
           {['L', 'R', 'W', 'S'].map((k, i) => {
@@ -270,24 +272,24 @@ export function Profiles({ at, dur, tRight, tOverall, tW6, tLine, tStamp }) {
               Tx(bx - 10, by - hgt - 22, 60, 12, C.white, c.v[i].toFixed(1), 'center'),
               Tx(bx, by + 10, 40, 14, SK[k], k, 'center'),
               ci === 0 && k === 'W' ? (
-                <Layer at={Math.max(0.05, tW6 - c.t)} dur={Math.max(0.05, dur - tW6)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.1, value: 1 }, { at: 0.25, value: 0.3 }, { at: 0.4, value: 1 }] }]}>
+                <Layer {...fit(Math.max(0.05, tW6 - c.t), dur, dur - c.t)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.1, value: 1 }, { at: 0.25, value: 0.3 }, { at: 0.4, value: 1 }] }]}>
                   <rect x={bx} y={by - hgt} width={40} height={hgt} fill={C.red} />
                   {Tx(bx - 10, by - hgt - 22, 60, 12, C.red, '6.0', 'center')}
                 </Layer>
               ) : null,
             ]
           })}
-          <Layer at={Math.max(0.05, (ci === 0 ? tOverall : tRight + 0.3) - c.t)} dur={Math.max(0.05, dur - (ci === 0 ? tOverall : tRight + 0.3))} centre animate={popScale(0.2)}>
+          <Layer {...fit(Math.max(0.05, (ci === 0 ? tOverall : tRight + 0.3) - c.t), dur, dur - c.t)} centre animate={popScale(0.2)}>
             {Tx(c.x, 648, 280, 14, C.grey3, 'ОБЩИЙ', 'center')}{Tx(c.x, 670, 280, 20, C.white, '7.5', 'center')}
           </Layer>
         </Layer>
       ))}
-      <Layer at={tLine} dur={Math.max(0.05, dur - tLine)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.2, value: 1 }] }]}>
+      <Layer {...fit(tLine, dur, dur)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.2, value: 1 }] }]}>
         {Array.from({ length: 29 }, (_, i) => <rect x={76 + i * 20} y={by - sc(6.5) - 2} width={12} height={4} fill={C.white} />)}
         <rect x={110} y={720} width={500} height={44} fill={C.ink} /><rect x={114} y={724} width={492} height={36} fill={C.white} />
         {Tx(110, 736, 500, 13, C.ink, 'ВУЗ: НЕ НИЖЕ 6.5 В КАЖДОМ', 'center')}
       </Layer>
-      <Layer at={tStamp} dur={Math.max(0.05, dur - tStamp)} centre animate={[{ property: 'scale', keyframes: [{ at: 0, value: 2.2 }, { at: 0.15, value: 0.95 }, { at: 0.25, value: 1 }] }, { property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.05, value: 1 }] }]}>
+      <Layer {...fit(tStamp, dur, dur)} centre animate={[{ property: 'scale', keyframes: [{ at: 0, value: 2.2 }, { at: 0.15, value: 0.95 }, { at: 0.25, value: 1 }] }, { property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.05, value: 1 }] }]}>
         {cross(180, 330, C.red, 12)}
         {Tx(70, 400, 280, 14, C.red, 'НЕ ПРОШЁЛ', 'center')}
         {bigTick(478, 326, C.mintL, 12)}
