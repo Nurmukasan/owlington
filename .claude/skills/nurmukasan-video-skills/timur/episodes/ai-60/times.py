@@ -28,7 +28,7 @@ A = [('timur', ['это', 'тимур'], 'x'), ('school', ['днем'], 'x'), ('
  ('self', ['тимур', 'пишет', 'сам'], 'x'), ('rewrite', ['потом', 'переписать'], 'x'), ('speak', ['вечером'], 'x'), ('card', ['карточка'], 'x'),
  ('twist', ['а', 'потом', 'поворот'], 'x'), ('club', ['в', 'разговорном'], 'x'), ('freeze', ['и', 'он', 'замирает'], 'x'), ('never', ['ии', 'никогда'], 'x'), ('live', ['теперь', 'раз'], 'x'),
  ('words', ['а', 'новые'], 'x'), ('d30', ['день', ('30', 'тридцат')], 'x'), ('d45', ['день', ('45', 'сорок')], 'x'), ('d60', ['день', ('60', 'шестидесят')], 'x'), ('nopc', ['бумага'], 'x'),
- ('w280', [('280', 'двести')], 'x'), ('own', ['своих'], 'x'), ('result', ['результат'], 'x'), ('rW', [WR_], 'x'), ('rS', [S_], 'x'), ('rRL', [R_], 'x'), ('trainer', ['тренер'], 'x'), ('next', ['а', 'что', 'будет'], 'x')]
+ ('w280', [('280', 'двести')], 'x'), ('own', ['своих'], 'x'), ('result', ['результат'], 'x'), ('rW', [WR_], 'x'), ('rS', [S_], 'x'), ('rRL', [R_], 'x'), ('overall', ['общий'], 'x'), ('moral', ['ии', 'отличный'], 'x'), ('trainer', ['тренер'], 'x'), ('next', ['а', 'что', 'будет'], 'x')]
 T = {}; pos = 0
 for key, seq, mode in A:
     i = find(seq, pos)
@@ -36,8 +36,6 @@ for key, seq, mode in A:
     T[key] = round(W[j]['s'], 2); pos = i + 1
 for k, (a, b) in TL['clips'].items(): T[k] = round(a, 2); T[k + '_end'] = round(b, 2)
 T['END'] = TL['dur']
-T['overall'] = round(T['rRL'] + (T['trainer'] - T['rRL']) * 0.5, 2)   # whisper dropped «…тоже по шесть с половиной. Общий балл…»
-T['moral'] = round(T['trainer'] - 1.0, 2)
 D = {k: [[w['w'], w['s'], w['e']] for w in v] for k, v in TL['dwords'].items()}
 open('edit/times.jsx', 'w').write('export const T = ' + json.dumps(T) + '\nexport const D = ' + json.dumps(D, ensure_ascii=False) + '\n')
 print(json.dumps(T))
