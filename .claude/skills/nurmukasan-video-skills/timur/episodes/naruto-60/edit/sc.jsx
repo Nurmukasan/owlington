@@ -155,9 +155,9 @@ shot(T.xp, ({ at, dur }) => (
     <Chip at={0.05} dur={dur - 0.05} x={70} y={262} text="ОПЫТ КЛОНОВ" color={C.gold} fg={C.ink} size={18} />
     <Chip at={rel(at, 'orig')} dur={dur - rel(at, 'orig')} x={70} y={322} text="→ ОРИГИНАЛУ" color={C.mint} fg={C.ink} size={18} />
     {[['L', 470, 300], ['R', 80, 420], ['W', 480, 470], ['S', 90, 560]].map(([k, x0, y0], i) => {
-      const t0 = 0.4 + i * 0.3, d = 0.9
+      const t0 = 0.25 + i * 0.2, d = Math.min(0.7, dur - 0.25 - i * 0.2)
       return (
-        <Layer at={t0} dur={Math.min(d, dur - t0)} animate={[{ property: 'offsetX', keyframes: [{ at: 0, value: 0 }, { at: d, value: 320 - x0, easing: 'ease-in' }] }, { property: 'offsetY', keyframes: [{ at: 0, value: 0 }, { at: d, value: 690 - y0, easing: 'ease-in' }] }, { property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.1, value: 1 }, { at: d * 0.8, value: 1 }, { at: d, value: 0 }] }]}>
+        <Layer at={t0} dur={d} animate={[{ property: 'offsetX', keyframes: [{ at: 0, value: 0 }, { at: d, value: 320 - x0, easing: 'ease-in' }] }, { property: 'offsetY', keyframes: [{ at: 0, value: 0 }, { at: d, value: 690 - y0, easing: 'ease-in' }] }, { property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.1, value: 1 }, { at: d * 0.8, value: 1 }, { at: d, value: 0 }] }]}>
           <rect x={x0 - 4} y={y0 - 4} width={98} height={44} fill={C.ink} /><rect x={x0} y={y0} width={90} height={36} fill={SK[k]} />
           {Tx(x0, y0 + 11, 90, 14, C.ink, '+XP', 'center')}
         </Layer>

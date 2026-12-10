@@ -84,7 +84,7 @@ at(T['best'], ding())
 at(T['jutsu'] - 0.35, shing()); at(T['jutsu'] - 0.02, thud())
 at(T['four4'] - 0.1, poof(1.0)); at(T['four4'] + 0.05, poof(0.7)); at(T['four4'] + 0.2, poof(0.7)); at(T['fourN'], power())
 for k in ('one', 'two', 'three', 'fourth'): at(T[k], pop()); at(T[k] + 0.03, whoosh())
-for i in range(4): at(T['xp'] + 0.4 + i * 0.3 + 0.85, coin())
+for i in range(4): at(T['xp'] + 0.73 + i * 0.2, coin())
 at(T['orig'], levelup())
 # day 30 and the speaking mock
 at(T['d30'] + 0.05, big()); at(T['L30'], coin()); at(T['R30'], coin()); at(T['R30'] + 0.35, pop()); at(T['R30'] + 0.55, pop())
