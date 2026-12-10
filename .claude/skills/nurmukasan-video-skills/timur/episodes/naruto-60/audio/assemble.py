@@ -68,6 +68,10 @@ for c in cuts:
         _, m, name = c
         keep(cur, m); cur = m
         x, off = trim(load(name + '.mp3'))
+        if name == 'mock':   # end on "...Very... green." (the voice's "dattebayo" there came out as "that's vital")
+            gr = [d for d in W['mock'] if 'green' in d['w'].lower()][-1]
+            x = x[: int((gr['e'] - off + 0.15) * SR)]
+            W['mock'] = [d for d in W['mock'] if d['s'] <= gr['s']]
         if name == 'easy':
             cake = next(d for d in W['easy'] if 'cake' in d['w'].lower())
             x = x[: int((cake['e'] - off + 0.12) * SR)]
