@@ -33,10 +33,11 @@ big = lambda: cat([tone(f, 0.08, 0.13, k=12) for f in (392, 523, 659)] + [tone(7
 down = lambda: cat([tone(f, 0.11, 0.12, k=10) for f in (523, 440, 349, 294)])
 coin = lambda: cat([tone(988, 0.06, 0.11, k=18), tone(1318, 0.18, 0.1, k=10)])
 hoot = lambda: tri(420, 0.18, 0.5) + tri(380, 0.18, 0.35)
-ding = lambda: tone(1046, 0.45, 0.12, k=6) + np.pad(tone(1568, 0.3, 0.05, k=8), (0, int(SR * 0.15)))
+ding = lambda: mixs(tone(1046, 0.45, 0.12, k=6), tone(1568, 0.3, 0.05, k=8))
 fanfare_sad = lambda: cat([tone(f, d, 0.11, k=6) for f, d in ((523, 0.14), (494, 0.14), (466, 0.14), (440, 0.45))])
 levelup = lambda: cat([tone(f, 0.06, 0.1, k=14) for f in (523, 659, 784, 1046)] + [tone(1318, 0.35, 0.09, k=6)])
-buzz = lambda: tone(165, 0.22, 0.2, k=10) + tone(123, 0.28, 0.16, k=8)          # a soft low "bonk" for a wrong answer
+mixs = lambda *xs: sum(np.pad(x, (0, max(len(y) for y in xs) - len(x))) for x in xs)
+buzz = lambda: mixs(tone(165, 0.22, 0.2, k=10), tone(123, 0.28, 0.16, k=8))          # a soft low "bonk" for a wrong answer
 def sweep(d, f0, f1, v=0.13):
     t = np.arange(int(SR * d)) / SR; ph = 2 * np.pi * np.cumsum(f0 + (f1 - f0) * t / d) / SR
     return np.sin(ph) * v * 0.7 * env(len(t), a=0.02, k=3)
@@ -53,7 +54,7 @@ stamp = lambda: thud() * 0.7
 at(0.0, thud()); at(0.05, tone(220, 0.6, 0.1, k=3))
 at(T['h_stuck'] - 0.05, down())
 at(T['h_plan'] - 0.08, whoosh()); at(T['h_plan'], power()); at(T['h_score'], coin())
-at(T['h_err'] - 0.08, thud()); at(T['h_err'], tone(147, 0.9, 0.16, k=2.5) + np.pad(tone(139, 0.9, 0.1, k=2.5), (0, 0)))
+at(T['h_err'] - 0.08, thud()); at(T['h_err'], mixs(tone(147, 0.9, 0.16, k=2.5), tone(139, 0.9, 0.1, k=2.5)))
 # day 0: the full mock (the textbook crossed out, the timer ticking), the result, the weak spot
 at(T['day0'] + 0.05, big()); at(T['first'], pop()); at(T['first'] + 0.35, buzz()); at(T['first'] + 1.0, coin())
 for k in range(3): at(T['timer'] + k * 0.5, tick())
