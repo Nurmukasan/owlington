@@ -49,8 +49,8 @@ export function busInside() {
 }
 // the seat backs in front of the seated passengers (drawn over them, so only heads, shoulders and arms show)
 export const busSeats = () => boxes([
-  [-6, 176, 46, 28, '#2e51a6'], [-6, 176, 46, 3, '#5d7ec8'], [-6, 168, 6, 10, '#2e51a6'], [34, 168, 6, 10, '#2e51a6'], [-6, 204, 46, 4, '#1d3a80'],
-  [104, 176, 46, 28, '#2e51a6'], [104, 176, 46, 3, '#5d7ec8'], [104, 168, 6, 10, '#2e51a6'], [144, 168, 6, 10, '#2e51a6'], [104, 204, 46, 4, '#1d3a80'],
+  [-6, 188, 46, 18, '#2e51a6'], [-6, 188, 46, 3, '#5d7ec8'], [-6, 182, 6, 8, '#2e51a6'], [34, 182, 6, 8, '#2e51a6'], [-6, 204, 46, 4, '#1d3a80'],
+  [104, 188, 46, 18, '#2e51a6'], [104, 188, 46, 3, '#5d7ec8'], [104, 182, 6, 8, '#2e51a6'], [144, 182, 6, 8, '#2e51a6'], [104, 204, 46, 4, '#1d3a80'],
 ])
 
 // an unfamiliar district at dusk: warehouses with roll-up doors, a factory chimney, a street lamp just switching on,
@@ -58,7 +58,7 @@ export const busSeats = () => boxes([
 export function crossroad() {
   const o = [...bands(['#f6c08a', '#f2a07a', '#d8806e', '#a86a7e', '#6a4a70'], 0, 130, -20, 190)]
   o.push(...disc(30, 104, 9, '#ffe7a8'))
-  o.push(...skyline(-20, 130, 190, 12, ['#5a4468', '#4a3a58', '#6a4a70'], ['#ffd23f']))
+  o.push(...skyline(-20, 130, 190, 12, ['#5a4468', '#4a3a58', '#6a4a70'], ['#ffd23f']), [-20, 126, 190, 18, '#4a3a58'])
   o.push([-20, 92, 64, 50, '#6a6478'], [-20, 92, 64, 3, '#8a8498'])
   for (let y = 104; y < 140; y += 3) o.push([-12, y, 26, 1, '#5a5468'], [20, y, 18, 1, '#5a5468'])
   o.push([50, 84, 44, 58, '#7a6e7e'], [50, 84, 44, 3, '#9a8e9e'], [58, 100, 28, 42, '#5a5468'])
