@@ -48,16 +48,16 @@ function ChatCard({ at, dur, app, user, ai, tAi, lines = 3, y = 262, aiColor = C
   )
 }
 // the prompt being typed: the logo, «ПРОМПТ», then each line appears on its word
-function PromptCard({ at, dur, app, rows }) {
-  const x = 70, y = 262, w = 580
+function PromptCard({ at, dur, app, rows, y = 262, w = 580, gap = 46 }) {
+  const x = 70
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
-      {box(x, y, w, 64 + rows.length * 46, C.gold, C.navy1)}
+      {box(x, y, w, 64 + rows.length * gap, C.gold, C.navy1)}
       {logo(app, x + 14, y + 12)}
       {Tx(x + 54, y + 20, 400, 13, C.gold, 'ПРОМПТ')}
       {rows.map(([t, s, col], i) => (
         <Layer {...fit(s, dur, dur)} animate={popSlide(0.15)}>
-          {Tx(x + 22, y + 62 + i * 46, 540, 15, col || C.white, t)}
+          {Tx(x + 22, y + 62 + i * gap, w - 40, 15, col || C.white, t)}
         </Layer>
       ))}
     </Layer>
@@ -215,7 +215,7 @@ shot(0, ({ at, dur }) => (
 // 02 last time: the AI said 7.5, the examiner 6.0 — why?
 shot(T.recap, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="examB" zoom={[1.0, 1.06]}>
-    {box(70, 200, 380, 150, C.red, C.navy1)}
+    <Layer {...fit(rel(at, 'r75') - 0.1, dur, dur)} animate={popSlide()}>{box(70, 200, 380, 150, C.red, C.navy1)}</Layer>
     <Layer {...fit(rel(at, 'r75'), dur, dur)} animate={popSlide(0.12)}>{logo('claude', 88, 222)}{Tx(126, 230, 200, 14, C.grey3, 'ИИ:')}{Tx(300, 222, 130, 30, C.mintL, '7.5', 'right')}</Layer>
     <Layer {...fit(rel(at, 'r6'), dur, dur)} animate={popSlide(0.12)}>{Tx(88, 292, 240, 14, C.grey3, 'ЭКЗАМЕНАТОР:')}{Tx(300, 284, 130, 30, C.red, '6.0', 'right')}</Layer>
     <BigTitle at={rel(at, 'why')} dur={dur - rel(at, 'why')} y={420} text="ПОЧЕМУ?" size={44} />
@@ -233,7 +233,7 @@ shot(T.two, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="prompt" zoom={[1.0, 1.06]} swaps={blinks('prompt_b', [1.5, 4.2])}>
     {hud('ДЕНЬ 31', 3)}
     <Chip at={0.05} dur={rel(at, 'first') - 0.05} x={70} y={262} text="2 ШАГА" color={C.gold} fg={C.ink} size={20} />
-    <PromptCard at={rel(at, 'first')} dur={dur - rel(at, 'first')} app="claude" rows={[
+    <PromptCard at={rel(at, 'first')} dur={dur - rel(at, 'first')} app="claude" y={436} gap={40} rows={[
       ['+ ОФИЦИАЛЬНЫЕ КРИТЕРИИ IELTS', 0.15, C.mintL], ['(в открытом доступе)', rel(at, 'open') - rel(at, 'first'), C.grey3],
       ['Будь самым строгим экзаменатором.', rel(at, 'strict') - rel(at, 'first')], ['Сначала найди, за что снизить.', rel(at, 'lower') - rel(at, 'first'), C.red]]} />
   </Sc>
@@ -265,7 +265,7 @@ shot(T.d35, ({ at, dur }) => (
 shot(T.d45, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="unfin" zoom={[1.04, 1.14]} swaps={blinks('unfin_b', [2.0])}>
     {hud('ДЕНЬ 45', 4)}
-    <BigTitle at={0.05} dur={rel(at, 'unfin') - 0.05} y={262} text="ПОВОРОТ!" size={48} />
+    <BigTitle at={0.05} dur={rel(at, 'unfin') - 0.05} y={200} text="ПОВОРОТ!" size={48} />
     <Chip at={rel(at, 'unfin')} dur={dur - rel(at, 'unfin')} x={70} y={262} text="ЭССЕ НЕ ДОПИСАНО" color={C.red} size={16} />
     <Chip at={rel(at, 'never')} dur={dur - rel(at, 'never')} x={70} y={326} text="ИИ НЕ ЗАСЕКАЛ ВРЕМЯ" color={C.navy3} size={15} />
   </Sc>
@@ -282,7 +282,7 @@ shot(T.m40, ({ at, dur }) => (
 shot(T.speak, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="speak" zoom={[1.0, 1.06]} swaps={talk('speak_t', 0.2, rel(at, 'l5'))}>
     {hud('ДЕНЬ 50', 4)}
-    <PromptCard at={0.05} dur={rel(at, 'l5') - 0.05} app="chatgpt" rows={[['SPEAKING · PART 3', 0.1, SK.S], ['«А почему?»', rel(at, 'argue')], ['«А если наоборот?»', rel(at, 'argue') + 0.8]]} />
+    <PromptCard at={0.05} dur={rel(at, 'l5') - 0.05} app="chatgpt" w={380} rows={[['SPEAKING · PART 3', 0.1, SK.S], ['«А почему?»', rel(at, 'argue')], ['«А если наоборот?»', rel(at, 'argue') + 0.8]]} />
     <ErrList at={rel(at, 'l5')} dur={dur - rel(at, 'l5')} rows={[['АРТИКЛИ', 0.1], ['СВЯЗКИ', 0.2]]} tCount={0.1} count={5} />
     <Layer at={rel(at, 'l3')} dur={dur - rel(at, 'l3')} centre animate={popScale(0.2)}>{box(330, 300, 120, 70, C.mint, C.navy1)}{Tx(330, 318, 120, 30, C.mintL, '→ 3', 'center')}</Layer>
   </Sc>
@@ -291,6 +291,7 @@ shot(T.speak, ({ at, dur }) => (
 shot(T.d58, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="offline" zoom={[1.0, 1.08]} swaps={[...blinks('offline_b', [1.4]), ['offline_h', rel(at, 'finds') + 0.3, dur]]}>
     {hud('ДЕНЬ 58', 4)}
+    <BigTitle at={0.05} dur={rel(at, 'offline') - 0.05} y={262} text="ДЕНЬ 58" size={48} />
     <Chip at={rel(at, 'offline')} dur={dur - rel(at, 'offline')} x={70} y={262} text="НЕТ ИНТЕРНЕТА" color={C.red} size={18} />
     <NoAI at={rel(at, 'noai')} dur={rel(at, 'writes') - rel(at, 'noai')} />
     <Chip at={rel(at, 'writes')} dur={dur - rel(at, 'writes')} x={70} y={330} text="ПИШЕТ САМ" color={C.navy3} size={16} />
