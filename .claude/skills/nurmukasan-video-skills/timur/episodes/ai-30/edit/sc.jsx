@@ -288,9 +288,9 @@ shot(T.check, ({ at, dur }) => (
 shot(T.lesson2, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="end" zoom={[1.02, 1.08]} swaps={blinks('end_b', [1.4])}>
     <Chip at={0.05} dur={dur - 0.05} x={70} y={262} text="УРОК №2" color={C.gold} fg={C.ink} size={18} />
-    <BigTitle at={rel(at, 'helper')} dur={dur - rel(at, 'helper')} y={340} text="ИИ = ПОМОЩНИК" size={30} />
-    <Chip at={rel(at, 'helper') + 0.9} dur={dur - rel(at, 'helper') - 0.9} x={70} y={400} text="НЕ ИСТИНА" color={C.red} size={18} />
-    <Chip at={rel(at, 'verify')} dur={dur - rel(at, 'verify')} x={70} y={462} text="ПРОВЕРЯЙ!" color={C.mint} fg={C.ink} size={18} />
+    <Chip at={rel(at, 'helper')} dur={dur - rel(at, 'helper')} x={70} y={330} text="ИИ = ПОМОЩНИК" color={C.navy3} size={18} />
+    <Chip at={rel(at, 'helper') + 0.9} dur={dur - rel(at, 'helper') - 0.9} x={70} y={394} text="НЕ ИСТИНА" color={C.red} size={18} />
+    <Chip at={rel(at, 'verify')} dur={dur - rel(at, 'verify')} x={70} y={458} text="ПРОВЕРЯЙ!" color={C.mint} fg={C.ink} size={18} />
   </Sc>
 ))
 // 20 day 30: the AI rates the new essay 7.5
