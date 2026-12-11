@@ -59,7 +59,7 @@ function AlarmCard({ at, dur, tSnooze, tThree }) {
       {Tx(86, y + 100, 348, 11, C.grey3, 'ALARM', 'center')}
       <rect x={110} y={y + 150} width={140} height={50} fill="#3a62b8" />{Tx(110, y + 168, 140, 13, C.white, 'SNOOZE', 'center')}
       <rect x={270} y={y + 150} width={140} height={50} fill="#605f71" />{Tx(270, y + 168, 140, 13, C.white, 'DISMISS', 'center')}
-      <Layer {...fit(tSnooze, dur, dur)}><rect x={104} y={y + 144} width={152} height={62} fill="none" stroke={C.gold} strokeWidth={4} /></Layer>
+      <Layer {...fit(tSnooze, dur, dur)}><rect x={104} y={y + 144} width={152} height={62} fill="none" strokeColor={C.gold} strokeWidth={4} /></Layer>
       {[0, 0.35, 0.7].map((d, i) => <Layer {...fit(tThree + d, dur, dur)} centre animate={popScale(0.15)}><rect x={110 + i * 50} y={y + 214} width={40} height={30} fill={C.gold} />{Tx(110 + i * 50, y + 222, 40, 12, C.ink, '×' + (i + 1), 'center')}</Layer>)}
     </Layer>
   )
