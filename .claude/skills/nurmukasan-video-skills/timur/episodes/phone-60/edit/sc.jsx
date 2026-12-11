@@ -30,21 +30,21 @@ const Sc = ({ base, zoom = [1, 1.06], ...o }) => {
 // a phone frame (left column): dark body, a screen, a notch; children are drawn on the screen (x 96-424)
 const phone = (y, h, scr = '#f4f2fa') => [<rect x={70} y={y} width={380} height={h} fill={C.ink} />, <rect x={78} y={y + 8} width={364} height={h - 16} fill="#2e2a3c" />,
   <rect x={86} y={y + 16} width={348} height={h - 32} fill={scr} />, <rect x={230} y={y + 10} width={60} height={4} fill="#605f71" />]
-// a simple app icon drawn in code (no brand logos): gear, play, gamepad, note, pin
+// the apps' own icons, pixelated (logos/logo_*.png): settings gear, TikTok, Brawl Stars, Spotify, 2GIS
 function icon(k, x, y, s = 56) {
   const c = { sys: '#8d8b9c', tt: '#1a1424', game: '#5d3ab0', music: '#2f8a6a', maps: '#d8323c' }[k], q = s / 8
   const g = { sys: [[3, 1, 2, 6], [1, 3, 6, 2], [2, 2, 4, 4]], tt: [[3, 2, 1, 4], [4, 3, 1, 2]], game: [[1, 3, 6, 3], [2, 2, 1, 1], [5, 2, 1, 1]], music: [[4, 1, 2, 1], [5, 1, 1, 5], [3, 5, 2, 2]], maps: [[3, 1, 2, 4], [2, 2, 4, 2], [4, 5, 1, 2]] }[k]
   return [<rect x={x} y={y} width={s} height={s} fill={c} />, ...g.map(([a, b, w, h]) => <rect x={x + a * q} y={y + b * q} width={w * q} height={h * q} fill={k === 'tt' ? '#f05a8a' : C.white} />)]
 }
 function AppGrid({ at, dur, t }) {
-  const keys = [['sys', 'SYSTEM'], ['tt', 'TIKTOK'], ['game', 'GAMES'], ['music', 'MUSIC'], ['maps', 'MAPS']]
+  const keys = [['sys', 'SYSTEM'], ['tt', 'TIKTOK'], ['games', 'GAMES'], ['music', 'MUSIC'], ['maps', 'MAPS']]
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
       {box(70, 470, 580, 150, C.blue3, C.navy1)}
       {keys.map(([k, n], i) => (
         <Layer {...fit(t[i], dur, dur)} centre animate={popScale(0.2)}>
-          {icon(k, 96 + i * 110, 492)}{Tx(76 + i * 110, 560, 96, 10, C.white, n, 'center')}
-          <rect x={136 + i * 110} y={486} width={20} height={20} fill={C.mint} />{Tx(136 + i * 110, 490, 20, 10, C.ink, 'EN', 'center')}
+          <rect x={92 + i * 110} y={488} width={64} height={64} fill={C.ink} />{logo(k, 96 + i * 110, 492, 56)}{Tx(76 + i * 110, 560, 96, 10, C.white, n, 'center')}
+          <rect x={132 + i * 110} y={480} width={28} height={18} fill={C.mint} />{Tx(132 + i * 110, 484, 28, 10, C.ink, 'EN', 'center')}
         </Layer>
       ))}
     </Layer>

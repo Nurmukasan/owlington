@@ -12,6 +12,7 @@ export default async ({ project }) => {
   const p = await project({ dir: '.', size: '720x1280', fps: 24, background: C.navy1 })
   await p.add('../fonts/PressStart2P-Regular.ttf')
   for (const k of PLATES) IMG[k] = await p.add(`plates/${k}.png`)
+  for (const k of ['sys', 'tt', 'games', 'music', 'maps']) IMG['logo_' + k] = await p.add(`logos/logo_${k}.png`)
   const voice = await p.add('../audio/voice.wav')
   const shots = [...SHOTS].sort((a, b) => a[0] - b[0])
   p.compose(
