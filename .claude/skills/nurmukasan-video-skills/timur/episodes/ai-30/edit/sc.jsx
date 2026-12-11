@@ -119,7 +119,7 @@ function VeryGood({ at, dur, t0, t1, n = 20 }) {
 }
 // the made-up rule in the chat, then the Cambridge check crosses it out
 function FakeRule({ at, dur, tCross }) {
-  const x = 70, y = 262, w = 380
+  const x = 70, y = 262, w = 380, c = fit(tCross, dur, dur)
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
       {box(x, y, w, 170, C.blue3, C.navy1)}
@@ -128,9 +128,9 @@ function FakeRule({ at, dur, tCross }) {
       {Tx(x + 20, y + 62, 340, 14, C.white, '«After "suggest" use', 'left', 1.5)}
       {Tx(x + 20, y + 90, 340, 14, C.white, 'TO + verb»', 'left', 1.5)}
       {Tx(x + 20, y + 128, 340, 12, C.mintL, 'Уверенность: 100%')}
-      <Layer {...fit(tCross, dur, dur)}>
+      <Layer {...c}>
         <rect x={x + 14} y={y + 100} width={350} height={4} fill={C.red} animate={[{ property: 'width', keyframes: [{ at: 0, value: 0 }, { at: 0.25, value: 350 }] }]} />
-        <Layer {...fit(0.2, dur, dur)} centre animate={popScale(0.2)}>{box(x, y + 190, w, 64, C.red, C.navy1)}{Tx(x + 18, y + 212, 340, 14, C.white, 'CAMBRIDGE: SUGGEST + -ING')}</Layer>
+        <Layer {...fit(0.2, c.dur, c.dur)} centre animate={popScale(0.2)}>{box(x, y + 190, w, 64, C.red, C.navy1)}{Tx(x + 18, y + 212, 340, 14, C.white, 'CAMBRIDGE: SUGGEST + -ING')}</Layer>
       </Layer>
     </Layer>
   )
