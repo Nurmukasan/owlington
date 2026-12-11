@@ -70,7 +70,6 @@ function FeedCard({ at, dur, tCount }) {
     <Layer at={at} dur={dur} animate={popSlide()}>
       {phone(y, 300, '#1a1424')}
       <rect x={86} y={y + 16} width={348} height={268} fill="#26264f" />
-      <rect x={230} y={y + 110} width={0} height={0} fill={C.white} />
       {[0, 1, 2].map((i) => <rect x={236 + i * 6} y={y + 120 + i * 6} width={6} height={44 - i * 12} fill={C.white} opacity={0.9} />)}
       <rect x={110} y={y + 236} width={300} height={22} fill="#05060f" opacity={0.7} />{Tx(110, y + 241, 300, 11, C.gold, 'WAIT FOR IT...', 'center')}
       <Layer {...fit(tCount, dur, dur)} centre animate={popScale(0.2)}>{box(300, y + 30, 120, 50, C.red, C.navy1)}{Tx(300, y + 46, 120, 14, C.white, '100/ДЕНЬ', 'center')}</Layer>
