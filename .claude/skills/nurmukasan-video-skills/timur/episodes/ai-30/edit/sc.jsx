@@ -76,7 +76,7 @@ function TwoWays({ at, dur, tGood }) {
         {box(x, y + 116, w, 96, C.mint, C.navy1)}
         {Tx(x + 20, y + 134, 540, 13, C.mint, 'КАК НАДО')}
         {Tx(x + 20, y + 168, 540, 15, C.white, 'ТЫ ПИШЕШЬ → ИИ ПРОВЕРЯЕТ')}
-        {Tx(x + 440, y + 168, 120, 15, C.mint, 'РОСТ ↑', 'right')}
+        {Tx(x + 440, y + 168, 120, 15, C.mint, 'РОСТ +', 'right')}
       </Layer>
     </Layer>
   )
@@ -92,7 +92,7 @@ function ReadCard({ at, dur, tQ }) {
       {Tx(x + 20, y + 56, 340, 16, C.ink, 'THE LAST MATCH')}
       {[300, 320, 280, 310].map((wd, i) => <rect x={x + 20} y={y + 88 + i * 14} width={wd} height={6} fill="#b8b4c4" />)}
       <Layer {...fit(tQ, dur, dur)} animate={popSlide(0.15)}>
-        {['1. TRUE / FALSE / NOT GIVEN', '2. TRUE / FALSE / NOT GIVEN', '3. MATCH THE HEADING'].map((q, i) => [
+        {['1. TRUE / FALSE / NG', '2. TRUE / FALSE / NG', '3. MATCH HEADINGS'].map((q, i) => [
           <rect x={x + 20} y={y + 160 + i * 40} width={336} height={30} fill={i === 0 ? '#fff3b0' : '#eeeaf4'} />,
           Tx(x + 30, y + 168 + i * 40, 320, 12, '#2e3a6a', q)])}
       </Layer>
@@ -171,7 +171,7 @@ shot(T.rule, ({ at, dur }) => {
   return (
     <Sc at={at} dur={dur} base="rule" zoom={[1.0, 1.06]} swaps={blinks('rule_b', [1.4])}>
       {hud('ДЕНЬ 0')}{sk(dur, S0)}
-      <PowerUp at={0.05} dur={p - 0.05} icon="book" title="ТОЛЬКО ИИ" sub="БЕЗ РЕПЕТИТОРОВ И КУРСОВ" tab="ПРАВИЛО" y={300} />
+      <PowerUp at={0.05} dur={p - 0.05} icon="book" title="ТОЛЬКО ИИ" sub="БЕЗ РЕПЕТИТОРОВ" tab="ПРАВИЛО" y={300} />
       <BigTitle at={p} dur={dur - p} y={300} text="ЧАСТЬ 1: ДНИ 1-30" size={30} />
     </Sc>
   )
@@ -290,7 +290,7 @@ shot(T.lesson2, ({ at, dur }) => (
     <Chip at={0.05} dur={dur - 0.05} x={70} y={262} text="УРОК №2" color={C.gold} fg={C.ink} size={18} />
     <BigTitle at={rel(at, 'helper')} dur={dur - rel(at, 'helper')} y={340} text="ИИ = ПОМОЩНИК" size={30} />
     <Chip at={rel(at, 'helper') + 0.9} dur={dur - rel(at, 'helper') - 0.9} x={70} y={400} text="НЕ ИСТИНА" color={C.red} size={18} />
-    <Chip at={rel(at, 'verify')} dur={dur - rel(at, 'verify')} x={70} y={462} text="✓ ПРОВЕРЯЙ" color={C.mint} fg={C.ink} size={18} />
+    <Chip at={rel(at, 'verify')} dur={dur - rel(at, 'verify')} x={70} y={462} text="ПРОВЕРЯЙ!" color={C.mint} fg={C.ink} size={18} />
   </Sc>
 ))
 // 20 day 30: the AI rates the new essay 7.5
@@ -311,7 +311,7 @@ shot(T.live, ({ at, dur }) => {
         {logo('claude', 88, 222)}{Tx(126, 230, 200, 14, C.grey3, 'ИИ:')}{Tx(300, 222, 130, 30, C.mintL, '7.5', 'right')}
         {Tx(88, 290, 240, 14, C.grey3, 'ЭКЗАМЕНАТОР:')}{Tx(300, 282, 130, 30, C.red, '6.0', 'right')}
         <rect x={88} y={334} width={344} height={4} fill="#3a3a6e" />
-        {Tx(88, 352, 340, 18, C.gold, 'РАЗНИЦА: −1.5', 'center')}
+        {Tx(88, 352, 340, 18, C.gold, 'РАЗНИЦА: -1.5', 'center')}
       </Layer>
     </Scene>
   )
