@@ -69,7 +69,7 @@ function FeedCard({ at, dur, tCount }) {
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
       {phone(y, 300, '#1a1424')}
-      <rect x={86} y={y + 16} width={348} height={268} fill="#26264f" />
+      <rect x={86} y={y + 16} width={348} height={268} fill="#26264f" />{logo('tt', 96, y + 26, 36)}
       {[0, 1, 2].map((i) => <rect x={236 + i * 6} y={y + 120 + i * 6} width={6} height={44 - i * 12} fill={C.white} opacity={0.9} />)}
       <rect x={110} y={y + 236} width={300} height={22} fill="#05060f" opacity={0.7} />{Tx(110, y + 241, 300, 11, C.gold, 'WAIT FOR IT...', 'center')}
       <Layer {...fit(tCount, dur, dur)} centre animate={popScale(0.2)}>{box(300, y + 30, 120, 50, C.red, C.navy1)}{Tx(300, y + 46, 120, 14, C.white, '100/ДЕНЬ', 'center')}</Layer>
@@ -81,7 +81,7 @@ function GameChat({ at, dur, tMute }) {
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
       {box(70, y, 380, 200, C.blue3, C.navy1)}
-      {Tx(90, y + 18, 340, 12, C.grey3, 'ГОЛОСОВОЙ ЧАТ · 3')}
+      {logo('games', 88, y + 10, 30)}{Tx(128, y + 18, 300, 12, C.grey3, 'ГОЛОСОВОЙ ЧАТ · 3')}
       {rows.map(([n, c], i) => [<rect x={90} y={y + 52 + i * 46} width={28} height={28} fill={c} />, Tx(132, y + 60 + i * 46, 220, 14, C.white, n)])}
       {[0, 1].map((i) => <Layer at={0} dur={dur} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 1 }, { at: 0.25, value: 0.2 }, { at: 0.5, value: 1 }], loop: true }]}><rect x={350} y={y + 58 + i * 46} width={60} height={14} fill={C.mint} /></Layer>)}
       <Layer {...fit(tMute, dur, dur)} centre animate={popScale(0.2)}>{Tx(330, y + 150, 100, 14, C.red, '...', 'right')}</Layer>
@@ -108,7 +108,7 @@ function MapCard({ at, dur, tSay, tAway }) {
       <rect x={100} y={y + 124} width={110} height={10} fill="#3a62b8" /><rect x={204} y={y + 60} width={10} height={74} fill="#3a62b8" />
       <rect x={196} y={y + 176} width={22} height={22} fill="#3a62b8" /><rect x={201} y={y + 181} width={12} height={12} fill={C.white} />
       <Layer {...fit(tSay, dur, dur)} animate={popSlide(0.15)}>
-        <rect x={86} y={y + 16} width={348} height={52} fill="#2f8a6a" />{Tx(96, y + 34, 330, 14, C.white, 'MAKE A U-TURN', 'center')}
+        <rect x={86} y={y + 16} width={348} height={52} fill="#2f8a6a" />{logo('maps', 94, y + 22, 40)}{Tx(140, y + 34, 290, 14, C.white, 'MAKE A U-TURN', 'center')}
       </Layer>
       <Layer {...fit(tAway, dur, dur)}><rect x={214} y={y + 124} width={210} height={10} fill={C.red} /><rect x={410} y={y + 108} width={14} height={42} fill={C.red} /></Layer>
     </Layer>
