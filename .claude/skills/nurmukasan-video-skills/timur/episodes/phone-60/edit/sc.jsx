@@ -331,11 +331,11 @@ shot(T.tip5, ({ at, dur }) => (
 shot(T.d60, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="hallw" zoom={[1.0, 1.08]} swaps={blinks('hallw_b', [1.2])}>
     <BigTitle at={0.05} dur={dur - 0.05} y={400} text="ДЕНЬ 60" size={48} />
-    <Chip at={rel(at, 'exam')} dur={dur - rel(at, 'exam')} x={70} y={470} text="ЭКЗАМЕН" color={C.navy3} size={18} />
+    <Chip at={Math.min(rel(at, 'exam'), dur - 0.5)} dur={dur - Math.min(rel(at, 'exam'), dur - 0.5)} x={70} y={470} text="ЭКЗАМЕН" color={C.navy3} size={18} />
   </Sc>
 ))
 // 20 the result in the order it is read: L 7.0, R 6.5, S 6.0, W 5.5 -> 6.25 -> 6.5
-shot(T.rL - 0.5, ({ at, dur }) => (
+shot(T.rL - 0.15, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="sky" zoom={[1.0, 1.04]}>
     <BigTitle at={0.05} dur={dur - 0.05} y={200} text="РЕЗУЛЬТАТ" size={40} />
     <Scores5 at={0.2} dur={dur - 0.2} rows={[['LISTENING', 6.0, 7.0, SK.L], ['READING', 5.5, 6.5, SK.R], ['SPEAKING', 5.5, 6.0, SK.S], ['WRITING', 5.0, 5.5, SK.W]]}
