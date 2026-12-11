@@ -256,7 +256,7 @@ const bus = (o = {}) => [null, busInside(),
 const cross = (o = {}) => [null, crossroad(), glow(660, 360, 160, '#fff1c0', 0.25), Tim({ x: 288, y: 742, p: 9, mode: 'phone', eyes: 'wide', mouth: 'o', sweat: true, ...o })]
 export const PLATES = {
   hook: () => room({ win: 'night', mode: 'podcast', eyes: 'wide', mouth: 'grin', owl: 'open' }), hook_b: () => room({ win: 'night', mode: 'podcast', eyes: 'closed', mouth: 'grin', owl: 'open' }),
-  school: () => school(), school_b: () => school({ eyes: 'closed' }),
+  school: () => school({ x: 440 }), school_b: () => school({ x: 440, eyes: 'closed' }),
   mock0: () => room({ win: 'day', mode: 'arms', eyes: 'half', mouth: 'wavy', owl: 'closed', props: [() => sheet(3), () => timer('0:00')] }),
   rule: () => room({ win: 'day', mode: 'podcast', eyes: 'fierce', mouth: 'grin', owl: 'closed' }), rule_b: () => room({ win: 'day', mode: 'podcast', eyes: 'closed', mouth: 'grin', owl: 'closed' }),
   alarm: () => [...bed({ eyes: 'half', owl: 'open' }), ...pillowPhone()], alarm_c: () => [...bed({ eyes: 'closed', owl: 'open' }), ...pillowPhone()],

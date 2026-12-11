@@ -12,7 +12,7 @@ import { T } from './times.jsx'
 // Three generated concept illustrations (no Timur, no robots) on the explanation beats: ill_subs, ill_ice, ill_io.
 // Room plates: cards stay in the left column (x 70-450) so the owl on the sill stays visible; captions centred at y 872.
 const rel = (at, k) => Math.max(0.05, T[k] - at)
-const hud = (v, dots = 0) => Hud5({ value: v, dots, title: 'ТЕЛЕФОН: EN' })
+const hud = (v, dots = 0) => Hud5({ value: v, dots, title: 'ВСЁ НА EN' })
 const sk = (dur, v, at = 0, flash = []) => <Skills4 at={at} dur={Math.max(0.05, dur - at)} v={v} flash={flash} />
 const S0 = ['6.0', '5.5', '5.0', '5.5'], SW = (w) => ['6.0', '5.5', w, '5.5']
 const darken = (a = 0.5, t = 0.3) => <rect x={0} y={0} width={W} height={H} fill="#0b0c26" animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: t, value: a }] }]} />
@@ -59,7 +59,7 @@ function AlarmCard({ at, dur, tSnooze, tThree }) {
       {Tx(86, y + 100, 348, 11, C.grey3, 'ALARM', 'center')}
       <rect x={110} y={y + 150} width={140} height={50} fill="#3a62b8" />{Tx(110, y + 168, 140, 13, C.white, 'SNOOZE', 'center')}
       <rect x={270} y={y + 150} width={140} height={50} fill="#605f71" />{Tx(270, y + 168, 140, 13, C.white, 'DISMISS', 'center')}
-      <Layer {...fit(tSnooze, dur, dur)}><rect x={104} y={y + 144} width={152} height={62} fill="none" strokeColor={C.gold} strokeWidth={4} /></Layer>
+      <Layer {...fit(tSnooze, dur, dur)}>{[[104, y + 144, 152, 4], [104, y + 202, 152, 4], [104, y + 144, 4, 62], [252, y + 144, 4, 62]].map(([a, b, w, h]) => <rect x={a} y={b} width={w} height={h} fill={C.gold} />)}</Layer>
       {[0, 0.35, 0.7].map((d, i) => <Layer {...fit(tThree + d, dur, dur)} centre animate={popScale(0.15)}><rect x={110 + i * 50} y={y + 214} width={40} height={30} fill={C.gold} />{Tx(110 + i * 50, y + 222, 40, 12, C.ink, '×' + (i + 1), 'center')}</Layer>)}
     </Layer>
   )
@@ -160,7 +160,7 @@ function ListCard({ at, dur, tNo }) {
       <rect x={x} y={y} width={300} height={200} fill={C.ink} /><rect x={x + 6} y={y + 6} width={288} height={188} fill="#fbf8f0" />
       {Tx(x + 20, y + 20, 260, 12, '#6a6070', 'SHOPPING LIST')}
       {['eggs x10', 'milk', 'bread', 'apples x3'].map((t, i) => Tx(x + 20, y + 56 + i * 30, 260, 14, '#2e3a6a', '- ' + t))}
-      <Layer {...fit(tNo, dur, dur)} centre animate={popScale(0.2)}>{box(x + 170, y + 150, 160, 50, C.red, C.navy1)}{Tx(x + 170, y + 166, 160, 16, C.white, '???', 'center')}</Layer>
+      <Layer {...fit(tNo, dur, dur)} centre animate={popScale(0.2)}>{box(x + 230, y - 30, 140, 50, C.red, C.navy1)}{Tx(x + 230, y - 14, 140, 16, C.white, '???', 'center')}</Layer>
     </Layer>
   )
 }
@@ -186,10 +186,10 @@ const shot = (t, fn) => SHOTS.push([t > 0 ? t - 0.08 : 0, fn])
 // 01 the question on frame 0; the phone's language switched to English
 shot(0, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="hook" zoom={[1.16, 1.05]} swaps={blinks('hook_b', [2.3])}>
-    <Layer at={0} dur={dur}>{HookTitle({ y: 140, text: 'ЧТО БУДЕТ, ЕСЛИ', size: 34 })}{HookTitle({ y: 200, text: '60 ДНЕЙ С ТЕЛЕФОНОМ', size: 26, color: C.white, under: C.blue2 })}{HookTitle({ y: 250, text: 'НА АНГЛИЙСКОМ?', size: 30, color: C.white, under: C.blue2 })}</Layer>
+    <Layer at={0} dur={dur}>{HookTitle({ y: 136, text: 'ЧТО БУДЕТ, ЕСЛИ', size: 34 })}{HookTitle({ y: 206, text: '60 ДНЕЙ С ТЕЛЕФОНОМ', size: 26, color: C.white, under: C.blue2 })}{HookTitle({ y: 268, text: 'НА АНГЛИЙСКОМ?', size: 30, color: C.white, under: C.blue2 })}</Layer>
     <Layer at={0.8} dur={dur - 0.8} animate={popSlide()}>
-      {box(70, 330, 380, 110, C.mint, C.navy1)}{Tx(90, 348, 340, 11, C.grey3, 'SETTINGS')}
-      {Tx(90, 384, 200, 15, C.white, 'Language')}{Tx(270, 384, 160, 15, C.mintL, 'ENGLISH', 'right')}
+      {box(70, 350, 380, 110, C.mint, C.navy1)}{Tx(90, 368, 340, 11, C.grey3, 'SETTINGS')}
+      {Tx(90, 404, 200, 15, C.white, 'Language')}{Tx(270, 404, 160, 15, C.mintL, 'ENGLISH', 'right')}
     </Layer>
   </Sc>
 ))
