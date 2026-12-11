@@ -145,7 +145,7 @@ shot(0, ({ at, dur }) => (
     <Layer at={0} dur={dur}>{HookTitle({ y: 150, text: 'ЧТО БУДЕТ, ЕСЛИ', size: 34 })}{HookTitle({ y: 214, text: '60 ДНЕЙ ТОЛЬКО С ИИ?', size: 30, color: C.white, under: C.blue2 })}</Layer>
     {[['deepseek', 'deep', 100], ['claude', 'claude', 290], ['chatgpt', 'gpt', 480]].map(([k, t, x]) => (
       <Layer at={rel(at, t) - 0.05} dur={dur - rel(at, t) + 0.05} centre animate={popScale(0.25)}>
-        <rect x={x - 6} y={290} width={152} height={152} fill={C.ink} />{logo(k, x, 296, 140)}
+        <rect x={x - 6} y={464} width={152} height={152} fill={C.ink} />{logo(k, x, 470, 140)}
       </Layer>
     ))}
   </Sc>
