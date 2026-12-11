@@ -53,36 +53,41 @@ stamp = lambda: thud() * 0.7
 chirp = lambda: cat([tone(1975, 0.05, 0.03, k=30), tone(2349, 0.06, 0.025, k=30)])
 ring = lambda: cat([tone(880, 0.12, 0.07, k=8), tone(698, 0.12, 0.07, k=8), tone(880, 0.12, 0.07, k=8), tone(698, 0.2, 0.07, k=6)])
 wt = lambda k, rx, n=0: [w[1] for w in D.get(k, []) if re.search(rx, w[0], re.I)][n]
-# 01 the question: a soft thud on frame 0 and a rising note under "только с ИИ"
-at(0.0, thud()); at(0.05, tone(330, 0.5, 0.08, k=4)); at(T['onlyai'] if T['onlyai'] < 3 else 1.6, coin())
+# 01 the question: a soft thud on frame 0, a pop for each app logo
+at(0.0, thud()); at(0.05, tone(330, 0.5, 0.08, k=4))
+for k in ('deep', 'claude', 'gpt'): at(T[k], pop())
 at(T['timur'] - 0.08, whoosh()); at(T['timur'] + 0.05, pop()); at(T['school'], pop()); at(T['months'], tick()); at(T['months'] + 0.3, tick())
 at(T['mock0'] - 0.08, whoosh()); [at(T['mock0'] + 0.15 + k * 0.1, tick()) for k in range(4)]; at(T['mock0'] + 0.65, stamp())
-at(T['rule'] - 0.05, power()); at(T['onlyai'], ding())
-# day 1: the chat — typing, the answer in ten seconds, the copy, the owl
+at(T['rule'] - 0.05, power()); at(T['onlyai'], ding()); at(T['first30'] - 0.05, whoosh()); at(T['first30'], coin())
+# day 1: typing, the answer in ten seconds, the copy, the owl
 at(T['d1'] - 0.08, whoosh()); [at(T['ask'] + k * 0.09, tick()) for k in range(8)]; at(T['ten'] + 0.1, coin())
 at(T['copy'] - 0.05, page()); at(T['copy'] + 0.2, scribble(1.2)); at(T['owl'], hoot())
-at(T['w2'] - 0.08, whoosh()); at(T['e30'], coin()); at(T['teacher'] - 0.05, levelup())
-# day 15: the paper mock, the blank sheet, writing 5.0, "he only copied"
-at(T['d15'] - 0.05, thud()); at(T['paper'], page())
+# day 7: the paper mock, the blank sheet, writing 5.0
+at(T['d7'] - 0.05, thud()); at(T['paper'], page())
 for k in range(4): at(T['blank'] + k * 0.5, tick())
-at(T['w5'] - 0.05, stamp()); at(T['w5'], fanfare_sad()); at(T['notme'], sweep(0.8, 520, 200, 0.06))
-# the new rule, the checks, rewrite, the AI examiner
-at(T['newrule'] - 0.08, power()); at(T['checks'], ding()); at(T['self'] + 0.1, scribble(1.0))
-at(T['self'] + 1.6, buzz()); at(T['rewrite'], pop()); at(T['speak'] - 0.08, whoosh()); at(T['card'], page())
-# the twist: the club, interrupted, freeze
-at(T['twist'] - 0.08, glitch()); at(T['twist'], big()); at(T['freeze'] - 0.05, buzz()); at(T['never'], down())
-at(T['live'] - 0.08, whoosh()); at(T['live'] + 0.3, pop()); at(T['words'] - 0.05, page()); at(T['words'] + 0.6, coin())
-# growth: day 30, day 45
-at(T['d30'], coin()); at(T['d30'] + 0.3, levelup()); at(T['d45'], coin()); at(T['d45'] + 0.3, levelup())
-# day 60: the exam
-at(T['d60'] - 0.05, big()); at(T['nopc'], page()); at(T['w280'], scribble(1.2)); at(T['own'], ding())
-# the result
-at(T['result'] - 0.05, big())
-for i, k in enumerate(('rW', 'rS', 'rRL')): at(T[k], tone(659 + i * 130, 0.16, 0.11, k=10))
-at(T['rRL'] + 0.6, tone(1046, 0.16, 0.11, k=10))
-at(T['overall'] - 0.05, thud()); at(T['overall'], fanfare())
-at(T['moral'], pop()); at(T['moral'] + 1.0, buzz())
-at(T['next'] - 0.08, whoosh()); at(T['next'] + 0.3, hoot()); at(T['next'] + 0.8, pop())
+at(T['w5'] - 0.05, stamp()); at(T['w5'], fanfare_sad())
+# mistake 1: the wrong way (bonk), the right way (ding); the gym illustration
+at(T['err1'] - 0.05, whoosh()); at(T['err1'] + 0.1, buzz()); at(T['err1'] + 1.45, ding())
+at(T['gym'] - 0.08, whoosh()); at(T['gym'] + 0.4, thud()); at(T['muscles'], down())
+# the prompt typed line by line
+at(T['prompt'] - 0.08, power())
+for k in ('examiner', 'norew', 'crit', 'three', 'quest'): at(T[k], tick()); at(T[k] + 0.08, tick())
+at(T['self'] - 0.08, whoosh()); at(T['self'] + 0.3, levelup()); at(T['rewrite'] - 0.05, page()); at(T['rewrite'] + 0.4, buzz()); at(T['rewrite'] + 1.0, pop())
+# speaking in voice mode; very good x20
+at(T['speak'] - 0.08, whoosh()); at(T['spq'], pop()); at(T['one'], pop())
+for i in range(20): at(T['vg'] + (T['t20'] + 0.3 - T['vg']) * (i / 19) ** 0.8, tone(660 + i * 20, 0.05, 0.07, k=30))
+at(T['t20'] + 0.35, buzz())
+# reading: the text, the questions; flashcards
+at(T['read'] - 0.08, whoosh()); at(T['read'] + 0.2, page()); at(T['level'] + 0.6, pop()); at(T['cards'] - 0.05, coin())
+# the glitch, the Cambridge check, lesson 2
+at(T['glitch'] - 0.08, glitch()); at(T['glitch'], big()); at(T['notexist'], buzz())
+at(T['check'] - 0.08, page()); at(T['wrong'], stamp()); at(T['wrong'] + 0.05, buzz())
+at(T['lesson2'] - 0.05, power()); at(T['helper'], ding()); at(T['verify'], coin())
+# day 30: AI 7.5; the live examiner: 6.0; the gap
+at(T['d30'] - 0.05, whoosh()); at(T['s75'], levelup())
+at(T['live'] - 0.08, whoosh()); at(T['w6'] - 0.05, thud()); at(T['w6'], fanfare_sad())
+# the cliffhanger
+at(T['why'] - 0.08, whoosh()); at(T['why'] + 0.2, sweep(0.9, 300, 700, 0.06)); at(T['next'], pop()); at(T['see'], hoot()); at(T['see'] + 0.5, pop())
 out = np.clip(out, -1, 1)
 with wave.open('sfx.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype(np.int16).tobytes())
