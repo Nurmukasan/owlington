@@ -109,11 +109,11 @@ function VeryGood({ at, dur, t0, t1, n = 20 }) {
       {logo('chatgpt', x + 14, y + 14)}
       {Tx(x + 54, y + 22, 300, 13, C.grey3, 'ГОЛОСОВОЙ РЕЖИМ')}
       {Tx(x + 20, y + 70, 200, 18, C.white, '«VERY GOOD»')}
-      {ts.map((t, i) => (
-        <Layer {...fit(t, (i + 1 < n ? ts[i + 1] : dur) - t, dur)} centre animate={[{ property: 'scale', keyframes: [{ at: 0, value: 1.4 }, { at: 0.1, value: 1 }] }]}>
+      {ts.map((t, i) => { const f = fit(t, (i + 1 < n ? ts[i + 1] : dur) - t, dur); return (
+        <Layer {...f} centre animate={f.dur > 0.12 ? [{ property: 'scale', keyframes: [{ at: 0, value: 1.4 }, { at: 0.1, value: 1 }] }] : []}>
           {Tx(x + 230, y + 58, 130, 36, i < n - 1 ? C.gold : C.red, '×' + (i + 1), 'right')}
         </Layer>
-      ))}
+      ) })}
     </Layer>
   )
 }
