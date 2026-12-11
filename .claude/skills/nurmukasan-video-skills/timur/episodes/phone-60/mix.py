@@ -1,4 +1,4 @@
-# music bed (ai-30): the soundtrack generated for this episode, under the whole video, faded in on frame 0 and out over the last 2 s
+# music bed (phone-60): the soundtrack generated for this episode, under the whole video, faded in on frame 0 and out over the last 2 s
 import numpy as np, json, re, subprocess, wave
 T = json.loads(re.search(r'export const T = (\{.*?\})\n', open('edit/times.jsx').read()).group(1))
 SR = 48000; N = int(SR * T['END'])

@@ -4,15 +4,14 @@ import { Caption5 } from './ui6.jsx'
 import { CAPTIONS } from './captions.jsx'
 import { T } from './times.jsx'
 
-// «60 дней только с ИИ», part 2: the code-drawn plates, 3 concept illustrations, the app logos, the shots, the karaoke captions
+// «60 дней с телефоном на английском»: the code-drawn plates, 3 concept illustrations, the shots, the karaoke captions
 const END = T.END
-const PLATES = 'hook hook_b examB prompt prompt_b check check_w self self_b unfin unfin_b timed timed_b speak speak_t offline offline_b offline_h hallw hallw_b end end_b sky ill_flatter ill_dart ill_head'.split(' ')
+const PLATES = 'hook hook_b school school_b mock0 rule rule_b alarm alarm_c late late_b tiktok tiktok_b tiktok_l game game_f comment comment_b cross cross_b shot shot_b mock30 voice voice_t list list_b bus bus_b hallw hallw_b end end_b sky ill_subs ill_ice ill_io'.split(' ')
 
 export default async ({ project }) => {
   const p = await project({ dir: '.', size: '720x1280', fps: 24, background: C.navy1 })
   await p.add('../fonts/PressStart2P-Regular.ttf')
   for (const k of PLATES) IMG[k] = await p.add(`plates/${k}.png`)
-  for (const k of ['deepseek', 'claude', 'chatgpt']) IMG['logo_' + k] = await p.add(`logos/logo_${k}.png`)
   const voice = await p.add('../audio/voice.wav')
   const shots = [...SHOTS].sort((a, b) => a[0] - b[0])
   p.compose(
