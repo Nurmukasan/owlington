@@ -272,7 +272,7 @@ const wakeP = (o = {}) => { const b = bed({ eyes: 'half', owl: 'open', ...o }); 
 // the room at dawn with a wall clock at seven; the passport and a clear water bottle on the desk (packing for the exam)
 const clock7 = () => boxes([...disc(12, 94, 8, '#2e2a3c'), ...disc(12, 94, 7, '#f4f0e8'), [12, 88, 1, 6, '#1d1a28'], [11, 95, 1, 1, '#1d1a28'], [10, 96, 1, 1, '#1d1a28'], [9, 97, 1, 1, '#1d1a28'], [12, 94, 1, 1, '#c8402e']])
 const kit = () => boxes([[70, DESK - 5, 12, 5, '#1d1a28'], [70, DESK - 6, 12, 5, '#7a1f2a'], [74, DESK - 5, 4, 2, '#ffd23f'], [90, DESK - 17, 7, 17, '#1d1a28'], [91, DESK - 16, 5, 15, '#dceaf6'], [91, DESK - 10, 5, 9, '#9cc4f0'], [91, DESK - 19, 5, 3, '#2e51a6']])
-const centre = ({ open = false, tim = {}, staff = {} } = {}) => [null, testCentre({ open, h: open ? 8 : 9, m: open ? 30 : 10 }),
+const tcentre = ({ open = false, tim = {}, staff = {} } = {}) => [null, testCentre({ open, h: open ? 8 : 9, m: open ? 30 : 10 }),
   personFull({ x: 316, y: 612, p: 5, hair: '#2a1c18', shirt: '#2e3a6a', pants: '#3a3a5a', glasses: true, mouth: open ? 'smile' : 'closed', ...staff }),
   ...(open ? [personFull({ x: 470, y: 900, p: 5, hair: '#7a3a22', style: 'bun', shirt: '#c8607a', mouth: 'smile' }), personFull({ x: 560, y: 900, p: 5, hair: '#1a1424', shirt: '#3f7a5a', mouth: 'open' })] : [closedGlass()]),
   Tim({ x: 40, y: 742, p: 9, mode: 'stand', ...tim })]
@@ -282,8 +282,8 @@ export const PLATES = {
   wake_h: () => wakeP({ eyes: 'happy' }), wake_end: () => wakeP({ eyes: 'open' }), wake_end_w: () => wakeP({ eyes: 'happy', owl: 'wink' }),
   intro: () => room({ win: 'dawn', mode: 'arms', eyes: 'fierce', mouth: 'grin', owl: 'open', props: [clock7] }), intro_b: () => room({ win: 'dawn', mode: 'arms', eyes: 'closed', mouth: 'grin', owl: 'open', props: [clock7] }),
   pack: () => room({ win: 'dawn', mode: 'arms', eyes: 'down', mouth: 'smile', owl: 'open', props: [clock7, kit] }), pack_b: () => room({ win: 'dawn', mode: 'arms', eyes: 'closed', mouth: 'smile', owl: 'open', props: [clock7, kit] }),
-  late: () => centre({ tim: { eyes: 'wide', mouth: 'o', sweat: true } }), late_b: () => centre({ tim: { eyes: 'closed', mouth: 'o', sweat: true } }),
-  early: () => centre({ open: true, tim: { eyes: 'happy', mouth: 'smile' } }),
+  late: () => tcentre({ tim: { eyes: 'wide', mouth: 'o', sweat: true } }), late_b: () => tcentre({ tim: { eyes: 'closed', mouth: 'o', sweat: true } }),
+  early: () => tcentre({ open: true, tim: { eyes: 'happy', mouth: 'smile' } }),
   hl: () => hallW({ phones: true, eyes: 'wide', mouth: 'o', sweat: true }), hl_ok: () => hallW({ phones: true, eyes: 'down' }),
   hr: () => hallW({ eyes: 'wide', mouth: 'o', sweat: true }), hr_ok: () => hallW({ eyes: 'down' }),
   hw: () => hallW({ eyes: 'down' }), hw_ok: () => hallW({ eyes: 'happy', mouth: 'smile' }),
