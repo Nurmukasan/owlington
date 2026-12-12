@@ -105,10 +105,10 @@ function Talk({ at, dur, tDaily, tScheme, t3 }) {
 function Split({ at, dur }) {
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
-      {box(64, 334, 592, 120, C.gold, C.navy1)}
-      <rect x={72} y={350} width={384} height={50} fill={C.mint} />{Tx(72, 366, 384, 14, C.ink, 'TASK 2 · 40 МИН', 'center')}
-      <rect x={460} y={350} width={188} height={50} fill={C.blue3} />{Tx(460, 366, 188, 12, C.ink, 'TASK 1 · 20', 'center')}
-      {Tx(72, 418, 576, 11, C.gold, 'СНАЧАЛА ВТОРОЕ: ОНО ВЕСИТ ×2', 'center')}
+      {box(64, 444, 592, 120, C.gold, C.navy1)}
+      <rect x={72} y={460} width={384} height={50} fill={C.mint} />{Tx(72, 476, 384, 14, C.ink, 'TASK 2 · 40 МИН', 'center')}
+      <rect x={460} y={460} width={188} height={50} fill={C.blue3} />{Tx(460, 476, 188, 12, C.ink, 'TASK 1 · 20', 'center')}
+      {Tx(72, 528, 576, 11, C.gold, 'СНАЧАЛА ВТОРОЕ: ОНО ВЕСИТ ×2', 'center')}
     </Layer>
   )
 }
