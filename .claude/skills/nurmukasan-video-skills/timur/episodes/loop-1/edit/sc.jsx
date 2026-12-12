@@ -61,6 +61,8 @@ function Rewind({ at = 0, n, dur = 0.85 }) {
     </Layer>
   )
 }
+// the alarm on the headboard ringing: the two shaken plates swapped every 0.06 s between from and to
+const ring = (from, to) => { const o = []; for (let t = from, k = 0; t < to - 0.06; t += 0.06, k++) o.push([k % 2 ? 'wake_c_r2' : 'wake_c_r1', t, 0.06]); return o }
 const secretTab = (at, dur, n, y = 130) => <Chip at={at} dur={dur} x={70} y={y} text={'СЕКРЕТ №' + n} color={C.gold} fg={C.ink} size={16} />
 function AlarmCard({ at, dur, steps }) {
   return (
@@ -183,11 +185,10 @@ const shot = (t, fn) => SHOTS.push([t > 0 ? t - 0.08 : 0, fn])
 shot(0, ({ at, dur }) => {
   const ns = [1, 2, 3, 4, 5, 6]
   return (
-    <Sc at={at} dur={dur} base="wake_c" zoom={[1.14, 1.04]}>
+    <Sc at={at} dur={dur} base="wake_c" zoom={[1.14, 1.04]} swaps={ring(0, Math.min(3.0, dur))}>
       <Layer at={0} dur={dur}>{HookTitle({ y: 140, text: 'ЧТО БУДЕТ, ЕСЛИ', size: 34 })}{HookTitle({ y: 204, text: 'ЗАСТРЯТЬ В ДНЕ ЭКЗАМЕНА?', size: 24, color: C.white, under: C.blue2 })}</Layer>
-      <Layer at={0.2} dur={dur - 0.2} animate={[{ property: 'offsetX', keyframes: [{ at: 0, value: -3 }, { at: 0.06, value: 3 }, { at: 0.12, value: -3 }], loop: true }]}>{bellClock(170, 450, 52, 7, 0)}</Layer>
       {ns.map((n, i) => { const a = 0.4 + i * 0.32, e = i + 1 < ns.length ? 0.4 + (i + 1) * 0.32 : dur; return (
-        <Layer {...fit(a, e - a, dur)} centre animate={popScale(0.12)}>{box(290, 404, 260, 90, i === ns.length - 1 ? C.gold : C.red, C.navy1)}{Tx(290, 432, 260, 26, C.white, 'ПЕТЛЯ ' + n, 'center')}</Layer>) })}
+        <Layer {...fit(a, e - a, dur)} centre animate={popScale(0.12)}>{box(230, 404, 260, 90, i === ns.length - 1 ? C.gold : C.red, C.navy1)}{Tx(230, 432, 260, 26, C.white, 'ПЕТЛЯ ' + n, 'center')}</Layer>) })}
       <Glitch at={0.4} dur={0.2} /><Glitch at={1.36} dur={0.2} />
     </Sc>
   )
@@ -203,7 +204,7 @@ shot(T.timur, ({ at, dur }) => (
 ))
 // 03 loop 1: «five more minutes» — he opens his eyes at 8:40
 shot(T.L1, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="wake_c" zoom={[1.02, 1.1]} swaps={[['wake_w', rel(at, 'eyes'), dur]]}>
+  <Sc at={at} dur={dur} base="wake_c" zoom={[1.02, 1.1]} swaps={[...ring(0, rel(at, 'snooze')), ['wake_w', rel(at, 'eyes'), dur]]}>
     {hud('ПЕТЛЯ 1', 1)}
     <AlarmCard at={0.05} dur={dur - 0.05} steps={[[0, '07:00', C.white], [rel(at, 'snooze'), '+5 МИН', C.gold], [rel(at, 'eyes'), '08:40', C.red]]} />
   </Sc>
@@ -328,7 +329,7 @@ shot(T.rL - 0.15, ({ at, dur }) => (
 ))
 // 18 morning: the alarm, he opens his eyes — the calendar says tomorrow; the loop is broken
 shot(T.morning, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="wake_c" zoom={[1.0, 1.06]} swaps={[['wake_end', rel(at, 'open2'), rel(at, 'broken') - rel(at, 'open2')], ['wake_h', rel(at, 'broken'), dur]]}>
+  <Sc at={at} dur={dur} base="wake_c" zoom={[1.0, 1.06]} swaps={[...ring(0.4, rel(at, 'open2')), ['wake_end', rel(at, 'open2'), rel(at, 'broken') - rel(at, 'open2')], ['wake_h', rel(at, 'broken'), dur]]}>
     <Calendar at={rel(at, 'open2')} dur={dur - rel(at, 'open2')} tFlip={rel(at, 'cal') - rel(at, 'open2') + 0.3} />
     <Chip at={rel(at, 'broken')} dur={dur - rel(at, 'broken')} x={130} y={540} text="ПЕТЛЯ РАЗОРВАНА" color={C.mint} fg={C.ink} size={18} />
   </Sc>

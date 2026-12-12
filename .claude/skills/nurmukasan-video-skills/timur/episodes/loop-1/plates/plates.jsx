@@ -264,11 +264,19 @@ const cafeP = (o = {}) => [null, cafe(), glow(360, 300, 360, '#fff1c9', 0.14),
   // the barista behind the counter (the counter front is drawn over her), an apron over the green shirt
   personFull({ x: 430, y: 500, p: 6, hair: '#d0a040', style: 'bun', shirt: '#5a9a6a', mouth: 'smile' }), boxes([[89, 114, 8, 10, '#f4f0e8'], [60, 124, 90, 4, '#e8e0d0'], [60, 128, 90, 40, '#6e4628'], [60, 128, 90, 2, '#8a5a32'], [62, 114, 14, 10, '#2e2a3c'], [64, 116, 10, 4, '#7bc188'], [102, 118, 8, 6, '#f4f0e8'], [103, 118, 6, 1, '#6a3a22']]),
   Tim({ x: 280, y: 700, p: 10, mode: 'podcast', eyes: 'happy', mouth: 'open', ...o }), cafeTable()]
-// a red twin-bell alarm clock on the headboard ledge, its hands at seven
-const bedClock = () => boxes([...disc(31, 126, 3, '#d8323c'), ...disc(39, 126, 3, '#d8323c'), ...disc(35, 131, 6, '#1d1a28'), ...disc(35, 131, 5, '#d8323c'), ...disc(35, 131, 4, '#fffaf0'),
-  [35, 128, 1, 3, '#1d1a28'], [33, 132, 2, 1, '#1d1a28'], [32, 133, 1, 1, '#1d1a28'], [31, 137, 2, 2, '#1d1a28'], [38, 137, 2, 2, '#1d1a28']])
-// Timur in bed at dawn (the window shows the sunrise), the alarm clock on the headboard
-const wakeP = (o = {}) => { const b = bed({ eyes: 'half', owl: 'open', ...o }); return [b[0], b[1], dawn(), ...b.slice(2), bedClock()] }
+// a light wooden shelf on top of the headboard and a red twin-bell alarm clock standing on it (feet on the shelf, a shadow under it),
+// its hands at seven; ring = -1 / +1 shifts it a pixel and draws the vibration marks (two plates swapped fast = the alarm ringing)
+const bedClock = (ring = 0) => {
+  const cx = 36 + ring, o = [[6, 136, 132, 4, '#8a5a32'], [6, 136, 132, 1, '#b07a45'], [6, 139, 132, 1, '#5a3a22'], [cx - 6, 135, 13, 1, '#3a2418']]
+  o.push(...disc(cx - 5, 122, 3, '#1d1a28'), ...disc(cx + 5, 122, 3, '#1d1a28'), ...disc(cx - 5, 122, 2, '#d8323c'), ...disc(cx + 5, 122, 2, '#d8323c'), [cx - 1, 118, 3, 2, '#1d1a28'])
+  o.push(...disc(cx, 129, 7, '#1d1a28'), ...disc(cx, 129, 6, '#d8323c'), ...disc(cx, 129, 4, '#fffaf0'))
+  o.push([cx, 125, 1, 4, '#1d1a28'], [cx - 1, 130, 1, 1, '#1d1a28'], [cx - 2, 131, 1, 1, '#1d1a28'], [cx, 129, 1, 1, '#d8323c'])
+  o.push([cx - 5, 134, 2, 2, '#7a1a1a'], [cx + 4, 134, 2, 2, '#7a1a1a'])
+  if (ring) o.push([cx - 11, 124, 1, 2, '#fff1c0'], [cx - 12, 126, 1, 4, '#fff1c0'], [cx - 11, 130, 1, 2, '#fff1c0'], [cx + 11, 124, 1, 2, '#fff1c0'], [cx + 12, 126, 1, 4, '#fff1c0'], [cx + 11, 130, 1, 2, '#fff1c0'])
+  return boxes(o)
+}
+// Timur in bed at dawn (the window shows the sunrise), the alarm clock on the headboard shelf
+const wakeP = (o = {}, ring = 0) => { const b = bed({ eyes: 'half', owl: 'open', ...o }); return [b[0], b[1], dawn(), ...b.slice(2), bedClock(ring)] }
 // the room at dawn with a wall clock at seven; the passport and a clear water bottle on the desk (packing for the exam)
 const clock7 = () => boxes([...disc(12, 94, 8, '#2e2a3c'), ...disc(12, 94, 7, '#f4f0e8'), [12, 88, 1, 6, '#1d1a28'], [11, 95, 1, 1, '#1d1a28'], [10, 96, 1, 1, '#1d1a28'], [9, 97, 1, 1, '#1d1a28'], [12, 94, 1, 1, '#c8402e']])
 const kit = () => boxes([[70, DESK - 5, 12, 5, '#1d1a28'], [70, DESK - 6, 12, 5, '#7a1f2a'], [74, DESK - 5, 4, 2, '#ffd23f'], [90, DESK - 17, 7, 17, '#1d1a28'], [91, DESK - 16, 5, 15, '#dceaf6'], [91, DESK - 10, 5, 9, '#9cc4f0'], [91, DESK - 19, 5, 3, '#2e51a6']])
@@ -288,7 +296,7 @@ const owlDawn = (eyes) => [null,
 ]
 export const PLATES = {
   owl_dawn: () => owlDawn('open'), owl_dawn_w: () => owlDawn('wink'),
-  wake: () => wakeP({ eyes: 'closed' }), wake_c: () => wakeP({ eyes: 'closed' }), wake_o: () => wakeP({ eyes: 'half' }),
+  wake: () => wakeP({ eyes: 'closed' }), wake_c: () => wakeP({ eyes: 'closed' }), wake_c_r1: () => wakeP({ eyes: 'closed' }, -1), wake_c_r2: () => wakeP({ eyes: 'closed' }, 1), wake_o: () => wakeP({ eyes: 'half' }),
   wake_w: () => wakeP({ eyes: 'wide', sweat: true }), wake_wink: () => wakeP({ eyes: 'wide', sweat: true, owl: 'wink' }),
   wake_h: () => wakeP({ eyes: 'happy' }), wake_end: () => wakeP({ eyes: 'open' }), wake_end_w: () => wakeP({ eyes: 'happy', owl: 'wink' }),
   intro: () => room({ win: 'dawn', mode: 'arms', eyes: 'fierce', mouth: 'grin', owl: 'open', props: [clock7] }), intro_b: () => room({ win: 'dawn', mode: 'arms', eyes: 'closed', mouth: 'grin', owl: 'open', props: [clock7] }),
