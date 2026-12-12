@@ -4,9 +4,9 @@ import { Caption5 } from './ui6.jsx'
 import { CAPTIONS } from './captions.jsx'
 import { T } from './times.jsx'
 
-// «IELTS 5.0 → 7.5-8.0 за 6 месяцев», part 1: the code-drawn plates, 3 concept illustrations, the shots, the karaoke captions
+// «IELTS 5.0 → 7.5-8.0 за 6 месяцев», part 2: the code-drawn plates, 3 concept illustrations, the shots, the karaoke captions
 const END = T.END
-const PLATES = 'hook hook_b school school_b mock0 mock0_r crit crit_w anki anki_b listen listen_t listen_o pit lib lib_w lib_h write write_b speak speak_t hallw hallw_b sky ill_garden ill_parrot ill_eagle ill_factory'.split(' ')
+const PLATES = 'hook hook_b q4 q4_w write write_b lib lib_h pit cafe cafe_t examA examA_t sat twist sleep hallw hallw_b end end_b sky ill_burger ill_puzzle ill_rocket ill_scale'.split(' ')
 
 export default async ({ project }) => {
   const p = await project({ dir: '.', size: '720x1280', fps: 24, background: C.navy1 })

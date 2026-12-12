@@ -53,34 +53,36 @@ stamp = lambda: thud() * 0.7
 chirp = lambda: cat([tone(1975, 0.05, 0.03, k=30), tone(2349, 0.06, 0.025, k=30)])
 ring = lambda: cat([tone(880, 0.12, 0.07, k=8), tone(698, 0.12, 0.07, k=8), tone(880, 0.12, 0.07, k=8), tone(698, 0.2, 0.07, k=6)])
 wt = lambda k, rx, n=0: [w[1] for w in D.get(k, []) if re.search(rx, w[0], re.I)][n]
-# 01 the question: a thud, the score rolls 5.0 -> 8.0 (rising ticks), a fanfare on 8.0
-at(0.0, thud()); at(0.05, tone(330, 0.5, 0.08, k=4))
-for i in range(7): at(0.2 + (0.5 + i * 0.2 if i else 0.1), tone(523 + i * 60, 0.06, 0.09, k=18))
-at(0.2 + 0.5 + 6 * 0.2 + 0.05, levelup())
-at(T['timur'] - 0.08, whoosh()); at(T['timur'] + 0.05, pop()); at(T['months'], pop()); at(T['need'], ding()); at(T['mock0'], buzz())
-# month 1: the mistake, the diagnosis, the scores; ielts.org; Anki; the garden
-at(T['m1'] - 0.05, big()); at(T['err'], buzz()); at(T['diag'], page())
-for k in ('sL', 'sR', 'sW', 'sS'): at(T[k], tick())
-at(T['sS'] + 0.8, stamp())
-at(T['crit'] - 0.08, whoosh()); at(T['site'], pop()); at(T['seven'] + 0.4, ding()); at(T['cut'], buzz())
-at(T['anki'] - 0.08, whoosh()); at(T['awl'], coin()); at(T['forget'], pop()); at(T['d1'], pop()); at(T['d1'] + 0.7, pop()); at(T['d1'] + 1.4, pop())
-at(T['interval'] - 0.08, whoosh()); at(T['interval'] + 0.4, sweep(0.8, 300, 700, 0.05)); at(T['interval'] + 1.2, levelup())
-# month 2: elllo, shadowing, the pitfall, reading, the eagle, Not Given
-at(T['m2'] - 0.05, big()); at(T['elllo'], pop()); [at(T['elllo'] + 0.3 + i * 0.25, tick()) for i in range(4)]
-at(T['shadow'] - 0.08, whoosh()); at(T['shadow'] + 0.3, tone(784, 0.1, 0.08, k=14)); at(T['shadow'] + 0.55, tone(784, 0.1, 0.06, k=14)); at(T['echo'], ding())
-at(T['pit'] - 0.05, thud()); at(T['week'], buzz()); at(T['letter'], ding())
-at(T['rstuck'] - 0.08, whoosh()); at(T['rstuck'] + 0.1, down()); at(T['sol'], power())
-at(T['eagle'] - 0.08, whoosh()); at(T['eagle'] + 0.3, sweep(0.6, 900, 500, 0.05)); at(T['t20'], tick()); at(T['t20'] + 0.3, tick())
-at(T['ng'] - 0.05, page()); at(T['textonly'], ding()); at(T['textonly'] + 0.3, pop())
-# month 3: writing, Write & Improve, the template factory, speaking
-at(T['m3'] - 0.05, big()); at(T['wday'], scribble(1.0)); at(T['wi'], pop())
-at(T['tmpl'] - 0.08, whoosh()); [at(T['tmpl'] + 0.3 + i * 0.35, thud() * 0.4) for i in range(3)]; at(T['caught'], buzz())
-at(T['speak'] - 0.08, whoosh()); at(T['rec'], blip()); [at(T['rec'] + 0.4 + i * 0.3, pop()) for i in range(5)]
-# the month-3 mock, the cliffhanger
-at(T['mock3'] - 0.05, big())
-for k in ('rL', 'rR', 'rS'): at(T[k], coin())
-at(T['overall'], ding()); at(T['rW'] - 0.05, thud()); at(T['rW'], fanfare_sad())
-at(T['left'] - 0.08, whoosh()); at(T['left'] + 0.3, sweep(0.9, 300, 700, 0.06)); at(T['see'], hoot()); at(T['see'] + 0.5, pop())
+# 01 the question, «part 2», the status card
+at(0.0, thud()); at(0.05, tone(330, 0.5, 0.08, k=4)); at(min(T['part2'], 1.0), coin())
+at(T['after3'] - 0.05, whoosh()); at(T['after3'] + 0.1, tick()); at(T['w55'], buzz()); at(T['left3'], tick()); at(T['left3'] + 0.3, tick())
+# month 4: the question, the four types, the plan, the burger
+at(T['m4'] - 0.05, big()); at(T['crit'], page()); at(T['wrongq'] + 0.3, buzz())
+at(T['types'] - 0.08, whoosh())
+for k in ('t1', 't2', 't3', 't4'): at(T[k], pop())
+at(T['plan5'], ding())
+at(T['burger'] - 0.08, whoosh()); [at(T['burger'] + 0.3 + i * 0.3, tone(523 + i * 130, 0.08, 0.09, k=14)) for i in range(4)]; at(T['mush'], buzz())
+# Franklin: the steps, the puzzle; the word count
+at(T['franklin'] - 0.08, whoosh()); at(T['simon'], pop()); at(T['reads'] + 0.4, page()); at(T['reads'] + 1.2, scribble(0.8)); at(T['compare'], ding())
+at(T['compare'] + 0.72, whoosh()); at(T['compare'] + 1.3, coin())
+at(T['pit'] - 0.05, thud()); at(T['pit'] + 0.4, buzz())
+# month 5: HelloTalk, the scheme, the rocket, the examiner
+at(T['m5'] - 0.05, big()); at(T['hellotalk'], ring()); at(T['daily'], coin()); at(T['scheme'], pop())
+for i in range(3): at(T['scheme'] + 0.6 * (i + 1), tone(440 + i * 220, 0.1, 0.1, k=12))
+at(T['rocket'] - 0.08, whoosh()); at(T['rocket'] + 0.2, sweep(1.4, 200, 900, 0.07))
+at(T['memo'] - 0.05, thud()); at(T['memo'] + 0.1, buzz()); at(T['examiner'] + 1.0, pop())
+# month 6: the Saturday mock, the twist, the scale, the new rule, the last week
+at(T['m6'] - 0.05, big()); at(T['sat'], ring())
+at(T['twist'] - 0.08, glitch()); at(T['twist'], big()); at(T['w65'], fanfare_sad()); at(T['half'], tick()); at(T['half'] + 0.3, tick())
+at(T['double'] - 0.08, whoosh()); at(T['double'] + 0.6, thud())
+at(T['rule'] - 0.05, power()); at(T['rule'] + 0.5, ding())
+at(T['week'] - 0.08, whoosh()); at(T['week'] + 0.2, sweep(0.9, 600, 250, 0.05))
+# exam day, the result
+at(T['exam'] - 0.05, big())
+for i, k in enumerate(('rL', 'rR', 'rW', 'rS')): at(T[k], tone(659 + i * 110, 0.16, 0.11, k=10))
+at(T['overall'] - 0.05, thud()); at(T['overall'], fanfare())
+at(T['moral'] - 0.05, whoosh()); [at(T['moral'] + t, pop()) for t in (0.5, 0.9, 1.3, 1.8, 2.4)]; at(T['save'], coin())
+at(T['next'] - 0.08, whoosh()); at(T['next'] + 0.3, hoot()); at(T['next'] + 0.8, pop())
 out = np.clip(out, -1, 1)
 with wave.open('sfx.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype(np.int16).tobytes())
