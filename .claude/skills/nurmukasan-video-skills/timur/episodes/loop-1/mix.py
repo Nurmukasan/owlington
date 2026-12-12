@@ -1,16 +1,48 @@
-# music bed (phone-60): the soundtrack generated for this episode, under the whole video, faded in on frame 0 and out over the last 2 s
+# music bed (loop-1): the series soundtrack restarts from its first bar at every rewind, like the day itself.
+# Each loop ends with a tape-stop (the playback slows down to a halt) and a short reversed «rewind» smear; the sixth loop jumps
+# to the triumphant part of the track so its build lands on the result; the morning after is quieter, the music stops for the
+# owl's wink, and the last tease starts the track again from the top.
 import numpy as np, json, re, subprocess, wave
 T = json.loads(re.search(r'export const T = (\{.*?\})\n', open('edit/times.jsx').read()).group(1))
 SR = 48000; N = int(SR * T['END'])
-L = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'audio/music_ai.mp3'], capture_output=True, text=True).stdout)
-tempo = min(1.0, L / T['END'])   # a soundtrack shorter than the video is slowed a little so it ends with it
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/music_ai.mp3', '-filter:a', 'atempo=%.4f' % tempo, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/music_ai.mp3', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
 x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 x = x * (0.12 / np.sqrt(np.mean(x[np.abs(x) > 0.01] ** 2)))
-out = np.zeros(N, np.float32); n = min(N, len(x)); out[:n] = x[:n]
-k = int(SR * 0.05); out[:k] *= np.linspace(0, 1, k)
-k = int(SR * 2.0); out[N - k:] *= np.linspace(1, 0, k)
+out = np.zeros(N, np.float32)
+def fade(seg, a=0.05, b=0.05):
+    k = min(len(seg), int(SR * a)); seg[:k] *= np.linspace(0, 1, k)
+    k = min(len(seg), int(SR * b)); seg[len(seg) - k:] *= np.linspace(1, 0, k)
+    return seg
+def tape_stop(seg, d=0.55):
+    n = int(SR * d)
+    if len(seg) < n + 10: return seg
+    head, tail = seg[:-n], seg[-n:]
+    rate = np.linspace(1.0, 0.12, n); pos = np.cumsum(rate); pos = pos[pos < len(tail) - 1]
+    slow = np.interp(pos, np.arange(len(tail)), tail) * np.linspace(1, 0.2, len(pos))
+    return np.concatenate([head, slow])
+def place(seg, t0):
+    a = int(SR * t0); n = min(len(seg), N - a)
+    if n > 0: out[a:a + n] += seg[:n]
+R = [T['again'] - 0.1, T['L3'] - 0.5, T['L4'] - 0.5, T['L5'] - 0.5, T['L6'] - 0.5]
+starts = [0.0] + R
+for i, s0 in enumerate(starts[:-1]):
+    a = s0 + (0.45 if i else 0.0); b = starts[i + 1]
+    seg = x[:int(SR * (b - a))].copy()
+    seg = fade(tape_stop(seg), 0.02 if i == 0 else 0.25, 0.04)
+    place(seg, a)
+    smear = x[max(0, int(SR * (b - a)) - SR):int(SR * (b - a))][::-1][::3].copy() * 0.5
+    place(fade(smear, 0.02, 0.1), b + 0.02)
+# the sixth loop: the triumphant part, its build on the overall score; quieter in the morning; silence for the owl
+a = R[-1] + 0.45; b = T['owl']
+off = max(0.0, min(len(x) / SR - (b - a), 74.0 - (T['overall'] - a) + 2.0))
+seg = x[int(SR * off):int(SR * (off + b - a))].copy()
+g = np.ones(len(seg), np.float32); m0 = int(SR * (T['morning'] - 0.6 - a)); m1 = int(SR * (T['morning'] + 0.8 - a))
+if 0 < m0 < m1 < len(g): g[m0:m1] = np.linspace(1, 0.45, m1 - m0); g[m1:] = 0.45
+place(fade(seg * g, 0.25, 0.35), a)
+# the tease: the track from the top again
+a = T['next'] - 0.2; seg = x[:int(SR * (T['END'] - a))].copy()
+place(fade(seg, 0.4, 1.6), a)
 out = np.clip(out, -1, 1)
 with wave.open('music.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype(np.int16).tobytes())
-print('music: soundtrack %.1f s under %.1f s' % (len(x) / SR, T['END']))
+print('music: %d loop restarts, final offset %.1f s' % (len(R), off))
