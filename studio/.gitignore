@@ -1,0 +1,6 @@
+# Local production inputs, generated files and credentials; never commit.
+/local/
+/output/
+/node_modules/
+.env
+.env.*
