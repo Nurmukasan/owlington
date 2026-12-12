@@ -9,7 +9,7 @@ for w in W:
 W = [dict(w, w=w['w'].replace('легушке', 'лягушке')) for w in _W]
 script = open('script.txt').read()
 spoken = re.sub(r'\[[^\]]*\]', '', script).replace('́', '')
-_M = {'лиснинг': 'listening', 'спикинг': 'speaking', 'spiking': 'speaking', 'ридинг': 'reading', 'райтинг': 'writing', 'мок': 'mock', 'листнинг': 'listening'}
+_M = {'райдинг': 'writing', 'лиснинг': 'listening', 'спикинг': 'speaking', 'spiking': 'speaking', 'ридинг': 'reading', 'райтинг': 'writing', 'мок': 'mock', 'листнинг': 'listening'}
 norm = lambda s: _M.get(re.sub(r'[^0-9a-zа-яё]', '', s.lower()).replace('ё', 'е'), re.sub(r'[^0-9a-zа-яё]', '', s.lower()).replace('ё', 'е'))
 toks = [t for t in spoken.split() if norm(t)]
 wn = [norm(x['w']) for x in W]; tn = [norm(t) for t in toks]
@@ -29,12 +29,14 @@ for i in range(len(toks)):
             f = (i - lo) / (hi - lo); start[i] = end[lo] + (start[hi] - end[lo]) * f; end[i] = start[i] + 0.25
 print('unmatched', len(toks) - len(known))
 # merge number phrases into one display token BEFORE chunking (so "ридинг шесть с половиной" never splits)
-REPT = [('шестьдесят дней', '60 дней'), ('пять с половиной', '5.5'), ('шесть с половиной', '6.5'), ('семнадцать', '17'), ('два месяца', '2 месяца'),
-  ('тикток', 'TikTok'), ('день первый', 'День 1'), ('три раза', '3 раза'), ('сто видео', '100 видео'), ('номер один', '№1'), ('номер два', '№2'), ('номер три', '№3'),
-  ('номер четыре', '№4'), ('номер пять', '№5'), ('день десятый', 'День 10'), ('день двадцатый', 'День 20'), ('день тридцатый', 'День 30'), ('день шестидесятый', 'День 60'),
-  ('лиснинг семь', 'Listening 7.0'), ('ридинг шесть с половиной', 'Reading 6.5'), ('спикинг шесть', 'Speaking 6.0'), ('райтинг пять с половиной', 'Writing 5.5'),
-  ('лиснинг шесть с половиной', 'Listening 6.5'), ('ридинг шесть', 'Reading 6.0'), ('общий балл шесть с половиной', 'Общий балл 6.5'),
-  ('айлтс', 'IELTS'), ('ии', 'ИИ'), ('спикинг', 'Speaking'), ('райтинг', 'Writing'), ('райтинга', 'Writing'), ('ридинг', 'Reading'), ('лиснинг', 'Listening')]
+REPT = [('пять с половиной', '5.5'), ('шесть с половиной', '6.5'), ('семь с половиной', '7.5'), ('четыре с половиной', '4.5'), ('семнадцать', '17'),
+  ('шесть месяцев', '6 месяцев'), ('месяц первый', 'Месяц 1'), ('месяц второй', 'Месяц 2'), ('месяц третий', 'Месяц 3'), ('пятьсот семьдесят', '570'),
+  ('двадцать минут', '20 минут'), ('пять ключевых', '5 ключевых'), ('трёх месяцев', '3 месяцев'), ('три месяца', '3 месяца'), ('два балла', '2 балла'),
+  ('лиснинг семь', 'Listening 7.0'), ('ридинг шесть с половиной', 'Reading 6.5'), ('спикинг шесть', 'Speaking 6.0'), ('общий шесть с половиной', 'Общий 6.5'),
+  ('лиснинг пять с половиной', 'Listening 5.5'), ('ридинг пять', 'Reading 5.0'), ('райтинг четыре с половиной', 'Writing 4.5'), ('спикинг пять', 'Speaking 5.0'),
+  ('райтинг пять с половиной', 'Writing 5.5'), ('пробный тест пять', 'Пробный тест 5.0'), ('застрял на пяти', 'застрял на 5.0'),
+  ('с пяти до восьми', 'с 5.0 до 8.0'), ('до семи с половиной', 'до 7.5'),
+  ('айлтс', 'IELTS'), ('анки', 'Anki'), ('элло', 'elllo'), ('райт энд импрув', 'Write & Improve'), ('кембриджа', 'Cambridge'), ('спикинг', 'Speaking'), ('райтинг', 'Writing'), ('ридинг', 'Reading'), ('лиснинг', 'Listening')]
 bare = lambda t: re.sub(r'[^0-9a-zа-яё]', '', t.lower().replace('ё', 'е'))
 nt, ns, ne, i = [], [], [], 0
 while i < len(toks):
@@ -57,7 +59,7 @@ for i, t in enumerate(toks):
         chunks.append(cur); cur = []
 if cur: chunks.append(cur)
 REP = [('комментах сова', 'комментах, сова')]
-HI = re.compile(r'\d|Speaking|Reading|Writing|Listening|IELTS|TikTok|Snooze|Dismiss|U-turn|Тимур|Совет|№|английск|айсберга|скриншот|голосовое')
+HI = re.compile(r'\d|Speaking|Reading|Writing|Listening|IELTS|Anki|elllo|Write|Cambridge|Not|Given|week|Тимур|ошибка|камень|ловушка')
 out = []
 for c in chunks:
     text = ' '.join(toks[i] for i in c)
