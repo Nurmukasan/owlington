@@ -317,8 +317,8 @@ export const PLATES = {
   exa: () => examA(), exa_t: () => examA({ mouth: 'open' }),
   exb_f: () => examB({ eyes: 'wide', mouth: 'o', sweat: true }), exb_t: () => examB({ mode: 'gesture', eyes: 'happy', mouth: 'open' }), exb_t2: () => examB({ mode: 'gesture', eyes: 'happy', mouth: 'wide' }),
   sky: () => sky(), owl_open: () => owlClose('open'), owl_wink: () => owlClose('wink'),
-  // the twist ending: the owl revealed in Jotaro cosplay (close-up), then the bedroom with her on the sill — Timur happy, reading,
-  // shocked, and shocked with the alarm ringing again (two shaken plates)
+  // the twist at the very end — the owl revealed in Jotaro cosplay (close-up), then the bedroom with her on the sill, Timur happy,
+  // reading, shocked, and shocked with the alarm ringing again (two shaken plates). No «word:» in comments here — keys.mjs reads it as a key
   owl_jo: () => owlDawn('squint', true),
   tw_h: () => wakeP({ eyes: 'happy', owl: 'squint', jo: true }), tw_o: () => wakeP({ eyes: 'open', owl: 'squint', jo: true }),
   tw_w: () => wakeP({ eyes: 'wide', owl: 'squint', jo: true }), tw_w_r1: () => wakeP({ eyes: 'wide', owl: 'squint', jo: true }, -1), tw_w_r2: () => wakeP({ eyes: 'wide', owl: 'squint', jo: true }, 1),

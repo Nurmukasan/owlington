@@ -24,7 +24,7 @@ python3 - <<'PY'
 import json, re, subprocess
 T = json.loads(re.search(r'export const T = (\{.*?\})\n', open('times.jsx').read()).group(1))
 fr = [('a1_wink', T['wink'] + 0.2), ('a2_reveal', T['knew'] + 0.7), ('a3_mail', T['tw'] + 2.7), ('a4_w65', T['w65'] + 1.6),
-      ('b1_alarm', T['alarm'] + 0.35), ('b2_flip', T['cend'] + 0.4), ('b3_frz', T['freeze'] + 0.05), ('b4_arrow', T['freeze'] + 1.0)]
+      ('b1_alarm', T['bud'] + 0.35), ('b2_flip', T['cend'] + 0.4), ('b3_frz', T['freeze'] + 0.05), ('b4_arrow', T['freeze'] + 1.0)]
 for k, t in fr: subprocess.run(['higgsedit', 'frame', '.', '%.3f' % t, '--out', 'rv8/%s.png' % k], capture_output=True)
 print(json.dumps({k: round(t, 2) for k, t in fr})); print('END', T['END'], 'freeze', T['freeze'], 'meme', T['meme'], 'mend', T['mend'])
 PY
