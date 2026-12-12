@@ -67,18 +67,21 @@ P = [fade(p[max(0, a * 480 - int(LEAD * SR)):min(len(p), b * 480 + int(0.06 * SR
 sub = runs_of(ep[g[2][0]:g[2][1]] > -38, 0)   # «будильник» = the run after the longest pause inside C («И тут…»)
 ib = max((sub[i + 1][0] - sub[i][1], i + 1) for i in range(len(sub) - 1))[1]
 ALARM_OFF = sub[ib][0] / 100 + LEAD
-G = loud(x[int((cut - 3.5) * SR):int(cut * SR)]) / loud(np.concatenate([p[a * 480:b * 480] for a, b in g[:3]]))   # one gain, the clip's own dynamics kept
+# each line levelled to the main narration (82-104 s: the sixth chance, the results, the morning), C a touch lower for the drama.
+# Matching the quiet owl sentence before it (one gain) left B and C 6-8 dB under the narration — inaudible under the alarm
+ref = loud(x[int(82 * SR):int(104 * SR)]); OFF = [0.0, -1.0, -1.5, -1.0]
+GL = [ref * 10 ** (o / 20) / loud(p[a * 480:b * 480]) for o, (a, b) in zip(OFF, g)]
 out = [x[:int(cut * SR)]]; E = {}
 now = lambda: sum(len(a) for a in out) / SR
 def sil(d): out.append(np.zeros(int(max(0.0, d) * SR), np.float32))
-sil(GAP_A - tail - LEAD); E['tw'] = now() + LEAD; out.append(P[0] * G)
-sil(GAP_B - 0.06 - LEAD); E['w65'] = now() + LEAD; out.append(P[1] * G)
-sil(GAP_C - 0.06 - LEAD); E['ring2'] = now() + LEAD; E['bud'] = now() + ALARM_OFF; out.append(P[2] * G)
+sil(GAP_A - tail - LEAD); E['tw'] = now() + LEAD; out.append(P[0] * GL[0])
+sil(GAP_B - 0.06 - LEAD); E['w65'] = now() + LEAD; out.append(P[1] * GL[1])
+sil(GAP_C - 0.06 - LEAD); E['ring2'] = now() + LEAD; E['bud'] = now() + ALARM_OFF; out.append(P[2] * GL[2])
 E['cend'] = now() - 0.06; E['freeze'] = E['cend'] + RING
-sil(E['freeze'] + TBC_D - LEAD - now()); E['tbc'] = now() + LEAD; out.append(P[3] * G); sil(0.3)
+sil(E['freeze'] + TBC_D - LEAD - now()); E['tbc'] = now() + LEAD; out.append(P[3] * GL[3]); sil(0.3)
 E['meme'] = E['freeze'] - DROP; E['mend'] = E['meme'] + MLEN
 y = np.concatenate(out)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s16le', 'narr_f.wav'], input=y.astype(np.float32).tobytes(), check=True)
 E = {k: round(v, 3) for k, v in E.items()}; E['DROP'] = DROP; E['MLEN'] = round(MLEN, 3)
 json.dump(E, open('end.json', 'w'))
-print('narr_f.wav %.2f -> %.2f s, gain %.2f' % (len(x) / SR, len(y) / SR, G), E)
+print('narr_f.wav %.2f -> %.2f s, line gains %s' % (len(x) / SR, len(y) / SR, [round(v, 2) for v in GL]), E)

@@ -42,7 +42,7 @@ if 0 < m0 < m1 < len(g): g[m0:m1] = np.linspace(1, 0.45, m1 - m0); g[m1:] = 0.45
 place(fade(seg * g, 0.25, 0.35), a)
 # the ending (the user: «в конце пусть будет играть эта мелодия»): the user's «To Be Continued» sound on its own track meme.wav
 # (final.sh, no sidechain). Its guitar intro starts under «И тут…», its bass drop lands on the freeze frame (audio/splice2.py
-# placed the voice so), then it plays to its end over the frozen frame: 7 dB down under the voice, rising to full on the drop,
+# placed the voice so), then it plays to its end over the frozen frame: 5 dB down under the voice, rising to full on the drop,
 # 4 dB down under «To be continued», a 0.5 s fade at the very end. Full level = the narration's level minus 2 dB
 mm = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/to_be_continued.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(np.float64)
 vv = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/voice.wav', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
@@ -50,7 +50,7 @@ fr = np.sqrt((vv[:len(vv) // 480 * 480].reshape(-1, 480) ** 2).mean(1)); vr = np
 tF = T['freeze'] - T['meme']; tC = T['cend'] - T['meme']; tD = T['tbc'] - T['meme']
 seg = mm[int(tF * SR):]; seg = seg[:len(seg) // 480 * 480]; mr = np.sqrt(np.mean(seg ** 2))
 tt = np.arange(len(mm)) / SR; db = lambda v: 10 ** (v / 20)
-gdb = np.interp(tt, [0, tC, tF - 0.02, tF, tD - 0.12, tD, tD + 1.0, tD + 1.15, tt[-1]], [-7, -7, -2, 0, 0, -4, -4, 0, 0])
+gdb = np.interp(tt, [0, tC, tF - 0.02, tF, tD - 0.12, tD, tD + 1.0, tD + 1.15, tt[-1]], [-5, -5, -2, 0, 0, -4, -4, 0, 0])
 env = db(gdb) * (vr * db(-2) / mr); k = int(0.5 * SR); env[-k:] *= np.linspace(1, 0, k)
 meme = np.zeros(N, np.float32); a = int(T['meme'] * SR); n = min(len(mm), N - a); meme[a:a + n] = (mm * env)[:n]
 with wave.open('meme.wav', 'wb') as w:

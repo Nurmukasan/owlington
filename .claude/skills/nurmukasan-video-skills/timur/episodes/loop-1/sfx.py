@@ -62,10 +62,10 @@ TR = _tr / np.max(np.abs(_tr)) * 0.5   # fx2 is written at half scale (headroom 
 fx2 = np.zeros(len(out))
 # the alarm clock (the user: «добавь звук будильника»): a mechanical twin-bell alarm recorded by Epidemic Sound, ~28 strikes a
 # second, downloaded for this video only (audio/alarm_es.mp3, kept out of the repo — one download covers one video). Its ring
-# starts at 0.28 s of the file. On fx2 with the jump sound (no low-pass), 7 dB under it; every ring follows the shaking clock
+# starts at 0.28 s of the file. On fx2 with the jump sound (no low-pass), 3 dB under it; every ring follows the shaking clock
 _al = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/alarm_es.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
 _rms = lambda v: np.sqrt(np.mean(np.asarray(v, np.float64) ** 2)) + 1e-9
-AL = _al[int(0.28 * SR):int(8.0 * SR)].astype(np.float64); AL *= _rms(TR) * 10 ** (-7 / 20) / _rms(AL[int(0.2 * SR):])
+AL = _al[int(0.28 * SR):int(8.0 * SR)].astype(np.float64); AL *= _rms(TR) * 10 ** (-3 / 20) / _rms(AL[int(0.2 * SR):])   # 3 dB under the jump sound (-7 was too quiet)
 def alarm(t0, d, g=1.0, hard=False):   # hard: cut dead (the freeze frame stops time)
     s = AL[:int(max(0.06, d) * SR)] * g
     k = int(0.004 * SR); s[:k] *= np.linspace(0, 1, k); k = int((0.003 if hard else 0.12) * SR); s[-k:] *= np.linspace(1, 0, k)
@@ -73,14 +73,14 @@ def alarm(t0, d, g=1.0, hard=False):   # hard: cut dead (the freeze frame stops 
 # each jump: the user's sound from the start of the shot, the alarm from the white flash for as long as the clock shakes
 def jump_at(k, until):
     t0 = T[k] - GAP - 0.08; i = int(t0 * SR); j = min(len(fx2), i + len(TR)); fx2[i:j] += TR[:j - i]
-    alarm(t0 + FLASH + 0.02, until - (t0 + FLASH + 0.02), 0.8)
+    alarm(t0 + FLASH + 0.02, until - (t0 + FLASH + 0.02), 0.85)
 # 01 the question: the alarm rings on frame 0, the chance counter races (a blip per number)
-at(0.0, thud()); alarm(0.0, 2.95, 0.55)   # as long as the clock shakes in the hook (ring 0-3 s)
+at(0.0, thud()); alarm(0.0, 2.95, 0.7)   # as long as the clock shakes in the hook (ring 0-3 s)
 for i in range(6): at(0.4 + i * 0.32, tone(523 + i * 70, 0.07, 0.1, k=16))
 at(0.4 + 5 * 0.32 + 0.05, coin())
 at(T['timur'] - 0.08, whoosh()); at(T['timur'] + 0.05, pop()); at(T['today'], pop()); at(T['today'] + 0.9, ding()); at(T['alarm'], tick()); at(T['alarm'] + 0.3, tick())
 # the first chance: the alarm, snooze, 8:40; the closed door
-alarm(T['L1'] - 0.08, T['snooze'] - T['L1'], 0.9); at(T['snooze'], blip()); at(T['eyes'], buzz()); at(T['eyes'] + 0.1, sweep(0.6, 300, 900, 0.06))
+alarm(T['L1'] - 0.08, T['snooze'] - T['L1'], 1.0); at(T['snooze'], blip()); at(T['eyes'], buzz()); at(T['eyes'] + 0.1, sweep(0.6, 300, 900, 0.06))
 at(T['centre'] - 0.08, whoosh()); [at(T['centre'] + 0.1 + k * 0.18, tick()) for k in range(5)]; at(T['door'], thud()); at(T['door'] + 0.05, fanfare_sad())
 # the jump -> the second chance; secret 1
 jump_at('L2', T['again'] - 0.08); at(T['again'] + 1.0, tone(1568, 0.06, 0.04, k=20))
@@ -106,7 +106,7 @@ at(T['rL'] - 0.6, whoosh())
 for i, k in enumerate(('rL', 'rR', 'rW', 'rS')): at(T[k], tone(659 + i * 110, 0.16, 0.11, k=10))
 at(T['overall'] - 0.05, thud()); at(T['overall'], fanfare())
 # the morning after: the alarm (softer), the calendar flips, no seventh chance; the owl winks
-alarm(T['morning'] + 0.32, T['open2'] - T['morning'] - 0.4, 0.6); at(T['cal'] + 0.3, page()); at(T['broken'], levelup())
+alarm(T['morning'] + 0.32, T['open2'] - T['morning'] - 0.4, 0.8); at(T['cal'] + 0.3, page()); at(T['broken'], levelup())
 at(T['owl'] + 0.1, hoot()); at(T['wink'], tone(1318, 0.12, 0.08, k=10))
 # «Кажется, она всё знала»: the flash and the Jotaro cosplay — a hit, a whoosh and a low menacing slide for the ゴゴゴ
 at(T['knew'] - 0.05, whoosh()); at(T['knew'], thud()); at(T['knew'] + 0.2, sweep(1.2, 150, 70, 0.1))
@@ -119,7 +119,7 @@ while t < T['bud'] - 0.1: at(t, clk(1900 if n % 2 == 0 else 1500)); t += 0.5; n 
 at(T['tw'] + 0.25, chirp()); at(T['tw'] + 2.2, pop())
 for i in range(4): at(T['w65'] + i * 0.08, tick())
 at(T['w65'] + 1.1, buzz()); at(T['w65'] + 1.2, fanfare_sad())
-alarm(T['bud'], T['freeze'] - T['bud'], 1.0, hard=True); at(T['cend'] - 0.42, page())
+alarm(T['bud'], T['freeze'] - T['bud'], 1.1, hard=True); at(T['cend'] - 0.42, page())
 out[int(T['freeze'] * SR):] = 0
 out = np.clip(out, -1, 1)
 with wave.open('sfx.wav', 'wb') as w:
