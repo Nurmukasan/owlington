@@ -35,7 +35,7 @@ const browser = (y, h, url, w = 380) => [<rect x={70} y={y} width={w} height={h}
   <rect x={124} y={y + 11} width={w - 68} height={20} fill={C.white} />, Tx(132, y + 16, w - 84, 11, '#2e3a6a', url), <rect x={76} y={y + 36} width={w - 12} height={h - 42} fill="#fbf8f0" />]
 const cross = (x, y, s = 20) => [0, 1, 2, 3, 4].map((i) => [<rect x={x + i * s / 5} y={y + i * s / 5} width={s / 5} height={s / 5} fill={C.red} />, <rect x={x + s - (i + 1) * s / 5} y={y + i * s / 5} width={s / 5} height={s / 5} fill={C.red} />])
 // a filled pixel disc and a stepped line, in edit coordinates
-const discR = (cx, cy, r, col, st = 4) => { const o = []; for (let y = -r; y < r; y += st) { const hw = Math.floor(Math.sqrt(Math.max(0, r * r - (y + st / 2) * (y + st / 2)))); o.push(<rect x={cx - hw} y={cy + y} width={hw * 2} height={st} fill={col} />) } return o }
+const discR = (cx, cy, r, col, st = 4) => { const o = []; for (let y = -r; y < r; y += st) { const hw = Math.floor(Math.sqrt(Math.max(0, r * r - (y + st / 2) * (y + st / 2)))); if (hw > 0) o.push(<rect x={cx - hw} y={cy + y} width={hw * 2} height={st} fill={col} />) } return o }
 const lineR = (cx, cy, deg, len, w, col) => { const a = deg * Math.PI / 180, o = []; for (let k = 0; k <= len; k += w * 0.7) o.push(<rect x={Math.round(cx + k * Math.sin(a) - w / 2)} y={Math.round(cy - k * Math.cos(a) - w / 2)} width={w} height={w} fill={col} />); return o }
 // a red twin-bell alarm clock with its hands at h:m
 function bellClock(cx, cy, r, h, m) {
