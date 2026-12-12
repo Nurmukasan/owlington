@@ -109,7 +109,7 @@ export function library() {
 // a park by the river at golden hour: low sun, clouds, a kite and birds, the city across the river (with ducks), trees, bushes with flowers,
 // a winding path, a street lamp and a bin; the bench (back, seat, armrests, metal legs) is drawn BEHIND Timur, who sits on it
 export function parkBench() {
-  const o = [...bands(['#f6e2b8', '#f6d6a8', '#f6c08a', '#f2a07a'], 0, 100, -20, 190)]
+  const o = [...bands(['#f6e2b8', '#f6d6a8', '#f6c08a', '#f2a07a'], 0, 108, -20, 190)]
   o.push(...disc(118, 82, 10, '#fff1c0'), ...disc(118, 82, 7, '#ffe7a8'))
   for (const [x, y, w] of [[-8, 18, 26], [56, 10, 32], [104, 30, 22]]) o.push([x, y, w, 4, '#fff7e8'], [x + 4, y - 3, w - 10, 3, '#fff7e8'], [x + 2, y + 4, w - 4, 2, '#f6e2c8'])
   // kite with its tail and string, three birds
@@ -124,10 +124,13 @@ export function parkBench() {
   // grass, a winding sandy path
   o.push([-20, 122, 190, 140, '#6ea05a'], [-20, 122, 190, 2, '#8ac070'])
   for (let y = 126; y < 260; y += 6) for (let x = -18 + (y % 12); x < 170; x += 14) o.push([x, y, 1, 2, '#5e9050'])
-  o.push([60, 128, 26, 10, '#d8c8a8'], [52, 138, 34, 12, '#d8c8a8'], [40, 150, 44, 14, '#d8c8a8'], [-20, 196, 190, 70, '#d8c8a8'], [-20, 196, 190, 2, '#c8b898'])
+  o.push([-20, 136, 70, 9, '#d8c8a8'], [-20, 136, 70, 1, '#e8dcc0'], [-20, 196, 190, 70, '#d8c8a8'], [-20, 196, 190, 2, '#c8b898'])
   for (let x = -16; x < 170; x += 18) o.push([x, 210, 3, 1, '#c8b898'], [x + 9, 226, 2, 1, '#c8b898'])
-  // trees (behind), bushes with flowers
-  for (const [x, s] of [[-16, 1.2], [124, 1.3], [96, 0.7], [16, 0.6]]) o.push([x + 7, 96 - 30 * s + 40, Math.round(5 * s), Math.round(50 * s), '#5a3a22'], ...disc(x + 9, Math.round(66 - 10 * s + 40 - 30), Math.round(18 * s), '#3f7a5a'), ...disc(x + 4, Math.round(60 - 10 * s + 40 - 30), Math.round(12 * s), '#5a9a6a'), ...disc(x + 14, Math.round(70 - 10 * s + 40 - 30), Math.round(10 * s), '#4a8a5a'))
+  // trees standing on the grass: a trunk from the ground up, the crown on top of it
+  for (const [x, base, s] of [[-14, 150, 1.3], [122, 152, 1.4], [98, 132, 0.8], [70, 128, 0.6]]) {
+    const h = Math.round(34 * s), cy = base - h - Math.round(8 * s)
+    o.push([x, base - h, Math.round(4 * s), h, '#5a3a22'], [x, base - h, 1, h, '#7a5232'], ...disc(x + 2, cy, Math.round(15 * s), '#3f7a5a'), ...disc(x - 4, cy + 2, Math.round(10 * s), '#4a8a5a'), ...disc(x + 6, cy - 4, Math.round(10 * s), '#5a9a6a'))
+  }
   for (const [x, w] of [[-20, 40], [118, 52]]) { o.push([x, 168, w, 16, '#3f7a5a'], [x + 2, 164, w - 4, 6, '#5a9a6a']); for (let k = 0; k < w; k += 6) o.push([x + k + 2, 166 + (k % 4), 2, 2, ['#f08a9a', '#ffd23f', '#f4f0e8'][(k / 6) % 3 | 0]]) }
   // a street lamp and a bin (right), a jogger with a dog far on the path (left)
   o.push([150, 96, 3, 100, '#2e2a3c'], [144, 92, 15, 5, '#2e2a3c'], [146, 97, 11, 3, '#fff1c0'], [148, 194, 7, 3, '#2e2a3c'])

@@ -257,7 +257,7 @@ const bus = (o = {}) => [null, busInside(),
 const cross = (o = {}) => [null, crossroad(), glow(660, 360, 160, '#fff1c0', 0.25), Tim({ x: 288, y: 742, p: 9, mode: 'phone', eyes: 'wide', mouth: 'o', sweat: true, ...o })]
 const lib = (o = {}) => [null, library(), glow(360, 300, 300, '#fff1c0', 0.18), Tim({ x: 280, y: 700, p: 10, mode: 'read', eyes: 'down', ...o }), boxes([[-20, 182, 190, 6, '#8a5a32'], [-20, 182, 190, 1, '#b07a45'], [-20, 188, 190, 80, '#6e4628'], [118, 174, 8, 8, '#1d1a28'], [119, 175, 6, 6, '#f4f0e8'], [121, 176, 1, 3, '#d8323c']])]
 const park = (o = {}) => [null, parkBench(),
-  personFull({ x: 140, y: 610, p: 3, hair: '#2a1c18', shirt: '#2e51a6', pants: '#3a3a5a', mouth: 'open' }), boxes([[40, 150, 5, 3, '#c8905a'], [44, 149, 2, 2, '#c8905a'], [40, 153, 1, 2, '#c8905a'], [44, 153, 1, 2, '#c8905a']]),
+  personFull({ x: 60, y: 630, p: 3, hair: '#2a1c18', shirt: '#2e51a6', pants: '#3a3a5a', mouth: 'open' }), boxes([[22, 139, 5, 3, '#c8905a'], [26, 138, 2, 2, '#c8905a'], [22, 142, 1, 2, '#c8905a'], [26, 142, 1, 2, '#c8905a'], [21, 139, 1, 1, '#c8905a']]),
   benchBack(), benchSeat(), Tim({ x: 288, y: 742, p: 9, mode: 'sit', phones: true, eyes: 'closed', mouth: 'open', ...o })]
 const balc = (o = {}) => [null, balcony(), Tim({ x: 288, y: 730, p: 9, mode: 'phone', eyes: 'happy', mouth: 'open', ...o }), railing()]
 export const PLATES = {
