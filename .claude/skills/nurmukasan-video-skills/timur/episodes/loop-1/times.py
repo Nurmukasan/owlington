@@ -34,7 +34,7 @@ A = [('timur', ['это', 'тимур'], 'x'), ('today', ['сегодня'], 'x'
  ('L6', [('шестой', '6'), 'шанс'], 'x'), ('f1', ['тимур', 'встает'], 'x'), ('f2', ['приходит'], 'x'), ('f3', ['отпускает'], 'x'), ('f4', ['держит'], 'x'), ('f5', ['пишет'], 'x'), ('f6', ['и', 'рассказывает'], 'x'),
  ('rL', [L_], 'x'), ('rR', [R_], 'x'), ('rW', [WR_], 'x'), ('rS', [S_], 'x'), ('overall', ['общий'], 'x'),
  ('morning', ['утро'], 'x'), ('open2', ['тимур', 'открывает'], 'x'), ('cal', ['а', 'на', 'календаре'], 'x'), ('broken', [('седьмой', '7'), 'шанс'], 'x'),
- ('owl', ['и', 'только'], 'x'), ('knew', ['кажется'], 'x'), ('next', ['а', 'что', 'будет'], 'x')]
+ ('owl', ['и', 'только'], 'x'), ('wink', ['подмиг'], 'x'), ('knew', ['кажется'], 'x')]
 T = {}; pos = 0
 for key, seq, mode in A:
     i = find(seq, pos)
@@ -49,6 +49,12 @@ if os.path.exists('audio/jumps.json'):
     t0 = max(0.0, json.load(open('audio/words.json'))['narr_f'][0]['s'] - 0.04)
     for k, v in json.load(open('audio/jumps.json')).items():
         print(k, 'whisper', T[k], '-> splice', round(v + 0.02 - t0, 2)); T[k] = round(v + 0.02 - t0, 2)
+# the twist ending (loop-1 v3): its lines, the alarm, the freeze frame and the «To Be Continued» sound, exact from audio/splice2.py
+if os.path.exists('audio/end.json'):
+    t0 = max(0.0, json.load(open('audio/words.json'))['narr_f'][0]['s'] - 0.04)
+    for k, v in json.load(open('audio/end.json')).items():
+        if k not in ('DROP', 'MLEN'): T[k] = round(v + 0.02 - t0, 3)
+    print('end', {k: T[k] for k in ('tw', 'w65', 'ring2', 'alarm', 'cend', 'freeze', 'tbc', 'meme', 'mend')})
 T['END'] = TL['dur']
 D = {k: [[w['w'], w['s'], w['e']] for w in v] for k, v in TL['dwords'].items()}
 open('edit/times.jsx', 'w').write('export const T = ' + json.dumps(T) + '\nexport const D = ' + json.dumps(D, ensure_ascii=False) + '\n')

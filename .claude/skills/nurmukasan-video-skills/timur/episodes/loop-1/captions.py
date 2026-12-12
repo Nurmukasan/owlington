@@ -34,7 +34,7 @@ print('unmatched', len(toks) - len(known))
 # merge number phrases into one display token BEFORE chunking (so "ридинг шесть с половиной" never splits)
 REPT = [('пять с половиной', '5.5'), ('шесть с половиной', '6.5'), ('семь с половиной', '7.5'), ('семнадцать', '17'), ('нужна семь', 'нужна 7.0'),
   ('семь утра', '7 утра'), ('восемь сорок', '8:40'), ('пять минут', '5 минут'), ('встаёт в семь', 'встаёт в 7'), ('двадцать минут', '20 минут'), ('ещё три', 'ещё 3'),
-  ('секрет первый', 'Секрет №1'), ('секрет второй', 'Секрет №2'), ('секрет третий', 'Секрет №3'), ('секрет четвёртый', 'Секрет №4'), ('секрет пятый', 'Секрет №5'),
+  ('нужно семь', '«Нужно 7.0'), ('секрет первый', 'Секрет №1'), ('секрет второй', 'Секрет №2'), ('секрет третий', 'Секрет №3'), ('секрет четвёртый', 'Секрет №4'), ('секрет пятый', 'Секрет №5'),
   ('лиснинг семь с половиной', 'Listening 7.5'), ('ридинг семь', 'Reading 7.0'), ('райтинг шесть с половиной', 'Writing 6.5'), ('спикинг семь', 'Speaking 7.0'), ('общий семь', 'Общий 7.0'),
   ('шестьдесят дней', '60 дней'), ('айлтс', 'IELTS'), ('спикинг', 'Speaking'), ('райтинг', 'Writing'), ('ридинг', 'Reading'), ('ридинге', 'Reading'), ('лиснинг', 'Listening')]
 bare = lambda t: re.sub(r'[^0-9a-zа-яё]', '', t.lower().replace('ё', 'е'))
@@ -59,7 +59,7 @@ for i, t in enumerate(toks):
         chunks.append(cur); cur = []
 if cur: chunks.append(cur)
 REP = [('комментах сова', 'комментах, сова')]
-HI = re.compile(r'\d|Speaking|Reading|Writing|Listening|IELTS|шанс|Первый|Второй|Третий|Четвёртый|Пятый|Шестой|Седьмой|Секрет|№|Тимур|семёрку|закрыта|снова|отпусти|придумай|завтра|сова')
+HI = re.compile(r'\d|Speaking|Reading|Writing|Listening|IELTS|шанс|Первый|Второй|Третий|Четвёртый|Пятый|Шестой|Седьмой|Секрет|№|Тимур|семёрку|закрыта|снова|отпусти|придумай|завтра|сова|каждому|университета')
 out = []
 for c in chunks:
     text = ' '.join(toks[i] for i in c)
@@ -84,6 +84,11 @@ _T = json.loads(re.search(r'export const T = (\{.*?\})\n', open('edit/times.jsx'
 for j in [_T[k] - 1.55 - 0.08 for k in ('L2', 'L3', 'L4', 'L5', 'L6')]:
     for cp in caps:
         if cp['at'] < j < cp['at'] + cp['dur'] - 0.1: cp['dur'] = round(j + 0.1 - cp['at'], 2)
+# the twist ending: no caption for «To be continued» (the arrow says it), and nothing runs over the freeze frame
+caps = [cp for cp in caps if not any(re.search(r'continued', w[0], re.I) for w in cp['words'])]
+if 'freeze' in _T:
+    caps = [cp for cp in caps if cp['at'] < _T['freeze'] - 0.1]
+    for cp in caps: cp['dur'] = round(min(cp['dur'], _T['freeze'] - cp['at']), 2)
 for cp in caps: cp['words'] = [[w, round(min(t, max(0.0, cp['dur'] - 0.03)), 2), h] for w, t, h in cp['words']]
 open('edit/captions.jsx', 'w').write('export const CAPTIONS = ' + json.dumps(caps, ensure_ascii=False) + '\n')
 print(len(caps))

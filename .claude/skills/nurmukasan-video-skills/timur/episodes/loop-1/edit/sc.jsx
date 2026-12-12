@@ -1,4 +1,4 @@
-import { W, H, C, IMG, Layer, Scene, blinks, every, popScale, popSlide } from './lib.jsx'
+import { W, H, C, IMG, Layer, Scene, Plate, blinks, every, popScale, popSlide } from './lib.jsx'
 import { Chip, BigTitle, PowerUp } from './ui.jsx'
 import { Glitch, box, T as Tx } from './ui3.jsx'
 import { Hud5, HookTitle, Scores5 } from './ui6.jsx'
@@ -20,7 +20,7 @@ const darken = (a = 0.5, t = 0.3) => <rect x={0} y={0} width={W} height={H} fill
 const talk = (k, from, to, period = 0.28, on = 0.14) => { const o = []; for (let t = from; t < to - 0.05; t += period) o.push([k, t, on]); return o }
 const logo = (k, x, y, s = 28) => <media file={IMG['logo_' + k]} x={x} y={y} width={s} height={s} fit="fill" />
 
-const FB = { wake: 860, intro: 815, pack: 815, hl: 815, hr: 815, hw: 815, late: 850, early: 850 }
+const FB = { wake: 860, tw: 860, intro: 815, pack: 815, hl: 815, hr: 815, hw: 815, late: 850, early: 850 }
 const Sc = ({ base, zoom = [1, 1.06], ...o }) => {
   const fb = FB[base] || FB[base.split('_')[0]]
   if (!fb) return Scene({ base, zoom, ...o })
@@ -80,7 +80,7 @@ const jump = (n, back, from) => ({ at, dur }) => (
   </Sc>
 )
 // the alarm on the headboard ringing: the two shaken plates swapped every 0.06 s between from and to
-const ring = (from, to) => { const o = []; for (let t = from, k = 0; t < to - 0.06; t += 0.06, k++) o.push([k % 2 ? 'wake_c_r2' : 'wake_c_r1', t, 0.06]); return o }
+const ring = (from, to, a = 'wake_c_r1', b = 'wake_c_r2') => { const o = []; for (let t = from, k = 0; t < to - 0.06; t += 0.06, k++) o.push([k % 2 ? b : a, t, 0.06]); return o }
 const secretTab = (at, dur, n, y = 130) => <Chip at={at} dur={dur} x={70} y={y} text={'СЕКРЕТ №' + n} color={C.gold} fg={C.ink} size={16} />
 // the alarm time on a digital display — no drawn clock here: the one real alarm clock stands on the headboard shelf below
 function AlarmCard({ at, dur, steps }) {
@@ -193,6 +193,62 @@ function Calendar({ at, dur, tFlip }) {
         <rect x={110} y={222} width={300} height={250} fill={C.ink} /><rect x={116} y={228} width={288} height={238} fill="#fbf8f0" /><rect x={116} y={228} width={288} height={50} fill="#2f8a6a" />
         {Tx(116, 244, 288, 14, C.white, 'НОВЫЙ ДЕНЬ', 'center')}{Tx(116, 330, 288, 24, C.ink, 'ЗАВТРА', 'center')}
       </Layer>
+    </Layer>
+  )
+}
+
+// the university's e-mail the morning after: 7.0 needed in every skill — then his four scores, writing 6.5 turning red with a cross.
+// Kept above y 446: the alarm clock on the headboard starts at y ~495 on screen in the bedroom framing
+function EmailCard({ at, dur, tBody, tRows, tW }) {
+  const rows = [['L', '7.5', SK.L], ['R', '7.0', SK.R], ['W', '6.5', SK.W], ['S', '7.0', SK.S]]
+  return (
+    <Layer at={at} dur={dur} animate={popSlide()}>
+      {box(70, 200, 360, 240, C.blue3, C.navy1)}
+      <rect x={70} y={200} width={360} height={36} fill={C.blue2} />
+      {Tx(84, 212, 332, 11, C.white, 'ПИСЬМО · УНИВЕРСИТЕТ')}
+      <Layer {...fit(tBody, dur, dur)} animate={popSlide(0.15)}>{Tx(70, 252, 360, 22, C.gold, 'НУЖНО 7.0', 'center')}{Tx(70, 286, 360, 11, C.white, 'ПО КАЖДОМУ НАВЫКУ', 'center')}</Layer>
+      {rows.map(([k, v, col], i) => { const x = 84 + (i % 2) * 170, y = 316 + Math.floor(i / 2) * 58; return (
+        <Layer {...fit(tRows + i * 0.08, dur, dur)} animate={popSlide(0.12)}>
+          <rect x={x} y={y} width={162} height={48} fill="#22224e" />
+          {Tx(x + 12, y + 16, 30, 16, col, k)}{Tx(x + 42, y + 16, 70, 16, C.white, v)}
+          {k === 'W' ? null : [<rect x={x + 118} y={y + 9} width={34} height={30} fill={C.mint} />, Tx(x + 118, y + 19, 34, 10, C.ink, 'OK', 'center')]}
+        </Layer>) })}
+      <Layer {...fit(tW, dur, dur)} centre animate={popScale(0.18)}>
+        <rect x={84} y={374} width={162} height={48} fill="#5a1424" />
+        {Tx(96, 390, 30, 16, SK.W, 'W')}{Tx(126, 390, 70, 16, '#ff7a7a', '6.5')}{cross(204, 386, 25)}
+      </Layer>
+    </Layer>
+  )
+}
+// the calendar flips back: «ЗАВТРА» → «СЕГОДНЯ · СНОВА?!» (the exam day again), in the same place as the morning calendar
+function CalendarBack({ at, dur, tFlip }) {
+  const c = fit(tFlip, dur, dur)
+  return (
+    <Layer at={at} dur={dur} animate={popSlide()}>
+      <rect x={110} y={222} width={300} height={250} fill={C.ink} /><rect x={116} y={228} width={288} height={238} fill="#fbf8f0" /><rect x={116} y={228} width={288} height={50} fill="#2f8a6a" />
+      {Tx(116, 244, 288, 14, C.white, 'НОВЫЙ ДЕНЬ', 'center')}{Tx(116, 330, 288, 24, C.ink, 'ЗАВТРА', 'center')}
+      <Layer {...c} animate={[{ property: 'offsetY', keyframes: [{ at: 0, value: -260 }, { at: 0.25, value: 0, easing: 'ease-out' }] }]}>
+        <rect x={110} y={222} width={300} height={250} fill={C.ink} /><rect x={116} y={228} width={288} height={238} fill="#fbf8f0" /><rect x={116} y={228} width={288} height={50} fill="#d8323c" />
+        {Tx(116, 244, 288, 14, C.white, 'IELTS', 'center')}{Tx(116, 322, 288, 24, C.ink, 'СЕГОДНЯ', 'center')}{Tx(116, 384, 288, 13, C.red, 'СНОВА?!', 'center')}
+      </Layer>
+    </Layer>
+  )
+}
+// JoJo's «menacing» ゴゴゴ drawn in pixels (the font has no katakana): コ with the two dakuten ticks, purple with a dark outline
+// and a light top edge, popping in one by one and trembling — on both sides of the owl, clear of her and of the captions
+const GO = ['......#.#', '.....#.#.', '######...', '.....#...', '.....#...', '.....#...', '######...']
+const goGlyph = (x, y, s) => {
+  const c = []; GO.forEach((r, j) => [...r].forEach((ch, i) => { if (ch === '#') c.push([x + i * s, y + j * s]) }))
+  return [...c.map(([a, b]) => <rect x={a - 3} y={b - 3} width={s + 6} height={s + 6} fill="#1a0620" />), ...c.map(([a, b]) => <rect x={a} y={b} width={s} height={s} fill="#c25ae0" />), ...c.map(([a, b]) => <rect x={a} y={b} width={s} height={2} fill="#eab0ff" />)]
+}
+function Menace({ at, dur }) {
+  const G = [[60, 450], [112, 530], [60, 610], [566, 420], [612, 500], [566, 580]]
+  return (
+    <Layer at={at} dur={dur}>
+      {G.map(([x, y], i) => (
+        <Layer {...fit(i * 0.1, dur, dur)} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.08, value: 1 }] }, { property: 'offsetX', keyframes: [{ at: 0, value: 0 }, { at: 0.05, value: 2 }, { at: 0.1, value: -2 }, { at: 0.15, value: 0 }], loop: true }]}>
+          {goGlyph(x, y, 7)}
+        </Layer>))}
     </Layer>
   )
 }
@@ -358,14 +414,36 @@ shot(T.morning, ({ at, dur }) => (
     <Chip at={rel(at, 'broken')} dur={dur - rel(at, 'broken')} x={185} y={124} text="7-Й ШАНС НЕ НУЖЕН" color={C.mint} fg={C.ink} size={18} />
   </Sc>
 ))
-// 23 the owl on the sill winks: it seems she knew all along
-shot(T.owl, ({ at, dur }) => (
-  <Scene at={at} dur={dur} base="owl_dawn" zoom={[1.0, 1.08]} swaps={[['owl_dawn_w', Math.min(1.4, dur * 0.5), 0.5]]} />
-))
-// 24 the next episode over the night city
-shot(T.next, ({ at, dur }) => (
-  <Scene at={at} dur={dur} base="sky" zoom={[1.0, 1.08]}>
-    <Layer at={0.05} dur={dur - 0.05}>{HookTitle({ y: 300, text: '60 ДНЕЙ ГОВОРИТЬ', size: 28 })}{HookTitle({ y: 352, text: 'ПО-АНГЛИЙСКИ ДОМА?', size: 28, color: C.white, under: C.blue2 })}</Layer>
-    <Chip at={0.8} dur={dur - 0.8} x={110} y={440} text="СМОТРИ В СЛЕДУЮЩЕЙ СЕРИИ" color={C.mint} fg={C.ink} size={16} />
+// 23 the owl on the sill winks… «Кажется, она всё знала»: a white flash — she is revealed in Jotaro cosplay (cap, coat, chain),
+// the menacing ゴゴゴ around her
+shot(T.owl, ({ at, dur }) => {
+  const k = rel(at, 'knew')
+  return (
+    <Scene at={at} dur={dur} base="owl_dawn" zoom={[1.0, 1.08]} swaps={[['owl_dawn_w', rel(at, 'wink'), 0.45], ['owl_jo', k, dur]]}>
+      <Layer {...fit(k - 0.05, 0.32, dur)}><rect x={0} y={0} width={W} height={H} fill="#ffffff" animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.05, value: 0.92 }, { at: 0.32, value: 0 }] }]} /></Layer>
+      <Menace at={k + 0.2} dur={dur - k - 0.2} />
+    </Scene>
+  )
+})
+// 24 the twist: the university's e-mail — 7.0 needed in every skill, and his writing is 6.5. «И тут… будильник звонит снова»: the
+// alarm rings again and the calendar flips back from tomorrow to the exam day; the owl in Jotaro cosplay watches from the sill
+shot(T.tw, ({ at, dur }) => {
+  const r = (k) => rel(at, k), c0 = r('tw') + 0.25
+  return (
+    <Sc at={at} dur={dur} base="tw_h" zoom={[1.0, 1.05]} swaps={[['tw_o', r('tw') + 2.2, dur], ['tw_w', r('w65') + 1.1, dur], ...ring(r('alarm'), dur + 0.06, 'tw_w_r1', 'tw_w_r2')]}>
+      <EmailCard at={c0} dur={r('ring2') - c0 - 0.05} tBody={r('tw') + 2.2 - c0} tRows={r('w65') - c0} tW={r('w65') + 1.1 - c0} />
+      <CalendarBack at={r('alarm')} dur={dur - r('alarm')} tFlip={r('cend') - 0.42 - r('alarm')} />
+    </Sc>
+  )
+})
+// 25 the freeze, the JoJo way: on the bass drop of the user's «To Be Continued» sound the last frame stops (freeze_c, rendered from
+// the shots alone by freeze.jsx) and turns sepia (freeze); the user's arrow slides in from the right to the bottom left, the
+// narrator says «To be continued», and the frame holds to the end of the sound
+SHOTS.push([T.freeze, ({ at, dur }) => (
+  <Scene at={at} dur={dur} base="freeze_c" zoom={[1, 1]}>
+    <Layer at={0} dur={dur} animate={[{ property: 'opacity', keyframes: [{ at: 0, value: 0 }, { at: 0.12, value: 1 }] }]}><Plate k="freeze" /></Layer>
+    <Layer at={0.1} dur={dur - 0.1} animate={[{ property: 'offsetX', keyframes: [{ at: 0, value: 760 }, { at: 0.32, value: 0, easing: 'ease-out' }] }]}>
+      <media file={IMG.tbc} x={22} y={872} width={480} height={109} fit="fill" />
+    </Layer>
   </Scene>
-))
+)])

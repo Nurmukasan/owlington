@@ -3,7 +3,7 @@
 // the evening words; the owl sleeps on the sill in the daytime and is awake at night. Props: a full-test timer, the 30-essay stack, a phone
 // recording on a mini tripod, a wall clock at 9:00; Margaret (the Edinburgh teacher) on the video call; Timur asleep in bed;
 // two AI pixel backgrounds (the park, the test centre) with code sprites on top. Rendered at 2x and used as stills.
-import { W, H, C, P, boxes, outlined } from './lib.jsx'
+import { W, H, C, P, boxes, outlined, sprite } from './lib.jsx'
 import { Owl, Examiner, ExaminerBack, Margaret, Teacher, Person, personParts } from './chars.jsx'
 import { bedroomNight, deskFront, lampGlow, disc, stars, bands, skyline, schoolDay, classroom, classDesks, examHall } from './sets.jsx'
 import { examRoom, examProps, laptopBack, clubHall } from './sets2.jsx'
@@ -176,6 +176,14 @@ const room = ({ win = 'night', props = [], owl = 'open', ...o } = {}) => {
     owl ? Owl({ x: 94 * P, y: 74 * P, p: 5, eyes: owl }) : null,
   ]
 }
+// the owl cosplaying Jotaro (the user: «пусть сова будет закосплеен под джотаро»): a black peaked school cap with a gold emblem
+// and a visor over the brow (owl rows -2..4), a black school coat over the wings with a high stiff collar standing up beside the
+// cheeks, open on the light chest, a gold chain on the right lapel (owl rows 9..18, one pixel wider than the owl on each side)
+const JO_PAL = { o: '#0c0a10', c: '#17171f', h: '#34344a', e: '#ffd23f', E: '#c8902a', v: '#0b0b12', V: '#40405a', k: '#191b29', K: '#3c4262', g: '#ffc83a' }
+const JO_CAP = ['...ohhhhhhhho...', '..occcccccccco..', '..occcceecccco..', '...occcEEccco...', '...occcccccco...', '..oVVVVVVVVVVo..', '..ovvvvvvvvvvo..']
+const JO_COAT = ['KK..............KK', 'kkK............Kkk', 'kkkK..........Kkkk', 'kkkkK........Kgkkk', 'kkkkK........Kkgkk', 'kkkkK........Kkgkk',
+  'kkkkK........Kgkkk', 'kkkkK........Kkkkk', '.kkkK........Kkkk.', '..kkK........Kkk..']
+const owlJo = ({ x, y, p, eyes = 'squint' }) => [Owl({ x, y, p, eyes }), sprite(JO_COAT, JO_PAL, x - p, y + 9 * p, p), sprite(JO_CAP, JO_PAL, x, y - 2 * p, p)]
 // Timur asleep in bed (seen from the foot of the bed): head on the pillow, the blanket up to his chest; night, the owl awake on the sill
 const bedSet = () => boxes([
   [8, 140, 128, 22, '#5a3a22'], [10, 142, 124, 18, '#6e4628'], [12, 144, 120, 2, '#8a5a32'], [6, 134, 6, 90, '#4a2e1c'], [132, 134, 6, 90, '#4a2e1c'], [6, 132, 6, 3, '#8a5a32'], [132, 132, 6, 3, '#8a5a32'],
@@ -185,8 +193,8 @@ const blanket = () => boxes([
   [8, 178, 128, 44, '#2e51a6'], ...Array.from({ length: 16 }, (_, i) => [8 + i * 8, 178, 4, 44, '#3a62b8']), ...Array.from({ length: 5 }, (_, i) => [8, 182 + i * 8, 128, 2, '#25458e']),
   [8, 176, 128, 5, '#e8e4f0'], [8, 181, 128, 1, '#c8c4d8'], [8, 222, 128, 6, '#4a2e1c'], [6, 222, 4, 14, '#4a2e1c'], [134, 222, 4, 14, '#4a2e1c'],
 ])
-const bed = ({ eyes = 'closed', owl = 'open' } = {}) => [null, bedroomNight(), glow(560, 300, 380, '#5d99ea', 0.12), bedSet(),
-  Tim({ x: 280, y: 760, p: 10, mode: 'arms', eyes, mouth: 'closed' }), blanket(), Owl({ x: 94 * P, y: 74 * P, p: 5, eyes: owl })]
+const bed = ({ eyes = 'closed', owl = 'open', jo = false } = {}) => [null, bedroomNight(), glow(560, 300, 380, '#5d99ea', 0.12), bedSet(),
+  Tim({ x: 280, y: 760, p: 10, mode: 'arms', eyes, mouth: 'closed' }), blanket(), (jo ? owlJo : Owl)({ x: 94 * P, y: 74 * P, p: 5, eyes: owl })]
 // Margaret on the video call from Edinburgh
 const call = (o = {}) => [null, margaretRoom(), Margaret({ x: 280, y: 640, p: 10, ...o }), margaretProps()]
 // the exam room (the classic set): examiner facing us / Timur facing us
@@ -285,14 +293,14 @@ const tcentre = ({ open = false, tim = {}, staff = {} } = {}) => [null, testCent
   ...(open ? [personFull({ x: 470, y: 900, p: 5, hair: '#7a3a22', style: 'bun', shirt: '#c8607a', mouth: 'smile' }), personFull({ x: 560, y: 900, p: 5, hair: '#1a1424', shirt: '#3f7a5a', mouth: 'open' })] : [closedGlass()]),
   Tim({ x: 40, y: 742, p: 9, mode: 'stand', ...tim })]
 // the owl close-up at dawn, on the window sill inside the window frame (the morning after the loop)
-const owlDawn = (eyes) => [null,
+const owlDawn = (eyes, jo = false) => [null,
   boxes(bands(['#f6e2b8', '#f6d6a8', '#f6c08a', '#f2a07a', '#d8806e', '#a86a7e'], 0, 200, 0, 150)),
   boxes(disc(108, 120, 18, '#fff1c0')), boxes(disc(108, 120, 13, '#ffe7a8')),
   boxes([[14, 40, 26, 4, '#fff7e8'], [18, 37, 16, 3, '#fff7e8'], [96, 58, 30, 4, '#fff7e8'], [102, 55, 18, 3, '#fff7e8']]),
   boxes(skyline(0, 182, 150, 9, ['#7a5a7e', '#8a6a86', '#6a4a70'], ['#ffe7a8'])),
   boxes([[-10, 178, 170, 9, '#4a2e1c'], [-10, 177, 170, 2, '#6a4428'], [-10, 186, 170, 2, '#3a2418'], [-10, 188, 170, 80, '#2a2050'],
     [-10, 0, 14, 178, '#5a3a22'], [-10, 0, 14, 178, '#5a3a22'], [140, 0, 20, 178, '#5a3a22'], [-10, 0, 170, 8, '#5a3a22'], [70, 0, 4, 178, '#5a3a22'], [4, 96, 136, 3, '#5a3a22']]),
-  Owl({ x: 216, y: 178 * P - 20 * 12, p: 12, eyes }),
+  (jo ? owlJo : Owl)({ x: 216, y: 178 * P - 20 * 12, p: 12, eyes }),
 ]
 export const PLATES = {
   owl_dawn: () => owlDawn('open'), owl_dawn_w: () => owlDawn('wink'),
@@ -309,6 +317,11 @@ export const PLATES = {
   exa: () => examA(), exa_t: () => examA({ mouth: 'open' }),
   exb_f: () => examB({ eyes: 'wide', mouth: 'o', sweat: true }), exb_t: () => examB({ mode: 'gesture', eyes: 'happy', mouth: 'open' }), exb_t2: () => examB({ mode: 'gesture', eyes: 'happy', mouth: 'wide' }),
   sky: () => sky(), owl_open: () => owlClose('open'), owl_wink: () => owlClose('wink'),
+  // the twist ending: the owl revealed in Jotaro cosplay (close-up), then the bedroom with her on the sill — Timur happy, reading,
+  // shocked, and shocked with the alarm ringing again (two shaken plates)
+  owl_jo: () => owlDawn('squint', true),
+  tw_h: () => wakeP({ eyes: 'happy', owl: 'squint', jo: true }), tw_o: () => wakeP({ eyes: 'open', owl: 'squint', jo: true }),
+  tw_w: () => wakeP({ eyes: 'wide', owl: 'squint', jo: true }), tw_w_r1: () => wakeP({ eyes: 'wide', owl: 'squint', jo: true }, -1), tw_w_r2: () => wakeP({ eyes: 'wide', owl: 'squint', jo: true }, 1),
 }
 export const ORDER = Object.keys(PLATES)
 
