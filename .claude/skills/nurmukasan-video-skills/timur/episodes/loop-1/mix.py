@@ -1,5 +1,5 @@
-# music bed (loop-1): the series soundtrack restarts from its first bar at every rewind, like the day itself.
-# Each loop ends with a tape-stop (the playback slows down to a halt) and a short reversed «rewind» smear; the sixth loop jumps
+# music bed (loop-1): the series soundtrack restarts from its first bar at every new chance, like the day itself.
+# Each chance ends with a tape-stop (the playback slows down to a halt) under the jump's sound; the sixth chance jumps
 # to the triumphant part of the track so its build lands on the result; the morning after is quieter, the music stops for the
 # owl's wink, and the last tease starts the track again from the top.
 import numpy as np, json, re, subprocess, wave
@@ -23,17 +23,18 @@ def tape_stop(seg, d=0.55):
 def place(seg, t0):
     a = int(SR * t0); n = min(len(seg), N - a)
     if n > 0: out[a:a + n] += seg[:n]
-R = [T['again'] - 0.1, T['L3'] - 0.5, T['L4'] - 0.5, T['L5'] - 0.5, T['L6'] - 0.5]
+# every jump between chances: the music tape-stops where the jump starts (the user's sound plays alone), and starts again
+# from its first bar on the white flash, when the room at seven appears
+GAP, FLASH = 1.55, 1.32
+J = [T[k] - GAP - 0.08 for k in ('L2', 'L3', 'L4', 'L5', 'L6')]
+R = [j + FLASH for j in J]
 starts = [0.0] + R
-for i, s0 in enumerate(starts[:-1]):
-    a = s0 + (0.45 if i else 0.0); b = starts[i + 1]
+for i in range(len(J)):
+    a = starts[i]; b = J[i]
     seg = x[:int(SR * (b - a))].copy()
-    seg = fade(tape_stop(seg), 0.02 if i == 0 else 0.25, 0.04)
-    place(seg, a)
-    smear = x[max(0, int(SR * (b - a)) - SR):int(SR * (b - a))][::-1][::3].copy() * 0.5
-    place(fade(smear, 0.02, 0.1), b + 0.02)
-# the sixth loop: the triumphant part, its build on the overall score; quieter in the morning; silence for the owl
-a = R[-1] + 0.45; b = T['owl']
+    place(fade(tape_stop(seg), 0.02 if i == 0 else 0.2, 0.04), a)
+# the sixth chance: the triumphant part, its build on the overall score; quieter in the morning; silence for the owl
+a = R[-1]; b = T['owl']
 off = max(0.0, min(len(x) / SR - (b - a), 74.0 - (T['overall'] - a) + 2.0))
 seg = x[int(SR * off):int(SR * (off + b - a))].copy()
 g = np.ones(len(seg), np.float32); m0 = int(SR * (T['morning'] - 0.6 - a)); m1 = int(SR * (T['morning'] + 0.8 - a))
@@ -45,4 +46,4 @@ place(fade(seg, 0.4, 1.6), a)
 out = np.clip(out, -1, 1)
 with wave.open('music.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype(np.int16).tobytes())
-print('music: %d loop restarts, final offset %.1f s' % (len(R), off))
+print('music: %d chance restarts, final offset %.1f s' % (len(R), off))

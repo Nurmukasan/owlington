@@ -53,45 +53,55 @@ stamp = lambda: thud() * 0.7
 chirp = lambda: cat([tone(1975, 0.05, 0.03, k=30), tone(2349, 0.06, 0.025, k=30)])
 ring = lambda: cat([tone(880, 0.12, 0.07, k=8), tone(698, 0.12, 0.07, k=8), tone(880, 0.12, 0.07, k=8), tone(698, 0.2, 0.07, k=6)])
 wt = lambda k, rx, n=0: [w[1] for w in D.get(k, []) if re.search(rx, w[0], re.I)][n]
-rew = lambda: sweep(0.5, 1100, 160, 0.09)
-def rewind_at(t):
-    at(t, glitch()); at(t + 0.02, rew()); at(t + 0.35, ring() * 0.8)
-# 01 the question: the alarm rings on frame 0, the loop counter races (a blip per number)
+# the jumps between chances: the user's «time resumes» sound (audio/time_resumes.mp3) goes on its own track fx2.wav (final.sh);
+# a jump shot starts GAP + 0.08 s before «N-й шанс» (sc.jsx), the sound starts with it, the alarm rings after the white flash
+GAP, FLASH = 1.55, 1.32
+import subprocess
+_tr = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/time_resumes.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
+TR = _tr / np.max(np.abs(_tr)) * 0.95
+fx2 = np.zeros(len(out))
+def jump_at(k):
+    t0 = T[k] - GAP - 0.08; i = int(t0 * SR); j = min(len(fx2), i + len(TR)); fx2[i:j] += TR[:j - i]
+    at(t0 + FLASH + 0.02, ring() * 0.7)
+# 01 the question: the alarm rings on frame 0, the chance counter races (a blip per number)
 at(0.0, thud()); at(0.05, ring()); at(0.6, ring() * 0.6)
 for i in range(6): at(0.4 + i * 0.32, tone(523 + i * 70, 0.07, 0.1, k=16))
 at(0.4 + 5 * 0.32 + 0.05, coin())
 at(T['timur'] - 0.08, whoosh()); at(T['timur'] + 0.05, pop()); at(T['today'], pop()); at(T['today'] + 0.9, ding()); at(T['alarm'], tick()); at(T['alarm'] + 0.3, tick())
-# loop 1: the alarm, snooze, 8:40; the closed door
+# the first chance: the alarm, snooze, 8:40; the closed door
 at(T['L1'] - 0.05, ring()); at(T['snooze'], blip()); at(T['eyes'], buzz()); at(T['eyes'] + 0.1, sweep(0.6, 300, 900, 0.06))
 at(T['centre'] - 0.08, whoosh()); [at(T['centre'] + 0.1 + k * 0.18, tick()) for k in range(5)]; at(T['door'], thud()); at(T['door'] + 0.05, fanfare_sad())
-# rewind -> loop 2; secret 1
-rewind_at(T['again'] - 0.1); at(T['again'] + 1.4, tone(1568, 0.06, 0.04, k=20))
+# the jump -> the second chance; secret 1
+jump_at('L2'); at(T['again'] + 1.0, tone(1568, 0.06, 0.04, k=20))
 at(T['s1'] - 0.05, power()); at(T['pass'] + 0.4, pop()); at(T['pass'] + 1.3, pop()); at(T['phone'], buzz())
-# loop 2: listening — missed, three more lost, 5.5; secret 2; read ahead
-at(T['L2'] - 0.08, whoosh()); at(T['miss'] + 0.6, buzz()); [at(T['three'] + k * 0.3, tone(196, 0.1, 0.1, k=12)) for k in range(3)]; at(T['l55'], stamp())
+# the second chance: listening — missed, three more lost, 5.5; secret 2; read ahead
+at(T['lis'] - 0.08, whoosh()); at(T['miss'] + 0.6, buzz()); [at(T['three'] + k * 0.3, tone(196, 0.1, 0.1, k=12)) for k in range(3)]; at(T['l55'], stamp())
 at(T['s2'] - 0.05, power()); at(T['s2'] + 0.4, sweep(0.9, 500, 200, 0.05)); at(T['next1'], ding())
 at(T['pauses'] - 0.05, page()); [at(T['pauses'] + 0.4 + k * 0.35, tick()) for k in range(4)]
-# loop 3: reading — the bar, no transfer time; secret 3
-rewind_at(T['L3'] - 0.5); at(T['half'], pop()); at(T['nothird'], buzz()); at(T['nomin'], stamp())
+# the third chance: reading — the bar, no transfer time; secret 3
+jump_at('L3'); at(T['rd'] - 0.08, whoosh()); at(T['half'], pop()); at(T['nothird'], buzz()); at(T['nomin'], stamp())
 at(T['s3'] - 0.05, power()); [at(T['s3'] + 0.4 + k * 0.3, tick()) for k in range(3)]; at(T['sheet'], ding())
-# loop 4: writing — the chart, the missing overview; secret 4
-rewind_at(T['L4'] - 0.5); at(T['graph'], page()); [at(T['each'] + k * 0.25, tick()) for k in range(4)]; at(T['forget'], buzz()); at(T['five'], stamp())
+# the fourth chance: writing — the chart, the missing overview; secret 4
+jump_at('L4'); at(T['wr'] - 0.08, whoosh()); at(T['graph'], page()); [at(T['each'] + k * 0.25, tick()) for k in range(4)]; at(T['forget'], buzz()); at(T['five'], stamp())
 at(T['s4'] - 0.05, power()); at(T['s4'] + 0.4, sweep(1.0, 300, 900, 0.05)); at(T['s4'] + 1.2, ding())
-# loop 5: speaking — the cue card, silence; secret 5
-rewind_at(T['L5'] - 0.5); at(T['card'], page()); at(T['silent'], down())
+# the fifth chance: speaking — the cue card, silence; secret 5
+jump_at('L5'); at(T['sp'] - 0.08, whoosh()); at(T['card'], page()); at(T['silent'], down())
 at(T['s5'] - 0.05, power()); at(T['s5'] + 0.4, levelup()); at(T['truth'], ding())
-# loop 6: everything right — a rising ping for every tick on the checklist
-rewind_at(T['L6'] - 0.5)
+# the sixth chance: everything right — a rising ping for every tick on the checklist
+jump_at('L6')
 for i, k in enumerate(('f1', 'f2', 'f3', 'f4', 'f5', 'f6')): at(T[k], tone(523 + i * 98, 0.12, 0.11, k=12))
 # the result
 at(T['rL'] - 0.6, whoosh())
 for i, k in enumerate(('rL', 'rR', 'rW', 'rS')): at(T[k], tone(659 + i * 110, 0.16, 0.11, k=10))
 at(T['overall'] - 0.05, thud()); at(T['overall'], fanfare())
-# the morning after: a gentle alarm, the calendar flips, the loop breaks; the owl winks
+# the morning after: a gentle alarm, the calendar flips, no seventh chance; the owl winks
 at(T['morning'], ring() * 0.5); at(T['cal'] + 0.3, page()); at(T['broken'], levelup())
 at(T['owl'] + 0.1, hoot()); at(T['owl'] + min(1.4, (T['next'] - T['owl']) * 0.5), tone(1318, 0.12, 0.08, k=10))
 at(T['next'] - 0.08, whoosh()); at(T['next'] + 0.8, pop())
 out = np.clip(out, -1, 1)
 with wave.open('sfx.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype(np.int16).tobytes())
+fx2 = np.clip(fx2, -1, 1)
+with wave.open('fx2.wav', 'wb') as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((fx2 * 32767).astype(np.int16).tobytes())
 print('sfx ok', DUR)
