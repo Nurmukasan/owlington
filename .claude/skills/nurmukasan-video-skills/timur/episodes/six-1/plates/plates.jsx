@@ -1,0 +1,298 @@
+// Universe #10 — "60 days, all four parts, the optimal way, no magic". Classic Timur backdrops (the same room, exam room as every
+// episode) with the time of day made logical: dawn window + lamp off for the morning writing, daylight for the afternoon, night + lamp for
+// the evening words; the owl sleeps on the sill in the daytime and is awake at night. Props: a full-test timer, the 30-essay stack, a phone
+// recording on a mini tripod, a wall clock at 9:00; Margaret (the Edinburgh teacher) on the video call; Timur asleep in bed;
+// two AI pixel backgrounds (the park, the test centre) with code sprites on top. Rendered at 2x and used as stills.
+import { W, H, C, P, boxes, outlined } from './lib.jsx'
+import { Owl, Examiner, ExaminerBack, Margaret, Teacher, Person, personParts } from './chars.jsx'
+import { bedroomNight, deskFront, lampGlow, disc, stars, bands, skyline, schoolDay, classroom, classDesks, examHall } from './sets.jsx'
+import { examRoom, examProps, laptopBack, clubHall } from './sets2.jsx'
+import { margaretRoom, margaretProps, paper, dayWindow } from './sets3.jsx'
+import { kitchen, busInside, busSeats, crossroad, busAway, library, parkBench, benchBack, benchSeat, balcony, railing } from './sets4.jsx'
+import { busStopStreet } from './sets2.jsx'
+
+const HAIR = '#5a3a22', HAIRL = '#7a5232', SKIN = '#f2c29b', SKIND = '#d99a74'
+const MOUTH = '#7a2e2a', TEETH = '#fff7ee', TONGUE = '#e8707e'
+const BAND = '#2e3a8a', BANDD = '#1d2660', PLATE = '#c8c6d6', PLATEL = '#eeeef6'
+
+function face({ eyes = 'open', mouth = 'closed', ink = C.ink, lip = '#b0604f', x = 0 }) {
+  const o = []
+  const E = (dx) => {
+    if (eyes === 'closed') o.push([dx - 1 + x, 8, 2, 1, ink, 1])
+    else if (eyes === 'happy') o.push([dx - 1 + x, 8, 1, 1, ink, 1], [dx + x, 7, 1, 1, ink, 1], [dx + 1 + x, 8, 1, 1, ink, 1])
+    else if (eyes === 'wide') o.push([dx - 1 + x, 6, 2, 3, '#ffffff', 1], [dx + x, 7, 1, 1, ink, 1])
+    else if (eyes === 'side') o.push([dx + 1 + x, 7, 1, 2, ink, 1])
+    else if (eyes === 'up') o.push([dx + x, 6, 1, 2, ink, 1])
+    else if (eyes === 'half') o.push([dx - 1 + x, 7, 2, 1, ink, 1], [dx + x, 8, 1, 1, ink, 1])
+    else if (eyes === 'down') o.push([dx + x, 8, 1, 1, ink, 1])
+    else if (eyes === 'fierce') o.push([dx - 1 + x, 6, 2, 1, ink, 1], [dx + x, 7, 1, 2, ink, 1])
+    else if (eyes === 'x') o.push([dx - 1 + x, 6, 1, 1, ink, 1], [dx + 1 + x, 6, 1, 1, ink, 1], [dx + x, 7, 1, 1, ink, 1], [dx - 1 + x, 8, 1, 1, ink, 1], [dx + 1 + x, 8, 1, 1, ink, 1])
+    else if (eyes === 'swirl') o.push([dx - 1 + x, 6, 3, 1, ink, 1], [dx + 1 + x, 7, 1, 2, ink, 1], [dx - 1 + x, 8, 2, 1, ink, 1], [dx - 1 + x, 7, 1, 1, ink, 1])
+    else o.push([dx + x, 7, 1, 2, ink, 1])
+  }
+  E(5); E(10)
+  if (mouth === 'open') o.push([7 + x, 9, 2, 2, MOUTH, 1])
+  else if (mouth === 'wide') o.push([6 + x, 9, 4, 2, MOUTH, 1], [6 + x, 9, 4, 1, TEETH, 1])
+  else if (mouth === 'shout') o.push([5 + x, 9, 6, 2, MOUTH, 1], [6 + x, 9, 4, 1, TEETH, 1], [6 + x, 10, 4, 1, TONGUE, 1])
+  else if (mouth === 'smile') o.push([6 + x, 10, 4, 1, MOUTH, 1], [5 + x, 9, 1, 1, MOUTH, 1], [10 + x, 9, 1, 1, MOUTH, 1])
+  else if (mouth === 'grin') o.push([5 + x, 9, 6, 2, MOUTH, 1], [5 + x, 9, 6, 1, TEETH, 1])
+  else if (mouth === 'o') o.push([7 + x, 9, 2, 2, MOUTH, 1], [6 + x, 10, 1, 1, MOUTH, 1])
+  else if (mouth === 'flat') o.push([6 + x, 10, 4, 1, MOUTH, 1])
+  else if (mouth === 'wavy') o.push([5 + x, 10, 2, 1, MOUTH, 1], [7 + x, 9, 2, 1, MOUTH, 1], [9 + x, 10, 2, 1, MOUTH, 1])
+  else o.push([7 + x, 9, 2, 1, lip, 1])
+  return o
+}
+
+// Timur, front. ninja: the clone-era suit (orange + black shoulders, orange trousers, blue sandals) and the headband;
+// band: the headband alone (worn as a souvenir at the end).
+// modes: stand | arms | write | gesture | sit | podcast (phone in both hands) | read (open book in both hands) |
+//        multi (an open book up in his left hand, the pen in the right) | seal (the shadow-clone hand sign at the chest)
+function timParts({ mode = 'stand', mouth = 'closed', eyes = 'open', phones = false, sweat = false, bags = false, blush = false, ninja = false, band = false, smoke = false } = {}) {
+  const red = ninja ? '#f07a1a' : C.red, redD = ninja ? '#2a2a3a' : C.redD, shade = ninja ? '#d0600e' : '#b82a34', hi = ninja ? '#ff9a3a' : '#e8505a', pocket = ninja ? '#d0600e' : '#c02e38'
+  const pants = ninja ? '#f07a1a' : '#3657a8', pantsD = ninja ? '#c85a10' : '#253d78', shoe = ninja ? '#2e51a6' : C.white
+  const parts = [
+    [3, 1, 10, 5, HAIR], [2, 3, 1, 5, HAIR], [13, 3, 1, 4, HAIR],
+    [3, 4, 10, 7, SKIN],
+    [3, 2, 10, 3, HAIR], [3, 5, 3, 1, HAIR, 1], [8, 5, 4, 1, HAIR, 1], [4, 1, 6, 1, HAIRL, 1],
+    ...face({ eyes, mouth }),
+    [3, 9, 1, 1, '#f0a08a', 1], [12, 9, 1, 1, '#f0a08a', 1],
+    [7, 11, 2, 1, SKIND],
+    [3, 12, 10, 9, red], [4, 12, 8, 1, redD, 1], [6, 13, 1, 3, C.white, 1], [9, 13, 1, 3, C.white, 1],
+    [11, 13, 2, 8, shade, 1], [3, 13, 1, 8, hi, 1], [5, 18, 6, 1, redD, 1], [6, 19, 4, 1, pocket, 1],
+    [9, 2, 3, 1, HAIRL, 1], [4, 4, 9, 1, '#e8b08c', 1],
+  ]
+  if (ninja) parts.push([3, 12, 3, 2, redD, 1], [10, 12, 3, 2, redD, 1], [6, 12, 4, 1, C.white, 1], [7, 13, 2, 5, C.white, 1], [7, 13, 1, 5, '#d4cede', 1])
+  if (ninja || band) parts.push([2, 3, 12, 2, BAND], [5, 3, 6, 2, PLATE, 1], [5, 3, 6, 1, PLATEL, 1], [6, 4, 1, 1, '#605f71', 1], [9, 4, 1, 1, '#605f71', 1], [7, 4, 2, 1, '#8d8b9c', 1],
+    [14, 4, 2, 1, BANDD], [15, 5, 1, 3, BANDD])
+  if (phones) parts.push([3, -1, 10, 2, '#2e2a3c'], [4, -1, 6, 1, '#4a4660', 1], [2, 0, 2, 2, '#2e2a3c'], [12, 0, 2, 2, '#2e2a3c'], [1, 5, 2, 5, '#2e2a3c'], [13, 5, 2, 5, '#2e2a3c'], [1, 6, 1, 3, C.mint, 1], [14, 6, 1, 3, C.mint, 1], [2, 5, 1, 1, '#605f71', 1], [13, 5, 1, 1, '#605f71', 1])
+  if (blush) parts.push([3, 9, 2, 1, '#f07a7a', 1], [11, 9, 2, 1, '#f07a7a', 1])
+  if (sweat) parts.push([14, 3, 1, 2, '#9fd3ff'], [14, 5, 1, 1, '#ffffff', 1])
+  if (bags) parts.push([4, 9, 2, 1, '#a0708a', 1], [10, 9, 2, 1, '#a0708a', 1])
+  const legs = () => parts.push([4, 21, 8, 7, pants], [7, 23, 2, 5, pantsD, 1], [3, 28, 4, 2, shoe], [9, 28, 4, 2, shoe])
+  if (mode === 'write') {
+    parts.push([1, 13, 2, 7, red], [13, 13, 2, 5, red], [2, 19, 4, 2, SKIN], [11, 17, 3, 2, red], [10, 18, 3, 2, SKIN], [9, 15, 1, 4, '#2e51a6'], [9, 14, 1, 1, '#f4f0e8'])
+  } else if (mode === 'arms') {
+    parts.push([1, 13, 2, 7, red], [13, 13, 2, 7, red], [2, 19, 4, 2, SKIN], [10, 19, 4, 2, SKIN])
+  } else if (mode === 'podcast') {
+    // a phone held in both hands at the chest, its screen to us: a green waveform (the podcast)
+    parts.push([1, 13, 2, 5, red], [13, 13, 2, 5, red], [2, 17, 3, 3, SKIN], [11, 17, 3, 3, SKIN], [5, 14, 6, 7, '#1a1424'], [6, 15, 4, 5, '#14243a', 1],
+      [6, 17, 1, 1, C.mint, 1], [7, 16, 1, 3, C.mintL, 1], [8, 15, 1, 5, C.mint, 1], [9, 16, 1, 3, C.mintL, 1], [7, 14, 2, 1, '#605f71', 1])
+  } else if (mode === 'phone') {
+    // the phone in both hands at the chest, standing: its glowing screen towards us
+    parts.push([1, 13, 2, 5, red], [13, 13, 2, 5, red], [2, 17, 3, 3, SKIN], [11, 17, 3, 3, SKIN], [5, 14, 6, 7, '#1a1424'], [6, 15, 4, 5, '#9fd3ff', 1], [6, 15, 4, 1, '#dceaf6', 1], [7, 14, 2, 1, '#605f71', 1])
+    legs()
+  } else if (mode === 'cards') {
+    // the phone in both hands at the chest, a flashcard on the screen (spaced-repetition app)
+    parts.push([1, 13, 2, 5, red], [13, 13, 2, 5, red], [2, 17, 3, 3, SKIN], [11, 17, 3, 3, SKIN], [5, 14, 6, 7, '#1a1424'], [6, 15, 4, 5, '#f4f0e8', 1],
+      [6, 16, 3, 1, '#2e3a6a', 1], [6, 18, 2, 1, '#c8402e', 1], [7, 14, 2, 1, '#605f71', 1])
+  } else if (mode === 'read') {
+    // an open book held up in both hands in front of the chest (we see its blue back cover)
+    parts.push([1, 13, 2, 4, red], [13, 13, 2, 4, red], [1, 16, 3, 2, red], [12, 16, 3, 2, red], [3, 15, 2, 3, SKIN], [11, 15, 2, 3, SKIN],
+      [4, 13, 8, 7, '#2e51a6'], [4, 13, 8, 1, '#5d99ea', 1], [7, 13, 2, 7, '#1d3a80', 1], [5, 15, 2, 1, '#ffd23f', 1], [9, 15, 2, 1, '#ffd23f', 1], [4, 19, 8, 1, '#fbf7ec', 1])
+    legs()
+  } else if (mode === 'multi') {
+    // left hand (screen right) up beside his head with an open book; the right hand (screen left) writing on the desk with the pen
+    parts.push([13, 13, 2, 5, red], [14, 10, 2, 4, red], [14, 8, 2, 2, SKIN],
+      [15, 0, 12, 9, '#2e51a6'], [16, 1, 5, 7, '#fbf7ec', 1], [21, 1, 5, 7, '#f4efe2', 1], [21, 0, 1, 9, '#1d3a80', 1],
+      [17, 2, 3, 1, '#9aa8c8', 1], [17, 4, 4, 1, '#9aa8c8', 1], [17, 6, 2, 1, '#9aa8c8', 1], [22, 2, 3, 1, '#9aa8c8', 1], [22, 4, 2, 1, '#9aa8c8', 1], [22, 6, 3, 1, '#d8323c', 1],
+      [1, 13, 2, 5, red], [1, 17, 3, 2, red], [3, 17, 3, 2, SKIN], [5, 14, 1, 4, '#2e51a6'], [5, 13, 1, 1, '#f4f0e8'])
+  } else if (mode === 'seal') {
+    // the shadow-clone hand sign: both hands meet in front of the chest, index and middle fingers crossed (a plus)
+    // upper arms down the sides, forearms bent in, two fists touching at the chest, two fingers up and two across (a small plus)
+    // drawn as a small sprite on top of the suit with its own ink outline (auto outlines sit behind the torso and vanish)
+    parts.push([1, 13, 2, 3, red], [13, 13, 2, 3, red], [2, 15, 3, 2, red], [11, 15, 3, 2, red])
+    const SEAL = ['...oo...', '..oSSo..', 'ooSSSSoo', 'oSSSSSSo', 'ooSdSSoo', '.oSSdSo.', '.oSSSSo.', '..oooo..']
+    SEAL.forEach((row, ry) => [...row].forEach((ch, rx) => { if (ch !== '.') parts.push([4 + rx, 10 + ry, 1, 1, ch === 'o' ? C.ink : ch === 'd' ? SKIND : SKIN, 1]) }))
+    legs()
+  } else if (mode === 'talk') {
+    // at the desk, the left hand (screen right) open toward the owl on the desk, the right forearm on the desk
+    parts.push([1, 13, 2, 7, red], [2, 19, 4, 2, SKIN], [13, 12, 2, 4, red], [14, 10, 2, 3, red], [15, 7, 3, 3, SKIN], [17, 6, 1, 2, SKIN])
+  } else if (mode === 'gesture') {
+    parts.push([13, 12, 2, 8, red], [13, 20, 2, 2, SKIN], [0, 12, 2, 5, red], [-1, 9, 3, 3, SKIN]); legs()
+  } else if (mode === 'sit') {
+    // sitting: hands on the knees, the shins hanging down in front of the seat, shoes on the ground
+    parts.push([1, 13, 2, 7, red], [13, 13, 2, 7, red], [2, 19, 4, 2, SKIN], [10, 19, 4, 2, SKIN], [4, 21, 8, 3, pants], [4, 24, 3, 6, pants], [9, 24, 3, 6, pants], [3, 30, 4, 2, shoe], [9, 30, 4, 2, shoe])
+  } else {
+    parts.push([5, 17, 6, 2, redD, 1], [1, 12, 2, 8, red], [13, 12, 2, 8, red], [1, 20, 2, 2, SKIN], [13, 20, 2, 2, SKIN]); legs()
+  }
+  return parts
+}
+const Tim = ({ x, y, p = P, ...o }) => outlined(timParts(o), x, y, p)
+// from behind (exam room, Timur's back to us): the headband knot at the back of the head in the clone era
+const TimBack = ({ x, y, p = P, ninja = false }) => outlined([
+  [3, 1, 10, 10, HAIR], [2, 3, 1, 6, HAIR], [13, 3, 1, 6, HAIR], [4, 1, 6, 1, HAIRL, 1], [5, 9, 6, 2, '#4a2e1a', 1],
+  [2, 6, 1, 2, SKIN, 1], [13, 6, 1, 2, SKIN, 1], [6, 11, 4, 1, SKIND],
+  [0, 12, 16, 12, ninja ? '#f07a1a' : C.red], [4, 12, 8, 4, ninja ? '#2a2a3a' : C.redD, 1], [5, 13, 6, 2, ninja ? '#d0600e' : '#b82a34', 1],
+  ...(ninja ? [[0, 12, 4, 3, '#2a2a3a', 1], [12, 12, 4, 3, '#2a2a3a', 1], [2, 3, 12, 2, BAND], [7, 4, 2, 2, BANDD], [6, 6, 1, 3, BANDD], [9, 6, 1, 4, BANDD]] : []),
+], x, y, p)
+
+const glow = (cx, cy, r, col, a) => <rect x={cx - r} y={cy - r} width={r * 2} height={r * 2} fill={{ kind: 'radial', stops: [{ offset: 0, color: col, opacity: a }, { offset: 0.65, color: col, opacity: 0 }] }} />
+const DESK = 182
+// a dawn window over the night one (day 0)
+const dawn = () => boxes([...bands(['#f6d6a8', '#f6c08a', '#f2a07a', '#d8806e', '#a86a7e'], 26, 92, 86, 50), ...disc(122, 70, 7, '#fff1c0'), ...skyline(86, 92, 50, 5, ['#7a5a7e', '#8a6a86', '#6a4a70'], ['#ffe7a8'])])
+// the essay sheet lying on the desk, with or without handwriting
+const sheet = (lines = 3) => boxes([[38, 175, 30, 7, '#1d1a28'], [37, 175, 30, 6, '#fbf8f0'], ...Array.from({ length: lines }, (_, i) => [39, 176 + i * 2, [22, 25, 14][i % 3], 1, '#2e3a6a']), [40, 175, 1, 6, '#e8a0a0']])
+// the podcast: a phone on a small stand, a green waveform on the screen, a cable to the headphones
+const podPhone = () => boxes([[97, 178, 12, 4, '#605f71'], [98, 177, 10, 1, '#8d8b9c'], [99, 162, 8, 15, '#1a1424'], [100, 163, 6, 13, '#14243a'],
+  [100, 168, 1, 2, C.mint], [101, 166, 1, 6, C.mintL], [102, 167, 1, 4, C.mint], [103, 165, 1, 8, C.mintL], [104, 167, 1, 4, C.mint], [105, 168, 1, 2, C.mintL], [101, 174, 4, 1, '#d8323c']])
+// a closed book lying on the desk
+const deskBook = (x = 70, col = '#c8402e') => boxes([[x, 178, 20, 4, col], [x, 178, 20, 1, '#fbf7ec'], [x + 1, 179, 18, 1, '#e4dccb'], [x, 181, 20, 1, '#1d1a28']])
+
+// --- props --------------------------------------------------------------------------------------------------------
+// 3x5 pixel digits for the timer and the clock
+const DIG = { '0': ['111', '101', '101', '101', '111'], '1': ['010', '110', '010', '010', '111'], '2': ['111', '001', '111', '100', '111'], '3': ['111', '001', '111', '001', '111'],
+  '4': ['101', '101', '111', '001', '001'], '5': ['111', '100', '111', '001', '111'], '6': ['111', '100', '111', '101', '111'], '7': ['111', '001', '010', '010', '010'],
+  '8': ['111', '101', '111', '101', '111'], '9': ['111', '101', '111', '001', '111'], ':': ['0', '1', '0', '1', '0'] }
+const digits = (s, x, y, col) => { const o = []; let cx = x; for (const ch of s) { const g = DIG[ch]; g.forEach((row, ry) => [...row].forEach((v, rx) => { if (v === '1') o.push([cx + rx, y + ry, 1, 1, col]) })); cx += g[0].length + 1 } return o }
+// the full-test timer on the desk, right of his hands (2:45 = the whole exam; 0:00 = time is up)
+const timer = (t = '2:45') => boxes([[94, DESK - 13, 17, 13, '#1d1a28'], [95, DESK - 12, 15, 9, '#2a0f14'], ...digits(t, 96, DESK - 10, '#ff4a4a'), [96, DESK - 2, 13, 1, '#3a3850'], [99, DESK - 15, 9, 2, '#605f71']])
+// thirty essays stacked at the far left of the desk (clear of his face), none of them marked
+const essayStack = () => {
+  const o = []
+  for (let k = 0; k < 30; k++) { const dx = (k * 7) % 3 - 1; o.push([5 + dx, DESK - 2 - k, 28, 1, k % 2 ? '#f4f0e8' : '#e4dccb']) }
+  o.push([4, DESK - 33, 30, 1, '#c8c0b0'], [7, DESK - 33, 14, 1, '#9aa4c0'])
+  return boxes(o)
+}
+// a marked essay lying next to the new one (red lines = Margaret's comments)
+const markedSheet = () => boxes([[73, DESK - 3, 24, 4, '#1d1a28'], [72, DESK - 4, 24, 4, '#fbf8f0'], [74, DESK - 3, 16, 1, '#2e3a6a'], [75, DESK - 2, 6, 1, '#d8323c'], [83, DESK - 2, 8, 1, '#d8323c'], [92, DESK - 4, 3, 3, '#d8323c']])
+// the thick official Cambridge practice-test book, open on the desk right of his hands, and a magnifier held over it
+const redBook = () => boxes([[70, DESK - 5, 28, 5, '#1d1a28'], [70, DESK - 6, 28, 5, '#9e1f2c'], [71, DESK - 7, 12, 2, '#fbf7ec'], [85, DESK - 7, 12, 2, '#f4efe2'], [83, DESK - 7, 2, 2, '#6a1420'], [72, DESK - 7, 8, 1, '#9aa8c8'], [86, DESK - 7, 8, 1, '#9aa8c8']])
+const magnifier = () => boxes([...disc(80, DESK - 16, 5, '#2e2a3c'), ...disc(80, DESK - 16, 4, '#bfe3ff'), [78, DESK - 18, 2, 1, '#ffffff'], [84, DESK - 12, 2, 2, '#2e2a3c'], [86, DESK - 10, 2, 2, '#5a3a22'], [88, DESK - 8, 2, 2, '#5a3a22']])
+// the phone on a mini tripod, recording him (REC) or playing it back (waveform)
+const recPhone = (mode = 'rec') => boxes([[44, DESK - 2, 10, 2, '#2e2a3c'], [48, DESK - 8, 2, 6, '#2e2a3c'], [45, DESK - 4, 1, 3, '#2e2a3c'], [52, DESK - 4, 1, 3, '#2e2a3c'],
+  [42, DESK - 26, 14, 18, '#1a1424'], [43, DESK - 25, 12, 16, '#14243a'],
+  ...(mode === 'rec' ? [[44, DESK - 24, 3, 3, '#ff4a4a'], [48, DESK - 23, 6, 1, '#f4f0e8']] : [[44, DESK - 18, 1, 3, C.mint], [46, DESK - 20, 1, 7, C.mintL], [48, DESK - 19, 1, 5, C.mint], [50, DESK - 21, 1, 9, C.mintL], [52, DESK - 18, 1, 3, C.mint]])])
+// a round wall clock at nine o'clock (left wall, under the shelves)
+const clock9 = () => boxes([...disc(12, 94, 8, '#2e2a3c'), ...disc(12, 94, 7, '#f4f0e8'), [12, 88, 1, 6, '#1d1a28'], [7, 94, 6, 1, '#1d1a28'], [12, 94, 1, 1, '#c8402e'], [12, 87, 1, 1, '#c8402e'], [5, 94, 1, 1, '#c8402e'], [19, 94, 1, 1, '#c8402e'], [12, 101, 1, 1, '#c8402e']])
+
+// --- the room: Timur at the desk, the owl on the sill. Time of day: dawn (morning writing, the lamp off), day, night (lamp on) -----------
+const room = ({ win = 'night', props = [], owl = 'open', ...o } = {}) => {
+  const lit = win === 'night'
+  return [null,
+    bedroomNight(), win === 'dawn' ? dawn() : win === 'day' ? dayWindow() : null,
+    lit ? lampGlow(600, 840, 360, 0.34) : glow(560, 300, 420, '#fff1c9', win === 'dawn' ? 0.16 : 0.12),
+    Tim({ x: 280, y: 700, p: 10, mode: 'write', ...o }), deskFront({ y: DESK, lit }),
+    ...props.map((f) => f()),
+    owl ? Owl({ x: 94 * P, y: 74 * P, p: 5, eyes: owl }) : null,
+  ]
+}
+// Timur asleep in bed (seen from the foot of the bed): head on the pillow, the blanket up to his chest; night, the owl awake on the sill
+const bedSet = () => boxes([
+  [8, 140, 128, 22, '#5a3a22'], [10, 142, 124, 18, '#6e4628'], [12, 144, 120, 2, '#8a5a32'], [6, 134, 6, 90, '#4a2e1c'], [132, 134, 6, 90, '#4a2e1c'], [6, 132, 6, 3, '#8a5a32'], [132, 132, 6, 3, '#8a5a32'],
+  [44, 150, 56, 22, '#e8e4f0'], [44, 150, 56, 4, '#ffffff'], [46, 168, 52, 4, '#c8c4d8'],
+])
+const blanket = () => boxes([
+  [8, 178, 128, 44, '#2e51a6'], ...Array.from({ length: 16 }, (_, i) => [8 + i * 8, 178, 4, 44, '#3a62b8']), ...Array.from({ length: 5 }, (_, i) => [8, 182 + i * 8, 128, 2, '#25458e']),
+  [8, 176, 128, 5, '#e8e4f0'], [8, 181, 128, 1, '#c8c4d8'], [8, 222, 128, 6, '#4a2e1c'], [6, 222, 4, 14, '#4a2e1c'], [134, 222, 4, 14, '#4a2e1c'],
+])
+const bed = ({ eyes = 'closed', owl = 'open' } = {}) => [null, bedroomNight(), glow(560, 300, 380, '#5d99ea', 0.12), bedSet(),
+  Tim({ x: 280, y: 760, p: 10, mode: 'arms', eyes, mouth: 'closed' }), blanket(), Owl({ x: 94 * P, y: 74 * P, p: 5, eyes: owl })]
+// Margaret on the video call from Edinburgh
+const call = (o = {}) => [null, margaretRoom(), Margaret({ x: 280, y: 640, p: 10, ...o }), margaretProps()]
+// the exam room (the classic set): examiner facing us / Timur facing us
+const examA = ({ mouth = 'closed', eyes = 'open' } = {}) => [null, examRoom(), Examiner({ x: 280, y: 640, p: 10, mouth, eyes }), examProps(), TimBack({ x: -30, y: 930, p: 18 })]
+const examB = (o = {}) => [null, examRoom(), Tim({ x: 280, y: 640, p: 10, mode: 'arms', ...o }), examProps(170, true), ExaminerBack({ x: 470, y: 930, p: 18 })]
+// AI pixel backgrounds with Timur on top
+const walk = (o = {}) => ['park', glow(360, 980, 260, '#000000', 0.0), Tim({ x: 288, y: 742, p: 9, mode: 'stand', eyes: 'happy', mouth: 'smile', ...o }), Owl({ x: 452, y: 640, p: 5, eyes: 'happy', wing: true })]
+const centre = () => ['centre', TimBack({ x: 288, y: 862, p: 9 })]
+// the owl close-up (CTA) and the night sky for the results
+const owlClose = (eyes) => [null,
+  boxes([[0, 0, 150, 260, '#14153a'], ...stars(60, 0, 0, 144, 150, 21)]),
+  boxes(disc(72, 70, 40, C.cream)), boxes(disc(62, 60, 7, '#f0dca8')), boxes(disc(86, 84, 5, '#f0dca8')),
+  boxes([...bands(['#14153a', '#101236'], 194, 260, 0, 150), ...skyline(0, 260, 150, 9, ['#0c0d2a', '#101236', '#14153a'])]),
+  boxes([[-10, 178, 170, 9, '#4a2e1c'], [-10, 177, 170, 2, '#6a4428'], [-10, 186, 170, 2, '#3a2418']]),
+  Owl({ x: 216, y: 178 * P - 20 * 12, p: 12, eyes }),
+]
+const sky = () => [null, boxes(bands(['#070820', '#0b0c26', '#101236', '#16184a', '#1d1e56'], 0, 256, 0, 144)), boxes(stars(90, 0, 0, 144, 200, 31)), boxes(disc(126, 18, 13, '#22245e')), boxes(disc(126, 18, 10, C.cream)), boxes(skyline(-4, 256, 152, 3, ['#0c0d2a', '#101236', '#14153a'])), boxes(skyline(-4, 256, 152, 8, ['#16184a', '#1c2550', '#1d1e56']))]
+
+export const BGK = []
+// the laptop on the desk (we see the back of its lid), its cold light on his face
+// the laptop stands beside him on the left of the desk, its lid (closer to a square, as a real 13-inch lid) towards us; the screen light falls on his face
+const laptopLid = () => boxes([[4, DESK - 1, 36, 2, '#605f71'], [7, DESK - 25, 30, 24, '#2e2a3c'], [8, DESK - 24, 28, 22, '#a9a8bb'], [9, DESK - 23, 26, 1, '#c8c6d6'],
+  [9, DESK - 22, 1, 19, '#bdbccd'], [20, DESK - 15, 4, 4, '#7bc188'], [21, DESK - 14, 2, 2, '#a6e0b0']])
+const room2 = ({ lap = true, props = [], ...o }) => { const r = room({ ...o, props: lap ? [laptopLid, ...props] : props }); return lap ? [...r, glow(360, 760, 200, '#9fd3ff', 0.22)] : r }
+const school = (o = {}) => [null, schoolDay(), Tim({ x: 290, y: 760, p: 9, mode: 'stand', eyes: 'happy', mouth: 'smile', ...o })]
+const klass = ({ tm = 'open', ...o } = {}) => [null, classroom(), Teacher({ x: 70, y: 731, p: 9, mouth: tm }), Tim({ x: 470, y: 730, p: 9, mode: 'arms', ...o }), classDesks()]
+// a full-length person (head, shirt, both arms with hands, trousers, shoes) — the club needs whole people, not busts
+const personFull = ({ x, y, p = P, pants = '#3a3a5a', shoe = '#2e2a3c', skin = '#e8b48c', shirt = '#605f71', ...o }) => outlined([...personParts({ skin, shirt, ...o }),
+  [0, 12, 2, 8, shirt], [14, 12, 2, 8, shirt], [0, 20, 2, 2, skin], [14, 20, 2, 2, skin], [3, 22, 10, 7, pants], [7, 24, 2, 5, '#00000033', 1], [2, 29, 5, 2, shoe], [9, 29, 5, 2, shoe]], x, y, p)
+// the club room: a window with the evening city, a corkboard with flyers, a long table with tea and cookies, chairs, plants, two people at the table in the back
+const clubDecor = () => [boxes([
+  // window (right wall)
+  [104, 52, 34, 46, '#2e2a3c'], [106, 54, 30, 42, '#f2a07a'], [106, 54, 30, 14, '#f6c08a'], [106, 80, 30, 16, '#a86a7e'], [112, 74, 6, 22, '#6a4a70'], [120, 70, 8, 26, '#7a5a7e'], [128, 78, 6, 18, '#6a4a70'],
+  [114, 78, 1, 1, '#ffe7a8'], [122, 74, 1, 1, '#ffe7a8'], [124, 80, 1, 1, '#ffe7a8'], [130, 82, 1, 1, '#ffe7a8'], [120, 54, 2, 42, '#2e2a3c'], [106, 74, 30, 2, '#2e2a3c'], [102, 96, 38, 3, '#8a6a4a'],
+  // corkboard with flyers (left wall, under the chips)
+  [8, 80, 40, 28, '#2e2a3c'], [9, 81, 38, 26, '#c8905a'], [11, 83, 10, 12, '#fbf7ec'], [12, 85, 8, 1, '#2e51a6'], [12, 87, 6, 1, '#9aa8c8'], [12, 89, 7, 1, '#9aa8c8'],
+  [24, 84, 9, 9, '#ffd23f'], [25, 86, 7, 1, '#d8323c'], [25, 88, 5, 1, '#7a5232'], [35, 82, 10, 13, '#9fd3ff'], [36, 84, 8, 4, '#fbf7ec'], [36, 90, 6, 1, '#2e3a6a'], [14, 97, 14, 8, '#f08a9a'], [15, 99, 10, 1, '#fbf7ec'], [31, 97, 12, 8, '#7bc188'], [32, 99, 8, 1, '#fbf7ec'],
+  [15, 83, 1, 1, '#d8323c'], [28, 84, 1, 1, '#2e51a6'], [39, 82, 1, 1, '#d8323c'],
+  // the long table along the back wall with a cloth, a kettle, cups and a plate of cookies
+  [44, 110, 56, 4, '#fbf7ec'], [44, 114, 56, 10, '#e8e0d0'], [44, 114, 56, 1, '#c8c0b0'], [47, 124, 2, 8, '#5a3a22'], [95, 124, 2, 8, '#5a3a22'],
+  [52, 102, 8, 8, '#c8c6d6'], [53, 103, 6, 1, '#eeeef6'], [60, 104, 2, 3, '#c8c6d6'], [55, 100, 2, 2, '#2e2a3c'],
+  [66, 106, 4, 4, '#d8323c'], [72, 106, 4, 4, '#5d99ea'], [78, 106, 4, 4, '#ffd23f'], [86, 108, 10, 2, '#fbf7ec'], [87, 106, 2, 2, '#b07a45'], [90, 106, 2, 2, '#b07a45'], [93, 106, 2, 2, '#b07a45'],
+  // plants in the corners
+  [0, 108, 10, 10, '#c8402e'], [0, 108, 10, 2, '#e05a46'], [-2, 92, 6, 16, '#3f7a5a'], [3, 88, 6, 20, '#5a9a6a'], [7, 96, 5, 12, '#3f7a5a'],
+  [134, 112, 10, 10, '#c8402e'], [134, 112, 10, 2, '#e05a46'], [132, 98, 6, 14, '#3f7a5a'], [137, 94, 6, 18, '#5a9a6a'],
+]),
+  // two people having tea at the back table
+  personFull({ x: 270, y: 470, p: 4, hair: '#7a3a22', style: 'bun', shirt: '#d8a040', mouth: 'smile' }),
+  personFull({ x: 360, y: 470, p: 4, hair: '#1a1424', glasses: true, shirt: '#2e51a6', mouth: 'open' }),
+  boxes([[44, 116, 56, 8, '#e8e0d0'], [44, 116, 56, 1, '#c8c0b0']]),
+]
+const club = (o = {}) => [null, clubHall(), ...clubDecor(),
+  personFull({ x: 30, y: 600, p: 8, hair: '#d0a040', style: 'long', shirt: '#8a4aa0', pants: '#2e3a6a', mouth: o.girl || 'open' }),
+  personFull({ x: 560, y: 600, p: 8, hair: '#2a1c18', shirt: '#3f7a5a', pants: '#4a3a2a', mouth: 'smile' }),
+  Tim({ x: 288, y: 596, p: 9, mode: 'stand', ...o.tim })]
+const hallW = (o = {}) => [null, examHall(), Tim({ x: 280, y: 700, p: 10, mode: 'write', eyes: 'down', ...o }), boxes([[-2, DESK, 150, 5, '#b07a45'], [-2, DESK, 150, 1, '#d8a870'], [2, DESK + 5, 140, 60, '#8a5a32']]), sheet(3), boxes([[110, DESK - 9, 5, 9, '#cfe6f6'], [111, DESK - 6, 3, 5, '#9cc4f0']])]
+// the phone on the pillow beside his hand, its screen lit (the alarm)
+const pillowPhone = () => [boxes([[60, 174, 12, 5, '#1a1424'], [61, 174, 10, 4, '#9fd3ff'], [61, 174, 10, 1, '#dceaf6']]), glow(330, 880, 90, '#9fd3ff', 0.35)]
+const late = (o = {}) => [null, busStopStreet(), busAway(), Tim({ x: 150, y: 742, p: 9, mode: 'stand', eyes: 'wide', mouth: 'o', sweat: true, ...o })]
+const kitch = ({ evening = false, tim = {}, mom = {} } = {}) => [null, kitchen({ evening }), glow(360, 600, 420, evening ? '#ffd8a0' : '#fff1c9', 0.12),
+  personFull({ x: 470, y: 772, p: 9, hair: '#3a2418', style: 'bun', shirt: '#c8607a', pants: '#3a3a5a', mouth: 'smile', ...mom }),
+  Tim({ x: 150, y: 760, p: 9, mode: 'phone', eyes: 'down', mouth: 'smile', ...tim })]
+const momList = () => boxes([[96, 172, 10, 12, '#1d1a28'], [96, 171, 10, 12, '#fbf8f0'], [97, 173, 7, 1, '#2e3a6a'], [97, 175, 6, 1, '#2e3a6a'], [97, 177, 7, 1, '#2e3a6a'], [97, 179, 5, 1, '#2e3a6a']])
+const bus = (o = {}) => [null, busInside(),
+  personFull({ x: 40, y: 760, p: 8, hair: '#a8a8b0', style: 'bald', shirt: '#7a5a3a', mouth: 'closed', glasses: true }),
+  personFull({ x: 576, y: 760, p: 8, hair: '#d0a040', style: 'long', shirt: '#5a9a6a', phones: true, mouth: 'smile' }),
+  busSeats(), Tim({ x: 288, y: 742, p: 9, mode: 'phone', eyes: 'down', ...o })]
+const cross = (o = {}) => [null, crossroad(), glow(660, 360, 160, '#fff1c0', 0.25), Tim({ x: 288, y: 742, p: 9, mode: 'phone', eyes: 'wide', mouth: 'o', sweat: true, ...o })]
+const lib = (o = {}) => [null, library(), glow(360, 300, 300, '#fff1c0', 0.18), Tim({ x: 280, y: 700, p: 10, mode: 'read', eyes: 'down', ...o }), boxes([[-20, 182, 190, 6, '#8a5a32'], [-20, 182, 190, 1, '#b07a45'], [-20, 188, 190, 80, '#6e4628'], [118, 174, 8, 8, '#1d1a28'], [119, 175, 6, 6, '#f4f0e8'], [121, 176, 1, 3, '#d8323c']])]
+const park = (o = {}) => [null, parkBench(), benchBack(), Tim({ x: 288, y: 742, p: 9, mode: 'sit', phones: true, eyes: 'closed', mouth: 'open', ...o }), benchSeat()]
+const balc = (o = {}) => [null, balcony(), Tim({ x: 288, y: 730, p: 9, mode: 'phone', eyes: 'happy', mouth: 'open', ...o }), railing()]
+export const PLATES = {
+  hook: () => room({ win: 'night', mode: 'arms', eyes: 'fierce', mouth: 'grin', owl: 'open' }), hook_b: () => room({ win: 'night', mode: 'arms', eyes: 'closed', mouth: 'grin', owl: 'open' }),
+  school: () => school({ x: 440 }), school_b: () => school({ x: 440, eyes: 'closed' }),
+  mock0: () => room({ win: 'day', eyes: 'down', mouth: 'flat', owl: 'closed', props: [redBook, () => sheet(3), () => timer('2:45')] }),
+  mock0_r: () => room({ win: 'day', mode: 'arms', eyes: 'half', mouth: 'wavy', owl: 'closed', props: [redBook, () => sheet(3), () => timer('0:00')] }),
+  crit: () => room2({ win: 'day', mode: 'arms', eyes: 'side', mouth: 'closed', owl: 'closed' }), crit_w: () => room2({ win: 'day', mode: 'arms', eyes: 'wide', mouth: 'o', owl: 'closed' }),
+  anki: () => bus(), anki_b: () => bus({ eyes: 'closed' }),
+  listen: () => park(), listen_t: () => park({ mouth: 'wide' }), listen_o: () => park({ eyes: 'happy', mouth: 'smile' }),
+  pit: () => room({ win: 'night', eyes: 'wide', mouth: 'o', sweat: true, owl: 'squint', props: [() => sheet(3)] }),
+  lib: () => lib(), lib_w: () => lib({ eyes: 'wide', mouth: 'o', sweat: true }), lib_h: () => lib({ eyes: 'happy', mouth: 'smile' }),
+  write: () => room2({ win: 'dawn', eyes: 'down', owl: 'closed', props: [() => sheet(3), markedSheet] }), write_b: () => room2({ win: 'dawn', eyes: 'closed', owl: 'closed', props: [() => sheet(3), markedSheet] }),
+  speak: () => balc(), speak_t: () => balc({ mouth: 'wide' }),
+  hallw: () => hallW(), hallw_b: () => hallW({ eyes: 'closed' }),
+  sky: () => sky(),
+}
+export const ORDER = Object.keys(PLATES)
+
+const BG = {}
+export default async ({ project }) => {
+  const p = await project({ dir: '.', size: '1440x2560', fps: 24, background: '#ff00ff' })
+  for (const k of BGK) BG[k] = await p.add(`bg/${k}.png`)
+  p.compose(
+    <frame width={W * 2} height={H * 2} layout="none">
+      {ORDER.map((k, i) => {
+        const [bgk, ...el] = PLATES[k]()
+        return (
+          <frame at={i} duration={1} width={W * 2} height={H * 2} layout="none">
+            {bgk ? <media file={BG[bgk]} x={0} y={0} width={W * 2} height={H * 2} fit="fill" /> : null}
+            <frame width={W} height={H} layout="none" clip={true} motion={{ timeline: { duration: 1, from: { scale: 2 }, to: { scale: 2 }, easing: 'linear' } }}>
+              {el}
+            </frame>
+          </frame>
+        )
+      })}
+    </frame>,
+    { at: 0, dur: ORDER.length }
+  )
+}
