@@ -261,7 +261,7 @@ shot(T.m3, ({ at, dur }) => (
 shot(T.tmpl, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="ill_factory" zoom={[1.0, 1.05]}>
     <Chip at={0.1} dur={dur - 0.1} x={70} y={160} text="«IN THIS DAY AND AGE»" color={C.red} size={14} />
-    <Layer at={0.6} dur={dur - 0.6}><rect x={70} y={172} width={420} height={4} fill={C.white} /></Layer>
+    <Layer at={0.6} dur={dur - 0.6} centre animate={popScale(0.2)}>{box(408, 150, 52, 52, C.red, C.navy1)}{cross(422, 164, 24)}</Layer>
     <Chip at={rel(at, 'caught')} dur={dur - rel(at, 'caught')} x={70} y={226} text="ЭКЗАМЕНАТОР УЗНАЕТ" color={C.gold} fg={C.ink} size={15} />
   </Scene>
 ))
