@@ -261,7 +261,8 @@ const park = (o = {}) => [null, parkBench(),
   benchBack(), benchSeat(), Tim({ x: 288, y: 742, p: 9, mode: 'sit', phones: true, eyes: 'closed', mouth: 'open', ...o })]
 const balc = (o = {}) => [null, balcony(), Tim({ x: 288, y: 730, p: 9, mode: 'phone', eyes: 'happy', mouth: 'open', ...o }), railing()]
 const cafeP = (o = {}) => [null, cafe(), glow(360, 300, 360, '#fff1c9', 0.14),
-  personFull({ x: 560, y: 600, p: 6, hair: '#d0a040', style: 'long', shirt: '#5a9a6a', mouth: 'smile' }), boxes([[104, 162, 50, 6, '#d8a870'], [106, 168, 4, 30, '#5a3a22'], [148, 168, 4, 30, '#5a3a22'], [120, 156, 8, 6, '#f4f0e8']]),
+  // the barista behind the counter (the counter front is drawn over her), an apron over the green shirt
+  personFull({ x: 410, y: 556, p: 6, hair: '#d0a040', style: 'bun', shirt: '#5a9a6a', mouth: 'smile' }), boxes([[84, 122, 7, 6, '#f4f0e8'], [60, 124, 90, 4, '#e8e0d0'], [60, 128, 90, 40, '#6e4628'], [60, 128, 90, 2, '#8a5a32'], [70, 114, 16, 10, '#2e2a3c'], [72, 116, 12, 4, '#7bc188'], [98, 118, 8, 6, '#f4f0e8'], [99, 118, 6, 1, '#6a3a22']]),
   Tim({ x: 280, y: 700, p: 10, mode: 'podcast', eyes: 'happy', mouth: 'open', ...o }), cafeTable()]
 export const PLATES = {
   hook: () => room({ win: 'night', mode: 'arms', eyes: 'fierce', mouth: 'grin', owl: 'open', props: [() => sheet(3), markedSheet] }), hook_b: () => room({ win: 'night', mode: 'arms', eyes: 'closed', mouth: 'grin', owl: 'open', props: [() => sheet(3), markedSheet] }),
