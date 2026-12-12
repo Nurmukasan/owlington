@@ -9,7 +9,7 @@ for w in W:
 W = [dict(w, w=w['w'].replace('легушке', 'лягушке')) for w in _W]
 script = open('script.txt').read()
 spoken = re.sub(r'\[[^\]]*\]', '', script).replace('́', '')
-_M = {'райдинг': 'writing', 'лиснинг': 'listening', 'спикинг': 'speaking', 'spiking': 'speaking', 'ридинг': 'reading', 'райтинг': 'writing', 'мок': 'mock', 'листнинг': 'listening'}
+_M = {'листенинг': 'listening', 'райдинг': 'writing', 'лиснинг': 'listening', 'спикинг': 'speaking', 'spiking': 'speaking', 'ридинг': 'reading', 'райтинг': 'writing', 'мок': 'mock', 'листнинг': 'listening'}
 norm = lambda s: _M.get(re.sub(r'[^0-9a-zа-яё]', '', s.lower()).replace('ё', 'е'), re.sub(r'[^0-9a-zа-яё]', '', s.lower()).replace('ё', 'е'))
 toks = [t for t in spoken.split() if norm(t)]
 wn = [norm(x['w']) for x in W]; tn = [norm(t) for t in toks]

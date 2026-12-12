@@ -17,7 +17,7 @@ def find(seq, after=0):
 def sstart(i):
     while i > 0 and not re.search(r'[.?!:»]$', W[i - 1]['w']): i -= 1
     return i
-L_ = ('лиснинг', 'листнинг', 'listening')
+L_ = ('лиснинг', 'листнинг', 'листенинг', 'listening')
 S_ = ('спикинг', 'speaking', 'spiking')
 R_ = ('ридинг', 'reading')
 WR_ = ('райтинг', 'райдинг', 'writing')
