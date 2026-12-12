@@ -78,6 +78,12 @@ starts = sorted(v[0] for v in TL['clips'].values())
 for cp in caps:
     for st_ in starts:
         if cp['at'] < st_ < cp['at'] + cp['dur']: cp['dur'] = round(st_ - cp['at'] - 0.05, 2)
+# the jumps between chances (sc.jsx starts them GAP + 0.08 s before «N-й шанс»): the last caption before a jump ends with the
+# voice (0.1 s into the jump) instead of hanging over the rewind
+_T = json.loads(re.search(r'export const T = (\{.*?\})\n', open('edit/times.jsx').read()).group(1))
+for j in [_T[k] - 1.55 - 0.08 for k in ('L2', 'L3', 'L4', 'L5', 'L6')]:
+    for cp in caps:
+        if cp['at'] < j < cp['at'] + cp['dur'] - 0.1: cp['dur'] = round(j + 0.1 - cp['at'], 2)
 for cp in caps: cp['words'] = [[w, round(min(t, max(0.0, cp['dur'] - 0.03)), 2), h] for w, t, h in cp['words']]
 open('edit/captions.jsx', 'w').write('export const CAPTIONS = ' + json.dumps(caps, ensure_ascii=False) + '\n')
 print(len(caps))

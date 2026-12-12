@@ -182,15 +182,16 @@ function Checklist({ at, dur, t }) {
     </Layer>
   )
 }
+// the calendar sits 40 px clear of the alarm clock on the headboard below it
 function Calendar({ at, dur, tFlip }) {
   const c = fit(tFlip, dur, dur)
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
-      <rect x={110} y={262} width={300} height={250} fill={C.ink} /><rect x={116} y={268} width={288} height={238} fill="#fbf8f0" /><rect x={116} y={268} width={288} height={50} fill="#d8323c" />
-      {Tx(116, 284, 288, 14, C.white, 'IELTS', 'center')}{Tx(116, 370, 288, 24, C.ink, 'СЕГОДНЯ', 'center')}
+      <rect x={110} y={222} width={300} height={250} fill={C.ink} /><rect x={116} y={228} width={288} height={238} fill="#fbf8f0" /><rect x={116} y={228} width={288} height={50} fill="#d8323c" />
+      {Tx(116, 244, 288, 14, C.white, 'IELTS', 'center')}{Tx(116, 330, 288, 24, C.ink, 'СЕГОДНЯ', 'center')}
       <Layer {...c} animate={[{ property: 'offsetY', keyframes: [{ at: 0, value: -260 }, { at: 0.3, value: 0, easing: 'ease-out' }] }]}>
-        <rect x={110} y={262} width={300} height={250} fill={C.ink} /><rect x={116} y={268} width={288} height={238} fill="#fbf8f0" /><rect x={116} y={268} width={288} height={50} fill="#2f8a6a" />
-        {Tx(116, 284, 288, 14, C.white, 'НОВЫЙ ДЕНЬ', 'center')}{Tx(116, 370, 288, 24, C.ink, 'ЗАВТРА', 'center')}
+        <rect x={110} y={222} width={300} height={250} fill={C.ink} /><rect x={116} y={228} width={288} height={238} fill="#fbf8f0" /><rect x={116} y={228} width={288} height={50} fill="#2f8a6a" />
+        {Tx(116, 244, 288, 14, C.white, 'НОВЫЙ ДЕНЬ', 'center')}{Tx(116, 330, 288, 24, C.ink, 'ЗАВТРА', 'center')}
       </Layer>
     </Layer>
   )
@@ -354,7 +355,7 @@ shot(T.rL - 0.15, ({ at, dur }) => (
 shot(T.morning, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="wake_c" zoom={[1.0, 1.06]} swaps={[...ring(0.4, rel(at, 'open2')), ['wake_end', rel(at, 'open2'), rel(at, 'broken') - rel(at, 'open2')], ['wake_h', rel(at, 'broken'), dur]]}>
     <Calendar at={rel(at, 'open2')} dur={dur - rel(at, 'open2')} tFlip={rel(at, 'cal') - rel(at, 'open2') + 0.3} />
-    <Chip at={rel(at, 'broken')} dur={dur - rel(at, 'broken')} x={185} y={160} text="7-Й ШАНС НЕ НУЖЕН" color={C.mint} fg={C.ink} size={18} />
+    <Chip at={rel(at, 'broken')} dur={dur - rel(at, 'broken')} x={185} y={124} text="7-Й ШАНС НЕ НУЖЕН" color={C.mint} fg={C.ink} size={18} />
   </Sc>
 ))
 // 23 the owl on the sill winks: it seems she knew all along
