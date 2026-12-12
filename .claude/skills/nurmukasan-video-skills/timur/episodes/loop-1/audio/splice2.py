@@ -46,18 +46,23 @@ k = int(cut * 100) - 1
 while k > 0 and ex[k] < -40: k -= 1
 tail = cut - (k + 1) / 100   # the silence already kept after «знала»
 print('keep v2 up to %.2f («%s %s»), next was «%s»' % (cut, W[ik]['w'], W[iz]['w'], W[iz + 1]['w'] if iz + 1 < len(W) else '-'))
-# the drop: the first big rise of the low band (30-160 Hz) after 2 s of the user's sound
-m = load('to_be_continued.mp3'); MLEN = len(m) / SR; hop, win = 96, 1024
-f = np.fft.rfftfreq(win, 1 / SR); band = (f >= 30) & (f < 160)
-lows = np.array([10 * np.log10((np.abs(np.fft.rfft(m[i:i + win] * np.hanning(win))) ** 2)[band].sum() + 1e-12) for i in range(0, len(m) - win, hop)])
-k = int(2.0 * SR / hop); back = int(0.4 * SR / hop)
-while k < len(lows) and lows[k] - np.median(lows[k - back:k]) < 12: k += 1
-DROP = round(k * hop / SR + 0.008, 3)
+# the drop: where the band comes in — the biggest 30 ms rise of sub-bass and highs TOGETHER between 2.5 and 5 s (a bass pickup
+# note at 3.41 s has no highs, a strum at 3.55 s has no sub-bass; the full hit is at ~3.61 s), taken at the window centre
+m = load('to_be_continued.mp3'); MLEN = len(m) / SR; hop, win = 120, 1024
+f = np.fft.rfftfreq(win, 1 / SR); sb, hb = (f >= 30) & (f < 120), (f >= 2000) & (f < 8000)
+S = [np.abs(np.fft.rfft(m[i:i + win] * np.hanning(win))) ** 2 for i in range(0, len(m) - win, hop)]
+cmb = np.array([10 * np.log10(s_[sb].sum() + 1e-12) + 10 * np.log10(s_[hb].sum() + 1e-12) for s_ in S])
+d = cmb[12:] - cmb[:-12]; lo, hi = int(2.5 * SR / hop), int(5.0 * SR / hop)
+k = lo + int(np.argmax(d[lo:hi])) + 12
+DROP = round((k * hop + win / 2) / SR, 3)
 print('sound %.2f s, bass drop at %.3f s' % (MLEN, DROP))
-# the four new lines: voiced runs of the clip with pauses under 0.3 s joined
+# the four new lines: voiced runs of the clip (pauses under 0.3 s joined), split at the three longest pauses between them
+# (A|B 0.39 s, B|C 0.78 s, C|D 1.0 s — «И тут…» has a 0.33 s pause inside C, so no single threshold works)
 p = load('tw.mp3', 'atempo=1.13'); ep = envdb(p)
-g = [r for r in runs_of(ep > -38, 30) if r[1] - r[0] > 20]
-print('new lines', [(a / 100, b / 100) for a, b in g]); assert len(g) == 4, g
+rr = [r for r in runs_of(ep > -38, 30) if r[1] - r[0] > 8]
+cuts = sorted(sorted(range(1, len(rr)), key=lambda i: rr[i][0] - rr[i - 1][1])[-3:])
+g = [[rr[a][0], rr[b - 1][1]] for a, b in zip([0] + cuts, cuts + [len(rr)])]
+print('voiced runs', [(a / 100, b / 100) for a, b in rr], '-> lines', [(a / 100, b / 100) for a, b in g]); assert len(g) == 4, g
 P = [fade(p[max(0, a * 480 - int(LEAD * SR)):min(len(p), b * 480 + int(0.06 * SR))]) for a, b in g]
 sub = runs_of(ep[g[2][0]:g[2][1]] > -38, 0)   # «будильник» = the run after the longest pause inside C («И тут…»)
 ib = max((sub[i + 1][0] - sub[i][1], i + 1) for i in range(len(sub) - 1))[1]
