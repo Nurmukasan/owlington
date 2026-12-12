@@ -115,11 +115,11 @@ at(T['knew'] - 0.05, whoosh()); at(T['knew'], thud()); at(T['knew'] + 0.2, sweep
 # only the user's sound plays
 clk = lambda f: tone(f, 0.03, 0.06, k=110) + np.pad(lowpass(noise(0.01, 0.06, 0.004), 4), (0, int(SR * 0.03) - int(SR * 0.01)))
 t = T['tw'] - 0.2; n = 0
-while t < T['alarm'] - 0.1: at(t, clk(1900 if n % 2 == 0 else 1500)); t += 0.5; n += 1
+while t < T['bud'] - 0.1: at(t, clk(1900 if n % 2 == 0 else 1500)); t += 0.5; n += 1
 at(T['tw'] + 0.25, chirp()); at(T['tw'] + 2.2, pop())
 for i in range(4): at(T['w65'] + i * 0.08, tick())
 at(T['w65'] + 1.1, buzz()); at(T['w65'] + 1.2, fanfare_sad())
-alarm(T['alarm'], T['freeze'] - T['alarm'], 1.0, hard=True); at(T['cend'] - 0.42, page())
+alarm(T['bud'], T['freeze'] - T['bud'], 1.0, hard=True); at(T['cend'] - 0.42, page())
 out[int(T['freeze'] * SR):] = 0
 out = np.clip(out, -1, 1)
 with wave.open('sfx.wav', 'wb') as w:

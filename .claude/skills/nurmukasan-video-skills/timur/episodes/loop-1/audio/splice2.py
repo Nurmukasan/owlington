@@ -7,7 +7,7 @@
 # After C the alarm rings for RING s, then the picture freezes exactly on the bass drop of the user's «To Be Continued» sound
 # (to_be_continued.mp3: a guitar intro, the bass comes in at DROP s) — so that sound starts DROP s before the freeze, under C.
 # D comes TBC_D s after the freeze; mk_timeline.py pads the voice track to the end of the sound. Writes narr_f.wav and end.json
-# (narr_f time): tw, w65, ring2 (line starts), alarm («будильник»), cend (end of C), freeze, tbc, meme (sound start), mend (its end).
+# (narr_f time): tw, w65, ring2 (line starts), bud («будильник»; not 'alarm' — that key is the intro's «Будильник — семь утра»), cend (end of C), freeze, tbc, meme (sound start), mend (its end).
 import json, re, subprocess, shutil, os, numpy as np
 SR = 48000; LEAD = 0.02
 GAP_A, GAP_B, GAP_C, RING, TBC_D = 0.6, 0.45, 0.55, 1.0, 0.6
@@ -73,7 +73,7 @@ now = lambda: sum(len(a) for a in out) / SR
 def sil(d): out.append(np.zeros(int(max(0.0, d) * SR), np.float32))
 sil(GAP_A - tail - LEAD); E['tw'] = now() + LEAD; out.append(P[0] * G)
 sil(GAP_B - 0.06 - LEAD); E['w65'] = now() + LEAD; out.append(P[1] * G)
-sil(GAP_C - 0.06 - LEAD); E['ring2'] = now() + LEAD; E['alarm'] = now() + ALARM_OFF; out.append(P[2] * G)
+sil(GAP_C - 0.06 - LEAD); E['ring2'] = now() + LEAD; E['bud'] = now() + ALARM_OFF; out.append(P[2] * G)
 E['cend'] = now() - 0.06; E['freeze'] = E['cend'] + RING
 sil(E['freeze'] + TBC_D - LEAD - now()); E['tbc'] = now() + LEAD; out.append(P[3] * G); sil(0.3)
 E['meme'] = E['freeze'] - DROP; E['mend'] = E['meme'] + MLEN

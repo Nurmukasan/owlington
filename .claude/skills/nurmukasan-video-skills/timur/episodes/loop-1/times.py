@@ -54,7 +54,7 @@ if os.path.exists('audio/end.json'):
     t0 = max(0.0, json.load(open('audio/words.json'))['narr_f'][0]['s'] - 0.04)
     for k, v in json.load(open('audio/end.json')).items():
         if k not in ('DROP', 'MLEN'): T[k] = round(v + 0.02 - t0, 3)
-    print('end', {k: T[k] for k in ('tw', 'w65', 'ring2', 'alarm', 'cend', 'freeze', 'tbc', 'meme', 'mend')})
+    print('end', {k: T[k] for k in ('tw', 'w65', 'ring2', 'bud', 'cend', 'freeze', 'tbc', 'meme', 'mend')})
 T['END'] = TL['dur']
 D = {k: [[w['w'], w['s'], w['e']] for w in v] for k, v in TL['dwords'].items()}
 open('edit/times.jsx', 'w').write('export const T = ' + json.dumps(T) + '\nexport const D = ' + json.dumps(D, ensure_ascii=False) + '\n')

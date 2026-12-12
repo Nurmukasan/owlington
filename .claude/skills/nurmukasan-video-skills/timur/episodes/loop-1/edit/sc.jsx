@@ -430,9 +430,9 @@ shot(T.owl, ({ at, dur }) => {
 shot(T.tw, ({ at, dur }) => {
   const r = (k) => rel(at, k), c0 = r('tw') + 0.25
   return (
-    <Sc at={at} dur={dur} base="tw_h" zoom={[1.0, 1.05]} swaps={[['tw_o', r('tw') + 2.2, dur], ['tw_w', r('w65') + 1.1, dur], ...ring(r('alarm'), dur + 0.06, 'tw_w_r1', 'tw_w_r2')]}>
+    <Sc at={at} dur={dur} base="tw_h" zoom={[1.0, 1.05]} swaps={[['tw_o', r('tw') + 2.2, dur], ['tw_w', r('w65') + 1.1, dur], ...ring(r('bud'), dur + 0.06, 'tw_w_r1', 'tw_w_r2')]}>
       <EmailCard at={c0} dur={r('ring2') - c0 - 0.05} tBody={r('tw') + 2.2 - c0} tRows={r('w65') - c0} tW={r('w65') + 1.1 - c0} />
-      <CalendarBack at={r('alarm')} dur={dur - r('alarm')} tFlip={r('cend') - 0.42 - r('alarm')} />
+      <CalendarBack at={r('bud')} dur={dur - r('bud')} tFlip={r('cend') - 0.42 - r('bud')} />
     </Sc>
   )
 })
