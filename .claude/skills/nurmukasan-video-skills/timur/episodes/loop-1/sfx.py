@@ -60,22 +60,33 @@ import subprocess
 _tr = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/time_resumes.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
 TR = _tr / np.max(np.abs(_tr)) * 0.5   # fx2 is written at half scale (headroom for the alarm's sharp strikes); final.sh plays it at 0.72
 fx2 = np.zeros(len(out))
-# the alarm clock (the user: «добавь звук будильника»): a mechanical twin-bell alarm recorded by Epidemic Sound, ~28 strikes a
-# second, downloaded for this video only (audio/alarm_es.mp3, kept out of the repo — one download covers one video). Its ring
-# starts at 0.28 s of the file. On fx2 with the jump sound (no low-pass), 3 dB under it; every ring follows the shaking clock
-_al = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/alarm_es.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
-_rms = lambda v: np.sqrt(np.mean(np.asarray(v, np.float64) ** 2)) + 1e-9
-AL = _al[int(0.28 * SR):int(8.0 * SR)].astype(np.float64); AL *= _rms(TR) * 10 ** (-3 / 20) / _rms(AL[int(0.2 * SR):])   # 3 dB under the jump sound (-7 was too quiet)
-def alarm(t0, d, g=1.0, hard=False):   # hard: cut dead (the freeze frame stops time)
-    s = AL[:int(max(0.06, d) * SR)] * g
-    k = int(0.004 * SR); s[:k] *= np.linspace(0, 1, k); k = int((0.003 if hard else 0.12) * SR); s[-k:] *= np.linspace(1, 0, k)
-    i = int(max(0, t0) * SR); j = min(len(fx2), i + len(s)); fx2[i:j] += s[:j - i]
+# the alarm clock, v4. The user first asked «добавь звук будильника»; then the Epidemic Sound metallic bell was «ублюдский», and
+# under the hook it drowned the narrator («слова диктора еле слышны»). Now it is a soft digital alarm in the pixel style: round
+# beeps (a sine with a little 2nd and 3rd harmonic, 6 ms in, 30 ms out, no square edges), four in a row every 0.13 s, then a
+# short pause. It goes on its own track alarm.wav, which final.sh ducks under the narration with a sidechain, so it is heard in
+# the pauses. It never plays under the hook (the clock stays still there)
+def sbeep(f=1046.5, d=0.085):
+    t = np.arange(int(SR * d)) / SR
+    env = np.minimum(1.0, np.minimum(t / 0.006, (d - t) / 0.03))
+    return (np.sin(2 * np.pi * f * t) + 0.15 * np.sin(4 * np.pi * f * t) + 0.04 * np.sin(6 * np.pi * f * t)) * env / 1.19
+alm = np.zeros(len(out))
+def alarm(t0, d, g=1.0, hard=False):   # hard: the beep under the freeze frame is cut there (time stops)
+    end = t0 + d; t = t0
+    while True:
+        for k in range(4):
+            tb = t + k * 0.13
+            if tb > end - 0.05: return
+            b = sbeep() * 0.5 * g
+            if hard and tb + len(b) / SR > end:
+                b = b[:max(1, int((end - tb) * SR))].copy(); n = min(len(b), 96); b[-n:] *= np.linspace(1, 0, n)
+            i = int(tb * SR); j = min(len(alm), i + len(b)); alm[i:j] += b[:j - i]
+        t += 4 * 0.13 + 0.36
 # each jump: the user's sound from the start of the shot, the alarm from the white flash for as long as the clock shakes
 def jump_at(k, until):
     t0 = T[k] - GAP - 0.08; i = int(t0 * SR); j = min(len(fx2), i + len(TR)); fx2[i:j] += TR[:j - i]
     alarm(t0 + FLASH + 0.02, until - (t0 + FLASH + 0.02), 0.85)
 # 01 the question: the alarm rings on frame 0, the chance counter races (a blip per number)
-at(0.0, thud()); alarm(0.0, 2.95, 0.7)   # as long as the clock shakes in the hook (ring 0-3 s)
+at(0.0, thud())   # no alarm under the hook: the narrator must be clear (the clock stays still there)
 for i in range(6): at(0.4 + i * 0.32, tone(523 + i * 70, 0.07, 0.1, k=16))
 at(0.4 + 5 * 0.32 + 0.05, coin())
 at(T['timur'] - 0.08, whoosh()); at(T['timur'] + 0.05, pop()); at(T['today'], pop()); at(T['today'] + 0.9, ding()); at(T['alarm'], tick()); at(T['alarm'] + 0.3, tick())
@@ -127,4 +138,7 @@ with wave.open('sfx.wav', 'wb') as w:
 fx2 = np.clip(fx2, -1, 1)
 with wave.open('fx2.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((fx2 * 32767).astype(np.int16).tobytes())
+alm = np.clip(alm, -1, 1)
+with wave.open('alarm.wav', 'wb') as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((alm * 32767).astype(np.int16).tobytes())
 print('sfx ok', DUR)

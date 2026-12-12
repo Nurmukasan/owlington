@@ -256,11 +256,11 @@ function Menace({ at, dur }) {
 export const SHOTS = []
 const shot = (t, fn) => SHOTS.push([t > 0 ? t - 0.08 : 0, fn])
 
-// 01 the question on frame 0: Timur asleep, the chance counter racing, the one alarm clock ringing on the headboard shelf
+// 01 the question on frame 0: Timur asleep, the chance counter racing; the alarm clock stays still (nothing over the hook voice)
 shot(0, ({ at, dur }) => {
   const ns = [1, 2, 3, 4, 5, 6]
   return (
-    <Sc at={at} dur={dur} base="wake_c" zoom={[1.14, 1.04]} swaps={ring(0, Math.min(3.0, dur))}>
+    <Sc at={at} dur={dur} base="wake_c" zoom={[1.14, 1.04]}>
       <Layer at={0} dur={dur}>{HookTitle({ y: 140, text: 'ЧТО БУДЕТ, ЕСЛИ', size: 34 })}{HookTitle({ y: 204, text: 'ЗАСТРЯТЬ В ДНЕ ЭКЗАМЕНА?', size: 24, color: C.white, under: C.blue2 })}</Layer>
       {ns.map((n, i) => { const a = 0.4 + i * 0.32, e = i + 1 < ns.length ? 0.4 + (i + 1) * 0.32 : dur; return (
         <Layer {...fit(a, e - a, dur)} centre animate={popScale(0.12)}>{box(230, 404, 260, 90, i === ns.length - 1 ? C.gold : C.red, C.navy1)}{Tx(230, 432, 260, 26, C.white, 'ШАНС ' + n, 'center')}</Layer>) })}
