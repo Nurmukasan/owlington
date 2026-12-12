@@ -335,7 +335,7 @@ shot(T.morning, ({ at, dur }) => (
 ))
 // 19 the owl on the sill winks: it seems she knew all along
 shot(T.owl, ({ at, dur }) => (
-  <Scene at={at} dur={dur} base="owl_open" zoom={[1.0, 1.08]} swaps={[['owl_wink', Math.min(1.4, dur * 0.5), 0.5]]} />
+  <Scene at={at} dur={dur} base="owl_dawn" zoom={[1.0, 1.08]} swaps={[['owl_dawn_w', Math.min(1.4, dur * 0.5), 0.5]]} />
 ))
 // 20 the next episode over the night city
 shot(T.next, ({ at, dur }) => (

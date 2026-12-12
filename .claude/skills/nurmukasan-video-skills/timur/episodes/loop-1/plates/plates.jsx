@@ -276,7 +276,18 @@ const tcentre = ({ open = false, tim = {}, staff = {} } = {}) => [null, testCent
   personFull({ x: 316, y: 650, p: 5, hair: '#2a1c18', shirt: '#2e3a6a', pants: '#3a3a5a', glasses: true, mouth: open ? 'smile' : 'closed', ...staff }),
   ...(open ? [personFull({ x: 470, y: 900, p: 5, hair: '#7a3a22', style: 'bun', shirt: '#c8607a', mouth: 'smile' }), personFull({ x: 560, y: 900, p: 5, hair: '#1a1424', shirt: '#3f7a5a', mouth: 'open' })] : [closedGlass()]),
   Tim({ x: 40, y: 742, p: 9, mode: 'stand', ...tim })]
+// the owl close-up at dawn, on the window sill inside the window frame (the morning after the loop)
+const owlDawn = (eyes) => [null,
+  boxes(bands(['#f6e2b8', '#f6d6a8', '#f6c08a', '#f2a07a', '#d8806e', '#a86a7e'], 0, 200, 0, 150)),
+  boxes(disc(108, 120, 18, '#fff1c0')), boxes(disc(108, 120, 13, '#ffe7a8')),
+  boxes([[14, 40, 26, 4, '#fff7e8'], [18, 37, 16, 3, '#fff7e8'], [96, 58, 30, 4, '#fff7e8'], [102, 55, 18, 3, '#fff7e8']]),
+  boxes(skyline(0, 182, 150, 9, ['#7a5a7e', '#8a6a86', '#6a4a70'], ['#ffe7a8'])),
+  boxes([[-10, 178, 170, 9, '#4a2e1c'], [-10, 177, 170, 2, '#6a4428'], [-10, 186, 170, 2, '#3a2418'], [-10, 188, 170, 80, '#2a2050'],
+    [-10, 0, 14, 178, '#5a3a22'], [-10, 0, 14, 178, '#5a3a22'], [140, 0, 20, 178, '#5a3a22'], [-10, 0, 170, 8, '#5a3a22'], [70, 0, 4, 178, '#5a3a22'], [4, 96, 136, 3, '#5a3a22']]),
+  Owl({ x: 216, y: 178 * P - 20 * 12, p: 12, eyes }),
+]
 export const PLATES = {
+  owl_dawn: () => owlDawn('open'), owl_dawn_w: () => owlDawn('wink'),
   wake: () => wakeP({ eyes: 'closed' }), wake_c: () => wakeP({ eyes: 'closed' }), wake_o: () => wakeP({ eyes: 'half' }),
   wake_w: () => wakeP({ eyes: 'wide', sweat: true }), wake_wink: () => wakeP({ eyes: 'wide', sweat: true, owl: 'wink' }),
   wake_h: () => wakeP({ eyes: 'happy' }), wake_end: () => wakeP({ eyes: 'open' }), wake_end_w: () => wakeP({ eyes: 'happy', owl: 'wink' }),
