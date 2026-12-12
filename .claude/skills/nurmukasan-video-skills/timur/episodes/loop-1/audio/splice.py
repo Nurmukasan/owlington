@@ -50,25 +50,33 @@ i1 = find(['петл', ('перв', '1')]); iag = find(['и', 'снова'], i1)
 i3 = find(['петл', ('трет', '3')], i2); i4 = find(['петл', ('четв', '4')], i3); i5 = find(['петл', ('пят', '5')], i4)
 i6 = find(['петл', ('шест', '6')], i5); i7 = find(['петл', 'разорв'], i6)
 print('old lines at', [(W[i]['w'], W[i + 1]['w'], W[i]['s']) for i in (i1, i2, i3, i4, i5, i6, i7)], 'again', W[iag]['s'], 'next after 2:', W[i2 + 2]['w'])
-out = []; cur = 0.0
+out = []; cur = 0.0; JT = {}; GA = {}
+now = lambda: sum(len(a) for a in out) / SR
 def take(a, b): out.append(x[int(a * SR):int(b * SR)])
 def sil(d): out.append(np.zeros(int(max(0.0, d) * SR), np.float32))
-def line(k, i):   # the k-th new line, as loud as the old two words at i
-    ref = x[int(W[i]['s'] * SR):int(W[i + 1]['e'] * SR)]; out.append(P[k] * (loud(ref) / loud(P[k])))
+def line(k, i, key=None):   # the k-th new line, as loud as the old two words at i; key: remember its exact onset (jumps.json)
+    ref = x[int(W[i]['s'] * SR):int(W[i + 1]['e'] * SR)]
+    if key: JT[key] = round(now() + LEAD, 3)
+    out.append(P[k] * (loud(ref) / loud(P[k])))
+def gap_before(c):   # the cut at c, then silence so the next line starts exactly GAP after the speech before c
+    pause = c - speech_end_before(c); GA_end = now() - pause; sil(GAP - pause - LEAD); return GA_end
 def start_cut(i): return quiet(W[i]['s'] - 0.15, W[i]['s'] + 0.01)
 def end_cut(i): return quiet(W[i]['e'] - 0.01, W[i]['e'] + 0.15)
 # 1: «Петля первая.» -> «Первый шанс.»
 c = start_cut(i1); take(cur, c); line(0, i1); cur = end_cut(i1 + 1)
 # 2: the jump, then «Второй шанс.» before «И снова — семь утра»
-c = start_cut(iag); take(cur, c); sil(GAP - (c - speech_end_before(c)) - LEAD); line(1, i2); sil(0.32); cur = c
+c = start_cut(iag); take(cur, c); GA['L2'] = gap_before(c); line(1, i2, 'L2'); sil(0.32); cur = c
 # the old «Петля вторая.» goes: straight from the pause before it to «Ли́снинг»
 c = start_cut(i2); take(cur, c); cur = start_cut(i2 + 2)
 # 3-6: the jump, then «N-й шанс.» in place of «Петля N.»
 for k, i in ((2, i3), (3, i4), (4, i5), (5, i6)):
-    c = start_cut(i); take(cur, c); sil(GAP - (c - speech_end_before(c)) - LEAD); line(k, i); cur = end_cut(i + 1)
+    c = start_cut(i); take(cur, c); GA['L%d' % (k + 1)] = gap_before(c); line(k, i, 'L%d' % (k + 1)); cur = end_cut(i + 1)
 # 7: «Петля разорвана.» -> «Седьмой шанс не понадобился.»
 c = start_cut(i7); take(cur, c); line(6, i7); cur = end_cut(i7 + 1)
 take(cur, len(x) / SR)
 y = np.concatenate(out)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s16le', 'narr_f.wav'], input=y.astype(np.float32).tobytes(), check=True)
 print('narr_f.wav', round(len(x) / SR, 2), '->', round(len(y) / SR, 2))
+# the exact onsets of «N-й шанс» (narr_f time): times.py uses them for the jumps instead of whisper's word starts
+json.dump(JT, open('jumps.json', 'w'))
+print('onsets', JT, 'silence before each', {k: round(JT[k] - GA[k], 3) for k in JT})

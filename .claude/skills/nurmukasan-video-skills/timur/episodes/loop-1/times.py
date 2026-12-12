@@ -41,6 +41,14 @@ for key, seq, mode in A:
     j = sstart(i) if mode == 's' else i
     T[key] = round(W[j]['s'], 2); pos = i + 1
 for k, (a, b) in TL['clips'].items(): T[k] = round(a, 2); T[k + '_end'] = round(b, 2)
+# «Второй шанс» … «Шестой шанс» follow the jump's silence: their exact onsets come from the splice (audio/jumps.json, narr_f
+# time, shifted like mk_timeline.py) — whisper tends to start the first word after a long pause too early, and the jump shot,
+# its sound and the music cut all hang on these times
+import os
+if os.path.exists('audio/jumps.json'):
+    t0 = max(0.0, json.load(open('audio/words.json'))['narr_f'][0]['s'] - 0.04)
+    for k, v in json.load(open('audio/jumps.json')).items():
+        print(k, 'whisper', T[k], '-> splice', round(v + 0.02 - t0, 2)); T[k] = round(v + 0.02 - t0, 2)
 T['END'] = TL['dur']
 D = {k: [[w['w'], w['s'], w['e']] for w in v] for k, v in TL['dwords'].items()}
 open('edit/times.jsx', 'w').write('export const T = ' + json.dumps(T) + '\nexport const D = ' + json.dumps(D, ensure_ascii=False) + '\n')
