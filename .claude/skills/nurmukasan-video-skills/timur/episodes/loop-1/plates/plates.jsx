@@ -273,7 +273,7 @@ const wakeP = (o = {}) => { const b = bed({ eyes: 'half', owl: 'open', ...o }); 
 const clock7 = () => boxes([...disc(12, 94, 8, '#2e2a3c'), ...disc(12, 94, 7, '#f4f0e8'), [12, 88, 1, 6, '#1d1a28'], [11, 95, 1, 1, '#1d1a28'], [10, 96, 1, 1, '#1d1a28'], [9, 97, 1, 1, '#1d1a28'], [12, 94, 1, 1, '#c8402e']])
 const kit = () => boxes([[70, DESK - 5, 12, 5, '#1d1a28'], [70, DESK - 6, 12, 5, '#7a1f2a'], [74, DESK - 5, 4, 2, '#ffd23f'], [90, DESK - 17, 7, 17, '#1d1a28'], [91, DESK - 16, 5, 15, '#dceaf6'], [91, DESK - 10, 5, 9, '#9cc4f0'], [91, DESK - 19, 5, 3, '#2e51a6']])
 const tcentre = ({ open = false, tim = {}, staff = {} } = {}) => [null, testCentre({ open, h: open ? 8 : 9, m: open ? 30 : 10 }),
-  personFull({ x: 316, y: 612, p: 5, hair: '#2a1c18', shirt: '#2e3a6a', pants: '#3a3a5a', glasses: true, mouth: open ? 'smile' : 'closed', ...staff }),
+  personFull({ x: 316, y: 650, p: 5, hair: '#2a1c18', shirt: '#2e3a6a', pants: '#3a3a5a', glasses: true, mouth: open ? 'smile' : 'closed', ...staff }),
   ...(open ? [personFull({ x: 470, y: 900, p: 5, hair: '#7a3a22', style: 'bun', shirt: '#c8607a', mouth: 'smile' }), personFull({ x: 560, y: 900, p: 5, hair: '#1a1424', shirt: '#3f7a5a', mouth: 'open' })] : [closedGlass()]),
   Tim({ x: 40, y: 742, p: 9, mode: 'stand', ...tim })]
 export const PLATES = {
