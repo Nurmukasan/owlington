@@ -18,7 +18,7 @@ const darken = (a = 0.5, t = 0.3) => <rect x={0} y={0} width={W} height={H} fill
 const talk = (k, from, to, period = 0.28, on = 0.14) => { const o = []; for (let t = from; t < to - 0.05; t += period) o.push([k, t, on]); return o }
 const logo = (k, x, y, s = 28) => <media file={IMG['logo_' + k]} x={x} y={y} width={s} height={s} fit="fill" />
 
-const FB = { wake: 880, intro: 815, pack: 815, hl: 815, hr: 815, hw: 815, late: 850, early: 850 }
+const FB = { wake: 860, intro: 815, pack: 815, hl: 815, hr: 815, hw: 815, late: 850, early: 850 }
 const Sc = ({ base, zoom = [1, 1.06], ...o }) => {
   const fb = FB[base] || FB[base.split('_')[0]]
   if (!fb) return Scene({ base, zoom, ...o })
@@ -61,7 +61,7 @@ function Rewind({ at = 0, n, dur = 0.85 }) {
     </Layer>
   )
 }
-const secretTab = (at, dur, n) => <Chip at={at} dur={dur} x={70} y={130} text={'СЕКРЕТ №' + n} color={C.gold} fg={C.ink} size={16} />
+const secretTab = (at, dur, n, y = 130) => <Chip at={at} dur={dur} x={70} y={y} text={'СЕКРЕТ №' + n} color={C.gold} fg={C.ink} size={16} />
 function AlarmCard({ at, dur, steps }) {
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
@@ -185,9 +185,9 @@ shot(0, ({ at, dur }) => {
   return (
     <Sc at={at} dur={dur} base="wake_c" zoom={[1.14, 1.04]}>
       <Layer at={0} dur={dur}>{HookTitle({ y: 140, text: 'ЧТО БУДЕТ, ЕСЛИ', size: 34 })}{HookTitle({ y: 204, text: 'ЗАСТРЯТЬ В ДНЕ ЭКЗАМЕНА?', size: 24, color: C.white, under: C.blue2 })}</Layer>
-      <Layer at={0.2} dur={dur - 0.2} animate={[{ property: 'offsetX', keyframes: [{ at: 0, value: -3 }, { at: 0.06, value: 3 }, { at: 0.12, value: -3 }], loop: true }]}>{bellClock(250, 420, 52, 7, 0)}</Layer>
+      <Layer at={0.2} dur={dur - 0.2} animate={[{ property: 'offsetX', keyframes: [{ at: 0, value: -3 }, { at: 0.06, value: 3 }, { at: 0.12, value: -3 }], loop: true }]}>{bellClock(170, 450, 52, 7, 0)}</Layer>
       {ns.map((n, i) => { const a = 0.4 + i * 0.32, e = i + 1 < ns.length ? 0.4 + (i + 1) * 0.32 : dur; return (
-        <Layer {...fit(a, e - a, dur)} centre animate={popScale(0.12)}>{box(350, 262, 260, 90, i === ns.length - 1 ? C.gold : C.red, C.navy1)}{Tx(350, 290, 260, 26, C.white, 'ПЕТЛЯ ' + n, 'center')}</Layer>) })}
+        <Layer {...fit(a, e - a, dur)} centre animate={popScale(0.12)}>{box(290, 404, 260, 90, i === ns.length - 1 ? C.gold : C.red, C.navy1)}{Tx(290, 432, 260, 26, C.white, 'ПЕТЛЯ ' + n, 'center')}</Layer>) })}
       <Glitch at={0.4} dur={0.2} /><Glitch at={1.36} dur={0.2} />
     </Sc>
   )
@@ -228,7 +228,7 @@ shot(T.again - 0.1, ({ at, dur }) => (
 shot(T.s1, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="pack" zoom={[1.0, 1.06]} swaps={blinks('pack_b', [1.6])}>
     {hud('ПЕТЛЯ 2', 2)}
-    {secretTab(0.05, dur - 0.05, 1)}
+    {secretTab(0.05, dur - 0.05, 1, 218)}
     <KitCard at={0.05} dur={dur - 0.05} t={[0.3, rel(at, 'pass') + 0.4, rel(at, 'pass') + 1.3, rel(at, 'phone')]} />
   </Sc>
 ))
