@@ -106,19 +106,41 @@ export function library() {
   o.push([8, 172, 24, 4, '#2e51a6'], [10, 168, 22, 4, '#c8402e'], [7, 164, 23, 4, '#d8a040'])
   return boxes(o)
 }
-// a park by the river at golden hour: trees, a path, the city behind, a wooden bench (seat and back drawn separately)
+// a park by the river at golden hour: low sun, clouds, a kite and birds, the city across the river (with ducks), trees, bushes with flowers,
+// a winding path, a street lamp and a bin; the bench (back, seat, armrests, metal legs) is drawn BEHIND Timur, who sits on it
 export function parkBench() {
-  const o = [...bands(['#f6d6a8', '#f6c08a', '#f2a07a'], 0, 110, -20, 190)]
-  o.push(...skyline(-20, 112, 190, 14, ['#b8889a', '#a87a8e', '#c898a8'], ['#ffe7a8']))
-  o.push([-20, 110, 190, 100, '#6ea05a'], [-20, 110, 190, 3, '#8ac070'])
-  for (const [x, s] of [[-12, 1], [130, 1.2], [96, 0.8]]) o.push([x + 6, 70, 5 * s, 44, '#5a3a22'], ...disc(x + 8, 62, Math.round(18 * s), '#3f7a5a'), ...disc(x + 4, 56, Math.round(12 * s), '#5a9a6a'))
-  o.push([40, 150, 70, 60, '#d8c8a8'], [30, 170, 90, 40, '#d8c8a8'], [-20, 196, 190, 70, '#d8c8a8'])
-  for (let x = -16; x < 170; x += 22) o.push([x, 208, 2, 1, '#c8b898'], [x + 10, 220, 3, 1, '#c8b898'])
-  o.push([-6, 150, 4, 4, '#e05a46'], [6, 160, 3, 3, '#ffd23f'], [130, 156, 4, 4, '#f08a9a'])
+  const o = [...bands(['#f6e2b8', '#f6d6a8', '#f6c08a', '#f2a07a'], 0, 100, -20, 190)]
+  o.push(...disc(118, 82, 10, '#fff1c0'), ...disc(118, 82, 7, '#ffe7a8'))
+  for (const [x, y, w] of [[-8, 18, 26], [56, 10, 32], [104, 30, 22]]) o.push([x, y, w, 4, '#fff7e8'], [x + 4, y - 3, w - 10, 3, '#fff7e8'], [x + 2, y + 4, w - 4, 2, '#f6e2c8'])
+  // kite with its tail and string, three birds
+  o.push([30, 30, 6, 6, '#d8323c'], [31, 29, 4, 1, '#d8323c'], [31, 36, 4, 1, '#d8323c'], [33, 31, 1, 4, '#ffd23f'], [32, 37, 1, 3, '#2e51a6'], [31, 40, 1, 3, '#ffd23f'], [32, 43, 1, 3, '#2e51a6'])
+  for (let k = 0; k < 22; k++) o.push([36 + k, 36 + Math.round(k * 2.4), 1, 1, '#8a7a7a'])
+  for (const [x, y] of [[70, 40], [80, 34], [88, 44]]) o.push([x, y, 2, 1, '#4a3a4a'], [x + 2, y + 1, 1, 1, '#4a3a4a'], [x + 3, y, 2, 1, '#4a3a4a'])
+  o.push(...skyline(-20, 104, 190, 14, ['#b8889a', '#a87a8e', '#c898a8'], ['#ffe7a8']))
+  // the river with sun glints and two ducks
+  o.push([-20, 104, 190, 18, '#6a9ad8'], [-20, 104, 190, 2, '#8ab4e8'])
+  for (const [x, y] of [[4, 108], [30, 113], [62, 109], [96, 115], [122, 110], [140, 116]]) o.push([x, y, 6, 1, '#cfe6f6'])
+  for (const x of [44, 54]) o.push([x, 113, 5, 3, '#f4f0e8'], [x + 4, 111, 2, 2, '#3f7a5a'], [x + 6, 112, 1, 1, '#f2a541'])
+  // grass, a winding sandy path
+  o.push([-20, 122, 190, 140, '#6ea05a'], [-20, 122, 190, 2, '#8ac070'])
+  for (let y = 126; y < 260; y += 6) for (let x = -18 + (y % 12); x < 170; x += 14) o.push([x, y, 1, 2, '#5e9050'])
+  o.push([60, 128, 26, 10, '#d8c8a8'], [52, 138, 34, 12, '#d8c8a8'], [40, 150, 44, 14, '#d8c8a8'], [-20, 196, 190, 70, '#d8c8a8'], [-20, 196, 190, 2, '#c8b898'])
+  for (let x = -16; x < 170; x += 18) o.push([x, 210, 3, 1, '#c8b898'], [x + 9, 226, 2, 1, '#c8b898'])
+  // trees (behind), bushes with flowers
+  for (const [x, s] of [[-16, 1.2], [124, 1.3], [96, 0.7], [16, 0.6]]) o.push([x + 7, 96 - 30 * s + 40, Math.round(5 * s), Math.round(50 * s), '#5a3a22'], ...disc(x + 9, Math.round(66 - 10 * s + 40 - 30), Math.round(18 * s), '#3f7a5a'), ...disc(x + 4, Math.round(60 - 10 * s + 40 - 30), Math.round(12 * s), '#5a9a6a'), ...disc(x + 14, Math.round(70 - 10 * s + 40 - 30), Math.round(10 * s), '#4a8a5a'))
+  for (const [x, w] of [[-20, 40], [118, 52]]) { o.push([x, 168, w, 16, '#3f7a5a'], [x + 2, 164, w - 4, 6, '#5a9a6a']); for (let k = 0; k < w; k += 6) o.push([x + k + 2, 166 + (k % 4), 2, 2, ['#f08a9a', '#ffd23f', '#f4f0e8'][(k / 6) % 3 | 0]]) }
+  // a street lamp and a bin (right), a jogger with a dog far on the path (left)
+  o.push([150, 96, 3, 100, '#2e2a3c'], [144, 92, 15, 5, '#2e2a3c'], [146, 97, 11, 3, '#fff1c0'], [148, 194, 7, 3, '#2e2a3c'])
+  o.push([132, 182, 10, 14, '#3a6a4a'], [131, 180, 12, 3, '#2e5a3a'])
   return boxes(o)
 }
-export const benchBack = () => boxes([[38, 158, 70, 4, '#8a5a32'], [38, 166, 70, 4, '#8a5a32'], [40, 158, 3, 30, '#4a2e1c'], [103, 158, 3, 30, '#4a2e1c']])
-export const benchSeat = () => boxes([[34, 186, 78, 5, '#a86a3a'], [34, 186, 78, 1, '#c88a5a'], [38, 191, 3, 16, '#2e2a3c'], [105, 191, 3, 16, '#2e2a3c']])
+export const benchBack = () => boxes([
+  [26, 148, 92, 5, '#a86a3a'], [26, 148, 92, 1, '#c88a5a'], [26, 156, 92, 5, '#a86a3a'], [26, 156, 92, 1, '#c88a5a'], [26, 164, 92, 5, '#a86a3a'], [26, 164, 92, 1, '#c88a5a'],
+  [28, 144, 4, 40, '#2e2a3c'], [112, 144, 4, 40, '#2e2a3c']])
+export const benchSeat = () => boxes([
+  [22, 182, 100, 5, '#b8783e'], [22, 182, 100, 1, '#d89a5e'], [22, 187, 100, 2, '#8a5a32'],
+  [20, 174, 6, 3, '#2e2a3c'], [20, 174, 3, 14, '#2e2a3c'], [118, 174, 6, 3, '#2e2a3c'], [121, 174, 3, 14, '#2e2a3c'],
+  [26, 189, 4, 16, '#2e2a3c'], [114, 189, 4, 16, '#2e2a3c'], [24, 204, 8, 2, '#2e2a3c'], [112, 204, 8, 2, '#2e2a3c']])
 // a balcony at dusk: the city lights coming on, string lights, plant pots, a metal railing at waist height (drawn over Timur)
 export function balcony() {
   const o = [...bands(['#2e2a5c', '#5a3a70', '#a86a7e', '#f2a07a', '#f6c08a'], 0, 150, -20, 190)]
