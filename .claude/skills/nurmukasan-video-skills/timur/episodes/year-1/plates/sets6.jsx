@@ -23,20 +23,42 @@ const glowR = (cx, cy, r, col, a) => <rect x={cx - r} y={cy - r} width={r * 2} h
 // --- Timur's room, an autumn evening: beige wallpaper with a dot pattern, a crown moulding, a bookshelf, a cork board with the
 // 12-month plan (the first four months in orange) and a photo of the dream university, a window between green curtains with an
 // autumn tree, rain and the lit city at dusk, the sill for the owl, warm string lights
-export function roomAutumn() {
+// season: 'sep' a golden evening, a green tree turning yellow, birds | 'oct' dusk, an orange tree, rain | 'nov' a grey dusk, bare
+// branches with the last leaves, drizzle | 'dec' night, snow on the roofs and branches, the moon, snowflakes.
+// done: months of the plan already crossed off on the cork board (green), the rest of part 1 still orange
+export function roomAutumn({ season = 'oct', done = 0 } = {}) {
   const o = [], WALL = '#e9d6b8', WD = '#5c3b24', WM = '#7b5130', WL = '#a0703f'
   o.push([-20, -20, 190, 220, WALL])
   for (let y = 8; y < 182; y += 8) for (let x = -4 + ((y / 8) % 2) * 4; x < 150; x += 8) o.push([x, y, 1, 1, '#e0caa8'])
   o.push([-20, 0, 190, 4, WL], [-20, 4, 190, 1, WD], [-20, 5, 190, 1, '#d8c39f'])
-  // the window: evening sky, the city, an autumn tree, rain, crossbars, the sill
+  // the window: the sky of the season, the city, the tree, rain or snow, crossbars, the sill
   o.push([84, 36, 54, 86, WD])
-  const sky = ['#5f5a92', '#7e6a9e', '#b47a90', '#e09478', '#f3be88']
-  sky.forEach((c, i) => o.push([86, 38 + i * 13, 50, 13, c]))
-  o.push([86, 103, 50, 15, '#f6cc96'])
-  seed(3); for (let x = 86; x < 136;) { const w = 4 + Math.floor(rnd() * 6), h = 8 + Math.floor(rnd() * 16); o.push([x, 118 - h, w, h, '#4a3a5e']); for (let k = 0; k < 3; k++) if (rnd() < 0.6) o.push([x + 1 + Math.floor(rnd() * (w - 2)), 118 - h + 2 + Math.floor(rnd() * (h - 4)), 1, 1, '#ffd27a']); x += w }
+  const SKY = { sep: ['#7c86bc', '#a59cc4', '#e2aa98', '#f2c48c', '#f8d8a0'], oct: ['#5f5a92', '#7e6a9e', '#b47a90', '#e09478', '#f3be88'],
+    nov: ['#3c4064', '#4a4e72', '#5e5e80', '#76708e', '#8e849a'], dec: ['#10163a', '#151c44', '#1b234e', '#212b58', '#283362'] }[season]
+  SKY.forEach((c, i) => o.push([86, 38 + i * 13, 50, 13, c]))
+  o.push([86, 103, 50, 15, { sep: '#f8dca8', oct: '#f6cc96', nov: '#988ca0', dec: '#2e3a6a' }[season]])
+  if (season === 'sep') o.push(...disc(126, 100, 5, '#fff1c0'), [100, 50, 1, 1, '#4a3a5e'], [101, 49, 1, 1, '#4a3a5e'], [102, 50, 1, 1, '#4a3a5e'], [118, 46, 1, 1, '#4a3a5e'], [119, 45, 1, 1, '#4a3a5e'], [120, 46, 1, 1, '#4a3a5e'])
+  if (season === 'dec') { o.push(...disc(126, 48, 4, '#f4f0dc'), [125, 46, 2, 1, '#ffffff']); seed(29); for (let k = 0; k < 9; k++) o.push([88 + Math.floor(rnd() * 46), 40 + Math.floor(rnd() * 30), 1, 1, '#c8ccf0']) }
+  const BLD = { sep: '#5a4a6e', oct: '#4a3a5e', nov: '#3a3a52', dec: '#0e1230' }[season], lit = season === 'dec' ? 0.8 : 0.6
+  seed(3); for (let x = 86; x < 136;) {
+    const w = 4 + Math.floor(rnd() * 6), h = 8 + Math.floor(rnd() * 16); o.push([x, 118 - h, w, h, BLD])
+    for (let k = 0; k < 3; k++) if (rnd() < lit) o.push([x + 1 + Math.floor(rnd() * (w - 2)), 118 - h + 2 + Math.floor(rnd() * (h - 4)), 1, 1, '#ffd27a'])
+    if (season === 'dec') o.push([x, 118 - h, w, 1, '#e8eeff'])
+    x += w
+  }
   o.push([97, 84, 3, 34, '#3e2a22'], [99, 92, 5, 2, '#3e2a22'])
-  o.push(...disc(98, 76, 10, '#c2452f'), ...disc(106, 70, 8, '#e0782e'), ...disc(90, 70, 7, '#e0782e'), ...disc(100, 64, 7, '#f0b43c'), ...disc(94, 80, 5, '#a83a2a'))
-  seed(11); for (let k = 0; k < 26; k++) o.push([86 + Math.floor(rnd() * 48), 40 + Math.floor(rnd() * 74), 1, 3, '#e6dcef'])
+  if (season === 'sep') o.push(...disc(98, 76, 10, '#4f8a46'), ...disc(106, 70, 8, '#6a9e4a'), ...disc(90, 70, 7, '#6a9e4a'), ...disc(100, 64, 7, '#8ab452'), ...disc(94, 80, 5, '#3e7a3e'),
+    [92, 68, 1, 1, '#e8c84a'], [104, 74, 1, 1, '#e8c84a'], [99, 62, 1, 1, '#e8c84a'], [108, 69, 1, 1, '#e0a83a'], [95, 75, 1, 1, '#e8c84a'], [101, 79, 1, 1, '#e0a83a'])
+  else if (season === 'oct') o.push(...disc(98, 76, 10, '#c2452f'), ...disc(106, 70, 8, '#e0782e'), ...disc(90, 70, 7, '#e0782e'), ...disc(100, 64, 7, '#f0b43c'), ...disc(94, 80, 5, '#a83a2a'))
+  else {
+    const BR = '#3e2a22'
+    o.push([98, 62, 1, 22, BR], [91, 72, 7, 1, BR], [91, 67, 1, 5, BR], [99, 74, 8, 1, BR], [106, 68, 1, 6, BR], [94, 58, 1, 8, BR], [94, 58, 4, 1, BR], [99, 64, 5, 1, BR], [103, 60, 1, 4, BR], [88, 66, 3, 1, BR], [108, 67, 2, 1, BR])
+    if (season === 'nov') o.push([92, 66, 1, 1, '#b0602e'], [107, 66, 1, 1, '#c27a2e'], [103, 59, 1, 1, '#b0602e'], [95, 71, 1, 1, '#9a5028'])
+    else o.push([91, 71, 7, 1, '#f0f4ff'], [99, 73, 8, 1, '#f0f4ff'], [94, 57, 4, 1, '#f0f4ff'], [99, 63, 5, 1, '#f0f4ff'], [88, 65, 3, 1, '#f0f4ff'], [96, 83, 6, 1, '#f0f4ff'], [86, 116, 50, 2, '#e8eeff'])
+  }
+  if (season === 'oct') { seed(11); for (let k = 0; k < 26; k++) o.push([86 + Math.floor(rnd() * 48), 40 + Math.floor(rnd() * 74), 1, 3, '#e6dcef']) }
+  if (season === 'nov') { seed(13); for (let k = 0; k < 14; k++) o.push([86 + Math.floor(rnd() * 48), 40 + Math.floor(rnd() * 74), 1, 2, '#b8b4cc']) }
+  if (season === 'dec') { seed(19); for (let k = 0; k < 34; k++) o.push([86 + Math.floor(rnd() * 49), 39 + Math.floor(rnd() * 77), 1, 1, '#ffffff']) }
   o.push([110, 38, 2, 82, WD], [86, 78, 50, 2, WD], [84, 36, 54, 2, WM])
   o.push([80, 120, 62, 4, WL], [80, 123, 62, 2, WD])
   // curtains on a rod
@@ -50,7 +72,8 @@ export function roomAutumn() {
   o.push([44, 30, 34, 50, WL], [46, 32, 30, 46, '#c89a5e'])
   for (let y = 34; y < 78; y += 4) for (let x = 47; x < 76; x += 4) o.push([x + (y % 8 ? 2 : 0), y, 1, 1, '#b8884e'])
   o.push([48, 36, 26, 22, '#f8f4ea'], [48, 36, 26, 3, '#2e3a8a'])
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) o.push([50 + c * 6, 41 + r * 5, 5, 4, r === 0 ? '#e0782e' : '#d8d4cc'])
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) o.push([50 + c * 6, 41 + r * 5, 5, 4, r === 0 ? (c < done ? '#5aa060' : '#e0782e') : '#d8d4cc'])
+  for (let c = 0; c < done; c++) o.push([51 + c * 6, 43, 1, 1, '#f8f4ea'], [52 + c * 6, 44, 1, 1, '#f8f4ea'], [53 + c * 6, 43, 1, 1, '#f8f4ea'], [54 + c * 6, 42, 1, 1, '#f8f4ea'])
   o.push([60, 34, 2, 2, '#d8323c'], [49, 62, 14, 12, '#f8f4ea'], [50, 63, 12, 8, '#9fc4ec'], [52, 66, 2, 5, '#6a7aa0'], [55, 64, 3, 7, '#6a7aa0'], [59, 66, 2, 5, '#6a7aa0'], [50, 69, 12, 2, '#5a8a5a'], [55, 61, 2, 2, '#d8323c'])
   o.push([65, 62, 9, 9, '#ffe27a'], [66, 64, 6, 1, '#b8a040'], [66, 66, 5, 1, '#b8a040'])
   return boxes(o)
@@ -70,7 +93,21 @@ export const deskFront2 = (DESK) => boxes([
   [30, DESK - 8, 7, 8, '#d8323c'], [31, DESK - 8, 5, 1, '#f08a8a'], [37, DESK - 6, 2, 4, '#d8323c'],
   [104, DESK - 4, 24, 4, '#3d5a8a'], [106, DESK - 8, 20, 4, '#6a8a4a'], [105, DESK - 11, 22, 3, '#d8a040'], [104, DESK - 4, 24, 1, '#f4ecd8'],
 ])
-export const lampGlow2 = () => glowR(95, 830, 330, '#ffd27a', 0.3)
+export const lampGlow2 = (a = 0.3) => glowR(95, 830, 330, '#ffd27a', a)
+// part 1 props. The laptop and the phone face Timur, so we see their backs (a closed silver lid with a round logo; the phone's
+// back with its camera on a little tripod). The notebook lies under his writing hand. nightShade darkens the room for the evenings.
+export const laptopHome = (DESK) => {
+  const x0 = 56, w = 32, h = 15, y0 = DESK - h
+  return boxes([[x0 - 2, DESK - 1, w + 4, 2, '#6a6a7c'], [x0 - 2, DESK - 1, w + 4, 1, '#a9a8bb'],
+    [x0, y0, w, h, '#14121c'], [x0 + 1, y0 + 1, w - 2, h - 2, '#b4b4c4'], [x0 + 1, y0 + 1, w - 2, 1, '#dcdce8'], [x0 + 1, y0 + h - 2, w - 2, 1, '#8e8ea0'],
+    [x0 + 14, y0 + 5, 4, 4, '#dcdce8'], [x0 + 15, y0 + 6, 2, 2, '#c4c4d4']])
+}
+export const phoneStand = (DESK) => boxes([
+  [93, DESK - 1, 9, 1, '#2e2a3c'], [97, DESK - 5, 1, 4, '#2e2a3c'], [95, DESK - 3, 1, 2, '#2e2a3c'], [99, DESK - 3, 1, 2, '#2e2a3c'],
+  [94, DESK - 17, 7, 12, '#14121c'], [95, DESK - 16, 5, 10, '#3a3650'], [95, DESK - 16, 5, 1, '#5a5670'], [96, DESK - 15, 2, 2, '#14121c'], [96, DESK - 15, 1, 1, '#7a86b0']])
+export const notebook = (DESK) => boxes([[57, DESK - 2, 30, 2, '#f8f4ea'], [57, DESK - 2, 30, 1, '#ffffff'], [71, DESK - 2, 1, 2, '#c8c0b0'], [59, DESK - 1, 10, 1, '#9aa4c0'], [74, DESK - 1, 9, 1, '#9aa4c0']])
+export const nightShade = (a = 0.24, col = '#0c1030') => <rect x={-60} y={-60} width={840} height={1400} fill={col} opacity={a} />
+export const warmWindow = () => glowR(555, 420, 230, '#ffd8a0', 0.2)
 
 // --- the school library, a golden autumn afternoon: tall dark shelves full of books, an arched window with a tree in the light,
 // sun rays falling across the room, a rolling ladder, a long reading table with a green banker's lamp, open books and a globe

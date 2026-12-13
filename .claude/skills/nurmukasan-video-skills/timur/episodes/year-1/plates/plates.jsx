@@ -10,7 +10,7 @@ import { examRoom, examProps, laptopBack, clubHall } from './sets2.jsx'
 import { margaretRoom, margaretProps, paper, dayWindow } from './sets3.jsx'
 import { kitchen, busInside, busSeats, crossroad, busAway, library, parkBench, benchBack, benchSeat, balcony, railing, cafe, cafeTable, testCentre, closedGlass } from './sets4.jsx'
 import { cbtRoom, cbtDeskTop, monitorBack, pcTower, paperHand, pencilUp } from './sets5.jsx'
-import { roomAutumn, stringLights, deskFront2, lampGlow2, libraryV2, libraryRays, libTable, libLampGlow, streetRain, streetGlow, sheetBg } from './sets6.jsx'
+import { roomAutumn, stringLights, deskFront2, lampGlow2, libraryV2, libraryRays, libTable, libLampGlow, streetRain, streetGlow, sheetBg, laptopHome, phoneStand, notebook, nightShade, warmWindow } from './sets6.jsx'
 import { busStopStreet } from './sets2.jsx'
 
 const HAIR = '#5a3a22', HAIRL = '#7a5232', SKIN = '#f2c29b', SKIND = '#d99a74'
@@ -435,12 +435,33 @@ const room1 = (o = {}) => [null, roomAutumn(), stringLights(), lampGlow2(), glow
   Tim({ x: 280, y: 700, p: 10, mode: 'write', ...o }), deskFront2(DESK), Owl({ x: 98 * P, y: 100 * P, p: 5, eyes: o.owl || 'open' })]
 const lib1 = (o = {}) => [null, libraryV2(), libraryRays(), Tim({ x: 280, y: 700, p: 10, mode: 'read', ...o }), libTable(DESK), libLampGlow()]
 const street1 = (o = {}) => [null, streetRain(), streetGlow(), Tim({ x: 290, y: 572, p: 10, mode: 'umbrella', phones: true, ...o })]
+// --- year-1 part 1 (September to December): the same room through the seasons. September a golden evening, October rain,
+// December a snowy night (the room darker, the lamp brighter). The laptop and the phone face him, we see their backs.
+const roomS = ({ season = 'sep', done = 0, mode = 'write', lap = false, phone = false, nb = false, ...o } = {}) => [null,
+  roomAutumn({ season, done }),
+  season === 'dec' ? nightShade(0.26) : season === 'nov' ? nightShade(0.12, '#2a2e4a') : null,
+  stringLights(), lampGlow2(season === 'dec' ? 0.42 : 0.3), season === 'sep' ? warmWindow() : glow(560, 420, 200, '#c8a0e0', 0.12),
+  Tim({ x: 280, y: 700, p: 10, mode, ...o }), deskFront2(DESK),
+  nb ? notebook(DESK) : null, lap ? laptopHome(DESK) : null, lap ? glow(360, 772, 120, '#9fd3ff', 0.2) : null, phone ? phoneStand(DESK) : null,
+  Owl({ x: 98 * P, y: 100 * P, p: 5, eyes: o.owl || 'open' })]
+const libS = (o = {}) => [null, libraryV2(), libraryRays(), Tim({ x: 280, y: 700, p: 10, mode: 'read', ...o }), libTable(DESK), libLampGlow()]
 export const PLATES = {
-  tim_cmp: () => [null, sheetBg(), TimOld({ x: 80, y: 420, p: 12, mode: 'stand' }), Tim({ x: 448, y: 420, p: 12, mode: 'stand' })],
-  tim_expr: () => [null, sheetBg(), Tim({ x: 24, y: 470, p: 8, mode: 'stand' }), Tim({ x: 196, y: 470, p: 8, mode: 'stand', eyes: 'happy', mouth: 'smile', brows: 'up' }),
-    Tim({ x: 368, y: 470, p: 8, mode: 'stand', eyes: 'fierce', mouth: 'flat', brows: 'fierce' }), Tim({ x: 540, y: 470, p: 8, mode: 'stand', eyes: 'open', mouth: 'wavy', brows: 'worried', sweat: true })],
-  room_a: () => room1({ eyes: 'down', mouth: 'closed' }),
-  lib_a: () => lib1({ eyes: 'down' }),
+  room_sep_w: () => roomS({ season: 'sep', mode: 'write', eyes: 'down', nb: true }),
+  room_sep_hi: () => roomS({ season: 'sep', mode: 'arms', eyes: 'happy', mouth: 'smile' }),
+  room_sep_hi_b: () => roomS({ season: 'sep', mode: 'arms', eyes: 'closed', mouth: 'smile' }),
+  room_sep_lap: () => roomS({ season: 'sep', mode: 'type', eyes: 'down', lap: true }),
+  room_sep_lap2: () => roomS({ season: 'sep', mode: 'type', eyes: 'wide', mouth: 'wavy', brows: 'worried', sweat: true, lap: true }),
+  room_oct_cards: () => roomS({ season: 'oct', done: 1, mode: 'cards', eyes: 'down' }),
+  room_oct_recall: () => roomS({ season: 'oct', done: 1, mode: 'cards', eyes: 'closed', mouth: 'open', brows: 'up' }),
+  lib_n: () => libS({ eyes: 'down' }),
+  lib_think: () => libS({ eyes: 'side', mouth: 'flat', brows: 'worried' }),
+  room_dec_w: () => roomS({ season: 'dec', done: 3, mode: 'write', eyes: 'down', nb: true }),
+  room_dec_talk: () => roomS({ season: 'dec', done: 3, mode: 'talk', eyes: 'open', mouth: 'open', phone: true }),
+  room_dec_talk_c: () => roomS({ season: 'dec', done: 3, mode: 'talk', eyes: 'open', mouth: 'closed', phone: true }),
+  room_dec_lap: () => roomS({ season: 'dec', done: 3, mode: 'type', eyes: 'down', lap: true }),
+  room_dec_happy: () => roomS({ season: 'dec', done: 3, mode: 'arms', eyes: 'happy', mouth: 'grin', brows: 'up' }),
+  room_dec_end: () => roomS({ season: 'dec', done: 4, mode: 'arms', eyes: 'fierce', mouth: 'flat', brows: 'fierce' }),
+  room_dec_end_b: () => roomS({ season: 'dec', done: 4, mode: 'arms', eyes: 'closed', mouth: 'flat', brows: 'fierce' }),
   street_a: () => street1({ eyes: 'happy', mouth: 'smile', brows: 'up' }),
 }
 export const ORDER = Object.keys(PLATES)
