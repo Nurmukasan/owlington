@@ -352,7 +352,7 @@ shot(T.tfng, ({ at, dur }) => (
     <Tag {...fit(rel(at, 'tN'), dur, dur)} x={420} y={330} text="NOT GIVEN" col={C.grey4} size={16} />]} />
 ))
 // 14 the example: the text says when it opened, the statement asks whether it was popular -> NOT GIVEN
-shot(T.txt, ({ at, dur }) => (
+shot(Math.max(T.txt, T.tN + 1.0), ({ at, dur }) => (
   <Scene at={at} dur={dur} base="lib_think" zoom={[1.0, 1.04]}>
     <Hud dur={dur} m={2} />
     <Quiz {...fit(0.05, dur, dur)} tStmt={rel(at, 'stmt') - 0.05} tAns={rel(at, 'ans') + 0.5} tNo={rel(at, 'nothing')} />
