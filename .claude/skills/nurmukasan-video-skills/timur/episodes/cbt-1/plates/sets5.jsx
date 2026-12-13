@@ -11,37 +11,32 @@ const word = (s, x, y, k, col) => { const o = []; let cx = x; for (const ch of s
 const DIG = { '0': ['111', '101', '101', '101', '111'], '9': ['111', '101', '111', '001', '111'], ':': ['0', '1', '0', '1', '0'] }
 const digits = (s, x, y, col) => { const o = []; let cx = x; for (const ch of s) { const g = DIG[ch]; g.forEach((row, ry) => [...row].forEach((v, rx) => { if (v === '1') o.push([cx + rx, y + ry, 1, 1, col]) })); cx += g[0].length + 1 } return o }
 
-// a small candidate in the back row (front view, head and shoulders over the partition), headphones on
-const backHead = (x, y, hair, shirt) => [[x, y + 7, 10, 4, shirt], [x + 1, y, 8, 8, '#e8b48c'], [x + 1, y, 8, 3, hair], [x, y + 1, 1, 4, hair], [x + 9, y + 1, 1, 4, hair],
-  [x + 3, y + 5, 1, 1, '#2e2a3c'], [x + 6, y + 5, 1, 1, '#2e2a3c'], [x - 1, y - 1, 12, 1, '#2e2a3c'], [x - 1, y + 3, 2, 4, '#2e2a3c'], [x + 9, y + 3, 2, 4, '#2e2a3c']]
-
+// the room behind Timur's seat — no people in the background (the user: «что за челики на спине тимура»): a soft wall, a wide
+// window with half-open blinds and the city behind them, the navy IELTS sign, a digital clock at nine, a CCTV camera; his seat is
+// a cubicle between two tall fabric dividers (frames, a dotted texture) that stand on the floor at the sides of the desk
 export function cbtRoom() {
   const o = []
-  // ceiling and light panels
-  o.push([-20, -20, 190, 32, '#e9edf5'], [-20, 11, 190, 1, '#c9d0de'])
-  for (const x of [-6, 38, 82, 126]) o.push([x, 0, 30, 5, '#ffffff'], [x + 1, 4, 28, 1, '#d8e2f2'])
-  // the wall with panel seams and a rail
-  o.push([-20, 12, 190, 104, '#cfd7e6'])
-  for (let x = -20; x < 170; x += 18) o.push([x, 12, 1, 104, '#c3ccdd'])
-  o.push([-20, 96, 190, 2, '#b7c1d4'])
-  // the IELTS sign: a navy panel, white letters, a red line
-  o.push([56, 20, 40, 20, '#141b4a'], [57, 21, 38, 18, '#2e3a8a'], ...word('IELTS', 58, 24, 2, '#f4f0e8'), [58, 36, 36, 1, '#d8323c'])
-  // a digital wall clock at nine, left of the sign
-  o.push([36, 24, 16, 9, '#1d1a28'], [37, 25, 14, 7, '#2a0f14'], ...digits('9:00', 38, 26, '#ff4a4a'))
-  // a CCTV camera, top right
-  o.push([96, 14, 7, 1, '#a9a8bb'], [100, 15, 7, 4, '#f4f0e8'], [100, 18, 7, 1, '#c8c6d6'], [101, 16, 1, 1, '#ff4a4a'], [106, 16, 2, 2, '#2e2a3c'])
-  // the back row: candidates in headphones behind a long partition, the backs of their monitors in front of them
-  for (const [x, hair, shirt] of [[-12, '#2a1c18', '#5a7ab8'], [14, '#7a3a22', '#c8607a'], [40, '#1a1424', '#3f7a5a'], [98, '#c8a060', '#8a4aa0'], [124, '#3a2418', '#d8a040']]) {
-    o.push(...backHead(x, 84, hair, shirt))
-    o.push([x - 1, 94, 12, 9, '#3a3a4c'], [x, 95, 10, 7, '#4a4a5e'], [x + 4, 103, 2, 2, '#3a3a4c'])
+  // ceiling with light panels
+  o.push([-20, -20, 190, 30, '#eef1f7'], [-20, 9, 190, 2, '#c9d0de'])
+  for (const x of [-6, 38, 82, 126]) o.push([x, -1, 30, 5, '#ffffff'], [x + 1, 3, 28, 1, '#dde5f3'])
+  // the wall, lighter near the ceiling, a darker band below
+  o.push([-20, 11, 190, 108, '#d6dbe6'], [-20, 11, 190, 16, '#dde2ec'], [-20, 98, 190, 22, '#bcc4d4'], [-20, 98, 190, 1, '#a9b2c6'])
+  // a window with half-open blinds right behind his seat (the city in daylight between the slats), all of it inside the half view
+  o.push([50, 44, 46, 46, '#8a94aa'], [52, 46, 42, 42, '#9fc4ec'])
+  for (const [x, w, h] of [[52, 8, 18], [61, 7, 28], [69, 10, 14], [80, 6, 24], [87, 7, 20]]) o.push([x, 88 - h, w, h, '#b9cbe3'], [x + 2, 88 - h + 3, 2, 2, '#e8f0fb'])
+  for (let y = 46; y < 88; y += 4) o.push([52, y, 42, 2, '#eef3fb'], [52, y + 2, 42, 1, '#cbd6e8'])
+  o.push([50, 88, 46, 3, '#a9b2c6'], [72, 44, 2, 46, '#8a94aa'])
+  // the IELTS sign over the window, the clock at its left, the camera in the right corner
+  o.push([56, 18, 40, 20, '#141b4a'], [57, 19, 38, 18, '#2e3a8a'], ...word('IELTS', 58, 22, 2, '#f4f0e8'), [58, 34, 36, 1, '#d8323c'])
+  o.push([39, 21, 16, 9, '#1d1a28'], [40, 22, 14, 7, '#2a0f14'], ...digits('9:00', 41, 23, '#ff4a4a'))
+  o.push([97, 12, 6, 1, '#a9a8bb'], [99, 13, 6, 4, '#f4f0e8'], [99, 16, 6, 1, '#c8c6d6'], [100, 14, 1, 1, '#ff4a4a'])
+  // the floor under the dividers
+  o.push([-20, 119, 190, 150, '#9aa3b7'])
+  // the two tall fabric dividers of his cubicle
+  for (const x0 of [36, 98]) {
+    o.push([x0, 104, 10, 90, '#5d6f92'], [x0 + 1, 105, 8, 89, '#7f92b4'], [x0 + 1, 105, 8, 2, '#a9bad6'])
+    for (let y = 110; y < 190; y += 4) for (let x = x0 + 2; x < x0 + 9; x += 3) o.push([x + ((y / 4) % 2), y, 1, 1, '#7387aa'])
   }
-  o.push([-20, 104, 190, 14, '#8fa3c4'], [-20, 104, 190, 1, '#b9c8de'], [-20, 117, 190, 1, '#7387aa'])
-  for (let x = -20; x < 170; x += 26) o.push([x, 104, 1, 14, '#7f93b4'])
-  // the floor
-  o.push([-20, 118, 190, 150, '#a3abbd'])
-  for (let y = 118; y < 270; y += 10) for (let x = -20; x < 170; x += 10) if (((x + y) / 10) % 2 === 0) o.push([x, y, 10, 10, '#9aa2b4'])
-  // Timur's cubicle: side partitions, light edges
-  o.push([30, 124, 6, 70, '#7f93b4'], [30, 124, 6, 1, '#b9c8de'], [35, 124, 1, 70, '#6d81a2'], [108, 124, 6, 70, '#7f93b4'], [108, 124, 6, 1, '#b9c8de'], [108, 124, 1, 70, '#6d81a2'])
   return boxes(o)
 }
 
@@ -50,7 +45,7 @@ export const cbtDeskTop = (DESK) => boxes([[-2, DESK, 150, 5, '#e6e9f0'], [-2, D
   [66, DESK + 10, 12, 6, '#2e3a8a'], [67, DESK + 11, 10, 4, '#3a4a9e'], [69, DESK + 12, 2, 2, '#f4f0e8'], [72, DESK + 12, 3, 2, '#f4f0e8']])
 // the computer, facing Timur: we see the monitor from behind (the user: «экран неправильно смотрит») — a dark back panel with
 // rounded corners, a raised mount in the middle, vent slits, a green power light, a stand neck, a foot on the desk and a cable —
-// and his face above it. Next to it, a small PC tower with a lit power button and drive slots
+// and his face above it. A mouse at its right (pcTower keeps its name)
 export const monitorBack = (DESK) => {
   const x0 = 52, w = 40, y0 = DESK - 28, h = 24
   const o = [[x0 + 1, y0, w - 2, h, '#14121c'], [x0, y0 + 1, w, h - 2, '#14121c'], [x0 + 1, y0 + 1, w - 2, h - 2, '#34324a'], [x0 + 2, y0 + 1, w - 4, 1, '#4e4c68'],
@@ -60,8 +55,7 @@ export const monitorBack = (DESK) => {
     [x0 + 11, y0 + h + 3, 18, 2, '#14121c'], [x0 + 11, y0 + h + 3, 18, 1, '#4e4c68'], [x0 + 20, y0 + 18, 1, 9, '#0c0a12'])
   return boxes(o)
 }
-export const pcTower = (DESK) => boxes([[95, DESK - 24, 12, 24, '#14121c'], [96, DESK - 23, 10, 23, '#2e2a3c'], [96, DESK - 23, 10, 1, '#4a4660'], [98, DESK - 20, 6, 1, '#1d1a28'], [98, DESK - 18, 6, 1, '#1d1a28'],
-  [100, DESK - 14, 2, 2, '#5fd8ff'], [97, DESK - 8, 8, 1, '#3a3850'], [97, DESK - 6, 8, 1, '#3a3850']])
+export const pcTower = (DESK) => boxes([[93, DESK - 3, 4, 3, '#2e2a3c'], [94, DESK - 3, 2, 1, '#605f71'], [92, DESK - 1, 6, 1, '#c8cedb']])
 // the paper habit: a scrap sheet at the left of the monitor and his right hand (screen left) writing on it with a pencil
 export const paperHand = (DESK) => [boxes([[34, DESK - 4, 18, 5, '#1d1a28'], [34, DESK - 5, 18, 5, '#fbf8f0'], [36, DESK - 4, 10, 1, '#5a6a9a'], [36, DESK - 2, 13, 1, '#5a6a9a'], [37, DESK - 3, 7, 1, '#5a6a9a']]),
   outlined([[47, DESK - 9, 5, 2, C.red], [43, DESK - 8, 6, 3, '#f2c29b'], [45, DESK - 13, 1, 6, '#ffd23f', 1], [45, DESK - 14, 1, 1, '#f08a9a', 1], [45, DESK - 7, 1, 1, '#2a1c18', 1]], 0, 0, 5)]
