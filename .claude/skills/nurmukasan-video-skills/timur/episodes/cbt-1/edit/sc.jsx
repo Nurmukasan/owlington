@@ -60,15 +60,15 @@ const pencilIcon = (x, y) => [<rect x={x + 6} y={y + 26} width={8} height={8} fi
 const keyIcon = (x, y) => [<rect x={x} y={y + 8} width={40} height={24} fill="#2e2a3c" />, <rect x={x + 2} y={y + 10} width={36} height={20} fill="#4a4a5e" />,
   ...[0, 1, 2, 3, 4, 5].map((i) => <rect x={x + 5 + i * 6} y={y + 13} width={4} height={4} fill="#d4cede" />), ...[0, 1, 2, 3, 4].map((i) => <rect x={x + 8 + i * 6} y={y + 19} width={4} height={4} fill="#d4cede" />),
   <rect x={x + 10} y={y + 25} width={20} height={3} fill="#e4dfec" />]
-const star = (x, y, col) => [<rect x={x + 5} y={y} width={4} height={14} fill={col} />, <rect x={x} y={y + 5} width={14} height={4} fill={col} />, <rect x={x + 2} y={y + 2} width={10} height={10} fill={col} />]
+const star = (x, y, col) => [<rect x={x + 5} y={y} width={4} height={12} fill={col} />, <rect x={x} y={y + 4} width={14} height={4} fill={col} />, <rect x={x + 2} y={y + 2} width={10} height={8} fill={col} />]
 function Hud({ dur, abs0, from = 0 }) {
   const hf = fit(from, dur, dur), st = STAR_T().map((t) => t - abs0 - hf.at)   // star times inside the HUD layer
   const plate = (x, label, icon, right) => [
-    ...box(x, 128, 314, 62, right ? C.gold : '#7f93b4', C.navy1), ...icon(x + 12, 140), Tx(x + 62, 140, 240, 15, C.white, label),
-    ...[0, 1, 2].map((i) => star(x + 64 + i * 26, 164, '#3a3a6e')).flat(),
-    ...(right ? st.map((t, i) => (t < hf.dur - 0.1 ? <Layer {...fit(Math.max(0, t), hf.dur, hf.dur)} centre animate={t > 0 ? popScale(0.2) : undefined}>{star(x + 64 + i * 26, 164, C.gold)}</Layer> : null)) : []),
+    ...box(x, 128, 314, 62, right ? C.gold : '#7f93b4', C.navy1), ...icon(x + 12, 140), Tx(x + 62, 134, 240, 9, C.grey3, 'ГОТОВИЛСЯ:'), Tx(x + 62, 150, 250, 14, C.white, label),
+    ...[0, 1, 2].map((i) => star(x + 64 + i * 26, 172, '#3a3a6e')).flat(),
+    ...(right ? st.map((t, i) => (t < hf.dur - 0.1 ? <Layer {...fit(Math.max(0, t), hf.dur, hf.dur)} centre animate={t > 0 ? popScale(0.2) : undefined}>{star(x + 64 + i * 26, 172, C.gold)}</Layer> : null)) : []),
   ]
-  return <Layer {...hf} animate={from > 0.05 ? popSlide() : undefined}>{plate(18, 'КАРАНДАШ', pencilIcon, false)}{plate(388, 'КЛАВИАТУРА', keyIcon, true)}</Layer>
+  return <Layer {...hf} animate={from > 0.05 ? popSlide() : undefined}>{plate(18, 'НА БУМАГЕ', pencilIcon, false)}{plate(388, 'НА КОМПЬЮТЕРЕ', keyIcon, true)}</Layer>
 }
 // the round banner: a dark band across both halves, the round and the skill, popping in and fading out
 function Banner({ at = 0.05, n, skill, col }) {
@@ -213,7 +213,7 @@ function ResultCard({ x, at, dur, rows, times, overall, tOv, good }) {
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
       {box(x, 236, CW, 244, good ? C.gold : '#7f93b4', C.navy1)}
-      {Tx(x + 14, 250, 290, 11, good ? C.gold : '#c3d1ef', good ? 'КЛАВИАТУРА' : 'КАРАНДАШ')}
+      {Tx(x + 14, 250, 290, 10, good ? C.gold : '#c3d1ef', good ? 'ГОТОВИЛСЯ НА КОМПЬЮТЕРЕ' : 'ГОТОВИЛСЯ НА БУМАГЕ')}
       {rows.map(([k, v], i) => <Layer {...fit(times[i], dur, dur)} animate={popSlide(0.12)}>{Tx(x + 14, 280 + i * 34, 200, 13, SK[k], name[k])}{Tx(x + 200, 280 + i * 34, 100, 15, C.white, v, 'right')}</Layer>)}
       <Layer {...fit(tOv, dur, dur)} centre animate={popScale(0.3)}><rect x={x + 10} y={422} width={CW - 20} height={46} fill={good ? '#3a2e10' : '#3a1018'} />{Tx(x + 20, 436, 160, 13, C.white, 'ОБЩИЙ')}{Tx(x + 160, 432, 136, 22, good ? C.gold : '#ff7a7a', overall, 'right')}</Layer>
     </Layer>
@@ -244,7 +244,7 @@ shot(0, split(({ dur }) => ({
   L: 'home_p', Ls: blinks('home_p_b', [1.6]), R: 'home_c', Rs: blinks('home_c_b', [2.4]),
   kids: [
     <Layer at={0} dur={dur}>{HookTitle({ y: 140, text: 'ЧТО БУДЕТ, ЕСЛИ', size: 34 })}{HookTitle({ y: 204, text: 'ГОТОВИТЬСЯ ПО-СТАРОМУ?', size: 26, color: C.white, under: C.blue2 })}</Layer>,
-    chipL(0.3, dur - 0.3, 286, 'КАРАНДАШ', C.navy3, C.white, 16), chipR(0.3, dur - 0.3, 286, 'КЛАВИАТУРА', C.navy3, C.white, 16),
+    chipL(0.3, dur - 0.3, 286, 'ПО СТАРИНКЕ: БУМАГА', C.navy3, C.white, 13), chipR(0.3, dur - 0.3, 286, 'НА КОМПЬЮТЕРЕ', C.navy3, C.white, 13),
     <Layer at={0.15} dur={dur - 0.15} centre animate={popScale(0.3)}>{box(316, 470, 88, 64, C.gold, C.red)}{Tx(316, 488, 88, 28, C.white, 'VS', 'center')}</Layer>,
     <Layer {...fit(2.7, dur, dur)} centre animate={popScale(0.2)}>{box(34, 368, 292, 84, C.red, '#2a0f14')}{Tx(34, 382, 292, 14, '#ff8a8a', 'БУМАЖНЫЙ IELTS', 'center')}{Tx(34, 410, 292, 22, '#ff4a4a', 'ОТМЕНЁН', 'center')}</Layer>,
     <Glitch at={2.7} dur={0.25} />,
@@ -267,20 +267,22 @@ shot(T.timur, split(({ dur, r }) => ({
     chipC(r('need'), r('two') - r('need') - 0.05, 326, 'НУЖНО: 7.0', C.mint, C.ink, 18),
     <Layer {...fit(r('two'), dur, dur)} centre animate={popScale(0.25)}>{box(298, 232, 124, 56, C.gold, C.navy1)}{Tx(298, 248, 124, 24, C.gold, '×2', 'center')}</Layer>,
     <Layer {...fit(r('one'), r('other') - r('one'), dur)}>{frameR(4, 210, 352, 670, C.gold)}</Layer>,
-    chipL(r('one') + 0.1, r('same') - r('one') - 0.1, 320, 'БУМАЖНЫЕ ТЕСТЫ', C.gold, C.ink, 13),
+    chipL(r('one') + 0.1, r('same') - r('one') - 0.1, 320, 'ГОТОВИЛСЯ НА БУМАГЕ', C.gold, C.ink, 11),
     <Layer {...fit(r('other'), r('same') - r('other'), dur)}>{frameR(364, 210, 352, 670, C.gold)}</Layer>,
-    chipR(r('other') + 0.1, r('same') - r('other') - 0.1, 320, 'КОМПЬЮТЕР', C.gold, C.ink, 13),
+    chipR(r('other') + 0.1, r('same') - r('other') - 0.1, 320, 'ГОТОВИЛСЯ НА КОМПЬЮТЕРЕ', C.gold, C.ink, 11),
     chipC(r('same'), dur - r('same'), 410, 'АНГЛИЙСКИЙ: ОДИНАКОВЫЙ', C.navy3, C.white, 13),
   ],
 })))
 // 04 the exam is the same for both: the computer room
-shot(T.exam, split(({ dur }) => ({ L: 'rc', R: 'rc', kids: [chipC(0.1, dur - 0.1, 262, 'ЭКЗАМЕН ОДИН — НА КОМПЬЮТЕРЕ', C.navy3, C.white, 12)] })))
+shot(T.exam, split(({ dur }) => ({ L: 'rc', R: 'rc', kids: [
+  <Layer at={0.05} dur={dur - 0.05} centre animate={popScale(0.25)}>{box(60, 236, 600, 124, C.gold, C.navy1)}{Tx(60, 256, 600, 18, '#ff6a6a', 'БУМАЖНОГО IELTS НЕТ', 'center')}{Tx(60, 300, 600, 14, C.white, 'ЭКЗАМЕН У ОБОИХ —', 'center')}{Tx(60, 328, 600, 14, C.yellow, 'НА КОМПЬЮТЕРЕ', 'center')}</Layer>] })))
 // 05 round 1, listening: scribbling on paper (the paper exam gave 10 minutes to transfer) vs typing straight into the boxes;
 // here only 2 minutes to check — the countdown — and the test closes itself
 shot(T.R1, split(({ dur, r }) => ({
   L: 'lp', Ls: [['lp_w', r('closed'), dur]], R: 'lc', Rs: [['lc_h', r('closed') + 0.3, dur]],
   kids: [
     <Banner n={1} skill="LISTENING" col={SK.L} />,
+    chipC(0.05, Math.min(3.8, r('ten') - 0.2), 486, 'ОБА НА КОМПЬЮТЕРЕ · ПРИВЫЧКИ РАЗНЫЕ', '#5a3aa0', C.white, 12),
     <ScrapCard at={r('scrib')} dur={dur - r('scrib')} />, <BoxesCard at={r('scrib') + 0.2} dur={dur - r('scrib') - 0.2} done={r('closed') + 0.3 - r('scrib') - 0.2} />,
     chipL(r('ten'), r('two_m') - r('ten'), 486, 'БУМАГА: +10 МИН', '#3a3a5a', C.grey4, 12),
     <Layer {...fit(r('ten') + 0.9, r('two_m') - r('ten') - 0.9, dur)}><rect x={XL + 10} y={510} width={252} height={4} fill={C.red} /></Layer>,
