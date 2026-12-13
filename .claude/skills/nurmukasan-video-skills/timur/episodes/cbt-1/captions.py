@@ -78,6 +78,7 @@ for cp in caps:
     for st_ in starts:
         if cp['at'] < st_ < cp['at'] + cp['dur']: cp['dur'] = round(st_ - cp['at'] - 0.05, 2)
 # the twist ending: no caption for «To be continued» (the arrow says it), and nothing runs over the freeze frame
+_T = json.loads(re.search(r'export const T = (\{.*?\})\n', open('edit/times.jsx').read()).group(1))
 caps = [cp for cp in caps if not any(re.search(r'continued', w[0], re.I) for w in cp['words'])]
 if 'freeze' in _T:
     caps = [cp for cp in caps if cp['at'] < _T['freeze'] - 0.1]
