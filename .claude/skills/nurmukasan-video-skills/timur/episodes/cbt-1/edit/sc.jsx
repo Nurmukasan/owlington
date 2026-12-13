@@ -102,24 +102,24 @@ const frameR = (x, y, w, h, col, t = 4) => [<rect x={x} y={y} width={w} height={
 // a screen card: a dark bezel, a blue title bar
 const screen = (x, y, w, h, title) => [...box(x, y, w, h, '#5a6a9a', '#f4f7fc'), <rect x={x} y={y} width={w} height={26} fill={C.blue2} />, Tx(x + 10, y + 8, w - 20, 10, C.white, title)]
 // listening, left: answers scribbled on a scrap sheet (half = what never got typed in)
-function ScrapCard({ at, dur, t0 = 0.2, half = -1 }) {
+function ScrapCard({ at, dur, t0 = 0.2, half = -1, step = 0.35 }) {
   const rows = ['1  TUESDAY', '2  45 MIN', '3  BRIDGE ST', '4  7:30', '5  PARKING', '6  ...']
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
       {box(XL, 236, CW, 236, '#c8b88a', '#fbf8f0')}
       {Tx(XL + 14, 248, 280, 11, '#8a7a5a', 'ЧЕРНОВИК · КАРАНДАШ')}
-      {rows.map((r, i) => <Layer {...fit(t0 + i * 0.35, dur, dur)}>{Tx(XL + 18, 276 + i * 30, 280, 14, '#3a4a8a', r)}</Layer>)}
+      {rows.map((r, i) => <Layer {...fit(t0 + i * step, dur, dur)}>{Tx(XL + 18, 276 + i * 30, 280, 14, '#3a4a8a', r)}</Layer>)}
       {half >= 0 ? <Layer {...fit(half, dur, dur)} centre animate={popScale(0.2)}>{[2, 3, 4, 5].map((i) => <rect x={XL + 14} y={282 + i * 30} width={250} height={3} fill={C.red} />)}{box(XL + 56, 410, 200, 40, C.red, '#2a0f14')}{Tx(XL + 56, 424, 200, 11, '#ff8a8a', 'НЕ ВВЕДЕНО: 4', 'center')}</Layer> : null}
     </Layer>
   )
 }
 // listening, right: the answers typed straight into the boxes on the screen; the sticky note with the numbers to re-check
-function BoxesCard({ at, dur, t0 = 0.2, note = -1, done = -1 }) {
+function BoxesCard({ at, dur, t0 = 0.2, note = -1, done = -1, step = 0.3 }) {
   const rows = ['TUESDAY', '45 MIN', 'BRIDGE ST', '7:30', 'PARKING', 'MAP']
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
       {screen(XR, 236, CW, 236, 'LISTENING · PART 1')}
-      {rows.map((r, i) => <Layer {...fit(t0 + i * 0.3, dur, dur)}>{Tx(XR + 12, 278 + i * 30, 30, 12, '#2e3a6a', String(i + 1))}<rect x={XR + 40} y={272 + i * 30} width={180} height={24} fill="#ffffff" /><rect x={XR + 40} y={294 + i * 30} width={180} height={2} fill="#5d99ea" />{Tx(XR + 48, 278 + i * 30, 170, 11, '#1d1a28', r)}</Layer>)}
+      {rows.map((r, i) => <Layer {...fit(t0 + i * step, dur, dur)}>{Tx(XR + 12, 278 + i * 30, 30, 12, '#2e3a6a', String(i + 1))}<rect x={XR + 40} y={272 + i * 30} width={180} height={24} fill="#ffffff" /><rect x={XR + 40} y={294 + i * 30} width={180} height={2} fill="#5d99ea" />{Tx(XR + 48, 278 + i * 30, 170, 11, '#1d1a28', r)}</Layer>)}
       {done >= 0 ? <Layer {...fit(done, dur, dur)} centre animate={popScale(0.2)}><rect x={XR + 232} y={276} width={72} height={30} fill={C.mint} />{Tx(XR + 232, 286, 72, 10, C.ink, '6 / 6', 'center')}</Layer> : null}
       {note >= 0 ? <Layer {...fit(note, dur, dur)} animate={popSlide(0.18)}><rect x={XR + 228} y={360} width={84} height={70} fill="#ffe27a" /><rect x={XR + 228} y={360} width={84} height={10} fill="#f2c040" />{Tx(XR + 234, 376, 76, 9, '#5a4a20', 'ПРОВЕРИТЬ')}{Tx(XR + 234, 398, 76, 16, '#c8402e', '№ 4')}</Layer> : null}
     </Layer>
@@ -137,10 +137,11 @@ function Countdown({ at, dur, run }) {
   )
 }
 // a tip card across both halves
-function TipCard({ at, dur, n, lines, t = [] }) {
+function TipCard({ at, dur, n, lines, t = [], note = -1 }) {
   return (
     <Layer at={at} dur={dur} centre animate={popScale(0.25)}>
       {box(54, 236, 612, 54 + lines.length * 44, C.gold, C.navy1)}
+      {note >= 0 ? <Layer {...fit(note, dur, dur)} animate={popSlide(0.18)}><rect x={560} y={300} width={92} height={80} fill="#ffe27a" /><rect x={560} y={300} width={92} height={12} fill="#f2c040" />{Tx(566, 320, 84, 9, '#5a4a20', 'ПРОВЕРИТЬ')}{Tx(566, 344, 84, 18, '#c8402e', '№ 4')}</Layer> : null}
       <rect x={54} y={236} width={150} height={30} fill={C.gold} />{Tx(54, 245, 150, 12, C.ink, 'СОВЕТ №' + n, 'center')}
       {lines.map((l, i) => <Layer {...fit(t[i] || 0, dur, dur)} animate={popSlide(0.15)}>{Tx(74, 284 + i * 44, 572, l.length > 30 ? 14 : 17, i === 0 ? C.white : C.yellow, l)}</Layer>)}
     </Layer>
@@ -290,16 +291,16 @@ shot(T.R1, split(({ dur, r }) => ({
 // 06 like Cinderella's carriage at midnight
 shot(T.cind, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="ill_cinder" zoom={[1.0, 1.06]}>
-    <Chip at={0.1} dur={dur - 0.1} x={70} y={160} text="2 МИНУТЫ — И ТЫКВА" color={C.gold} fg={C.ink} size={16} />
+    <Chip at={0.1} dur={dur - 0.1} x={34} y={262} text="2 МИНУТЫ — И ТЫКВА" color={C.gold} fg={C.ink} size={16} />
   </Scene>
 ))
 // 07 half the answers stay on the scrap sheet; tip 1: type each answer at once, put only the doubtful numbers on paper
 shot(T.half, split(({ dur, r }) => ({
   L: 'lp_w', R: 'lc_h',
   kids: [
-    <ScrapCard at={0.05} dur={r('tip1') - 0.1} t0={0} half={0.5} />, <BoxesCard at={0.05} dur={r('tip1') - 0.1} t0={0} done={0} />,
-    <TipCard at={r('tip1')} dur={dur - r('tip1')} n={1} lines={['ПЕЧАТАЙ ОТВЕТ СРАЗУ', 'НА ЛИСТОК — ТОЛЬКО НОМЕРА, В КОТОРЫХ СОМНЕВАЕШЬСЯ']} t={[0.1, r('note') - r('tip1')]} />,
-    <BoxesCard at={r('note')} dur={dur - r('note')} t0={0} note={0.3} />,
+    <ScrapCard at={0.05} dur={r('tip1') - 0.1} t0={0} step={0} half={0.5} />, <BoxesCard at={0.05} dur={r('tip1') - 0.1} t0={0} step={0} done={0} />,
+    <TipCard at={r('tip1')} dur={dur - r('tip1')} n={1} lines={['ПЕЧАТАЙ ОТВЕТ СРАЗУ', 'НА ЛИСТОК — ТОЛЬКО НОМЕРА,', 'В КОТОРЫХ СОМНЕВАЕШЬСЯ']}
+      t={[0.1, r('note') - r('tip1'), r('note') - r('tip1') + 0.25]} note={r('note') - r('tip1') + 0.9} />,
   ],
 })))
 // 08 round 2, reading: a pencil tapping the screen, then lost in the long text; the other highlights the key words
@@ -335,7 +336,7 @@ shot(T.axe, ({ at, dur }) => (
   </Scene>
 ))
 // 12 but no spellcheck: a misspelled word nobody underlines
-shot(T.spell, split(({ dur }) => ({ L: 'wp', R: 'wc', kids: [<SpellCard at={0.1} dur={dur - 0.1} />, chipL(0.3, dur - 0.3, 300, 'ПРОВЕРКИ НЕТ', C.red, C.white, 13)] })))
+shot(T.spell, split(({ dur }) => ({ L: 'wp', R: 'wc', kids: [<SpellCard at={0.1} dur={dur - 0.1} />, chipC(0.3, dur - 0.3, 410, 'ОРФОГРАФИЮ НЕ ПРОВЕРЯЮТ', C.red, C.white, 13)] })))
 // 13 the red squiggle has gone on holiday
 shot(T.squig, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="ill_squig" zoom={[1.0, 1.06]}>
@@ -367,7 +368,7 @@ shot(T.R4, ({ at, dur }) => {
 // 16 results two days later: the keyboard 7.5 / 7 / 7 / 7 → 7.0; the pencil → 6.5. The same English, the habits made the
 // difference; One Skill Retake
 shot(T.res, split(({ dur, r }) => ({
-  L: 'res_p', R: 'res_c',
+  L: 'res_n', Ls: [['res_p', r('rA') + 1.0, dur]], R: 'res_c',
   kids: [
     chipC(0.1, r('rB') - 0.15, 262, 'ЧЕРЕЗ 2 ДНЯ', C.navy3, C.white, 18),
     <ResultCard x={XR} at={r('rB')} dur={dur - r('rB')} good={true} rows={[['L', '7.5'], ['R', '7.0'], ['W', '7.0'], ['S', '7.0']]} times={[0.95, 2.2, 2.45, 3.2]} overall="7.0" tOv={r('ovB') - r('rB')} />,

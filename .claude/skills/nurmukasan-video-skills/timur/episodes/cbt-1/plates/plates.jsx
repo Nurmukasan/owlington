@@ -344,6 +344,7 @@ export const PLATES = {
   // results two days later at home in daylight
   res_p: () => room({ win: 'day', owl: '', mode: 'phone', eyes: 'wide', mouth: 'o', sweat: true }),
   res_c: () => room({ win: 'day', owl: '', mode: 'phone', eyes: 'happy', mouth: 'smile' }),
+  res_n: () => room({ win: 'day', owl: '', mode: 'phone', eyes: 'open' }),
   sky: () => sky(),
 }
 export const ORDER = Object.keys(PLATES)

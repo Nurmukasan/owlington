@@ -7,7 +7,7 @@ import { T } from './times.jsx'
 // «Что будет, если готовиться к IELTS по старинке?» (cbt-1): the shots, the karaoke captions, the voice
 const END = T.END
 // cbt-1: the code-drawn plates (home, the computer room, the speaking room, results, the night sky) and the 5 illustrations
-export const PLATES = 'home_p home_p_b home_c home_c_b lp lp_w lc lc_h rp_pen rp_lost rc rc_h wp wc wc_h wop exa exa_t exb_t exb_t2 res_p res_c sky ill_museum ill_cinder ill_ariadne ill_axe ill_squig'.split(' ')
+export const PLATES = 'home_p home_p_b home_c home_c_b lp lp_w lc lc_h rp_pen rp_lost rc rc_h wp wc wc_h wop exa exa_t exb_t exb_t2 res_p res_c res_n sky ill_museum ill_cinder ill_ariadne ill_axe ill_squig'.split(' ')
 
 export default async ({ project }) => {
   const p = await project({ dir: '.', size: '720x1280', fps: 24, background: C.navy1 })
