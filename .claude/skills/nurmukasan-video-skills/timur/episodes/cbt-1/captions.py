@@ -32,11 +32,10 @@ for i in range(len(toks)):
             f = (i - lo) / (hi - lo); start[i] = end[lo] + (start[hi] - end[lo]) * f; end[i] = start[i] + 0.25
 print('unmatched', len(toks) - len(known))
 # merge number phrases into one display token BEFORE chunking (so "ридинг шесть с половиной" never splits)
-REPT = [('пять с половиной', '5.5'), ('шесть с половиной', '6.5'), ('семь с половиной', '7.5'), ('семнадцать', '17'), ('нужна семь', 'нужна 7.0'),
-  ('семь утра', '7 утра'), ('восемь сорок', '8:40'), ('пять минут', '5 минут'), ('встаёт в семь', 'встаёт в 7'), ('двадцать минут', '20 минут'), ('ещё три', 'ещё 3'),
-  ('нужно семь', '«Нужно 7.0'), ('секрет первый', 'Секрет №1'), ('секрет второй', 'Секрет №2'), ('секрет третий', 'Секрет №3'), ('секрет четвёртый', 'Секрет №4'), ('секрет пятый', 'Секрет №5'),
-  ('лиснинг семь с половиной', 'Listening 7.5'), ('ридинг семь', 'Reading 7.0'), ('райтинг шесть с половиной', 'Writing 6.5'), ('спикинг семь', 'Speaking 7.0'), ('общий семь', 'Общий 7.0'),
-  ('шестьдесят дней', '60 дней'), ('айлтс', 'IELTS'), ('спикинг', 'Speaking'), ('райтинг', 'Writing'), ('ридинг', 'Reading'), ('ридинге', 'Reading'), ('лиснинг', 'Listening')]
+REPT = [('двадцать шестого года', '2026 года'), ('семнадцать', '17'), ('нужна семь', 'нужна 7.0'), ('десять минут', '10 минут'), ('две минуты', '2 минуты'),
+  ('два дня', '2 дня'), ('семь с половиной', '7.5'), ('шесть с половиной', '6.5'), ('семь семь и семь', '7.0, 7.0 и 7.0'), ('общий семь', 'Общий 7.0'),
+  ('семь с шестёркой', '7.0 с шестёркой'), ('контрол икс', 'Ctrl+X'), ('айлтс', 'IELTS'), ('лиснинг', 'Listening'), ('ридинг', 'Reading'),
+  ('райтинг', 'Writing'), ('райтингу', 'Writing'), ('спикинг', 'Speaking')]
 bare = lambda t: re.sub(r'[^0-9a-zа-яё]', '', t.lower().replace('ё', 'е'))
 nt, ns, ne, i = [], [], [], 0
 while i < len(toks):
@@ -59,7 +58,7 @@ for i, t in enumerate(toks):
         chunks.append(cur); cur = []
 if cur: chunks.append(cur)
 REP = [('комментах сова', 'комментах, сова')]
-HI = re.compile(r'\d|Speaking|Reading|Writing|Listening|IELTS|шанс|Первый|Второй|Третий|Четвёртый|Пятый|Шестой|Седьмой|Секрет|№|Тимур|семёрку|закрыта|снова|отпусти|придумай|завтра|сова|каждому|университета')
+HI = re.compile(r'\d|Speaking|Reading|Writing|Listening|IELTS|Ctrl|Тимур|компьютер|бумаж|карандаш|клавиатур|Золушки|Ариадны|наизусть|привычки|Environment|necessary|сразу|подсветк')
 out = []
 for c in chunks:
     text = ' '.join(toks[i] for i in c)
@@ -78,12 +77,6 @@ starts = sorted(v[0] for v in TL['clips'].values())
 for cp in caps:
     for st_ in starts:
         if cp['at'] < st_ < cp['at'] + cp['dur']: cp['dur'] = round(st_ - cp['at'] - 0.05, 2)
-# the jumps between chances (sc.jsx starts them GAP + 0.08 s before «N-й шанс»): the last caption before a jump ends with the
-# voice (0.1 s into the jump) instead of hanging over the rewind
-_T = json.loads(re.search(r'export const T = (\{.*?\})\n', open('edit/times.jsx').read()).group(1))
-for j in [_T[k] - 1.55 - 0.08 for k in ('L2', 'L3', 'L4', 'L5', 'L6')]:
-    for cp in caps:
-        if cp['at'] < j < cp['at'] + cp['dur'] - 0.1: cp['dur'] = round(j + 0.1 - cp['at'], 2)
 # the twist ending: no caption for «To be continued» (the arrow says it), and nothing runs over the freeze frame
 caps = [cp for cp in caps if not any(re.search(r'continued', w[0], re.I) for w in cp['words'])]
 if 'freeze' in _T:

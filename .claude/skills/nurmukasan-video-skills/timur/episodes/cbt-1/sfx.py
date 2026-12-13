@@ -53,92 +53,58 @@ stamp = lambda: thud() * 0.7
 chirp = lambda: cat([tone(1975, 0.05, 0.03, k=30), tone(2349, 0.06, 0.025, k=30)])
 ring = lambda: cat([tone(880, 0.12, 0.07, k=8), tone(698, 0.12, 0.07, k=8), tone(880, 0.12, 0.07, k=8), tone(698, 0.2, 0.07, k=6)])
 wt = lambda k, rx, n=0: [w[1] for w in D.get(k, []) if re.search(rx, w[0], re.I)][n]
-# the jumps between chances: the user's «time resumes» sound (audio/time_resumes.mp3) goes on its own track fx2.wav (final.sh);
-# a jump shot starts GAP + 0.08 s before «N-й шанс» (sc.jsx), the sound starts with it, the alarm rings after the white flash
-GAP, FLASH = 1.55, 1.32
-import subprocess
-_tr = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/time_resumes.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
-TR = _tr / np.max(np.abs(_tr)) * 0.5   # fx2 is written at half scale (headroom for the alarm's sharp strikes); final.sh plays it at 0.72
-fx2 = np.zeros(len(out))
-# the alarm clock, v4. The user first asked «добавь звук будильника»; then the Epidemic Sound metallic bell was «ублюдский», and
-# under the hook it drowned the narrator («слова диктора еле слышны»). Now it is a soft digital alarm in the pixel style: round
-# beeps (a sine with a little 2nd and 3rd harmonic, 6 ms in, 30 ms out, no square edges), four in a row every 0.13 s, then a
-# short pause. It goes on its own track alarm.wav, which final.sh ducks under the narration with a sidechain, so it is heard in
-# the pauses. It never plays under the hook (the clock stays still there)
-def sbeep(f=1046.5, d=0.085):
-    t = np.arange(int(SR * d)) / SR
-    env = np.minimum(1.0, np.minimum(t / 0.006, (d - t) / 0.03))
-    return (np.sin(2 * np.pi * f * t) + 0.15 * np.sin(4 * np.pi * f * t) + 0.04 * np.sin(6 * np.pi * f * t)) * env / 1.19
-alm = np.zeros(len(out))
-def alarm(t0, d, g=1.0, hard=False):   # hard: the beep under the freeze frame is cut there (time stops)
-    end = t0 + d; t = t0
-    while True:
-        for k in range(4):
-            tb = t + k * 0.13
-            if tb > end - 0.05: return
-            b = sbeep() * 0.5 * g
-            if hard and tb + len(b) / SR > end:
-                b = b[:max(1, int((end - tb) * SR))].copy(); n = min(len(b), 96); b[-n:] *= np.linspace(1, 0, n)
-            i = int(tb * SR); j = min(len(alm), i + len(b)); alm[i:j] += b[:j - i]
-        t += 4 * 0.13 + 0.36
-# each jump: the user's sound from the start of the shot, the alarm from the white flash for as long as the clock shakes
-def jump_at(k, until):
-    t0 = T[k] - GAP - 0.08; i = int(t0 * SR); j = min(len(fx2), i + len(TR)); fx2[i:j] += TR[:j - i]
-    alarm(t0 + FLASH + 0.02, until - (t0 + FLASH + 0.02), 0.85)
-# 01 the question: the alarm rings on frame 0, the chance counter races (a blip per number)
-at(0.0, thud())   # no alarm under the hook: the narrator must be clear (the clock stays still there)
-for i in range(6): at(0.4 + i * 0.32, tone(523 + i * 70, 0.07, 0.1, k=16))
-at(0.4 + 5 * 0.32 + 0.05, coin())
-at(T['timur'] - 0.08, whoosh()); at(T['timur'] + 0.05, pop()); at(T['today'], pop()); at(T['today'] + 0.9, ding()); at(T['alarm'], tick()); at(T['alarm'] + 0.3, tick())
-# the first chance: the alarm, snooze, 8:40; the closed door
-alarm(T['L1'] - 0.08, T['snooze'] - T['L1'], 1.0); at(T['snooze'], blip()); at(T['eyes'], buzz()); at(T['eyes'] + 0.1, sweep(0.6, 300, 900, 0.06))
-at(T['centre'] - 0.08, whoosh()); [at(T['centre'] + 0.1 + k * 0.18, tick()) for k in range(5)]; at(T['door'], thud()); at(T['door'] + 0.05, fanfare_sad())
-# the jump -> the second chance; secret 1
-jump_at('L2', T['again'] - 0.08); at(T['again'] + 1.0, tone(1568, 0.06, 0.04, k=20))
-at(T['s1'] - 0.05, power()); at(T['pass'] + 0.4, pop()); at(T['pass'] + 1.3, pop()); at(T['phone'], buzz())
-# the second chance: listening — missed, three more lost, 5.5; secret 2; read ahead
-at(T['lis'] - 0.08, whoosh()); at(T['miss'] + 0.6, buzz()); [at(T['three'] + k * 0.3, tone(196, 0.1, 0.1, k=12)) for k in range(3)]; at(T['l55'], stamp())
-at(T['s2'] - 0.05, power()); at(T['s2'] + 0.4, sweep(0.9, 500, 200, 0.05)); at(T['next1'], ding())
-at(T['pauses'] - 0.05, page()); [at(T['pauses'] + 0.4 + k * 0.35, tick()) for k in range(4)]
-# the third chance: reading — the bar, no transfer time; secret 3
-jump_at('L3', T['rd'] - 0.08); at(T['rd'] - 0.08, whoosh()); at(T['half'], pop()); at(T['nothird'], buzz()); at(T['nomin'], stamp())
-at(T['s3'] - 0.05, power()); [at(T['s3'] + 0.4 + k * 0.3, tick()) for k in range(3)]; at(T['sheet'], ding())
-# the fourth chance: writing — the chart, the missing overview; secret 4
-jump_at('L4', T['wr'] - 0.08); at(T['wr'] - 0.08, whoosh()); at(T['graph'], page()); [at(T['each'] + k * 0.25, tick()) for k in range(4)]; at(T['forget'], buzz()); at(T['five'], stamp())
-at(T['s4'] - 0.05, power()); at(T['s4'] + 0.4, sweep(1.0, 300, 900, 0.05)); at(T['s4'] + 1.2, ding())
-# the fifth chance: speaking — the cue card, silence; secret 5
-jump_at('L5', T['sp'] - 0.08); at(T['sp'] - 0.08, whoosh()); at(T['card'], page()); at(T['silent'], down())
-at(T['s5'] - 0.05, power()); at(T['s5'] + 0.4, levelup()); at(T['truth'], ding())
-# the sixth chance: everything right — a rising ping for every tick on the checklist
-jump_at('L6', T['f1'] - 0.08)
-for i, k in enumerate(('f1', 'f2', 'f3', 'f4', 'f5', 'f6')): at(T[k], tone(523 + i * 98, 0.12, 0.11, k=12))
-# the result
-at(T['rL'] - 0.6, whoosh())
-for i, k in enumerate(('rL', 'rR', 'rW', 'rS')): at(T[k], tone(659 + i * 110, 0.16, 0.11, k=10))
-at(T['overall'] - 0.05, thud()); at(T['overall'], fanfare())
-# the morning after: the alarm (softer), the calendar flips, no seventh chance; the owl winks
-alarm(T['morning'] + 0.32, T['open2'] - T['morning'] - 0.4, 0.8); at(T['cal'] + 0.3, page()); at(T['broken'], levelup())
-at(T['owl'] + 0.1, hoot()); at(T['wink'], tone(1318, 0.12, 0.08, k=10))
-# «Кажется, она всё знала»: the flash and the Jotaro cosplay — a hit, a whoosh and a low menacing slide for the ゴゴゴ
-at(T['knew'] - 0.05, whoosh()); at(T['knew'], thud()); at(T['knew'] + 0.2, sweep(1.2, 150, 70, 0.1))
-# the twist: a clock ticking under the e-mail (tick-tock, twice a second), a mail chirp, the rows, the writing cross with a sad
-# fanfare; «будильник» — the alarm rings and is cut dead by the freeze frame; the calendar page drops on «снова». After the freeze
-# only the user's sound plays
-clk = lambda f: tone(f, 0.03, 0.06, k=110) + np.pad(lowpass(noise(0.01, 0.06, 0.004), 4), (0, int(SR * 0.03) - int(SR * 0.01)))
-t = T['tw'] - 0.2; n = 0
-while t < T['bud'] - 0.1: at(t, clk(1900 if n % 2 == 0 else 1500)); t += 0.5; n += 1
-at(T['tw'] + 0.25, chirp()); at(T['tw'] + 2.2, pop())
-for i in range(4): at(T['w65'] + i * 0.08, tick())
-at(T['w65'] + 1.1, buzz()); at(T['w65'] + 1.2, fanfare_sad())
-alarm(T['bud'], T['freeze'] - T['bud'], 1.1, hard=True); at(T['cend'] - 0.42, page())
-out[int(T['freeze'] * SR):] = 0
+# --- cbt-1 events (soft bells, low-passed in final.sh; nothing harsh, nothing over the hook voice but a stamp) ---------------
+bell = lambda: mixs(tone(1046, 0.6, 0.12, k=4), tone(2093, 0.4, 0.04, k=6))          # the round bell
+def roundbell(t): at(t, bell()); at(t + 0.22, bell() * 0.8); at(t - 0.06, whoosh())
+def typing(t0, d, step=0.09, v=0.6):                                                    # soft key clicks
+    t = t0; k = 0
+    while t < t0 + d: at(t, tone(1800 + (k % 3) * 150, 0.02, 0.05 * v, k=160) + np.pad(lowpass(noise(0.008, 0.05 * v, 0.003), 3), (0, int(SR * 0.012)))); t += step * (0.8 + 0.4 * ((k * 7) % 5) / 4); k += 1
+snip = lambda: cat([lowpass(noise(0.02, 0.18, 0.006), 3), np.zeros(int(SR * 0.05)), lowpass(noise(0.02, 0.18, 0.006), 3)])
+# 01 the hook: a soft hit on frame 0, the VS badge, the stamp «ОТМЕНЁН»
+at(0.0, thud() * 0.6); at(0.15, pop()); at(2.7, stamp()); at(2.72, down())
+# 02 the museum: a shimmer
+at(T['s1'] - 0.08, whoosh()); at(T['s1'] + 0.1, tone(1318, 0.5, 0.06, k=5)); at(T['s1'] + 0.25, tone(1760, 0.5, 0.05, k=5)); at(T['s1'] + 0.6, pop())
+# 03 Timur, two of him, the habits, the same English
+at(T['timur'] - 0.08, whoosh()); at(T['timur'] + 0.05, pop()); at(T['need'], ding()); at(T['two'], power()); at(T['one'], pop()); at(T['other'], pop()); at(T['same'], ding())
+at(T['exam'] - 0.08, whoosh())
+# 04 round 1: scribbling vs typing; +10 min crossed out; the countdown ticks; the test closes
+roundbell(T['R1']); at(T['scrib'] + 0.1, scribble(1.4) * 0.8); typing(T['scrib'] + 0.25, 1.8)
+at(T['ten'], pop()); at(T['ten'] + 0.9, blip())
+for k in range(int((T['closed'] - T['two_m']) / 0.25)): at(T['two_m'] + 0.25 + k * 0.25, tick())
+at(T['closed'] + 0.3, buzz()); at(T['closed'] + 0.35, fanfare_sad())
+# 05 Cinderella: three soft midnight bongs and sparkles
+for k in range(3): at(T['cind'] + 0.1 + k * 0.42, tone(392, 0.5, 0.1, k=5))
+at(T['cind'] + 0.2, sweep(1.0, 600, 1400, 0.04))
+# 06 half the answers lost; tip 1
+at(T['half'] + 0.5, buzz()); at(T['tip1'] - 0.05, power()); at(T['note'], pop()); at(T['note'] + 0.3, page())
+# 07 round 2: tap-tap on the glass, the scroll, three highlights; Ariadne
+roundbell(T['R2']); at(T['R2'] + 0.35, coin())
+for k in range(2): at(T['poke'] + 0.45 + k * 0.3, tone(600, 0.04, 0.09, k=60))
+at(T['lost'], whoosh()); at(T['lost'] + 0.5, whoosh() * 0.7)
+for k in range(3): at(T['hl'] + 0.3 + k * 0.5, tone(880 + k * 110, 0.08, 0.08, k=16))
+at(T['ari'] - 0.05, sweep(0.9, 300, 900, 0.05)); at(T['ari'] + 0.8, ding())
+# 08 round 3: one finger hunting (slow clicks), fast typing, cut and paste
+roundbell(T['R3']); at(T['R3'] + 0.35, coin())
+typing(T['hunt'], 2.4, step=0.5, v=0.9); typing(T['kb'], 3.2, step=0.085)
+at(T['move'] + 0.5, snip()); at(T['move'] + 1.1, whoosh() * 0.6)
+# 09 the axe bounces off the scroll; Ctrl+X snips
+at(T['axe'] + 0.2, thud()); at(T['axe'] + 0.25, tone(2093, 0.12, 0.05, k=30)); at(T['ctrl'] + 0.2, snip()); at(T['ctrl'] + 0.4, ding())
+# 10 no spellcheck; the squiggle on holiday (a whoosh and two soft gull chirps); the words; Writing on Paper
+at(T['spell'], blip()); at(T['squig'] - 0.05, whoosh()); at(T['squig'] + 0.6, chirp()); at(T['squig'] + 1.0, chirp())
+at(T['words'], page()); [at(T['words'] + 0.15 + i * 0.25, pop() * 0.7) for i in range(4)]; at(T['wop'] + 0.1, levelup() * 0.7)
+at(T['R4'] - 0.7, coin())
+# 11 round 4: the universes merge (a soft shimmer), the live examiner, a draw
+roundbell(T['R4']); at(T['merge'], sweep(0.8, 400, 1200, 0.05)); at(T['live'], ding()); at(T['live'] + 0.8, pop())
+# 12 results: four rising notes and a fanfare for the keyboard, four falling ones and the sad fanfare for the pencil
+at(T['res'] - 0.05, power())
+for i, d in enumerate((0.95, 2.2, 2.45, 3.2)): at(T['rB'] + d, tone(659 + i * 110, 0.14, 0.1, k=10))
+at(T['ovB'], thud() * 0.6); at(T['ovB'] + 0.05, fanfare())
+for i in range(4): at(T['rA'] + 0.2 + i * 0.15, tone(523 - i * 60, 0.1, 0.08, k=12))
+at(T['rA'] + 1.0, fanfare_sad())
+at(T['same2'], pop()); at(T['habits'], ding()); at(T['osr'], pop())
+# 13 the last tip; the tease
+at(T['site'], page()); at(T['pass'], ding()); at(T['next'] - 0.08, whoosh()); at(T['next'] + 0.8, pop())
 out = np.clip(out, -1, 1)
 with wave.open('sfx.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype(np.int16).tobytes())
-fx2 = np.clip(fx2, -1, 1)
-with wave.open('fx2.wav', 'wb') as w:
-    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((fx2 * 32767).astype(np.int16).tobytes())
-alm = np.clip(alm, -1, 1)
-with wave.open('alarm.wav', 'wb') as w:
-    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((alm * 32767).astype(np.int16).tobytes())
 print('sfx ok', DUR)
