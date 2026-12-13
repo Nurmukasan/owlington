@@ -63,8 +63,8 @@ export const stringLights = () => {
 }
 // the desk in front of him: warm wood with a grain, two drawers with brass knobs; a lamp with a warm shade, a red mug, books
 export const deskFront2 = (DESK) => boxes([
-  [-2, DESK, 150, 5, '#8a5a34'], [-2, DESK, 150, 1, '#b07a45'], [-2, DESK + 5, 150, 2, '#4a2e1c'], [2, DESK + 7, 140, 70, '#6e4628'],
-  ...Array.from({ length: 6 }, (_, i) => [2, DESK + 14 + i * 9, 140, 1, '#5c3a20']),
+  [-2, DESK, 150, 5, '#8a5a34'], [-2, DESK, 150, 1, '#b07a45'], [-2, DESK + 5, 150, 2, '#4a2e1c'], [-2, DESK + 7, 150, 74, '#6e4628'],
+  ...Array.from({ length: 6 }, (_, i) => [-2, DESK + 14 + i * 9, 150, 1, '#5c3a20']),
   [10, DESK + 12, 50, 22, '#7b5130'], [10, DESK + 12, 50, 1, '#a0703f'], [33, DESK + 21, 4, 2, '#d8a840'], [84, DESK + 12, 50, 22, '#7b5130'], [84, DESK + 12, 50, 1, '#a0703f'], [107, DESK + 21, 4, 2, '#d8a840'],
   [12, DESK - 3, 12, 3, '#3a3020'], [17, DESK - 22, 2, 19, '#3a3020'], [17, DESK - 23, 7, 2, '#3a3020'], [10, DESK - 30, 18, 8, '#e8b84a'], [10, DESK - 30, 18, 1, '#f6d27a'], [10, DESK - 23, 18, 1, '#b8862e'],
   [30, DESK - 8, 7, 8, '#d8323c'], [31, DESK - 8, 5, 1, '#f08a8a'], [37, DESK - 6, 2, 4, '#d8323c'],
@@ -98,7 +98,7 @@ export const libraryRays = () => [
   <rect x={290} y={160} width={120} height={700} fill="#fff1c9" opacity={0.08} />, <rect x={320} y={160} width={60} height={700} fill="#fff1c9" opacity={0.08} />,
   glowR(360, 330, 260, '#ffe0a0', 0.25)]
 export const libTable = (DESK) => boxes([
-  [-2, DESK, 150, 6, '#5a3820'], [-2, DESK, 150, 1, '#8a5a34'], [2, DESK + 6, 140, 70, '#4a2e1a'], ...Array.from({ length: 6 }, (_, i) => [2, DESK + 12 + i * 10, 140, 1, '#3a2414']),
+  [-2, DESK, 150, 6, '#5a3820'], [-2, DESK, 150, 1, '#8a5a34'], [-2, DESK + 6, 150, 74, '#4a2e1a'], ...Array.from({ length: 6 }, (_, i) => [-2, DESK + 12 + i * 10, 150, 1, '#3a2414']),
   [38, DESK - 3, 22, 3, '#f4ecd8'], [48, DESK - 4, 2, 4, '#c8b89a'], [40, DESK - 2, 7, 1, '#a9a8bb'], [51, DESK - 2, 7, 1, '#a9a8bb'],
   [96, DESK - 3, 16, 3, '#c89a40'], [103, DESK - 12, 2, 9, '#c89a40'], [94, DESK - 19, 20, 7, '#2e7a4a'], [94, DESK - 19, 20, 1, '#4aa06a'], [94, DESK - 13, 20, 1, '#1e5a34'],
   ...disc(124, DESK - 12, 7, '#3d6aa8'), [120, DESK - 15, 5, 3, '#6a9a4a'], [125, DESK - 10, 4, 3, '#6a9a4a'], [123, DESK - 4, 3, 4, '#8a5a32'], [119, DESK - 1, 11, 1, '#5a3820'],

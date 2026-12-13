@@ -47,7 +47,7 @@ function face({ eyes = 'open', mouth = 'closed', ink = C.ink, lip = '#b0604f', x
 }
 
 // the improved face (year-1): 2x2 eyes with a white highlight, eyebrows that act, a nose shadow; the same mouths as face()
-function face2({ eyes = 'open', mouth = 'closed', brows = 'flat', ink = '#24140e' }) {
+function face2({ eyes = 'open', mouth = 'closed', brows = 'none', ink = '#24140e' }) {
   const o = [], BR = '#4a2e1c'
   const E = (x0) => {
     if (eyes === 'closed') o.push([x0, 8, 2, 1, ink, 1])
@@ -62,8 +62,6 @@ function face2({ eyes = 'open', mouth = 'closed', brows = 'flat', ink = '#24140e
   if (brows === 'worried') o.push([4, 6, 1, 1, BR, 1], [5, 5, 1, 1, BR, 1], [10, 6, 1, 1, BR, 1], [9, 5, 1, 1, BR, 1])
   else if (brows === 'fierce') o.push([4, 5, 1, 1, BR, 1], [5, 6, 1, 1, BR, 1], [10, 5, 1, 1, BR, 1], [9, 6, 1, 1, BR, 1])
   else if (brows === 'up') o.push([4, 5, 2, 1, BR, 1], [9, 5, 2, 1, BR, 1])
-  else if (brows !== 'none') o.push([4, 6, 2, 1, BR, 1], [9, 6, 2, 1, BR, 1])
-  o.push([7, 8, 1, 1, SKIND, 1])
   return [...o, ...face({ eyes: 'none', mouth, ink })]
 }
 
@@ -151,22 +149,20 @@ function timPartsOld({ mode = 'stand', mouth = 'closed', eyes = 'open', phones =
   return parts
 }
 
-function timParts({ mode = 'stand', mouth = 'closed', eyes = 'open', brows = 'flat', phones = false, sweat = false, bags = false, blush = false, ninja = false, band = false, smoke = false } = {}) {
+function timParts({ mode = 'stand', mouth = 'closed', eyes = 'open', brows = 'none', phones = false, sweat = false, bags = false, blush = false, ninja = false, band = false, smoke = false } = {}) {
   const red = ninja ? '#f07a1a' : C.red, redD = ninja ? '#2a2a3a' : C.redD, shade = ninja ? '#d0600e' : '#b82a34', hi = ninja ? '#ff9a3a' : '#e8505a', pocket = ninja ? '#d0600e' : '#c02e38'
   const pants = ninja ? '#f07a1a' : '#3657a8', pantsD = ninja ? '#c85a10' : '#253d78', shoe = ninja ? '#2e51a6' : C.white
   const parts = [
-    [3, 1, 10, 4, HAIR], [4, 0, 8, 1, HAIR], [2, 2, 1, 6, HAIR], [13, 2, 1, 5, HAIR],
+    [3, 1, 10, 5, HAIR], [2, 3, 1, 5, HAIR], [13, 3, 1, 4, HAIR],
     [3, 4, 10, 7, SKIN], [2, 7, 1, 2, SKIN], [13, 7, 1, 2, SKIN], [2, 8, 1, 1, SKIND, 1], [13, 8, 1, 1, SKIND, 1],
-    [3, 4, 3, 1, HAIR, 1], [3, 5, 2, 1, HAIR, 1], [6, 4, 1, 1, HAIR, 1], [8, 4, 4, 1, HAIR, 1], [9, 5, 3, 1, HAIR, 1], [12, 4, 1, 3, HAIR, 1],
-    [5, 1, 5, 1, '#9a6a3e', 1], [4, 2, 2, 1, HAIRL, 1], [10, 2, 2, 1, HAIRL, 1], [11, 3, 1, 1, HAIRL, 1],
-    [3, 6, 10, 1, '#ecb58f', 1],
+    [3, 2, 10, 3, HAIR], [3, 5, 3, 1, HAIR, 1], [8, 5, 4, 1, HAIR, 1], [4, 1, 6, 1, '#8a5a34', 1], [9, 2, 3, 1, HAIRL, 1], [4, 2, 2, 1, HAIRL, 1],
     ...face2({ eyes, mouth, brows }),
     [3, 9, 1, 1, '#f0a08a', 1], [12, 9, 1, 1, '#f0a08a', 1],
-    [6, 11, 4, 1, SKIND],
+    [7, 11, 2, 1, SKIND],
     [3, 12, 10, 9, red], [2, 12, 1, 2, redD], [13, 12, 1, 2, redD], [4, 12, 8, 1, redD, 1],
     [6, 13, 1, 4, '#f4f0e8', 1], [9, 13, 1, 4, '#f4f0e8', 1], [6, 17, 1, 1, '#c8c6d6', 1], [9, 17, 1, 1, '#c8c6d6', 1],
     [11, 13, 2, 8, shade, 1], [3, 13, 1, 8, hi, 1], [5, 18, 6, 1, redD, 1], [5, 19, 6, 2, pocket, 1],
-    [7, 14, 2, 2, '#ffb627', 1], [7, 14, 1, 1, '#7f5236', 1], [8, 15, 1, 1, '#ecd0a2', 1],
+    [4, 4, 9, 1, '#e8b08c', 1],
   ]
   if (ninja) parts.push([3, 12, 3, 2, redD, 1], [10, 12, 3, 2, redD, 1], [6, 12, 4, 1, C.white, 1], [7, 13, 2, 5, C.white, 1], [7, 13, 1, 5, '#d4cede', 1])
   if (ninja || band) parts.push([2, 3, 12, 2, BAND], [5, 3, 6, 2, PLATE, 1], [5, 3, 6, 1, PLATEL, 1], [6, 4, 1, 1, '#605f71', 1], [9, 4, 1, 1, '#605f71', 1], [7, 4, 2, 1, '#8d8b9c', 1],
@@ -176,7 +172,13 @@ function timParts({ mode = 'stand', mouth = 'closed', eyes = 'open', brows = 'fl
   if (sweat) parts.push([14, 3, 1, 2, '#9fd3ff'], [14, 5, 1, 1, '#ffffff', 1])
   if (bags) parts.push([4, 9, 2, 1, '#a0708a', 1], [10, 9, 2, 1, '#a0708a', 1])
   const legs = () => parts.push([4, 21, 8, 7, pants], [7, 23, 1, 5, pantsD, 1], [4, 21, 8, 1, '#2a4890', 1], [3, 28, 4, 2, shoe], [9, 28, 4, 2, shoe], [3, 29, 4, 1, '#c8c6d6', 1], [9, 29, 4, 1, '#c8c6d6', 1])
-  if (mode === 'type') {
+  if (mode === 'umbrella') {
+    parts.push([1, 13, 2, 7, red], [2, 19, 3, 2, SKIN], [13, 12, 2, 3, red], [14, 10, 2, 3, red], [14, 8, 2, 2, SKIN], [15, -2, 1, 10, '#2e2a3c', 1], [15, 9, 1, 2, '#2e2a3c', 1])
+    const can = [[11, -8, 9], [8, -7, 15], [6, -6, 19], [5, -5, 21], [4, -4, 23]]
+    can.forEach(([x, y, w]) => { for (let q = 0; q < w; q++) parts.push([x + q, y, 1, 1, ((x + q) >> 1) % 2 ? '#2e3a8a' : '#4a5cc0', 1]) })
+    parts.push([4, -4, 23, 1, '#22297a', 1], [15, -9, 1, 1, '#2e2a3c', 1], [4, -3, 1, 1, '#22297a', 1], [10, -3, 1, 1, '#22297a', 1], [15, -3, 1, 1, '#22297a', 1], [20, -3, 1, 1, '#22297a', 1], [26, -3, 1, 1, '#22297a', 1])
+    legs()
+  } else if (mode === 'type') {
     // at the keyboard: the sleeves only, the hands are drawn over the keyboard (typeHands, huntHands, pencilHands)
     parts.push([1, 13, 2, 7, red], [13, 13, 2, 7, red])
   } else if (mode === 'poke') {
