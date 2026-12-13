@@ -9,7 +9,7 @@ import { bedroomNight, deskFront, lampGlow, disc, stars, bands, skyline, schoolD
 import { examRoom, examProps, laptopBack, clubHall } from './sets2.jsx'
 import { margaretRoom, margaretProps, paper, dayWindow } from './sets3.jsx'
 import { kitchen, busInside, busSeats, crossroad, busAway, library, parkBench, benchBack, benchSeat, balcony, railing, cafe, cafeTable, testCentre, closedGlass } from './sets4.jsx'
-import { cbtRoom, cbtDeskTop, keyboard, scrap, monitor, typeHands, huntHands, pokeArm } from './sets5.jsx'
+import { cbtRoom, cbtDeskTop, monitorBack, pcTower, paperHand, pencilUp } from './sets5.jsx'
 import { busStopStreet } from './sets2.jsx'
 
 const HAIR = '#5a3a22', HAIRL = '#7a5232', SKIN = '#f2c29b', SKIND = '#d99a74'
@@ -312,15 +312,12 @@ const owlDawn = (eyes, jo = false) => [null,
     [-10, 0, 14, 178, '#5a3a22'], [-10, 0, 14, 178, '#5a3a22'], [140, 0, 20, 178, '#5a3a22'], [-10, 0, 170, 8, '#5a3a22'], [70, 0, 4, 178, '#5a3a22'], [4, 96, 136, 3, '#5a3a22']]),
   (jo ? owlJo : Owl)({ x: 216, y: 178 * P - 20 * 12, p: 12, eyes }),
 ]
-// --- cbt-1: two Timurs, the same computer IELTS. Both sit in the same cubicle of the computer room; the overlays put his hands where
-// the habit puts them (a pencil on paper laid over the keyboard, fingers typing, one finger hunting, a pencil reaching for the screen)
-const restHand = () => outlined([[60, DESK - 4, 7, 3, '#f2c29b'], [61, DESK - 2, 5, 1, '#d99a74', 1]], 0, 0, 5)
-const pencilHands = () => [scrap(DESK, 4), outlined([[60, DESK - 4, 7, 3, '#f2c29b'], [74, DESK - 6, 6, 3, '#f2c29b'], [79, DESK - 10, 1, 6, '#ffd23f', 1], [79, DESK - 11, 1, 1, '#f08a9a', 1], [79, DESK - 4, 1, 1, '#2a1c18', 1]], 0, 0, 5)]
-const cbt = ({ ui = 'listen', hands = 'type', alt = 0, ...o } = {}) => [null, cbtRoom(), glow(470, 790, 170, '#9fd3ff', 0.18),
-  Tim({ x: 280, y: 700, p: 10, ...o, mode: hands === 'poke' ? 'poke' : 'type' }),
-  cbtDeskTop(DESK), keyboard(DESK),
-  hands === 'type' ? typeHands(DESK, alt) : hands === 'hunt' ? huntHands(DESK, alt) : hands === 'pencil' ? pencilHands() : restHand(),
-  monitor(DESK, ui), hands === 'poke' ? pokeArm(DESK) : null]
+// --- cbt-1: two Timurs, the same computer IELTS, in the same cubicle. The monitor faces him (we see its back), his face above it,
+// a PC tower beside it. The paper habit shows at the sides of the monitor: a pencil writing on a scrap sheet, a pencil raised
+const cbt = ({ hands = 'none', ...o } = {}) => [null, cbtRoom(), glow(360, 690, 150, '#9fd3ff', 0.2),
+  Tim({ x: 280, y: 650, p: 10, mode: 'arms', ...o }),
+  cbtDeskTop(DESK), monitorBack(DESK), pcTower(DESK),
+  hands === 'paper' ? paperHand(DESK) : hands === 'pencilUp' ? pencilUp(DESK) : null]
 // at home the night before the exam: practice papers in a pile and the open Cambridge book (the paper habit) or a laptop
 const paperPile = () => boxes([[36, DESK - 9, 22, 9, '#1d1a28'], ...Array.from({ length: 8 }, (_, k) => [37 - (k % 2), DESK - 8 + k, 20, 1, k % 2 ? '#f4f0e8' : '#e4dccb']), [39, DESK - 8, 12, 1, '#9aa4c0']])
 const screenGlow = () => glow(370, 790, 150, '#9fd3ff', 0.22)
@@ -330,19 +327,17 @@ export const PLATES = {
   home_p_b: () => room({ owl: '', mode: 'pencil', eyes: 'closed', props: [paperPile, redBook] }),
   home_c: () => room({ owl: '', mode: 'type', eyes: 'down', props: [screenGlow, () => laptopBack(DESK)] }),
   home_c_b: () => room({ owl: '', mode: 'type', eyes: 'closed', props: [screenGlow, () => laptopBack(DESK)] }),
-  // round 1 listening in headphones, the pencil Timur scribbles on paper laid over the keyboard and panics, the keyboard Timur types
-  lp: () => cbt({ ui: 'listen', hands: 'pencil', phones: true, eyes: 'down' }),
-  lp_w: () => cbt({ ui: 'listen', hands: 'pencil', phones: true, eyes: 'wide', mouth: 'o', sweat: true }),
-  lc1: () => cbt({ ui: 'listen', hands: 'type', phones: true, eyes: 'down' }), lc2: () => cbt({ ui: 'listen', hands: 'type', alt: 1, phones: true, eyes: 'down' }),
-  lc_h: () => cbt({ ui: 'listen', hands: 'type', phones: true, eyes: 'happy', mouth: 'smile' }),
-  // round 2 reading, the pencil reaches for the screen and then he is lost, the keyboard Timur highlights
-  rp_poke: () => cbt({ ui: 'read', hands: 'poke', eyes: 'fierce', mouth: 'flat' }),
-  rp_lost: () => cbt({ ui: 'read', hands: 'rest', eyes: 'swirl', mouth: 'wavy', sweat: true }),
-  rc: () => cbt({ ui: 'read_hl', hands: 'type', eyes: 'down' }), rc_h: () => cbt({ ui: 'read_hl', hands: 'type', eyes: 'happy', mouth: 'smile' }),
-  // round 3 writing, hunting for each key or typing fast
-  wp1: () => cbt({ ui: 'write', hands: 'hunt', eyes: 'down', mouth: 'wavy', sweat: true }), wp2: () => cbt({ ui: 'write', hands: 'hunt', alt: 1, eyes: 'down', mouth: 'wavy', sweat: true }),
-  wc1: () => cbt({ ui: 'write', hands: 'type', eyes: 'down' }), wc2: () => cbt({ ui: 'write', hands: 'type', alt: 1, eyes: 'down' }),
-  wc_h: () => cbt({ ui: 'write', hands: 'type', eyes: 'happy', mouth: 'smile' }),
+  // round 1 listening in headphones, the pencil Timur writes on a scrap sheet beside the monitor and panics, the keyboard Timur types
+  lp: () => cbt({ hands: 'paper', phones: true, eyes: 'down' }),
+  lp_w: () => cbt({ hands: 'paper', phones: true, eyes: 'wide', mouth: 'o', sweat: true }),
+  lc: () => cbt({ phones: true, eyes: 'down' }), lc_h: () => cbt({ phones: true, eyes: 'happy', mouth: 'smile' }),
+  // round 2 reading, the pencil raised to underline right on the screen, then lost, the keyboard Timur calm and pleased
+  rp_pen: () => cbt({ hands: 'pencilUp', eyes: 'fierce', mouth: 'flat' }),
+  rp_lost: () => cbt({ eyes: 'swirl', mouth: 'wavy', sweat: true }),
+  rc: () => cbt({ eyes: 'down' }), rc_h: () => cbt({ eyes: 'happy', mouth: 'smile' }),
+  // round 3 writing, hunting for each key (eyes on the keyboard, sweat) or typing at ease, and writing on paper where it is allowed
+  wp: () => cbt({ eyes: 'down', mouth: 'wavy', sweat: true }), wc: () => cbt({ eyes: 'down' }), wc_h: () => cbt({ eyes: 'happy', mouth: 'smile' }),
+  wop: () => cbt({ hands: 'paper', eyes: 'happy', mouth: 'smile' }),
   // round 4 speaking, the same live examiner in both universes
   exa: () => examA(), exa_t: () => examA({ mouth: 'open' }),
   exb_t: () => examB({ mode: 'gesture', eyes: 'happy', mouth: 'open' }), exb_t2: () => examB({ mode: 'gesture', eyes: 'happy', mouth: 'wide' }),
