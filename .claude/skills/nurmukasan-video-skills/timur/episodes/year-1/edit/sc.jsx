@@ -123,12 +123,12 @@ function ErrLog({ at, dur, tWhy, rows, tMonth }) {
       {Tx(72, 280, 220, 9, C.grey3, 'ВОПРОС')}{Tx(300, 280, 340, 9, C.grey3, 'ПОЧЕМУ ОШИБСЯ')}
       {tWhy < dur - 0.05 ? <Layer {...fit(tWhy, dur, dur)}><rect x={296} y={276} width={150} height={18} fill={C.gold} />{Tx(300, 280, 340, 9, C.ink, 'ПОЧЕМУ ОШИБСЯ')}</Layer> : null}
       {R.map(([q, why, col], i) => (rows[i] < dur - 0.05 ? <Layer {...fit(rows[i], dur, dur)} animate={popSlide(0.12)}><rect x={66} y={304 + i * 44} width={588} height={36} fill="#22224e" />{Tx(76, 316 + i * 44, 210, 12, col, q)}{Tx(300, 315 + i * 44, 350, 14, C.white, why)}</Layer> : null))}
-      {tMonth < dur - 0.05 ? <Layer {...fit(tMonth, dur, dur)}>
+      {tMonth < dur - 0.05 ? (() => { const g = fit(tMonth, dur, dur); return (<Layer {...g}>
         <rect x={60} y={268} width={600} height={200} fill={C.navy1} />
         {Tx(72, 280, 300, 10, C.gold, 'ЧЕРЕЗ МЕСЯЦ:')}
         {B.map(([k, n, col], i) => [Tx(72, 314 + i * 46, 250, 12, C.white, k), <rect x={330} y={310 + i * 46} width={n * 20} height={20} fill={col} />, Tx(334 + n * 20, 314 + i * 46, 60, 12, col, String(n))])}
-        <Layer {...fit(0.5, dur, dur)} animate={popSlide(0.15)}><rect x={72} y={440} width={268} height={22} fill="#ff6a6a" />{Tx(72, 445, 268, 10, C.ink, 'ЧИНИТЬ В ПЕРВУЮ ОЧЕРЕДЬ', 'center')}</Layer>
-      </Layer> : null}
+        {g.dur > 0.6 ? <Layer {...fit(0.5, g.dur, g.dur)} animate={popSlide(0.15)}><rect x={72} y={440} width={268} height={22} fill="#ff6a6a" />{Tx(72, 445, 268, 10, C.ink, 'ЧИНИТЬ В ПЕРВУЮ ОЧЕРЕДЬ', 'center')}</Layer> : null}
+      </Layer>) })() : null}
     </Layer>
   )
 }
@@ -187,8 +187,8 @@ function Evidence({ at, dur, tLine, tNo }) {
     <Layer at={at} dur={dur} animate={popSlide()}>
       {box(56, 340, 608, 190, C.gold, '#fbf8f0')}
       {L.map((w, i) => <rect x={76} y={360 + i * 26} width={w} height={8} fill="#a9a8bb" />)}
-      {tLine < dur - 0.05 ? <Layer {...fit(tLine, Math.max(0.1, tNo - tLine), dur)}><rect x={70} y={406} width={562} height={20} fill="#ffd23f" opacity={0.85} /><rect x={76} y={412} width={548} height={8} fill="#5a4a20" />
-        <Layer {...fit(0.25, dur, dur)} animate={popSlide(0.15)}><rect x={430} y={436} width={220} height={26} fill={C.ink} />{Tx(430, 443, 220, 10, C.yellow, 'ДОКАЗАТЕЛЬСТВО', 'center')}</Layer></Layer> : null}
+      {tLine < dur - 0.05 ? (() => { const g = fit(tLine, Math.max(0.1, tNo - tLine), dur); return (<Layer {...g}><rect x={70} y={406} width={562} height={20} fill="#ffd23f" opacity={0.85} /><rect x={76} y={412} width={548} height={8} fill="#5a4a20" />
+        {g.dur > 0.35 ? <Layer {...fit(0.25, g.dur, g.dur)} animate={popSlide(0.15)}><rect x={430} y={436} width={220} height={26} fill={C.ink} />{Tx(430, 443, 220, 10, C.yellow, 'ДОКАЗАТЕЛЬСТВО', 'center')}</Layer> : null}</Layer>) })() : null}
       {tNo < dur - 0.05 ? <Layer {...fit(tNo, dur, dur)} centre animate={popScale(0.2)}><rect x={150} y={410} width={420} height={50} fill={C.ink} /><rect x={154} y={414} width={412} height={42} fill="#4a1420" />{Tx(154, 428, 412, 13, '#ff8a8a', 'НЕТ СТРОЧКИ = NOT GIVEN', 'center')}</Layer> : null}
     </Layer>
   )
@@ -254,8 +254,9 @@ shot(T.timur, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="room_sep_hi" swaps={blinks('room_sep_hi_b', [1.5, 4.8])} zoom={[1.0, 1.04]}>
     <Hud dur={dur} m={0} from={0.05} />
     <Tag {...fit(rel(at, 'age'), dur, dur)} x={70} y={236} text="17 ЛЕТ" col={C.navy3} fg={C.white} size={16} />
-    <Layer {...fit(rel(at, 'six'), rel(at, 'm12') - rel(at, 'six'), dur)} animate={popSlide()}>{box(56, 300, 400, 80, C.gold, C.navy1)}{Tx(80, 322, 120, 30, C.white, '6.0')}
-      <Layer {...fit(rel(at, 'goal') - rel(at, 'six'), dur, dur)} animate={popSlide(0.15)}>{Tx(196, 322, 240, 30, C.gold, '→ 9.0')}</Layer></Layer>
+    {(() => { const g = fit(rel(at, 'six'), rel(at, 'm12') - rel(at, 'six'), dur); return (
+      <Layer {...g} animate={popSlide()}>{box(56, 300, 400, 80, C.gold, C.navy1)}{Tx(80, 322, 120, 30, C.white, '6.0')}
+        <Layer {...fit(rel(at, 'goal') - rel(at, 'six'), g.dur, g.dur)} animate={popSlide(0.15)}>{Tx(196, 322, 240, 30, C.gold, '→ 9.0')}</Layer></Layer>) })()}
     <MonthStrip {...fit(rel(at, 'm12'), dur, dur)} tHi={rel(at, 'today') + 0.3 - rel(at, 'm12')} />
   </Scene>
 ))
@@ -419,7 +420,8 @@ shot(T.plus, ({ at, dur }) => (
 shot(T.next, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="room_dec_end" swaps={blinks('room_dec_end_b', [1.2])} zoom={[1.0, 1.05]}>
     <Hud dur={dur} m={3} band="7.0" />
-    <Layer {...fit(0.2, dur, dur)} centre animate={popScale(0.3)}>{box(110, 250, 500, 150, C.gold, C.navy1)}{Tx(110, 268, 500, 11, C.grey3, 'ЧАСТЬ 2 · ЯНВАРЬ — АПРЕЛЬ', 'center')}{Tx(110, 300, 500, 34, C.gold, '7.0 → 8.0?', 'center')}
-      <Layer {...fit(rel(at, 'watch') - 0.2, dur, dur)} animate={popSlide(0.15)}>{Tx(110, 362, 500, 11, C.mintL, 'СМОТРИ В СЛЕДУЮЩЕЙ СЕРИИ', 'center')}</Layer></Layer>
+    {(() => { const g = fit(0.2, dur, dur); return (
+      <Layer {...g} centre animate={popScale(0.3)}>{box(110, 250, 500, 150, C.gold, C.navy1)}{Tx(110, 268, 500, 11, C.grey3, 'ЧАСТЬ 2 · ЯНВАРЬ — АПРЕЛЬ', 'center')}{Tx(110, 300, 500, 34, C.gold, '7.0 → 8.0?', 'center')}
+        <Layer {...fit(rel(at, 'watch') - 0.2, g.dur, g.dur)} animate={popSlide(0.15)}>{Tx(110, 362, 500, 11, C.mintL, 'СМОТРИ В СЛЕДУЮЩЕЙ СЕРИИ', 'center')}</Layer></Layer>) })()}
   </Scene>
 ))
