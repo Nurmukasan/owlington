@@ -47,17 +47,17 @@ export const cbtDeskTop = (DESK) => boxes([[-2, DESK, 150, 5, '#e6e9f0'], [-2, D
 // rounded corners, a raised mount in the middle, vent slits, a green power light, a stand neck, a foot on the desk and a cable —
 // and his face above it. A mouse at its right (pcTower keeps its name)
 export const monitorBack = (DESK) => {
-  const x0 = 52, w = 40, y0 = DESK - 28, h = 24
+  const x0 = 54, w = 36, y0 = DESK - 25, h = 21
   const o = [[x0 + 1, y0, w - 2, h, '#14121c'], [x0, y0 + 1, w, h - 2, '#14121c'], [x0 + 1, y0 + 1, w - 2, h - 2, '#34324a'], [x0 + 2, y0 + 1, w - 4, 1, '#4e4c68'],
-    [x0 + 12, y0 + 6, 16, 12, '#26243a'], [x0 + 13, y0 + 7, 14, 10, '#3e3c58'], [x0 + 13, y0 + 7, 14, 1, '#54526e']]
-  for (let i = 0; i < 4; i++) o.push([x0 + 4, y0 + 5 + i * 3, 6, 1, '#201e30'], [x0 + w - 10, y0 + 5 + i * 3, 6, 1, '#201e30'])
-  o.push([x0 + w - 4, y0 + h - 3, 1, 1, '#7bc188'], [x0 + 17, y0 + h, 6, 4, '#26243a'], [x0 + 18, y0 + h, 1, 4, '#3e3c58'],
-    [x0 + 11, y0 + h + 3, 18, 2, '#14121c'], [x0 + 11, y0 + h + 3, 18, 1, '#4e4c68'], [x0 + 20, y0 + 18, 1, 9, '#0c0a12'])
+    [x0 + 11, y0 + 5, 14, 10, '#26243a'], [x0 + 12, y0 + 6, 12, 8, '#3e3c58'], [x0 + 12, y0 + 6, 12, 1, '#54526e']]
+  for (let i = 0; i < 4; i++) o.push([x0 + 3, y0 + 4 + i * 3, 6, 1, '#201e30'], [x0 + w - 9, y0 + 4 + i * 3, 6, 1, '#201e30'])
+  o.push([x0 + w - 4, y0 + h - 3, 1, 1, '#7bc188'], [x0 + 15, y0 + h, 6, 4, '#26243a'], [x0 + 16, y0 + h, 1, 4, '#3e3c58'],
+    [x0 + 9, y0 + h + 3, 18, 2, '#14121c'], [x0 + 9, y0 + h + 3, 18, 1, '#4e4c68'], [x0 + 18, y0 + 15, 1, 10, '#0c0a12'])
   return boxes(o)
 }
 export const pcTower = (DESK) => boxes([[93, DESK - 3, 4, 3, '#2e2a3c'], [94, DESK - 3, 2, 1, '#605f71'], [92, DESK - 1, 6, 1, '#c8cedb']])
 // the paper habit: a scrap sheet at the left of the monitor and his right hand (screen left) writing on it with a pencil
-export const paperHand = (DESK) => [boxes([[34, DESK - 4, 18, 5, '#1d1a28'], [34, DESK - 5, 18, 5, '#fbf8f0'], [36, DESK - 4, 10, 1, '#5a6a9a'], [36, DESK - 2, 13, 1, '#5a6a9a'], [37, DESK - 3, 7, 1, '#5a6a9a']]),
-  outlined([[47, DESK - 9, 5, 2, C.red], [43, DESK - 8, 6, 3, '#f2c29b'], [45, DESK - 13, 1, 6, '#ffd23f', 1], [45, DESK - 14, 1, 1, '#f08a9a', 1], [45, DESK - 7, 1, 1, '#2a1c18', 1]], 0, 0, 5)]
+export const paperHand = (DESK) => [boxes([[42, DESK - 4, 13, 5, '#1d1a28'], [42, DESK - 5, 13, 5, '#fbf8f0'], [44, DESK - 4, 8, 1, '#5a6a9a'], [44, DESK - 2, 9, 1, '#5a6a9a'], [45, DESK - 3, 6, 1, '#5a6a9a']]),
+  outlined([[50, DESK - 10, 5, 2, C.red], [46, DESK - 9, 5, 3, '#f2c29b'], [48, DESK - 14, 1, 6, '#ffd23f', 1], [48, DESK - 15, 1, 1, '#f08a9a', 1], [48, DESK - 8, 1, 1, '#2a1c18', 1]], 0, 0, 5)]
 // the pencil raised beside his face, ready to underline a word on the screen
 export const pencilUp = (DESK) => outlined([[46, DESK - 34, 5, 5, '#f2c29b'], [48, DESK - 29, 4, 3, C.red], [48, DESK - 42, 1, 8, '#ffd23f', 1], [48, DESK - 43, 1, 1, '#2a1c18', 1], [48, DESK - 35, 1, 1, '#f08a9a', 1]], 0, 0, 5)
