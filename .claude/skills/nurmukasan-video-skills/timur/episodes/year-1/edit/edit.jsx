@@ -7,7 +7,7 @@ import { T } from './times.jsx'
 // «Что будет, если целый год готовиться к IELTS ради девятки?» (year-1, part 1): the shots, the karaoke captions, the voice
 const END = T.END
 // year-1 part 1: the room through the seasons, the street, the library (code-drawn) and the six illustrations
-export const PLATES = 'room_sep_w room_sep_hi room_sep_hi_b room_sep_lap room_sep_lap2 room_oct_cards room_oct_recall lib_n lib_think room_dec_w room_dec_talk room_dec_talk_c room_dec_lap room_dec_happy room_dec_end room_dec_end_b street_a ill_everest3 ill_echo3 ill_puzzle3 ill_beanstalk3 ill_roads3 ill_mirror3'.split(' ')
+export const PLATES = 'room_sep_w room_sep_hi room_sep_hi_b room_sep_lap room_sep_lap2 room_oct_cards room_oct_recall lib_n lib_think room_dec_talk room_dec_talk_c room_dec_lap room_dec_happy room_dec_end room_dec_end_b street_a street_b ill_everest3 ill_echo3 ill_puzzle3 ill_roads3 ill_mirror3'.split(' ')
 
 export default async ({ project }) => {
   const p = await project({ dir: '.', size: '720x1280', fps: 24, background: C.navy1 })

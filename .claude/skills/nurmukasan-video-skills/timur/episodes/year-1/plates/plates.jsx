@@ -463,6 +463,7 @@ export const PLATES = {
   room_dec_end: () => roomS({ season: 'dec', done: 4, mode: 'arms', eyes: 'fierce', mouth: 'flat', brows: 'fierce' }),
   room_dec_end_b: () => roomS({ season: 'dec', done: 4, mode: 'arms', eyes: 'closed', mouth: 'flat', brows: 'fierce' }),
   street_a: () => street1({ eyes: 'happy', mouth: 'smile', brows: 'up' }),
+  street_b: () => street1({ eyes: 'wide', mouth: 'o', brows: 'worried' }),
 }
 export const ORDER = Object.keys(PLATES)
 
