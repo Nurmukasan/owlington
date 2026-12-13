@@ -32,10 +32,10 @@ for i in range(len(toks)):
             f = (i - lo) / (hi - lo); start[i] = end[lo] + (start[hi] - end[lo]) * f; end[i] = start[i] + 0.25
 print('unmatched', len(toks) - len(known))
 # merge number phrases into one display token BEFORE chunking (so "ридинг шесть с половиной" never splits)
-REPT = [('шесть и семьдесят пять', '6.75'), ('тысяча девятьсот девяностом', '1990-м'), ('тридцать пять', '35'), ('пять с половиной', '5.5'),
-  ('семь с половиной', '7.5'), ('шесть с половиной', '6.5'), ('двенадцать', '12'), ('семнадцать', '17'), ('сорока', '40'), ('сорок', '40'),
-  ('шесть', '6.0'), ('шести', '6.0'), ('семь', '7.0'), ('девять', '9.0'), ('четыре', '4'), ('айлтс', 'IELTS'), ('лиснинге', 'Listening'),
-  ('лиснинг', 'Listening'), ('ридинг', 'Reading'), ('райтинг', 'Writing'), ('спикинга', 'Speaking'), ('спикинг', 'Speaking')]
+REPT = [('шесть и двадцать пять', '6.25'), ('тысяча девятьсот девяностом', '1990-м'), ('тридцать пять', '35'), ('пять с половиной', '5.5'),
+  ('пяти с половиной', '5.5'), ('шести с половиной', '6.5'), ('шесть с половиной', '6.5'), ('двухтысячном', '2000-м'), ('двенадцать', '12'),
+  ('семнадцать', '17'), ('сорока', '40'), ('сорок', '40'), ('шесть', '6.0'), ('семь', '7.0'), ('девять', '9.0'), ('айлтс', 'IELTS'),
+  ('лиснинг', 'Listening'), ('ридинг', 'Reading'), ('райтинг', 'Writing'), ('спикинг', 'Speaking')]
 bare = lambda t: re.sub(r'[^0-9a-zа-яё]', '', t.lower().replace('ё', 'е'))
 nt, ns, ne, i = [], [], [], 0
 while i < len(toks):
@@ -58,7 +58,7 @@ for i, t in enumerate(toks):
         chunks.append(cur); cur = []
 if cur: chunks.append(cur)
 REP = []
-HI = re.compile(r'\d|Speaking|Reading|Writing|Listening|IELTS|Тимур|Эверест|журнал|синоним|пазл|лейку|поливать|вспомина|True|False|Not|Given|cheap|cost|Make|decision|research|think|sink|зона|смерти|девятк|доказательств|переписывает|зеркальце')
+HI = re.compile(r'\d|Speaking|Reading|Writing|Listening|IELTS|Тимур|Эверест|журнал|True|False|Not|Given|cheap|cost|much|дешёв|недорого|эхо|девятк|доказательств|секрет|причина')
 out = []
 for c in chunks:
     text = ' '.join(toks[i] for i in c)

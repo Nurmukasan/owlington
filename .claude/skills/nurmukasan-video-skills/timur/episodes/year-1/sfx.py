@@ -60,63 +60,47 @@ def typing(t0, d, step=0.09, v=0.6):                                            
 def horn(t, f=220, v=0.09):                                                             # a soft alphorn note and its echoes
     for k, g in enumerate((1.0, 0.45, 0.2)): at(t + k * 0.42, lowpass(tone(f, 0.6, v * g, k=3, h2=0.5), 6))
 drops = lambda: cat([tone(f, 0.05, 0.07, k=40) for f in (1568, 1318, 1175)])
-# 01 the hook: a soft hit on frame 0; the 40 answers fill (soft ticks), 35 = a ding, the gold cells coins, the last one a level-up
-at(0.0, thud() * 0.5); at(0.12, pop())
-at(T['q8'] - 0.1, power())
-for k in range(10): at(T['q8'] + 0.2 + k * (T['n35'] + 0.4 - T['q8']) / 10, tick())
+# 01 the hook: a soft hit on frame 0; «9.0 — максимум»; the 40 answers fill (soft ticks), 35 = a ding, the gold cells coins
+at(0.0, thud() * 0.5); at(0.12, pop()); at(T['max'] + 0.1, pop())
+at(T['q40'] - 0.1, power())
+for k in range(10): at(T['q8'] + k * (T['n35'] + 0.4 - T['q8']) / 10, tick())
 at(T['n35'] + 0.4, ding())
 for k in range(4): at(T['q9'] + 0.3 + k * 0.14, coin() * 0.6)
 at(T['q9'] + 1.1, levelup() * 0.7)
-# 02 Timur, 17; 6.0 -> 9.0; the twelve months, part 1 lights up
+# 02 Timur, 17; 6.0 -> 9.0; the twelve months, the first group lights up
 at(T['timur'] - 0.08, whoosh()); at(T['timur'] + 0.05, pop()); at(T['age'], pop()); at(T['six'], blip()); at(T['goal'], ding())
-at(T['m12'], power()); at(T['today'] + 0.3, coin())
+at(T['m12'], power()); at(T['m12'] + 1.1, coin())
 # 03 Everest: a shimmer, the tags pop in, a breath of wind on «меньше воздуха»
 at(T['ev'] - 0.08, whoosh()); at(T['ev'] + 0.1, sweep(1.2, 400, 1100, 0.04)); at(T['ev'] + 0.3, pop())
 for k in range(4): at(T['base'] + k * 0.3, pop() * 0.7)
 at(T['air'], lowpass(noise(1.0, 0.05, 0.6), 30))
 # 04 September: the practice test (typing), the score card, Writing the weakest
 at(T['S1'] - 0.08, whoosh()); typing(T['test'], 1.6); at(T['ov6'], pop()); at(T['weak'] + 0.5, buzz())
-# 05 tip 1: the error log, three rows, a month later — the bars
+# 05 tip 1: the error log, three rows, a month later — the bars, start with the biggest
 at(T['tip1'] - 0.05, power()); at(T['each'], page()); at(T['why'], blip())
 for k in ('r1', 'r2', 'r3'): at(T[k], pop())
-at(T['month'], ding()); at(T['month'] + 0.5, blip())
-# 06 October: rain and the street; the question, the recording
-at(T['O'] - 0.08, whoosh()); at(T['secret'], blip()); at(T['qcheap'], pop()); at(T['rec'] + 0.3, pop())
+at(T['month'], ding()); at(T['start'], blip())
+# 06 October in the rain: the question, the speaker, the same meaning; he missed it
+at(T['O'] - 0.08, whoosh()); at(T['secret'], blip()); at(T['qcheap'], pop()); at(T['rec'] + 0.3, pop()); at(T['same'], ding())
+at(T['missed'] + 0.9, buzz())
 # 07 the echo: an alphorn note and its two echoes; tip 2
-horn(T['echo'] + 0.1); at(T['back'] + 0.1, pop()); at(T['syn'] - 0.05, power())
-# 08 words in pairs: two right ones, the wrong one bonks
-at(T['pairs'] - 0.05, page()); at(T['make'], pop()); at(T['doR'] + 0.1, pop()); at(T['doR'] + 0.75, buzz())
-# 09 the puzzle: a soft click, the pyramid piece that does not fit
-at(T['puz'] - 0.08, whoosh()); at(T['puz'] + 0.5, pop()); at(T['pyr'], thud() * 0.4); at(T['pyr'] + 0.05, buzz())
-# 10 tip 4: the card, eyes closed, the answer comes
-at(T['recall'] - 0.05, power()); at(T['close'], blip()); at(T['said'] + 0.3, coin())
-# 11 the beanstalk: a flat note for rereading, drops and the stalk growing for recall
-at(T['reread'] - 0.08, whoosh()); at(T['reread'] + 0.2, tone(330, 0.3, 0.06, k=8))
-at(T['water'], drops()); [at(T['water'] + 0.3 + k * 0.3, tone(659 + k * 131, 0.1, 0.08, k=12)) for k in range(3)]
-# 12-13 November: the library; the three roads
+horn(T['echo'] + 0.1); at(T['echoAns'], pop()); at(T['syn'] - 0.05, power())
+# 08-09 November: the library; the three roads
 at(T['N'] - 0.08, whoosh()); at(T['N'] + 0.3, pop())
 at(T['tfng'], pop()); at(T['tF'], pop()); at(T['tN'], pop())
-# 14 the example: the text, the statement, the answer NOT GIVEN
-at(T['txt'], page()); at(T['stmt'], page()); at(T['ans'] + 0.5, ding()); at(T['nothing'], pop())
-# 15 FALSE: the barrier
-at(T['false'] - 0.08, whoosh()); at(T['false'] + 0.2, buzz() * 0.8)
-# 16 tip 5: the evidence line highlighted, no line = NOT GIVEN
+# 10 the example: the text, the statement, nothing about popularity, NOT GIVEN
+at(T['txt'], page()); at(T['stmt'], page()); at(T['pop'], blip()); at(T['ans'] + 0.3, ding())
+# 11 FALSE: the barrier
+at(T['false'] - 0.08, whoosh()); at(T['ex2'], buzz() * 0.8)
+# 12 tip 3: the evidence line highlighted, no line = NOT GIVEN
 at(T['tip3'] - 0.05, power()); at(T['line'], sweep(0.35, 700, 1300, 0.05)); at(T['nf'], blip())
-# 17 December: soft winter bells; the essay rewritten
-at(T['D'] - 0.08, whoosh()); [at(T['D'] + 0.05 + k * 0.16, tone(f, 0.4, 0.05, k=6)) for k, f in enumerate((1318, 1568, 2093))]
-at(T['D'] + 0.6, page()); at(T['rewrite'] - 0.1, power()); at(T['rewrite'] + 0.4, scribble(1.0) * 0.8); at(T['rewrite'] + 1.4, ding())
-# 18 the mirror: a shimmer
-at(T['spk'] - 0.08, whoosh()); at(T['spk'] + 0.1, sweep(0.9, 500, 1400, 0.045))
-# 19 voice typing: «I think» typed, «I sink» bonks, the tip
-at(T['voice'] + 0.15, blip()); typing(T['think'] + 0.35, 0.5, step=0.07, v=0.5); at(T['sink'] + 0.5, buzz()); at(T['fix'], ding())
-# 20 the mock: the skills rise, the average, the rounding sweeps up, the overall fanfare
+# 13 the November mock: the skills rise, the average, the rounding sweeps up, the overall fanfare
 at(T['mock'] - 0.08, whoosh()); at(T['mock'] + 0.1, pop())
 for i, k in enumerate(('L', 'R', 'Wr', 'Sp')): at(T[k] + (0.1 if k == 'L' else 0), tone(523 + i * 98, 0.14, 0.1, k=10))
-at(T['avg'], pop()); at(T['round'] + 0.6, sweep(0.5, 500, 1200, 0.06)); at(T['ov7'], thud() * 0.6); at(T['ov7'] + 0.05, fanfare())
-# 21 the mountain: Timur at 7.0, Writing stuck, the death zone (falling notes, a low rumble), every half band heavier
-at(T['plus'] - 0.08, whoosh()); at(T['plus'] + 0.4, coin()); at(T['stuck'], buzz())
-at(T['death'], down()); at(T['death'], lowpass(noise(1.2, 0.08, 0.8), 60)); at(T['every'], thud() * 0.4)
-# 22 the tease
+at(T['avg'], pop()); at(T['round'], sweep(0.5, 500, 1200, 0.06)); at(T['ov65'], thud() * 0.6); at(T['ov65'] + 0.05, fanfare())
+# 14 the mountain: Timur at 6.5, Writing still 5.5
+at(T['stuck'] - 0.08, whoosh()); at(T['stuck'] + 0.4, coin()); at(T['stuck'] + 0.3, buzz() * 0.7)
+# 15 the tease
 at(T['next'] - 0.08, whoosh()); at(T['next'] + 0.2, pop()); at(T['watch'], big())
 out = np.clip(out, -1, 1)
 with wave.open('sfx.wav', 'wb') as w:

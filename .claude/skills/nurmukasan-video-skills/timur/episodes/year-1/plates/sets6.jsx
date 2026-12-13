@@ -72,8 +72,10 @@ export function roomAutumn({ season = 'oct', done = 0 } = {}) {
   o.push([44, 30, 34, 50, WL], [46, 32, 30, 46, '#c89a5e'])
   for (let y = 34; y < 78; y += 4) for (let x = 47; x < 76; x += 4) o.push([x + (y % 8 ? 2 : 0), y, 1, 1, '#b8884e'])
   o.push([48, 36, 26, 22, '#f8f4ea'], [48, 36, 26, 3, '#2e3a8a'])
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) o.push([50 + c * 6, 41 + r * 5, 5, 4, r === 0 ? (c < done ? '#5aa060' : '#e0782e') : '#d8d4cc'])
-  for (let c = 0; c < done; c++) o.push([51 + c * 6, 43, 1, 1, '#f8f4ea'], [52 + c * 6, 44, 1, 1, '#f8f4ea'], [53 + c * 6, 43, 1, 1, '#f8f4ea'], [54 + c * 6, 42, 1, 1, '#f8f4ea'])
+  // the year in four rows of three months (one row per season); the current row orange, the months already done green with a tick
+  const row = { sep: 0, oct: 0, nov: 0, dec: 1 }[season] || 0
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { const k = r * 3 + c; o.push([50 + c * 8, 41 + r * 4, 7, 3, k < done ? '#5aa060' : r === row ? '#e0782e' : '#d8d4cc']) }
+  for (let k = 0; k < done; k++) { const x = 50 + (k % 3) * 8, y = 41 + Math.floor(k / 3) * 4; o.push([x + 2, y + 1, 1, 1, '#f8f4ea'], [x + 3, y + 2, 1, 1, '#f8f4ea'], [x + 4, y + 1, 1, 1, '#f8f4ea'], [x + 5, y, 1, 1, '#f8f4ea']) }
   o.push([60, 34, 2, 2, '#d8323c'], [49, 62, 14, 12, '#f8f4ea'], [50, 63, 12, 8, '#9fc4ec'], [52, 66, 2, 5, '#6a7aa0'], [55, 64, 3, 7, '#6a7aa0'], [59, 66, 2, 5, '#6a7aa0'], [50, 69, 12, 2, '#5a8a5a'], [55, 61, 2, 2, '#d8323c'])
   o.push([65, 62, 9, 9, '#ffe27a'], [66, 64, 6, 1, '#b8a040'], [66, 66, 5, 1, '#b8a040'])
   return boxes(o)

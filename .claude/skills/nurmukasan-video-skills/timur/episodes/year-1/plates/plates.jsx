@@ -462,6 +462,10 @@ export const PLATES = {
   room_dec_happy: () => roomS({ season: 'dec', done: 3, mode: 'arms', eyes: 'happy', mouth: 'grin', brows: 'up' }),
   room_dec_end: () => roomS({ season: 'dec', done: 4, mode: 'arms', eyes: 'fierce', mouth: 'flat', brows: 'fierce' }),
   room_dec_end_b: () => roomS({ season: 'dec', done: 4, mode: 'arms', eyes: 'closed', mouth: 'flat', brows: 'fierce' }),
+  room_nov_lap: () => roomS({ season: 'nov', done: 2, mode: 'type', eyes: 'down', lap: true }),
+  room_nov_happy: () => roomS({ season: 'nov', done: 2, mode: 'arms', eyes: 'happy', mouth: 'smile', brows: 'up' }),
+  room_nov_end: () => roomS({ season: 'nov', done: 3, mode: 'arms', eyes: 'fierce', mouth: 'flat', brows: 'fierce' }),
+  room_nov_end_b: () => roomS({ season: 'nov', done: 3, mode: 'arms', eyes: 'closed', mouth: 'flat', brows: 'fierce' }),
   street_a: () => street1({ eyes: 'happy', mouth: 'smile', brows: 'up' }),
   street_b: () => street1({ eyes: 'wide', mouth: 'o', brows: 'worried' }),
 }
