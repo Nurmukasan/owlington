@@ -62,13 +62,13 @@ const keyIcon = (x, y) => [<rect x={x} y={y + 8} width={40} height={24} fill="#2
   <rect x={x + 10} y={y + 25} width={20} height={3} fill="#e4dfec" />]
 const star = (x, y, col) => [<rect x={x + 5} y={y} width={4} height={14} fill={col} />, <rect x={x} y={y + 5} width={14} height={4} fill={col} />, <rect x={x + 2} y={y + 2} width={10} height={10} fill={col} />]
 function Hud({ dur, abs0, from = 0 }) {
-  const st = STAR_T()
+  const hf = fit(from, dur, dur), st = STAR_T().map((t) => t - abs0 - hf.at)   // star times inside the HUD layer
   const plate = (x, label, icon, right) => [
     ...box(x, 128, 314, 62, right ? C.gold : '#7f93b4', C.navy1), ...icon(x + 12, 140), Tx(x + 62, 140, 240, 15, C.white, label),
     ...[0, 1, 2].map((i) => star(x + 64 + i * 26, 164, '#3a3a6e')).flat(),
-    ...(right ? st.map((t, i) => <Layer {...fit(t - abs0, dur, dur)} centre animate={popScale(0.2)}>{star(x + 64 + i * 26, 164, C.gold)}</Layer>) : []),
+    ...(right ? st.map((t, i) => (t < hf.dur - 0.1 ? <Layer {...fit(Math.max(0, t), hf.dur, hf.dur)} centre animate={t > 0 ? popScale(0.2) : undefined}>{star(x + 64 + i * 26, 164, C.gold)}</Layer> : null)) : []),
   ]
-  return <Layer {...fit(from, dur, dur)} animate={popSlide()}>{plate(18, 'КАРАНДАШ', pencilIcon, false)}{plate(388, 'КЛАВИАТУРА', keyIcon, true)}</Layer>
+  return <Layer {...hf} animate={from > 0.05 ? popSlide() : undefined}>{plate(18, 'КАРАНДАШ', pencilIcon, false)}{plate(388, 'КЛАВИАТУРА', keyIcon, true)}</Layer>
 }
 // the round banner: a dark band across both halves, the round and the skill, popping in and fading out
 function Banner({ at = 0.05, n, skill, col }) {
@@ -335,7 +335,7 @@ shot(T.axe, ({ at, dur }) => (
   </Scene>
 ))
 // 12 but no spellcheck: a misspelled word nobody underlines
-shot(T.spell, split(() => ({ L: 'wp', R: 'wc', kids: [<SpellCard at={0.1} dur={9} />, chipL(0.3, 9, 300, 'ПРОВЕРКИ НЕТ', C.red, C.white, 13)] })))
+shot(T.spell, split(({ dur }) => ({ L: 'wp', R: 'wc', kids: [<SpellCard at={0.1} dur={dur - 0.1} />, chipL(0.3, dur - 0.3, 300, 'ПРОВЕРКИ НЕТ', C.red, C.white, 13)] })))
 // 13 the red squiggle has gone on holiday
 shot(T.squig, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="ill_squig" zoom={[1.0, 1.06]}>
