@@ -121,6 +121,7 @@ function ErrLog({ at, dur, tWhy, rows, tMonth }) {
       {box(56, 236, 608, 236, C.gold, C.navy1)}
       <rect x={56} y={236} width={250} height={28} fill={C.gold} />{Tx(56, 245, 250, 11, C.ink, 'ЖУРНАЛ ОШИБОК', 'center')}
       {Tx(72, 280, 220, 9, C.grey3, 'ВОПРОС')}{Tx(300, 280, 340, 9, C.grey3, 'ПОЧЕМУ ОШИБСЯ')}
+      {[0, 1, 2].map((i) => [<rect x={66} y={304 + i * 44} width={588} height={36} fill="#1a1a40" />, <rect x={290} y={308 + i * 44} width={2} height={28} fill="#2e2e5a" />])}
       {tWhy < dur - 0.05 ? <Layer {...fit(tWhy, dur, dur)}><rect x={296} y={276} width={150} height={18} fill={C.gold} />{Tx(300, 280, 340, 9, C.ink, 'ПОЧЕМУ ОШИБСЯ')}</Layer> : null}
       {R.map(([q, why, col], i) => (rows[i] < dur - 0.05 ? <Layer {...fit(rows[i], dur, dur)} animate={popSlide(0.12)}><rect x={66} y={304 + i * 44} width={588} height={36} fill="#22224e" />{Tx(76, 316 + i * 44, 210, 12, col, q)}{Tx(300, 315 + i * 44, 350, 14, C.white, why)}</Layer> : null))}
       {tMonth < dur - 0.05 ? (() => { const g = fit(tMonth, dur, dur); return (<Layer {...g}>
@@ -216,6 +217,7 @@ function PhoneType({ at, dur, tThink, tSink }) {
       <rect x={78} y={244} width={260} height={30} fill="#2e51a6" />{Tx(88, 254, 240, 9, C.white, 'ГОЛОСОВОЙ ВВОД')}
       <rect x={302} y={250} width={10} height={14} fill={C.white} /><rect x={299} y={262} width={16} height={3} fill={C.white} />
       <rect x={88} y={340} width={240} height={46} fill={C.white} /><rect x={88} y={386} width={240} height={3} fill="#5d99ea" />
+      {tThink > 0.1 ? <Layer {...fit(0, tThink, dur)}>{Tx(96, 358, 230, 12, '#8a8aa0', 'СЛУШАЮ...')}<rect x={302} y={250} width={10} height={14} fill="#ff6a6a" /></Layer> : null}
       {typed('I think', tThink, tSink - tThink, '#1d1a28')}
       {tSink < dur - 0.05 ? <Layer {...fit(tSink, dur, dur)}><rect x={88} y={340} width={240} height={46} fill={C.white} />{Tx(96, 352, 230, 22, '#1d1a28', 'I sink')}
         <rect x={140} y={378} width={88} height={4} fill="#ff4a4a" />{Tx(88, 404, 250, 9, '#c8402e', 'ТЕЛЕФОН ПОНЯЛ ТАК')}{Tx(88, 426, 250, 9, '#5a6a9a', 'А ГОВОРИЛ: I THINK')}</Layer> : null}
