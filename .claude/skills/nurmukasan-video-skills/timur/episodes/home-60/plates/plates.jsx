@@ -448,7 +448,7 @@ const roomS = ({ season = 'sep', done = 0, mode = 'write', lap = false, phone = 
   nb ? notebook(DESK) : null, lap ? laptopHome(DESK) : null, lap ? glow(360, 772, 120, '#9fd3ff', 0.2) : null, phone ? phoneStand(DESK) : null,
   Owl({ x: 98 * P, y: 100 * P, p: 5, eyes: o.owl || 'open' })]
 const libS = (o = {}) => [null, libraryV2(), libraryRays(), Tim({ x: 280, y: 700, p: 10, mode: 'read', ...o }), libTable(DESK), libLampGlow()]
-// --- home-60: winter at home. The kitchen window gets snow (the room's window has it by season), the kettle steams.
+// --- home-60: winter at home. In the kitchen Timur stands in the open, so every pose there has legs (stand/gesture, never arms). The kitchen window gets snow (the room's window has it by season), the kettle steams.
 const kitSnow = () => { const o = [[9, 86, 40, 3, '#f4f6ff']]; for (let k = 0; k < 26; k++) o.push([9 + ((k * 37) % 40), 38 + ((k * 23) % 48), 1, 1, '#ffffff']); return boxes(o) }
 const steam = () => boxes([[71, 152, 2, 2, '#f4f6ff'], [73, 148, 2, 2, '#eef2f8'], [70, 144, 2, 2, '#e4eaf4'], [72, 140, 2, 1, '#dfe6f2']])
 const kitW = ({ tim = {}, mom = {}, solo = false, evening = true } = {}) => [null, kitchen({ evening }), kitSnow(), glow(360, 600, 420, evening ? '#ffd8a0' : '#fff1c9', 0.12),
@@ -465,14 +465,14 @@ export const PLATES = {
   room_quiet_b: () => roomW({ mode: 'arms', eyes: 'closed', mouth: 'flat', brows: 'worried' }),
   room_rule: () => roomW({ mode: 'arms', eyes: 'fierce', mouth: 'smile', brows: 'fierce' }),
   kit_ask: () => kitW({ tim: { eyes: 'side', mouth: 'open', brows: 'worried' } }),
-  kit_stuck: () => kitW({ tim: { mode: 'arms', eyes: 'wide', mouth: 'wavy', brows: 'worried', sweat: true }, mom: { eyes: 'open', mouth: 'closed' } }),
-  kit_mom: () => kitW({ tim: { mode: 'arms', eyes: 'wide', mouth: 'o' }, mom: { eyes: 'open', mouth: 'open' } }),
+  kit_stuck: () => kitW({ tim: { mode: 'stand', eyes: 'wide', mouth: 'wavy', brows: 'worried', sweat: true }, mom: { eyes: 'open', mouth: 'closed' } }),
+  kit_mom: () => kitW({ tim: { mode: 'stand', eyes: 'wide', mouth: 'o' }, mom: { eyes: 'open', mouth: 'open' } }),
   kit_solo: () => kitW({ solo: true, evening: false, tim: { eyes: 'happy', mouth: 'open' } }),
   kit_solo_c: () => kitW({ solo: true, evening: false, tim: { eyes: 'happy', mouth: 'closed' } }),
   room_note: () => roomW({ mode: 'write', eyes: 'down', nb: true }),
   mirror_t: () => mirrorW({ eyes: 'open', mouth: 'open' }),
   mirror_c: () => mirrorW({ eyes: 'open', mouth: 'closed' }),
-  kit_okay: () => kitW({ tim: { mode: 'arms', eyes: 'happy', mouth: 'grin', brows: 'up' }, mom: { eyes: 'happy', mouth: 'open' } }),
+  kit_okay: () => kitW({ tim: { mode: 'stand', eyes: 'happy', mouth: 'grin', brows: 'up' }, mom: { eyes: 'happy', mouth: 'open' } }),
   room_owl: () => roomW({ mode: 'talk', eyes: 'open', mouth: 'open', owl: 'open' }),
   room_owl_c: () => roomW({ mode: 'talk', eyes: 'open', mouth: 'closed', owl: 'open' }),
   exam_t: () => examB({ eyes: 'open', mouth: 'open' }),
