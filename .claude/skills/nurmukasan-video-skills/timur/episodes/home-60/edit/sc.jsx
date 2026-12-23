@@ -15,8 +15,8 @@ import { T } from './times.jsx'
 // stays free; captions at y 872.
 
 const rel = (at, k) => Math.max(0.05, T[k] - at)
-// camera guard: the kitchen faces sit low (face bottom ~860) — zoom and lift them so they end at y <= 800, above the captions
-const FB = { kit: 862, room: 812 }
+// camera guard: lifts faces that sit low so they end at y <= 800, above the captions (the kitchen is now a medium shot, no guard)
+const FB = { room: 812 }
 const Sc = ({ base, zoom = [1, 1.05], ...o }) => {
   const fb = FB[base.split('_')[0]]
   if (!fb) return Scene({ base, zoom, ...o })

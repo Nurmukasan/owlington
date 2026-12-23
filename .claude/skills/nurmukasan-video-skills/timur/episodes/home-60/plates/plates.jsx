@@ -451,9 +451,18 @@ const libS = (o = {}) => [null, libraryV2(), libraryRays(), Tim({ x: 280, y: 700
 // --- home-60: winter at home. In the kitchen Timur stands in the open, so every pose there has legs (stand/gesture, never arms). The kitchen window gets snow (the room's window has it by season), the kettle steams.
 const kitSnow = () => { const o = [[9, 86, 40, 3, '#f4f6ff']]; for (let k = 0; k < 26; k++) o.push([9 + ((k * 37) % 40), 38 + ((k * 23) % 48), 1, 1, '#ffffff']); return boxes(o) }
 const steam = () => boxes([[71, 152, 2, 2, '#f4f6ff'], [73, 148, 2, 2, '#eef2f8'], [70, 144, 2, 2, '#e4eaf4'], [72, 140, 2, 1, '#dfe6f2']])
-const kitW = ({ tim = {}, mom = {}, solo = false, evening = true } = {}) => [null, kitchen({ evening }), kitSnow(), glow(360, 600, 420, evening ? '#ffd8a0' : '#fff1c9', 0.12),
-  solo ? null : personFull({ x: 470, y: 772, p: 9, hair: '#3a2418', style: 'bun', shirt: '#c8607a', pants: '#3a3a5a', mouth: 'closed', ...mom }),
-  Tim({ x: solo ? 200 : 150, y: 760, p: 9, mode: 'gesture', eyes: 'open', mouth: 'open', ...tim }), solo ? steam() : null]
+// a medium shot: Timur and mom big (p 16), standing ON the floor in front of the counter (their feet below the cabinets' base at
+// y 1070, the counter top at their belly), each with a flat shadow under the feet — the first version had them small, with their
+// feet on the cabinet doors, and they looked like floating (the user: «Тимур будто в воздухе»)
+const shadowAt = (cx, y, w) => [<rect x={cx - w / 2} y={y} width={w} height={12} fill="#000000" opacity={0.2} />, <rect x={cx - w / 2 + 20} y={y - 4} width={w - 40} height={20} fill="#000000" opacity={0.1} />]
+const kitW = ({ tim = {}, mom = {}, solo = false, evening = true } = {}) => {
+  const tx = solo ? 40 : 60, ty = 610, my = 594, mx = 404
+  return [null, kitchen({ evening }), kitSnow(), glow(360, 600, 420, evening ? '#ffd8a0' : '#fff1c9', 0.12), solo ? steam() : null,
+    boxes([[-20, 213, 190, 2, '#a88a6a']]),
+    ...shadowAt(tx + 128, 1084, 230), solo ? null : shadowAt(mx + 128, 1084, 230),
+    solo ? null : personFull({ x: mx, y: my, p: 16, hair: '#3a2418', style: 'bun', shirt: '#c8607a', pants: '#3a3a5a', mouth: 'closed', ...mom }),
+    Tim({ x: tx, y: ty, p: 16, mode: 'gesture', eyes: 'open', mouth: 'open', ...tim })]
+}
 // the bathroom mirror: Timur's reflection, big, the sink edge in front of him; the phone on a mini tripod on the shelf
 const mirrorW = (o = {}) => [null, bathroom(), mirrorInside(), glow(360, 420, 300, '#ffe7a8', 0.18), Tim({ x: 216, y: 517, p: 18, mode: 'arms', ...o }),
   boxes([[14, 179, 116, 3, '#d4cede'], [-20, 196, 190, 8, '#f4f0e8']])]
