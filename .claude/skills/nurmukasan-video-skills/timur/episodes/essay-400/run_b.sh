@@ -1,5 +1,5 @@
 # essay-400 part 1: sync the episode files, rebuild the plates, the timings, captions, sounds, music, build the edit and render check frames
-set -e
+set -eo pipefail
 cd ~/owl && timeout 60 git fetch -q origin timur-grammar-60 && git reset -q --hard origin/timur-grammar-60 && git log --oneline -1
 E=~/owl/.claude/skills/nurmukasan-video-skills/timur/episodes/essay-400; D=~/what-if/essay400
 cp $E/plates/*.jsx $E/plates/dump.sh $E/plates/keys.mjs $D/plates/

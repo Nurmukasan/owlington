@@ -193,7 +193,7 @@ shot(T.tip1, ({ at, dur }) => (
     <Hud dur={dur} day={1} />
     <Tip {...fitAt(0.05, dur)} n={1} title="НЕ ЗНАЕШЬ СЛОВО — ОПИШИ ЕГО" />
     <Detour {...fit(rel(at, 'big') - 0.1, rel(at, 'exam1') - rel(at, 'big'), dur)} tBig={0.5} />
-    <Say at={rel(at, 'got')} dur={dur - rel(at, 'got')} x={330} y={480} w={260} en="Here you go!" ru="вот, держи!" {...MOM} />
+    <Say at={rel(at, 'got')} dur={dur - rel(at, 'got')} x={330} y={492} w={260} en="Here you go!" ru="вот, держи!" {...MOM} />
     <Why {...fitAt(rel(at, 'exam1'), dur)} x={56} y={330} text="НА ЭКЗАМЕНЕ ЗА ЭТО ДАЮТ БАЛЛЫ" />
   </Sc>
 ))
@@ -217,7 +217,7 @@ shot(T.socks, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="room_talk_c" swaps={talk('room_talk', dur)} zoom={[1.0, 1.04]}>
     <Hud dur={dur} day={7} />
     <Tip at={0} dur={dur} n={2} title="ГОВОРИ ВСЛУХ ВСЁ, ЧТО ДЕЛАЕШЬ" />
-    <Say at={0.05} dur={dur - 0.05} x={56} y={520} w={380} en="I'm looking for my socks." ru="я ищу носки." name="ТИМУР" size={15} />
+    <Say at={0.05} dur={dur - 0.05} x={56} y={520} w={380} en="I'm looking for my socks." ru="я ищу носки." name="ТИМУР" size={14} />
     <Why {...fitAt(rel(at, 'alone'), dur)} x={56} y={330} text="ПРАКТИКА, ДАЖЕ КОГДА ТЫ ОДИН" />
   </Sc>
 ))

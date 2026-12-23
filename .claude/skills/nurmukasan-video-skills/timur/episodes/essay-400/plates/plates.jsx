@@ -486,7 +486,57 @@ const testScreen = ({ part = 2, lines = 21 } = {}) => {
   o.push([88, 224, 46, 28, '#fbfaf4'], [92, 229, 34, 1, '#c8c4b8'], [92, 234, 30, 1, '#c8c4b8'], [92, 239, 32, 1, '#c8c4b8'], [92, 247, 26, 2, '#f2c94c'], [118, 247, 3, 2, '#e8b48c'], [121, 247, 1, 2, '#2e2a3c'])
   return boxes(o)
 }
+// essay-400 v2 (the user: «компьютер и комнату сдачи экзамена нужно сделать понятнее, экран тоже и слова там реальные»): the exam
+// room from behind Timur's shoulder — a big monitor facing him (and us), a keyboard under his hands, a mouse, scratch paper with a
+// pencil, the side partitions of his booth, the navy IELTS sign and a wall clock at ten to ten on the back wall. No other people.
+// The screen (px 130-590 x 300-600) is a blank skeleton: the edit draws the real texts on it, in the camera's world space.
+const sGlyph = { I: ['111', '010', '010', '010', '111'], E: ['111', '100', '111', '100', '111'], L: ['100', '100', '100', '100', '111'], T: ['111', '010', '010', '010', '010'], S: ['111', '100', '111', '001', '111'] }
+const signWord = (t, x, y, k, col) => { const o = []; let cx = x; for (const ch of t) { sGlyph[ch].forEach((row, ry) => [...row].forEach((v, rx) => { if (v === '1') o.push([cx + rx * k, y + ry * k, k, k, col]) })); cx += 4 * k } return o }
+const examRoomW = () => {
+  const o = [[-20, -20, 190, 30, '#eef1f7'], [-20, 9, 190, 2, '#c9d0de']]
+  for (const x of [6, 56, 106]) o.push([x, -2, 34, 6, '#ffffff'], [x + 1, 4, 32, 1, '#dde5f3'])
+  o.push([-20, 11, 190, 92, '#d6dbe6'], [-20, 11, 190, 14, '#dde2ec'], [-20, 84, 190, 19, '#bcc4d4'], [-20, 84, 190, 1, '#a9b2c6'])
+  o.push([6, 16, 44, 22, '#141b4a'], [7, 17, 42, 20, '#2e3a8a'], ...signWord('IELTS', 10, 21, 2, '#f4f0e8'), [10, 34, 36, 1, '#d8323c'])
+  o.push(...disc(122, 28, 11, '#1d1a28'), ...disc(122, 28, 10, '#fbfbf8'), ...[[122, 19], [122, 36], [113, 28], [130, 28]].map(([x, y]) => [x, y, 1, 1, '#8a90a0']))
+  o.push([114, 28, 8, 1, '#2e2a3c'], [118, 24, 1, 4, '#2e2a3c'], [119, 25, 1, 1, '#2e2a3c'], [122, 28, 1, 1, '#d8323c'])
+  o.push([-20, 103, 190, 40, '#9aa3b7'], [-20, 103, 190, 1, '#8590a8'])
+  for (const x of [-4, 138]) { o.push([x, 70, 10, 102, '#5d6f92'], [x + 1, 71, 8, 100, '#7f92b4'], [x + 1, 71, 8, 2, '#a9bad6']); for (let y = 76; y < 168; y += 4) for (let k = 0; k < 2; k++) o.push([x + 3 + k * 3 + ((y / 4) % 2), y, 1, 1, '#7387aa']) }
+  // the desk top, seen from behind and above
+  o.push([-20, 138, 190, 34, '#e6e9f0'], [-20, 138, 190, 1, '#ffffff'], [-20, 172, 190, 3, '#b9c0cf'], [-20, 175, 190, 81, '#c8cedb'])
+  // the monitor: a thick stand, a dark bezel, the pale screen
+  o.push([64, 124, 16, 12, '#2c2e3c'], [54, 135, 36, 4, '#22232e'], [54, 135, 36, 1, '#3e4052'])
+  o.push([22, 56, 100, 68, '#14151e'], [23, 57, 98, 66, '#2c2e3c'], [26, 60, 92, 60, '#f4f6fa'], [70, 121, 4, 1, '#7bc188'])
+  // the keyboard, the mouse, the scratch paper with a pencil
+  o.push([30, 146, 84, 12, '#22232e'], [31, 147, 82, 10, '#3a3c4c'])
+  for (let y = 148; y < 156; y += 3) for (let x = 32; x < 112; x += 4) o.push([x, y, 3, 2, '#52546a'])
+  o.push([48, 154, 48, 2, '#5c5e74'], [118, 147, 8, 11, '#22232e'], [119, 148, 6, 9, '#3a3c4c'], [121, 149, 2, 3, '#52546a'])
+  o.push([4, 144, 20, 24, '#fbfaf4'], [4, 144, 20, 1, '#e0dccf'], ...[149, 153, 157, 161].map((y) => [7, y, 13, 1, '#b8bccb']), [20, 146, 2, 18, '#f2c94c'], [20, 164, 2, 2, '#e8b48c'], [20, 166, 1, 1, '#2e2a3c'])
+  return boxes(o)
+}
+// Timur from behind at the keyboard: the back of the head, the hoodie down to the frame's bottom, the sleeves reaching forward to
+// the keyboard on both sides of the head, the hands on its ends (cells of p px; the head is cells x 2-14, rows 0-11)
+const TimTyping = ({ x, y, p }) => outlined([
+  [3, 1, 10, 10, HAIR], [2, 3, 1, 6, HAIR], [13, 3, 1, 6, HAIR], [4, 1, 6, 1, HAIRL, 1], [9, 2, 3, 1, HAIRL, 1], [5, 9, 6, 2, '#4a2e1a', 1],
+  [2, 6, 1, 2, SKIN, 1], [13, 6, 1, 2, SKIN, 1], [6, 11, 4, 1, SKIND],
+  [-4, 6, 4, 10, C.red], [16, 6, 4, 10, C.red], [-4, 5, 4, 1, SKIN], [16, 5, 4, 1, SKIN], [-3, 6, 1, 9, C.redD, 1], [18, 6, 1, 9, C.redD, 1],
+  [0, 12, 16, 26, C.red], [4, 12, 8, 4, C.redD, 1], [5, 13, 6, 2, '#b82a34', 1], [0, 16, 2, 22, C.redD, 1], [14, 16, 2, 22, C.redD, 1], [8, 17, 1, 20, '#b82a34', 1],
+], x, y, p)
+// the exam screen in close-up for readable text: the bezel fills the frame width (the screen px 10-710 x 250-840, blank — the edit
+// writes the real texts), the room wall above for titles, the desk with a keyboard below
+const bigScreen = () => {
+  const o = [[-20, 0, 190, 9, '#eef1f7'], [-20, 9, 190, 2, '#c9d0de'], [-20, 11, 190, 170, '#d6dbe6'], [-20, 11, 190, 14, '#dde2ec']]
+  o.push([-20, 178, 190, 78, '#e6e9f0'], [-20, 178, 190, 1, '#ffffff'])
+  o.push([60, 170, 24, 9, '#2c2e3c'], [46, 178, 52, 3, '#22232e'])
+  o.push([-3, 46, 150, 126, '#14151e'], [-1, 48, 146, 122, '#2c2e3c'], [2, 50, 140, 118, '#ffffff'])
+  o.push([22, 194, 100, 22, '#22232e'], [23, 195, 98, 20, '#3a3c4c'])
+  for (let y = 197; y < 211; y += 4) for (let x = 25; x < 118; x += 5) o.push([x, y, 4, 3, '#52546a'])
+  o.push([46, 211, 52, 3, '#5c5e74'], [128, 196, 10, 14, '#22232e'], [129, 197, 8, 12, '#3a3c4c'], [132, 198, 2, 4, '#52546a'])
+  o.push([4, 226, 46, 26, '#fbfaf4'], ...[231, 236, 241, 246].map((y) => [8, y, 32, 1, '#b8bccb']), [44, 226, 3, 24, '#f2c94c'], [44, 250, 3, 2, '#e8b48c'])
+  return boxes(o)
+}
 export const PLATES = {
+  exam_desk: () => [null, examRoomW(), glow(360, 450, 300, '#cfe4ff', 0.12), TimTyping({ x: 216, y: 640, p: 18 })],
+  scr_big: () => [null, bigScreen()],
   scr_t2: () => [null, testScreen({ part: 2, lines: 21 })],
   scr_t1: () => [null, testScreen({ part: 1, lines: 6 })],
   cbt_type: () => cbt({ mode: 'type', eyes: 'down' }),
