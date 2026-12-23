@@ -68,9 +68,12 @@ function Tip({ at, dur, n, title, sub = null, y = 236 }) {
 }
 const fitAt = (t, dur) => fit(t, dur, dur)
 // a speech bubble in English, its translation as a second, smaller grey line inside the bubble
-const Say = ({ at, dur, x, y, w, en, ru, name, tab = C.blue2, tail = 'mid', size = 18 }) => [
+const Say = ({ at, dur, x: x0, y, w: w0, en, ru, name, tab = C.blue2, tail = 'mid', size = 18 }) => {
+  const w = Math.max(w0, en.length * size + 44, ru ? ru.length * 11 + 44 : 0), x = Math.max(56, Math.min(x0, 664 - w))   // one line, inside x 56-664
+  return [
   <Bubble at={at} dur={dur} x={x} y={y} w={w} text={en} name={name} tab={tab} tail={tail} size={size} lines={ru ? 2 : 1} />,
   ru ? <Layer at={Math.min(at + 0.25, at + dur - 0.05)} dur={Math.max(0.05, dur - 0.25)}>{Tx(x + 18, y + 22 + size * 1.45, w - 36, 11, '#6a6a80', ru)}</Layer> : null]
+}
 
 // tip 1: you don't know «ladle» — describe it: «the big spoon for soup»; the paraphrase is in the official Speaking criteria
 function Detour({ at, dur, tBig }) {
