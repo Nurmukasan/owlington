@@ -7,7 +7,7 @@ import { T } from './times.jsx'
 // «Что будет, если 60 дней говорить по-английски даже дома?» (home-60): the shots, the karaoke captions, the voice
 const END = T.END
 // home-60: the winter room, the kitchen with mom, the bathroom mirror, the mock Speaking and three illustrations
-export const PLATES = 'room_talk room_talk_c room_quiet room_quiet_b room_rule kit_ask kit_stuck kit_mom kit_solo kit_solo_c room_note mirror_t mirror_c kit_okay room_owl room_owl_c exam_t exam_c exam_happy room_end room_end_b ill_detour ill_booth ill_mirror'.split(' ')
+export const PLATES = 'room_talk room_talk_c room_quiet room_quiet_b room_rule kit_ask kit_stuck kit_mom kit_solo kit_solo_c room_note mirror_t mirror_c kit_okay exam_t exam_c exam_happy room_end room_end_b'.split(' ')
 
 export default async ({ project }) => {
   const p = await project({ dir: '.', size: '720x1280', fps: 24, background: C.navy1 })

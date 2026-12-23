@@ -5,14 +5,15 @@ import { HookTitle } from './ui6.jsx'
 import { fit } from './ui9.jsx'
 import { T } from './times.jsx'
 
-// «Что будет, если 60 дней говорить по-английски даже дома?» (home-60, announced at the end of phone-60 and six-2). Timur, 17,
-// understands everything but stays silent on Speaking (5.5). The rule: at home only English, even with mom and the owl. Winter:
-// snow behind the windows. Five tips, each with an example and its translation: describe a word you don't know (the paraphrase is in
-// the official Speaking criteria — the detour illustration); narrate your life like a football commentator (the booth); a gap
-// notebook (Russian by day, English in the evening); the mirror as Speaking Part 2 (1 minute to prepare, 2 minutes to talk); English
-// fillers instead of «э-э-э». Day 60: the mock Speaking 5.5 -> 6.5 — not many new words, he stopped going silent. The tease: an essay
-// of 400 words instead of 250 (the next episode). Layout: cards at y 236-480 above the faces; the room owl (x 490-570, y 500-590)
-// stays free; captions at y 872.
+// «Что будет, если 60 дней говорить дома только по-английски?» (home-60 v2). The user on v1: fix the pacing, drop «даже с совой»,
+// new viewers must understand everything on the first watch, no clever asides. So every block is the same: the day on the HUD ->
+// a red ПРОБЛЕМА tag -> the СОВЕТ №N card -> the example in a bubble with its translation -> a green tag that says why it helps.
+// Only our own plates (the kitchen, the room, the mirror, the mock exam): the metaphor pictures of v1 (a detour, a commentator's
+// booth, a magic mirror) are gone, they needed explaining. Timur, 17, understands English but can't speak: Speaking (the oral part)
+// 5.5 of 9, he needs 6.5; nobody to talk to -> 60 days only English at home; mom knows some English and agreed to help. Tips:
+// describe a word you don't know; say aloud what you do; write down the missing words, translate them in the evening, say them the
+// next day; train Part 2 with a timer (1 min + 2 min) in front of the mirror; English fillers instead of «э-э-э». Day 60: the mock
+// 5.5 -> 6.5. Layout: cards at y 236-480 above the faces; the room owl (x 490-570, y 500-590 on the plate) stays free; captions y 872.
 
 const rel = (at, k) => Math.max(0.05, T[k] - at)
 // camera guard: lifts faces that sit low so they end at y <= 800, above the captions (the kitchen is now a medium shot, no guard)
@@ -75,28 +76,28 @@ const Say = ({ at, dur, x: x0, y, w: w0, en, ru, name, tab = C.blue2, tail = 'mi
   ru ? <Layer at={Math.min(at + 0.25, at + dur - 0.05)} dur={Math.max(0.05, dur - 0.25)}>{Tx(x + 18, y + 22 + size * 1.45, w - 36, 11, '#6a6a80', ru)}</Layer> : null]
 }
 
-// tip 1: you don't know «ladle» — describe it: «the big spoon for soup»; the paraphrase is in the official Speaking criteria
+// tip 1: you don't know «половник» — describe it: «the big spoon for soup»
 function Detour({ at, dur, tBig }) {
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
-      {box(56, 320, 608, 130, C.gold, C.navy1)}
-      {Tx(72, 336, 220, 10, C.grey3, 'НЕ ЗНАЕШЬ:')}{Tx(250, 330, 400, 18, '#ff8a8a', 'ladle ?')}{Tx(400, 336, 250, 10, C.grey3, '= половник')}
-      {tBig < dur - 0.05 ? <Layer {...fit(tBig, dur, dur)} animate={popSlide(0.15)}>{Tx(72, 394, 220, 10, C.grey3, 'ОПИШИ:')}{Tx(250, 388, 400, 16, C.mintL, 'the big spoon for soup')}{Tx(250, 414, 400, 10, C.grey3, '= большая ложка для супа')}</Layer> : null}
+      {box(56, 326, 608, 130, C.gold, C.navy1)}
+      {Tx(72, 342, 220, 10, C.grey3, 'НЕ ЗНАЕШЬ:')}{Tx(250, 336, 400, 18, '#ff8a8a', 'половник = ???')}
+      {tBig < dur - 0.05 ? <Layer {...fit(tBig, dur, dur)} animate={popSlide(0.15)}>{Tx(72, 400, 220, 10, C.grey3, 'ОПИШИ:')}{Tx(250, 394, 400, 16, C.mintL, 'the big spoon for soup')}{Tx(250, 420, 400, 10, C.grey3, '= большая ложка для супа')}</Layer> : null}
     </Layer>
   )
 }
-// tip 3: the gap notebook — Russian words by day, the English in the evening (the ladle comes back)
-function GapNote({ at, dur, tRu, tEve, tt }) {
-  const rows = [['ПЛИТА', 'stove'], ['СКОВОРОДКА', 'frying pan'], ['ПОЛОВНИК', 'ladle']], y0 = 250
+// tip 3: write the missing words down in Russian, find the English in the evening
+function GapNote({ at, dur, tEve, tt }) {
+  const rows = [['ПЛИТА', 'stove'], ['СКОВОРОДКА', 'frying pan']], y0 = 250
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
-      <rect x={60} y={y0} width={600} height={160} fill={C.ink} /><rect x={64} y={y0 + 4} width={592} height={152} fill="#fbf8f0" />
-      {[0, 1, 2].map((i) => <rect x={70} y={y0 + 66 + i * 32} width={580} height={2} fill="#c3d1ef" />)}
-      <rect x={330} y={y0 + 10} width={2} height={140} fill="#e8a0a0" />
-      {Tx(78, y0 + 14, 240, 9, '#8a8aa0', 'ДНЁМ: ПО-РУССКИ')}
-      {tEve < dur - 0.05 ? <Layer {...fit(tEve, dur, dur)}>{Tx(342, y0 + 14, 300, 9, '#3f9a5a', 'ВЕЧЕРОМ: ПЕРЕВОД')}</Layer> : null}
+      <rect x={60} y={y0} width={600} height={130} fill={C.ink} /><rect x={64} y={y0 + 4} width={592} height={122} fill="#fbf8f0" />
+      {[0, 1].map((i) => <rect x={70} y={y0 + 66 + i * 32} width={580} height={2} fill="#c3d1ef" />)}
+      <rect x={330} y={y0 + 10} width={2} height={110} fill="#e8a0a0" />
+      {Tx(78, y0 + 14, 240, 9, '#8a8aa0', 'СНАЧАЛА ПО-РУССКИ')}
+      {tEve < dur - 0.05 ? <Layer {...fit(tEve, dur, dur)}>{Tx(342, y0 + 14, 300, 9, '#3f9a5a', 'ВЕЧЕРОМ — ПЕРЕВОД')}</Layer> : null}
       {rows.map(([ru, en], i) => [
-        tRu + i * 0.3 < dur - 0.05 ? <Layer {...fit(tRu + i * 0.3, dur, dur)}>{Tx(82, y0 + 44 + i * 32, 240, 14, '#2e3a6a', ru)}</Layer> : null,
+        <Layer {...fit(0.2 + i * 0.3, dur, dur)}>{Tx(82, y0 + 44 + i * 32, 240, 14, '#2e3a6a', ru)}</Layer>,
         tt[i] < dur - 0.05 ? <Layer {...fit(tt[i], dur, dur)} animate={popSlide(0.12)}>{Tx(346, y0 + 42 + i * 32, 300, 16, '#c8402e', en)}</Layer> : null])}
     </Layer>
   )
@@ -106,7 +107,7 @@ function Part2({ at, dur, tTwo, tTopic }) {
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
       {box(56, 236, 608, 160, C.gold, C.navy1)}
-      {Tx(72, 250, 300, 10, C.gold, 'SPEAKING · PART 2')}
+      {Tx(72, 250, 400, 10, C.gold, 'SPEAKING · ЧАСТЬ 2')}
       <rect x={72} y={272} width={200} height={48} fill={C.mint} />{Tx(72, 280, 200, 14, C.ink, '1:00', 'center')}{Tx(72, 302, 200, 9, C.ink, 'ПОДГОТОВКА', 'center')}
       {tTwo < dur - 0.05 ? <Layer {...fit(tTwo, dur, dur)} animate={popSlide(0.12)}>{Tx(282, 286, 40, 16, C.gold, '→')}<rect x={324} y={272} width={200} height={48} fill={C.gold} />{Tx(324, 280, 200, 14, C.ink, '2:00', 'center')}{Tx(324, 302, 200, 9, C.ink, 'РЕЧЬ', 'center')}</Layer> : null}
       {tTopic < dur - 0.05 ? <Layer {...fit(tTopic, dur, dur)} animate={popSlide(0.12)}>{Tx(72, 336, 580, 12, C.white, 'Describe something you use every day')}{Tx(72, 360, 580, 10, C.grey3, 'опиши вещь, которой пользуешься каждый день')}</Layer> : null}
@@ -114,145 +115,185 @@ function Part2({ at, dur, tTwo, tTopic }) {
   )
 }
 // tip 5: English fillers instead of «э-э-э», each with its translation
-function Fillers({ at, dur, times }) {
+function Fillers({ at, dur, times, y0 = 326 }) {
   const rows = [['Well...', 'ну...'], ['Let me think...', 'дай подумать...'], ["That's a good question", 'хороший вопрос']]
   return (
     <Layer at={at} dur={dur} animate={popSlide()}>
-      {box(56, 250, 608, 150, C.gold, C.navy1)}
-      {Tx(72, 264, 300, 10, '#ff8a8a', 'ВМЕСТО «Э-Э-Э»:')}
-      {rows.map(([en, ru], i) => (times[i] < dur - 0.05 ? <Layer {...fit(times[i], dur, dur)} animate={popSlide(0.12)}>{Tx(72, 292 + i * 34, 360, 15, C.mintL, en)}{Tx(440, 295 + i * 34, 210, 10, C.grey3, ru)}</Layer> : null))}
+      {box(56, y0, 608, 146, C.gold, C.navy1)}
+      {Tx(72, y0 + 14, 300, 10, '#ff8a8a', 'ВМЕСТО «Э-Э-Э»:')}
+      {rows.map(([en, ru], i) => (times[i] < dur - 0.05 ? <Layer {...fit(times[i], dur, dur)} animate={popSlide(0.12)}>{Tx(72, y0 + 40 + i * 34, 360, 15, C.mintL, en)}{Tx(440, y0 + 43 + i * 34, 210, 10, C.grey3, ru)}</Layer> : null))}
     </Layer>
   )
 }
 
 export const SHOTS = []
 const shot = (t, fn) => SHOTS.push([t > 0 ? t - 0.08 : 0, fn])
-const title = (dur) => <Layer at={0} dur={dur}>{HookTitle({ y: 136, text: 'ЧТО БУДЕТ, ЕСЛИ', size: 34 })}{HookTitle({ y: 190, text: '60 ДНЕЙ ГОВОРИТЬ', size: 26, color: C.white, under: C.blue2 })}{HookTitle({ y: 232, text: 'ПО-АНГЛИЙСКИ ДОМА?', size: 26, color: C.gold })}</Layer>
+const day = (k) => T[k] - 0.3                       // a new day cuts in during the pause before its words
+const title = (dur) => <Layer at={0} dur={dur}>{HookTitle({ y: 120, text: 'ЧТО БУДЕТ, ЕСЛИ', size: 34 })}{HookTitle({ y: 172, text: '60 ДНЕЙ ГОВОРИТЬ', size: 26, color: C.white, under: C.blue2 })}{HookTitle({ y: 214, text: 'ДОМА ПО-АНГЛИЙСКИ?', size: 26, color: C.gold })}</Layer>
+const Prob = (p) => <Tag {...p} col="#e05a5a" fg={C.white} size={p.size || 13} />
+const Why = (p) => <Tag {...p} col={C.mint} fg={C.ink} size={p.size || 13} />
+const MOM = { name: 'МАМА', tab: '#c8607a', tail: 'right' }
 
-// 01 the hook on frame 0: a snowy evening, Timur talks to the owl; the question
+// 01 the hook on frame 0: the kitchen, Timur asks mom in English; the question
 shot(0, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="room_talk_c" swaps={talk('room_talk', dur)} zoom={[1.0, 1.04]}>{title(dur)}</Sc>
+  <Sc at={at} dur={dur} base="kit_ask" zoom={[1.0, 1.03]}>{title(dur)}<Say at={0.3} dur={dur - 0.3} x={56} y={480} w={420} en="Mom, what's for dinner?" ru="мам, что на ужин?" name="ТИМУР" /></Sc>
 ))
-// 02 «Даже с мамой» — in the kitchen he asks mom in English
-shot(T.mom, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="kit_ask" zoom={[1.0, 1.03]}>{title(dur)}<Say at={0.1} dur={dur - 0.1} x={56} y={500} w={420} en="Mom, what's for dinner?" ru="мам, что на ужин?" name="ТИМУР" /></Sc>
-))
-// 03 «Даже с совой» — back in his room, talking to the owl on the sill
-shot(T.owl, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="room_owl_c" swaps={talk('room_owl', dur)} zoom={[1.0, 1.03]}>{title(dur)}<Say at={0.1} dur={dur - 0.1} x={56} y={520} w={380} en="How are you, owl?" ru="как дела, сова?" name="ТИМУР" tail="right" /></Sc>
-))
-// 04 this is Timur, 17: he understands everything but is silent on Speaking — 5.5; nobody to talk to; the new rule
+// 02 this is Timur, 17, preparing for IELTS; he understands English but can't speak
 shot(T.timur, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="room_quiet" swaps={[...blinks('room_quiet_b', [1.6]), ['room_rule', rel(at, 'rule'), dur]]} zoom={[1.0, 1.04]}>
-    <Hud dur={dur} day={0} from={0.05} />
-    <Tag {...fitAt(rel(at, 'age'), dur)} x={70} y={236} text="17 ЛЕТ" col={C.navy3} fg={C.white} size={16} />
-    <Tag {...fit(rel(at, 'noone'), rel(at, 'rule') - rel(at, 'noone'), dur)} x={70} y={300} text="ГОВОРИТЬ НЕ С КЕМ" col={C.red} fg={C.white} size={14} />
-    <Layer {...fitAt(rel(at, 'rule'), dur)} centre animate={popScale(0.25)}>{box(110, 290, 500, 110, C.gold, '#fff3b0')}{Tx(110, 306, 500, 11, '#8a6a20', 'НОВОЕ ПРАВИЛО', 'center')}{Tx(110, 336, 500, 22, C.ink, 'ДОМА — ТОЛЬКО ENGLISH', 'center')}</Layer>
+  <Sc at={at} dur={dur} base="room_quiet" swaps={blinks('room_quiet_b', [1.4])} zoom={[1.0, 1.04]}>
+    <Tag {...fitAt(rel(at, 'age'), dur)} x={56} y={236} text="17 ЛЕТ · ГОТОВИТСЯ К IELTS" col={C.navy3} fg={C.white} size={14} />
+    {(() => { const g = fitAt(rel(at, 'cant'), dur); return (
+      <Layer {...g} animate={popSlide()}>{box(56, 296, 420, 104, C.gold, C.navy1)}{Tx(76, 314, 380, 15, C.mintL, 'ПОНИМАЕТ — ДА')}
+        <Layer {...fit(0.9, g.dur, g.dur)} animate={popSlide(0.12)}>{Tx(76, 356, 380, 15, '#ff8a8a', 'ГОВОРИТ — НЕТ')}</Layer></Layer>) })()}
   </Sc>
 ))
-// 05 day 1 in the kitchen: «Mom, where is the…» — he goes silent: he doesn't know «половник» (ladle)
-shot(T.d1, ({ at, dur }) => (
+// 03 Speaking — the oral part: 5.5 of 9 now, he needs 6.5
+shot(T.band, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="room_quiet" swaps={blinks('room_quiet_b', [1.2])} zoom={[1.02, 1.05]}>
+    <Hud dur={dur} day={0} from={0.05} />
+    {(() => { const g = fitAt(0.15, dur); return (
+      <Layer {...g} animate={popSlide()}>{box(56, 236, 480, 150, C.gold, C.navy1)}{Tx(72, 250, 450, 10, C.gold, 'SPEAKING — УСТНАЯ ЧАСТЬ')}
+        <Layer {...fit(rel(at, 'five') - 0.15, g.dur, g.dur)} animate={popSlide(0.12)}>{Tx(72, 280, 450, 15, C.white, 'СЕЙЧАС:')}{Tx(250, 276, 280, 22, '#ff8a8a', '5.5 ИЗ 9')}</Layer>
+        <Layer {...fit(rel(at, 'need') - 0.15, g.dur, g.dur)} animate={popSlide(0.12)}>{Tx(72, 330, 450, 15, C.white, 'НУЖНО:')}{Tx(250, 326, 280, 22, C.mintL, '6.5')}</Layer></Layer>) })()}
+  </Sc>
+))
+// 04 nobody to talk to
+shot(T.noone, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="room_quiet_b" zoom={[1.02, 1.05]}>
+    <Hud dur={dur} day={0} />
+    <Prob {...fitAt(0.1, dur)} x={56} y={236} text="ГОВОРИТЬ НЕ С КЕМ" size={15} />
+  </Sc>
+))
+// 05 the rule: 60 days, at home only English
+shot(T.rule, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="room_rule" zoom={[1.0, 1.04]}>
+    <Hud dur={dur} day={0} />
+    <Layer {...fitAt(0.25, dur)} centre animate={popScale(0.25)}>{box(110, 250, 500, 116, C.gold, '#fff3b0')}{Tx(110, 266, 500, 11, '#8a6a20', 'НОВОЕ ПРАВИЛО НА 60 ДНЕЙ', 'center')}{Tx(110, 300, 500, 22, C.ink, 'ДОМА — ТОЛЬКО ENGLISH', 'center')}</Layer>
+  </Sc>
+))
+// 06 mom knows some English and agreed to help
+shot(T.mom, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="kit_okay" zoom={[1.0, 1.04]}>
+    <Hud dur={dur} day={0} />
+    <Tag {...fitAt(0.1, dur)} x={56} y={236} text="МАМА НЕМНОГО ЗНАЕТ АНГЛИЙСКИЙ" col={C.navy3} fg={C.white} size={13} />
+    <Say at={Math.min(0.7, dur - 0.1)} dur={Math.max(0.05, dur - 0.7)} x={300} y={480} w={300} en="OK, let's try!" ru="хорошо, давай попробуем!" {...MOM} />
+  </Sc>
+))
+// 07 day 1 — the problem: «Mom, where is the…» — he doesn't know «половник»
+shot(day('d1'), ({ at, dur }) => (
   <Sc at={at} dur={dur} base="kit_ask" swaps={[['kit_stuck', rel(at, 'stops'), dur]]} zoom={[1.0, 1.04]}>
     <Hud dur={dur} day={1} />
-    <Say at={rel(at, 'where')} dur={dur - rel(at, 'where')} x={56} y={500} w={420} en="Mom, where is the..." ru="мам, где этот..." name="ТИМУР" />
-    <Tag {...fitAt(rel(at, 'ladle'), dur)} x={430} y={260} text="ПОЛОВНИК = ???" col="#ff8a8a" size={12} />
+    <Say at={rel(at, 'where')} dur={dur - rel(at, 'where')} x={56} y={480} w={420} en="Mom, where is the..." ru="мам, где этот..." name="ТИМУР" />
+    <Prob {...fitAt(rel(at, 'dunno'), dur)} x={56} y={236} text="ПРОБЛЕМА: НЕ ЗНАЕТ СЛОВО «ПОЛОВНИК»" />
   </Sc>
 ))
-// 06 tip 1 — the detour: don't know the word, describe it; the paraphrase is in the Speaking criteria
+// 08 tip 1 — describe the word: «the big spoon for soup»; mom understood; it earns points in the exam too
 shot(T.tip1, ({ at, dur }) => (
-  <Scene at={at} dur={dur} base="ill_detour" zoom={[1.0, 1.05]}>
-    <Tip {...fitAt(0.05, dur)} n={1} title="НЕ ЗНАЕШЬ СЛОВО — ОПИШИ ЕГО" y={150} />
-    <Detour {...fitAt(rel(at, 'big') - 0.3, dur)} tBig={0.4} />
-    <Chip at={rel(at, 'crit')} dur={dur - rel(at, 'crit')} x={56} y={480} text="КРИТЕРИЙ SPEAKING: ПЕРЕФРАЗ" color={C.navy3} size={12} />
-  </Scene>
-))
-// 07 week 1: tip 2 — narrate your life like a football commentator
-shot(T.w1, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="kit_solo_c" swaps={talk('kit_solo', dur, 0.3)} zoom={[1.0, 1.04]}>
-    <Hud dur={dur} day={7} />
-    <Tip {...fitAt(rel(at, 'tip2'), dur)} n={2} title="КОММЕНТИРУЙ СВОЮ ЖИЗНЬ" />
+  <Sc at={at} dur={dur} base="kit_mom" swaps={[['kit_okay', rel(at, 'got'), dur]]} zoom={[1.0, 1.04]}>
+    <Hud dur={dur} day={1} />
+    <Tip {...fitAt(0.05, dur)} n={1} title="НЕ ЗНАЕШЬ СЛОВО — ОПИШИ ЕГО" />
+    <Detour {...fit(rel(at, 'big') - 0.1, rel(at, 'exam1') - rel(at, 'big'), dur)} tBig={0.5} />
+    <Say at={rel(at, 'got')} dur={dur - rel(at, 'got')} x={330} y={480} w={260} en="Here you go!" ru="вот, держи!" {...MOM} />
+    <Why {...fitAt(rel(at, 'exam1'), dur)} x={56} y={330} text="НА ЭКЗАМЕНЕ ЗА ЭТО ДАЮТ БАЛЛЫ" />
   </Sc>
 ))
-// 08 the commentator's booth over the kitchen
-shot(T.fb, ({ at, dur }) => (
-  <Scene at={at} dur={dur} base="ill_booth" zoom={[1.0, 1.05]}>
-    <Chip at={0.1} dur={dur - 0.1} x={56} y={130} text="КАК ФУТБОЛЬНЫЙ КОММЕНТАТОР" color={C.navy3} size={13} />
-  </Scene>
-))
-// 09 «I'm making tea. I'm looking for my socks.» — every action out loud
-shot(T.tea, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="kit_solo_c" swaps={talk('kit_solo', dur)} zoom={[1.03, 1.07]}>
+// 09 week 1 — the problem: in the daytime mom is at work, nobody to talk to
+shot(day('w1'), ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="kit_solo_c" zoom={[1.0, 1.04]}>
     <Hud dur={dur} day={7} />
-    <Say at={0.05} dur={rel(at, 'socks') - 0.1} x={56} y={470} w={400} en="I'm making tea." ru="я делаю чай." name="ТИМУР" />
-    <Say at={rel(at, 'socks')} dur={dur - rel(at, 'socks')} x={56} y={470} w={480} en="I'm looking for my socks." ru="я ищу свои носки." name="ТИМУР" />
-    <Tag {...fit(rel(at, 'loud'), rel(at, 'brain') - rel(at, 'loud'), dur)} x={70} y={236} text="КАЖДОЕ ДЕЙСТВИЕ — ВСЛУХ" col={C.gold} size={13} />
-    <Tag {...fitAt(rel(at, 'brain'), dur)} x={70} y={236} text="ДУМАЕШЬ, А НЕ ПЕРЕВОДИШЬ" col={C.mint} size={13} />
+    <Prob {...fitAt(rel(at, 'work'), dur)} x={56} y={236} text="ПРОБЛЕМА: ДНЁМ ГОВОРИТЬ НЕ С КЕМ" />
   </Sc>
 ))
-// 10 day 15: tip 3 — the gap notebook (by day in Russian, in the evening the English)
-shot(T.d15, ({ at, dur }) => (
+// 10 tip 2 — say aloud what you do: «I'm making tea»
+shot(T.tip2, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="kit_solo_c" swaps={talk('kit_solo', dur, 0.3)} zoom={[1.02, 1.06]}>
+    <Hud dur={dur} day={7} />
+    <Tip {...fitAt(0.05, dur)} n={2} title="ГОВОРИ ВСЛУХ ВСЁ, ЧТО ДЕЛАЕШЬ" />
+    <Say at={rel(at, 'tea')} dur={dur - rel(at, 'tea')} x={56} y={480} w={360} en="I'm making tea." ru="я делаю чай." name="ТИМУР" />
+  </Sc>
+))
+// 11 «I'm looking for my socks» (in his room); why: practice even when you're alone
+shot(T.socks, ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="room_talk_c" swaps={talk('room_talk', dur)} zoom={[1.0, 1.04]}>
+    <Hud dur={dur} day={7} />
+    <Tip at={0} dur={dur} n={2} title="ГОВОРИ ВСЛУХ ВСЁ, ЧТО ДЕЛАЕШЬ" />
+    <Say at={0.05} dur={dur - 0.05} x={56} y={520} w={380} en="I'm looking for my socks." ru="я ищу носки." name="ТИМУР" size={15} />
+    <Why {...fitAt(rel(at, 'alone'), dur)} x={56} y={330} text="ПРАКТИКА, ДАЖЕ КОГДА ТЫ ОДИН" />
+  </Sc>
+))
+// 12 day 15 — the problem: the same words are missing every day (the frying pan, the stove)
+shot(day('d15'), ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="kit_solo_c" zoom={[1.0, 1.04]}>
+    <Hud dur={dur} day={15} />
+    <Prob {...fitAt(rel(at, 'lack'), dur)} x={56} y={236} text="ПРОБЛЕМА: НЕ ХВАТАЕТ ОДНИХ И ТЕХ ЖЕ СЛОВ" size={12} />
+    <Tag {...fitAt(rel(at, 'lack') + 0.5, dur)} x={420} y={770} text="СКОВОРОДКА = ???" col="#ff8a8a" size={11} />
+    <Tag {...fitAt(rel(at, 'lack') + 0.9, dur)} x={470} y={960} text="ПЛИТА = ???" col="#ff8a8a" size={11} />
+  </Sc>
+))
+// 13 tip 3 — write the missing words down in Russian, the English in the evening, say them aloud the next day
+shot(T.tip3, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="room_note" zoom={[1.0, 1.04]}>
     <Hud dur={dur} day={15} />
-    <Tip {...fit(rel(at, 'tip3'), rel(at, 'write') - rel(at, 'tip3') - 0.05, dur)} n={3} title="БЛОКНОТ ПРОБЕЛОВ" />
-    <GapNote {...fitAt(rel(at, 'write'), dur)} tRu={0.2} tEve={rel(at, 'eve') - rel(at, 'write')} tt={[rel(at, 'stove'), rel(at, 'pan'), rel(at, 'dict')].map((t) => t - rel(at, 'write') + 0.3)} />
-    <Chip at={rel(at, 'dict') + 0.4} dur={dur - rel(at, 'dict') - 0.4} x={56} y={510} text="ЛИЧНЫЙ СЛОВАРЬ" color={C.navy3} size={13} />
+    <Tip {...fit(0.05, rel(at, 'first') - 0.1, dur)} n={3} title="ЗАПИСЫВАЙ СЛОВА, КОТОРЫХ НЕ ЗНАЕШЬ" />
+    <GapNote {...fitAt(rel(at, 'first'), dur)} tEve={rel(at, 'eve') - rel(at, 'first')} tt={[rel(at, 'stove'), rel(at, 'pan')].map((t) => t - rel(at, 'first') + 0.1)} />
+    <Why {...fitAt(rel(at, 'tmrw'), dur)} x={56} y={400} text="ЗАВТРА — СКАЖИ ИХ ВСЛУХ" />
   </Sc>
 ))
-// 11 day 25: every evening he talks to the mirror
-shot(T.d25, ({ at, dur }) => (
+// 14 day 25 — short phrases work, but Speaking Part 2 needs up to 2 minutes on one topic
+shot(day('d25'), ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="room_talk_c" swaps={talk('room_talk', dur, 0.3)} zoom={[1.0, 1.04]}>
+    <Hud dur={dur} day={25} />
+    <Why {...fitAt(rel(at, 'short'), dur)} x={56} y={236} text="КОРОТКИЕ ФРАЗЫ — УЖЕ ПОЛУЧАЮТСЯ" />
+    <Prob {...fitAt(rel(at, 'part2'), dur)} x={56} y={290} text="НО SPEAKING, ЧАСТЬ 2: ДО 2 МИНУТ НА ОДНУ ТЕМУ" size={12} />
+  </Sc>
+))
+// 15 tip 4 — train Part 2 at home with a timer: 1 minute to prepare, 2 minutes to talk; the topic; in front of the mirror
+shot(T.tip4, ({ at, dur }) => (
   <Scene at={at} dur={dur} base="mirror_c" swaps={talk('mirror_t', dur, 0.3)} zoom={[1.0, 1.04]}>
     <Hud dur={dur} day={25} />
+    <Tip {...fit(0.05, rel(at, 'prep') - 0.15, dur)} n={4} title="ТРЕНИРУЙ ЧАСТЬ 2 С ТАЙМЕРОМ" />
+    <Part2 {...fitAt(rel(at, 'prep') - 0.1, dur)} tTwo={rel(at, 'two') - rel(at, 'prep') + 0.1} tTopic={rel(at, 'topic') - rel(at, 'prep') + 0.1} />
+    <Why {...fitAt(rel(at, 'mirror'), dur)} x={56} y={410} text="ЗЕРКАЛО — КАК ЭКЗАМЕНАТОР" />
   </Scene>
 ))
-// 12 «свет мой, зеркальце»
-shot(T.svet, ({ at, dur }) => (
-  <Scene at={at} dur={dur} base="ill_mirror" zoom={[1.0, 1.05]}>
-    <Chip at={0.1} dur={dur - 0.1} x={56} y={130} text="SPEAKING У ЗЕРКАЛА" color={C.navy3} size={14} />
-  </Scene>
-))
-// 13 tip 4 — like Speaking Part 2: 1 minute to prepare, 2 minutes to talk; a topic from the flat
-shot(T.tip4, ({ at, dur }) => (
-  <Scene at={at} dur={dur} base="mirror_c" swaps={talk('mirror_t', dur, 0.3)} zoom={[1.02, 1.06]}>
-    <Hud dur={dur} day={25} />
-    <Part2 {...fitAt(rel(at, 'prep') - 0.1, dur)} tTwo={rel(at, 'two') - rel(at, 'prep') + 0.1} tTopic={rel(at, 'desc') - rel(at, 'prep') + 0.1} />
-  </Scene>
-))
-// 14 day 40: mom already answers «okay»
-shot(T.d40, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="kit_okay" zoom={[1.0, 1.04]}>
+// 16 day 40 — confident now, but when he thinks he drags «э-э-э»
+shot(day('d40'), ({ at, dur }) => (
+  <Sc at={at} dur={dur} base="kit_ask" swaps={[['kit_stuck', rel(at, 'uhh'), dur]]} zoom={[1.0, 1.04]}>
     <Hud dur={dur} day={40} />
-    <Say at={rel(at, 'okay') + 0.4} dur={dur - rel(at, 'okay') - 0.4} x={300} y={480} w={260} en="Okay!" name="МАМА" tab="#c8607a" tail="right" size={22} />
+    <Say at={rel(at, 'conf')} dur={rel(at, 'uhh') - rel(at, 'conf')} x={56} y={480} w={420} en="I like winter because..." ru="я люблю зиму, потому что..." name="ТИМУР" />
+    <Say at={rel(at, 'uhh')} dur={dur - rel(at, 'uhh')} x={56} y={480} w={420} en="...uhh... uhh..." ru="...э-э-э..." name="ТИМУР" />
+    <Prob {...fitAt(rel(at, 'uhh') + 0.3, dur)} x={56} y={236} text="ПРОБЛЕМА: «Э-Э-Э» ВМЕСТО СЛОВ" />
   </Sc>
 ))
-// 15 «А сова всё ещё молчит» — the owl just stares
-shot(T.owl2, ({ at, dur }) => (
-  <Sc at={at} dur={dur} base="room_owl_c" swaps={talk('room_owl', Math.min(dur, 1.2))} zoom={[1.03, 1.07]}>
-    <Hud dur={dur} day={40} />
-    <Say at={0.4} dur={dur - 0.4} x={420} y={380} w={150} en="..." name="СОВА" tab={C.gold} tail="left" size={22} />
-  </Sc>
-))
-// 16 tip 5 — English fillers instead of «э-э-э»
+// 17 tip 5 — English phrases instead of «э-э-э»; why: time to think, the speech doesn't break
 shot(T.tip5, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="room_talk_c" swaps={talk('room_talk', dur, 0.3)} zoom={[1.0, 1.04]}>
     <Hud dur={dur} day={40} />
-    <Tip {...fit(0.05, rel(at, 'links') - 0.1, dur)} n={5} title="ВМЕСТО «Э-Э-Э» — СВЯЗКИ" />
-    <Fillers {...fitAt(rel(at, 'links'), dur)} times={[rel(at, 'well'), rel(at, 'think'), rel(at, 'goodq')].map((t) => t - rel(at, 'links'))} />
-    <Chip at={rel(at, 'pause')} dur={dur - rel(at, 'pause')} x={56} y={500} text="ПАУЗА ЗВУЧИТ ЕСТЕСТВЕННО" color={C.navy3} size={12} />
+    <Tip {...fit(0.05, rel(at, 'time') - 0.1, dur)} n={5} title="ВМЕСТО «Э-Э-Э» — АНГЛИЙСКИЕ ФРАЗЫ" />
+    <Fillers {...fitAt(rel(at, 'phr'), dur)} times={[rel(at, 'well'), rel(at, 'think'), rel(at, 'goodq')].map((t) => t - rel(at, 'phr'))} />
+    <Why {...fitAt(rel(at, 'time'), dur)} x={56} y={236} text="ЕСТЬ ВРЕМЯ ПОДУМАТЬ — РЕЧЬ НЕ ОБРЫВАЕТСЯ" size={12} />
   </Sc>
 ))
-// 17 day 60: the mock Speaking — 5.5 -> 6.5; not many new words, he stopped going silent
-shot(T.d60, ({ at, dur }) => (
+// 18 day 60 — the mock Speaking exam: 5.5 -> 6.5
+const wasNow = (at, g) => (
+  <Layer {...g} centre animate={popScale(0.25)}>{box(110, 270, 500, 120, C.gold, C.navy1)}{Tx(130, 290, 200, 11, C.grey3, 'БЫЛО')}{Tx(130, 316, 200, 34, '#ff8a8a', '5.5')}
+    <Layer {...fit(Math.max(0, T.now - (at + g.at)), g.dur, g.dur)} animate={popSlide(0.15)}>{Tx(300, 320, 60, 26, C.gold, '→')}{Tx(400, 290, 200, 11, C.grey3, 'СТАЛО')}{Tx(400, 316, 200, 34, C.mintL, '6.5')}</Layer></Layer>)
+shot(day('d60'), ({ at, dur }) => (
   <Scene at={at} dur={dur} base="exam_c" swaps={[...talk('exam_t', rel(at, 'was')), ['exam_happy', rel(at, 'now'), dur]]} zoom={[1.0, 1.04]}>
     <Hud dur={dur} day={60} band2="6.5" t2={rel(at, 'now') + 0.3} />
-    <Tag {...fit(rel(at, 'mock'), rel(at, 'was') - rel(at, 'mock'), dur)} x={70} y={236} text="ПРОБНЫЙ SPEAKING" col={C.navy3} fg={C.white} size={14} />
-    {(() => { const g = fitAt(rel(at, 'was'), dur); return (
-      <Layer {...g} centre animate={popScale(0.25)}>{box(110, 270, 500, 120, C.gold, C.navy1)}{Tx(130, 290, 200, 11, C.grey3, 'БЫЛО')}{Tx(130, 316, 200, 34, '#ff8a8a', '5.5')}
-        <Layer {...fit(rel(at, 'now') - rel(at, 'was'), g.dur, g.dur)} animate={popSlide(0.15)}>{Tx(300, 320, 60, 26, C.gold, '→')}{Tx(400, 290, 200, 11, C.grey3, 'СТАЛО')}{Tx(400, 316, 200, 34, C.mintL, '6.5')}</Layer></Layer>) })()}
-    <Tag {...fit(rel(at, 'few'), rel(at, 'stop') - rel(at, 'few'), dur)} x={70} y={420} text="НОВЫХ СЛОВ — НЕМНОГО" col={C.navy3} fg={C.white} size={13} />
-    <Tag {...fitAt(rel(at, 'stop'), dur)} x={70} y={420} text="ОН ПЕРЕСТАЛ ЗАМОЛКАТЬ" col={C.mint} size={13} />
+    <Tag {...fit(rel(at, 'mock'), rel(at, 'was') - rel(at, 'mock'), dur)} x={56} y={236} text="ПРОБНЫЙ ЭКЗАМЕН ПО SPEAKING" col={C.navy3} fg={C.white} size={14} />
+    {wasNow(at, fitAt(rel(at, 'was'), dur))}
   </Scene>
 ))
-// 18 the tease: an essay of 400 words instead of 250?
+// 19 the main thing: he spoke English every day
+shot(T.main, ({ at, dur }) => (
+  <Scene at={at} dur={dur} base="exam_happy" zoom={[1.02, 1.06]}>
+    <Hud dur={dur} day={60} band="6.5" />
+    {wasNow(at, { at: 0, dur })}
+    <Why {...fitAt(0.15, dur)} x={56} y={420} text="ГЛАВНОЕ — ГОВОРИТЬ ПО-АНГЛИЙСКИ КАЖДЫЙ ДЕНЬ" size={12} />
+  </Scene>
+))
+// 20 the tease: an essay of 400 words instead of 250?
 shot(T.next, ({ at, dur }) => (
   <Sc at={at} dur={dur} base="room_end" swaps={blinks('room_end_b', [1.0])} zoom={[1.0, 1.05]}>
     <Hud dur={dur} day={60} band="6.5" />

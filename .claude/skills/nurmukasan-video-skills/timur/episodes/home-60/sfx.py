@@ -60,31 +60,33 @@ def typing(t0, d, step=0.09, v=0.6):                                            
 def horn(t, f=220, v=0.09):                                                             # a soft alphorn note and its echoes
     for k, g in enumerate((1.0, 0.45, 0.2)): at(t + k * 0.42, lowpass(tone(f, 0.6, v * g, k=3, h2=0.5), 6))
 drops = lambda: cat([tone(f, 0.05, 0.07, k=40) for f in (1568, 1318, 1175)])
-# 01-03 the hook: a soft hit on frame 0, a pop on each «даже», a short kettle-whistle-like chirp for the kitchen
-at(0.0, thud() * 0.5); at(0.12, pop()); at(T['mom'] - 0.08, whoosh()); at(T['mom'] + 0.1, pop()); at(T['owl'] - 0.08, whoosh()); at(T['owl'] + 0.1, hoot() * 0.4)
-# 04 Timur, 17, silent 5.5; nobody to talk to; the new rule
-at(T['timur'] - 0.08, whoosh()); at(T['timur'] + 0.05, pop()); at(T['age'], pop()); at(T['noone'], buzz() * 0.7); at(T['rule'], power()); at(T['rule'] + 0.3, stamp())
-# 05 day 1: the question, the silence (a sad little drop)
-at(T['d1'] - 0.08, whoosh()); at(T['where'], blip()); at(T['stops'] + 0.2, down() * 0.6); at(T['ladle'], tone(330, 0.3, 0.06, k=8))
-# 06 tip 1: the detour; the description lands; the criteria
-at(T['tip1'] - 0.05, power()); at(T['big'], pop()); at(T['big'] + 0.6, ding()); at(T['crit'], coin() * 0.7)
-# 07-09 week 1: tip 2, the booth (a soft crowd-like noise swell), «I'm making tea…», every action out loud
-at(T['w1'] - 0.08, whoosh()); at(T['tip2'] - 0.05, power()); at(T['fb'] - 0.08, whoosh()); at(T['fb'], lowpass(noise(1.2, 0.06, 0.8), 40))
-at(T['tea'], pop()); at(T['socks'], pop()); at(T['loud'], blip()); at(T['brain'], ding())
-# 10 day 15: tip 3, the notebook — page, three words, the evening translations
-at(T['d15'] - 0.08, whoosh()); at(T['tip3'] - 0.05, power()); at(T['write'], page()); at(T['write'] + 0.2, scribble(0.9) * 0.8)
-for k in ('stove', 'pan', 'dict'): at(T[k] + 0.3, pop())
-# 11-13 day 25: the mirror, «свет мой, зеркальце» (a shimmer), Part 2: 1 minute, 2 minutes, the topic
-at(T['d25'] - 0.08, whoosh()); at(T['svet'] - 0.08, whoosh()); at(T['svet'] + 0.1, sweep(0.9, 500, 1400, 0.045))
-at(T['tip4'] - 0.05, power()); at(T['prep'], tick()); at(T['two'], tick()); at(T['two'] + 0.15, tick()); at(T['desc'], page())
-# 14-15 day 40: mom says okay (a happy ding), the owl stays silent (a flat tone)
-at(T['d40'] - 0.08, whoosh()); at(T['okay'] + 0.4, ding()); at(T['owl2'] - 0.08, whoosh()); at(T['owl2'] + 0.5, tone(294, 0.25, 0.05, k=10))
-# 16 tip 5: the fillers pop in one by one
-at(T['tip5'] - 0.05, power()); [at(T[k], pop()) for k in ('well', 'think', 'goodq')]; at(T['pause'], blip())
-# 17 day 60: the mock Speaking, 5.5 -> 6.5 fanfare
-at(T['d60'] - 0.08, whoosh()); at(T['mock'], pop()); at(T['was'], tone(392, 0.2, 0.08, k=10)); at(T['now'], thud() * 0.6); at(T['now'] + 0.05, fanfare())
-at(T['few'], blip()); at(T['stop'], ding())
-# 18 the tease
+# v2 events (the clearer script). 01 the hook: a soft hit on frame 0, the bubble
+at(0.0, thud() * 0.5); at(0.15, pop())
+# 02-06 Timur, 17; understands / can't speak; Speaking 5.5 of 9, needs 6.5; nobody to talk to; the rule; mom agrees
+at(T['timur'] - 0.08, whoosh()); at(T['age'], pop()); at(T['cant'], pop()); at(T['cant'] + 0.8, buzz() * 0.5)
+at(T['band'] - 0.05, power()); at(T['need'], blip())
+at(T['noone'] - 0.08, whoosh()); at(T['noone'] + 0.15, down() * 0.45)
+at(T['rule'] - 0.08, whoosh()); at(T['rule'] + 0.35, stamp()); at(T['rule'] + 0.4, ding())
+at(T['mom'] - 0.08, whoosh()); at(T['mom'] + 0.7, pop())
+# 07 day 1: the question, the silence
+at(T['d1'] - 0.38, whoosh()); at(T['where'], pop()); at(T['stops'] + 0.2, drops()); at(T['dunno'] + 0.4, buzz() * 0.5)
+# 08 tip 1: the card, the description, mom understood, the exam
+at(T['tip1'] - 0.05, power()); at(T['big'] + 0.3, pop()); at(T['got'], coin()); at(T['exam1'], ding())
+# 09-11 week 1: alone; tip 2; tea; socks; practice alone
+at(T['w1'] - 0.38, whoosh()); at(T['work'] + 0.3, down() * 0.45)
+at(T['tip2'] - 0.05, power()); at(T['tea'], pop()); at(T['socks'] - 0.08, whoosh()); at(T['socks'], pop()); at(T['alone'], ding())
+# 12-13 day 15: the same words missing; tip 3: the notebook, two words, say them tomorrow
+at(T['d15'] - 0.38, whoosh()); at(T['lack'] + 0.4, buzz() * 0.45)
+at(T['tip3'] - 0.05, power()); at(T['first'], page()); at(T['first'] + 0.2, scribble(1.0) * 0.6); at(T['stove'], pop()); at(T['pan'], pop()); at(T['tmrw'], ding())
+# 14-15 day 25: short phrases work, Part 2 needs up to 2 minutes; tip 4: 1:00, 2:00, the topic, the mirror
+at(T['d25'] - 0.38, whoosh()); at(T['short'], coin()); at(T['part2'] + 0.4, buzz() * 0.45)
+at(T['tip4'] - 0.05, power()); at(T['prep'], blip()); at(T['two'], blip()); at(T['topic'], pop()); at(T['mirror'], ding())
+# 16-17 day 40: confident, then «э-э-э»; tip 5: the fillers one by one
+at(T['d40'] - 0.38, whoosh()); at(T['conf'], pop()); at(T['uhh'] + 0.25, buzz() * 0.45)
+at(T['tip5'] - 0.05, power()); at(T['well'], pop()); at(T['think'], pop()); at(T['goodq'], pop()); at(T['time'], ding())
+# 18-19 day 60: the mock, 5.5 -> 6.5, the main thing
+at(T['d60'] - 0.38, whoosh()); at(T['mock'], blip()); at(T['was'], down() * 0.4); at(T['now'], fanfare()); at(T['main'], ding())
+# 20 the tease
 at(T['next'] - 0.08, whoosh()); at(T['next'] + 0.2, pop()); at(T['watch'], big())
 out = np.clip(out, -1, 1)
 with wave.open('sfx.wav', 'wb') as w:

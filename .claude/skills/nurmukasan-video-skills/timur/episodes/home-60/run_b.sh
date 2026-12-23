@@ -12,11 +12,11 @@ mkdir -p rv && rm -f rv/*
 python3 - <<'PY'
 import json, re, subprocess
 T = json.loads(re.search(r'export const T = (\{.*?\})\n', open('times.jsx').read()).group(1))
-fr = [('a0', 1.0), ('a1', T['mom'] + 0.6), ('a2', T['owl'] + 0.6), ('a3', T['age'] + 0.4), ('a4', T['noone'] + 0.5), ('a5', T['rule'] + 0.9),
-      ('b0', T['where'] + 0.6), ('b1', T['ladle'] + 0.6), ('b2', T['tip1'] + 0.5), ('b3', T['big'] + 0.9), ('b4', T['crit'] + 0.8), ('b5', T['tip2'] + 0.6),
-      ('c0', T['fb'] + 0.6), ('c1', T['tea'] + 0.6), ('c2', T['socks'] + 0.8), ('c3', T['brain'] + 0.6), ('c4', T['tip3'] + 0.5), ('c5', T['dict'] + 0.8),
-      ('d0', T['d25'] + 0.8), ('d1', T['svet'] + 0.6), ('d2', T['two'] + 0.6), ('d3', T['desc'] + 0.8), ('d4', T['okay'] + 0.8), ('d5', T['owl2'] + 0.8),
-      ('e0', T['tip5'] + 0.5), ('e1', T['goodq'] + 0.8), ('e2', T['pause'] + 0.5), ('e3', T['mock'] + 0.5), ('e4', T['now'] + 0.8), ('e5', T['stop'] + 0.6),
+fr = [('a0', 1.0), ('a1', T['age'] + 0.5), ('a2', T['cant'] + 0.9), ('a3', T['need'] + 0.6), ('a4', T['rule'] + 0.9), ('a5', T['mom'] + 1.1),
+      ('b0', T['where'] + 0.6), ('b1', T['dunno'] + 0.8), ('b2', T['tip1'] + 0.6), ('b3', T['bigru'] + 0.4), ('b4', T['got'] + 0.6), ('b5', T['exam1'] + 0.8),
+      ('c0', T['work'] + 0.8), ('c1', T['tea'] + 0.6), ('c2', T['socks'] + 0.8), ('c3', T['alone'] + 0.6), ('c4', T['lack'] + 0.8), ('c5', T['tmrw'] + 0.6),
+      ('d0', T['part2'] + 0.8), ('d1', T['prep'] + 0.6), ('d2', T['two'] + 0.6), ('d3', T['descru'] + 0.6), ('d4', T['mirror'] + 0.6), ('d5', T['uhh'] + 0.6),
+      ('e0', T['tip5'] + 0.5), ('e1', T['goodq'] + 0.8), ('e2', T['time'] + 0.5), ('e3', T['mock'] + 0.5), ('e4', T['now'] + 0.8), ('e5', T['main'] + 0.6),
       ('f0', T['next'] + 0.8), ('f1', T['watch'] + 0.5), ('f2', T['END'] - 0.3), ('f3', T['d1'] + 0.3), ('f4', T['w1'] + 0.4), ('f5', T['d15'] + 0.4)]
 for k, t in fr: subprocess.run(['higgsedit', 'frame', '.', '%.2f' % t, '--out', 'rv/%s.png' % k], capture_output=True)
 print('END', T['END'])

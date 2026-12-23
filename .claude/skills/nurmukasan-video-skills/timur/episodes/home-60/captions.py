@@ -33,8 +33,8 @@ for i in range(len(toks)):
 print('unmatched', len(toks) - len(known))
 # merge number phrases into one display token BEFORE chunking (so "ридинг шесть с половиной" never splits)
 REPT = [('двухсот пятидесяти', '250'), ('четыреста', '400'), ('шестьдесят', '60'), ('семнадцать', '17'), ('пять с половиной', '5.5'),
-  ('шесть с половиной', '6.5'), ('пятнадцатый', '15-й'), ('двадцать пятый', '25-й'), ('сороковой', '40-й'), ('шестидесятый', '60-й'),
-  ('две минуты', '2 минуты'), ('спикинге', 'Speaking'), ('спикинга', 'Speaking'), ('спикинг', 'Speaking')]
+  ('шесть с половиной', '6.5'), ('из девяти', 'из 9'), ('пятнадцатый', '15-й'), ('двадцать пятый', '25-й'), ('сороковой', '40-й'), ('шестидесятый', '60-й'),
+  ('до двух минут', 'до 2 минут'), ('две минуты', '2 минуты'), ('айлтс', 'IELTS'), ('спикингу', 'Speaking'), ('спикинге', 'Speaking'), ('спикинга', 'Speaking'), ('спикинг', 'Speaking')]
 bare = lambda t: re.sub(r'[^0-9a-zа-яё]', '', t.lower().replace('ё', 'е'))
 nt, ns, ne, i = [], [], [], 0
 while i < len(toks):
@@ -57,7 +57,7 @@ for i, t in enumerate(toks):
         chunks.append(cur); cur = []
 if cur: chunks.append(cur)
 REP = []
-HI = re.compile(r'\d|Speaking|Тимур|Mom|where|spoon|soup|tea|socks|stove|frying|pan|Describe|Well|think|question|okay|зеркальце|комментатор|пробелов|перефразировать|связки|опиши|вслух|замолкать')
+HI = re.compile(r'\d|Speaking|IELTS|Тимур|Mom|where|spoon|soup|tea|socks|stove|frying|pan|Describe|Well|think|question|опиши|вслух|записывай|таймером|зеркалом|каждый')
 out = []
 for c in chunks:
     text = ' '.join(toks[i] for i in c)
