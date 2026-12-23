@@ -7,7 +7,7 @@ import { T } from './times.jsx'
 // «Что будет, если написать эссе на 400 слов вместо 250?» (essay-400): the shots, the karaoke captions, the voice
 const END = T.END
 // essay-400: the computer test room, the winter room and the suitcase illustration
-export const PLATES = 'cbt_type cbt_type_b cbt_conf cbt_panic room_sad room_sad_b room_tip room_tip_b room_end ill_suitcase'.split(' ')
+export const PLATES = 'cbt_type cbt_type_b cbt_conf cbt_panic room_sad room_sad_b room_tip room_tip_b room_end scr_t2 scr_t1'.split(' ')
 
 export default async ({ project }) => {
   const p = await project({ dir: '.', size: '720x1280', fps: 24, background: C.navy1 })

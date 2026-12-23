@@ -60,7 +60,7 @@ def typing(t0, d, step=0.09, v=0.6):                                            
 def horn(t, f=220, v=0.09):                                                             # a soft alphorn note and its echoes
     for k, g in enumerate((1.0, 0.45, 0.2)): at(t + k * 0.42, lowpass(tone(f, 0.6, v * g, k=3, h2=0.5), 6))
 drops = lambda: cat([tone(f, 0.05, 0.07, k=40) for f in (1568, 1318, 1175)])
-# 01 the hook: a soft hit, typing, the counter ticking up
+# 01 the hook: a soft hit, typing on the exam screen
 at(0.0, thud() * 0.5); at(0.12, pop()); typing(0.3, max(0.5, T['timur'] - 0.6), step=0.08, v=0.5)
 # 02 Timur is sure
 at(T['timur'] - 0.08, whoosh()); at(T['sure'], pop())
@@ -73,8 +73,6 @@ for k in range(int(max(0, T['short'] - T['left'] - 1.0) / 0.25)): at(T['left'] +
 at(T['short'] - 0.9, buzz()); at(T['short'] - 0.85, fanfare_sad() * 0.7)
 # 06 why: three rows
 at(T['short'] - 0.05, page()); at(T['short'] + 0.1, pop()); at(T['len'], pop()); at(T['more'], pop())
-# 07 the suitcase: a zip strain and a soft thud
-at(T['bag'] - 0.08, whoosh()); at(T['bag'] + 0.5, sweep(0.4, 300, 700, 0.05)); at(T['bag'] + 1.0, thud() * 0.5)
 # 08 the result
 at(T['res'] - 0.08, whoosh()); at(T['res'] + 0.3, down() * 0.7)
 # 09 the tip: 20 / 40 bars, the weight, the guide

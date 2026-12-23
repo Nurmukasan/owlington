@@ -459,7 +459,36 @@ const kitW = ({ tim = {}, mom = {}, solo = false, evening = true } = {}) => [nul
 const mirrorW = (o = {}) => [null, bathroom(), mirrorInside(), glow(360, 420, 300, '#ffe7a8', 0.18), Tim({ x: 216, y: 517, p: 18, mode: 'arms', ...o }),
   boxes([[14, 179, 116, 3, '#d4cede'], [-20, 196, 190, 8, '#f4f0e8']])]
 const roomW = (o = {}) => roomS({ season: 'dec', done: 0, ...o })
+// essay-400: the IELTS computer test screen in close-up — the monitor fills the frame width; the top bar, the question panel
+// (Part 2: the essay question; Part 1: a bar chart to describe), the answer panel with typed lines, the Part 1 / Part 2 tabs; a
+// keyboard, a mouse and the scratch paper with a pencil on the desk below. The texts (the timer, the word counter, the tab names)
+// are drawn in the edit, so the plate stays a clean skeleton.
+const textLines = (x, y, w, n, col, k = 1, step = 4) => Array.from({ length: n }, (_, i) => {
+  const r = Math.sin((i + 1) * 12.9898 * k) * 43758.5453, f = r - Math.floor(r)
+  return [x, y + i * step, Math.round(w * (i % 6 === 5 ? 0.42 + f * 0.2 : 0.8 + f * 0.2)), 2, col]
+})
+const testScreen = ({ part = 2, lines = 21 } = {}) => {
+  const o = [[-20, 0, 190, 256, '#d9dde6'], [-20, 0, 190, 4, '#eef0f4'], [-20, 30, 190, 1, '#c8ccd8']]
+  o.push([-20, 188, 190, 68, '#c9ccd6'], [-20, 188, 190, 2, '#e8eaf0'])
+  o.push([-6, 54, 156, 124, '#22232e'], [-4, 56, 152, 120, '#2c2e3c'], [66, 172, 12, 2, '#3a3c4c'])
+  o.push([62, 178, 20, 10, '#2c2e3c'], [48, 186, 48, 3, '#22232e'])
+  o.push([0, 60, 144, 110, '#f4f6fa'], [0, 60, 144, 10, '#1d2a4a'])
+  o.push([0, 70, 66, 90, '#e8ecf3'], [66, 70, 1, 90, '#c8ccd8'], [67, 70, 77, 90, '#ffffff'])
+  o.push([0, 160, 144, 10, '#dfe3ea'], [0, 160, 144, 1, '#c8ccd8'])
+  o.push([4, 162, 30, 7, part === 1 ? '#1d2a4a' : '#ffffff'], [38, 162, 30, 7, part === 2 ? '#1d2a4a' : '#ffffff'])
+  if (part === 2) o.push(...textLines(4, 76, 58, 9, '#8a93a8', 2))
+  else o.push(...textLines(4, 76, 58, 3, '#8a93a8', 3), [8, 92, 50, 1, '#8a93a8'], [8, 92, 1, 40, '#8a93a8'], [8, 132, 52, 1, '#8a93a8'],
+    [13, 110, 7, 22, '#5d99ea'], [23, 101, 7, 31, '#f2a541'], [33, 116, 7, 16, '#5d99ea'], [43, 105, 7, 27, '#f2a541'], [53, 120, 5, 12, '#5d99ea'])
+  o.push(...textLines(71, 75, 68, lines, '#3a3f52', part === 2 ? 5 : 7))
+  o.push([18, 198, 92, 18, '#2c2e3c'], [20, 200, 88, 14, '#3a3c4c'])
+  for (let y = 201; y < 213; y += 4) for (let x = 21; x < 107; x += 5) o.push([x, y, 4, 3, '#52546a'])
+  o.push([40, 212, 48, 2, '#5c5e74'], [120, 202, 10, 14, '#2c2e3c'], [124, 203, 2, 4, '#52546a'])
+  o.push([88, 224, 46, 28, '#fbfaf4'], [92, 229, 34, 1, '#c8c4b8'], [92, 234, 30, 1, '#c8c4b8'], [92, 239, 32, 1, '#c8c4b8'], [92, 247, 26, 2, '#f2c94c'], [118, 247, 3, 2, '#e8b48c'], [121, 247, 1, 2, '#2e2a3c'])
+  return boxes(o)
+}
 export const PLATES = {
+  scr_t2: () => [null, testScreen({ part: 2, lines: 21 })],
+  scr_t1: () => [null, testScreen({ part: 1, lines: 6 })],
   cbt_type: () => cbt({ mode: 'type', eyes: 'down' }),
   cbt_type_b: () => cbt({ mode: 'type', eyes: 'closed' }),
   cbt_conf: () => cbt({ mode: 'type', eyes: 'fierce', mouth: 'smile', brows: 'fierce' }),
