@@ -449,16 +449,70 @@ const roomS = ({ season = 'sep', done = 0, mode = 'write', lap = false, phone = 
   Owl({ x: 98 * P, y: 100 * P, p: 5, eyes: o.owl || 'open' })]
 const libS = (o = {}) => [null, libraryV2(), libraryRays(), Tim({ x: 280, y: 700, p: 10, mode: 'read', ...o }), libTable(DESK), libLampGlow()]
 // --- home-60: winter at home. In the kitchen Timur stands in the open, so every pose there has legs (stand/gesture, never arms). The kitchen window gets snow (the room's window has it by season), the kettle steams.
-const kitSnow = () => { const o = [[9, 86, 40, 3, '#f4f6ff']]; for (let k = 0; k < 26; k++) o.push([9 + ((k * 37) % 40), 38 + ((k * 23) % 48), 1, 1, '#ffffff']); return boxes(o) }
-const steam = () => boxes([[71, 152, 2, 2, '#f4f6ff'], [73, 148, 2, 2, '#eef2f8'], [70, 144, 2, 2, '#e4eaf4'], [72, 140, 2, 1, '#dfe6f2']])
+// the home-60 kitchen, redrawn after the user's note «кухня странно выглядит» (the phone-60 kitchen had its cabinets and hood
+// hung far above the counter, a tall tiled wall and no counter under the window). Now: the counter runs the full width (a sink
+// under the window, the stove under the hood), tall wall cabinets end 34 units above the worktop, the tiles are only the
+// backsplash between them, a kick plate under the base cabinets, a checker floor; a December garland under the ceiling, a wall
+// clock; a winter evening is dark blue with lit windows (it is dark by dinner time in December), the morning is pale blue
+const clipTo = (list, x0, y0, x1, y1) => list.map(([x, y, w, h, c]) => { const a = Math.max(x, x0), b = Math.max(y, y0), e = Math.min(x + w, x1), f = Math.min(y + h, y1); return e > a && f > b ? [a, b, e - a, f - b, c] : null }).filter(Boolean)
+const kitchenH = ({ evening = true } = {}) => {
+  const o = [[-20, 0, 190, 214, '#f2e2c4'], [-20, 0, 190, 8, '#e6d2ac'], [-20, 8, 190, 2, '#d4bc90']]
+  // a garland under the ceiling
+  const sag = (x) => Math.round(3 * Math.sin((((x + 16) % 30) / 30) * Math.PI))
+  for (let x = -16; x < 166; x += 2) o.push([x, 12 + sag(x), 2, 1, '#4a4a5a'])
+  for (let x = -12, i = 0; x < 166; x += 7, i++) o.push([x, 13 + sag(x), 2, 3, ['#ffd23f', '#ff6a6a', '#7bc188', '#5d99ea'][i % 4]])
+  // a wall clock above the window (evening ~18:15, morning ~9:00)
+  o.push(...disc(31, 62, 7, '#5a3a22'), ...disc(31, 62, 6, '#fbf7ee'), [31, 57, 1, 1, '#9a8a7a'], [31, 67, 1, 1, '#9a8a7a'], [26, 62, 1, 1, '#9a8a7a'], [36, 62, 1, 1, '#9a8a7a'])
+  o.push(...(evening ? [[31, 62, 1, 4, '#2e2a3c'], [31, 62, 5, 1, '#2e2a3c']] : [[31, 57, 1, 6, '#2e2a3c'], [27, 62, 5, 1, '#2e2a3c']]))
+  // the window over the sink: sky and city clipped to the glass, a cross frame, a sill, a red-checked valance
+  const sky = evening ? ['#1c2254', '#242b64', '#2e3674', '#384082'] : ['#8ab8f0', '#a6c6f2', '#c3d1ef', '#dceaf6']
+  o.push([6, 80, 50, 60, '#5a3a22'])
+  o.push(...clipTo([...bands(sky, 83, 137, 9, 44), ...skyline(9, 137, 44, evening ? 6 : 4, evening ? ['#131838', '#182044', '#1e264c'] : ['#9aa8c8', '#8a98b8', '#aab4cc'], evening ? ['#ffd98a', '#f2b860'] : ['#dceaf6'])], 9, 83, 53, 137))
+  if (evening) o.push(...disc(46, 92, 3, '#fff1c0'))
+  o.push([30, 83, 2, 54, '#5a3a22'], [9, 108, 44, 2, '#5a3a22'], [3, 140, 56, 4, '#8a5a32'], [3, 144, 56, 1, '#6a4428'])
+  o.push([4, 76, 54, 7, '#c8463c'], [4, 83, 54, 1, '#9a3028'])
+  for (let x = 5; x < 57; x += 4) o.push([x, 77, 2, 2, '#f4f0e8'], [x + 2, 80, 2, 2, '#f4f0e8'])
+  // tall wall cabinets (two tiers), jars and a plant on top, a strip light under them, a slim hood over the stove
+  o.push([60, 67, 110, 3, '#9a6a3a'], [62, 70, 108, 67, '#c8905a'], [62, 102, 108, 2, '#9a6a3a'], [60, 137, 110, 3, '#9a6a3a'])
+  for (const x of [88, 114, 140]) o.push([x, 70, 1, 67, '#9a6a3a'])
+  for (const x of [84, 92, 110, 118, 136, 144]) o.push([x, 94, 2, 5, '#f2e2c4'], [x, 125, 2, 7, '#f2e2c4'])
+  o.push([68, 59, 7, 8, '#e8eef4'], [68, 58, 7, 2, '#c8463c'], [77, 61, 6, 6, '#e8eef4'], [77, 60, 6, 2, '#5d99ea'], [85, 62, 5, 5, '#e8eef4'], [85, 61, 5, 2, '#7bc188'])
+  o.push([150, 60, 9, 7, '#c8402e'], [150, 60, 9, 2, '#e05a46'], [149, 50, 4, 10, '#3f7a5a'], [153, 47, 4, 13, '#5a9a6a'], [157, 52, 3, 8, '#3f7a5a'])
+  o.push([62, 140, 108, 4, '#fff6d433'])
+  o.push([94, 140, 34, 6, '#b8b8c8'], [94, 140, 34, 1, '#d0d0dc'], [96, 146, 30, 2, '#9a9aaa'])
+  // the backsplash tiles between the cabinets and the worktop, full width
+  o.push([-20, 140, 190, 32, '#eef4f0'])
+  for (let y = 145; y < 172; y += 6) o.push([-20, y, 190, 1, '#d2ddd6'])
+  for (let x = -18; x < 170; x += 6) o.push([x, 140, 1, 32, '#d2ddd6'])
+  o.push([3, 140, 56, 4, '#8a5a32'], [3, 144, 56, 1, '#6a4428'], [94, 140, 34, 6, '#b8b8c8'], [94, 140, 34, 1, '#d0d0dc'], [96, 146, 30, 2, '#9a9aaa'], [62, 144, 32, 3, '#fff6d422'], [128, 144, 42, 3, '#fff6d422'])
+  // the worktop, the base cabinets, the kick plate
+  o.push([-20, 172, 190, 6, '#e8e4ee'], [-20, 178, 190, 2, '#c4c0cc'], [-20, 180, 190, 30, '#c8905a'], [-20, 210, 190, 4, '#6a4428'])
+  for (let x = -20; x < 170; x += 22) o.push([x, 180, 1, 30, '#9a6a3a'], [x + 17, 184, 2, 6, '#f2e2c4'])
+  // the sink and the tap under the window
+  o.push([14, 171, 34, 2, '#b8bcc8'], [16, 172, 30, 1, '#8a8e9a'], [30, 159, 3, 12, '#c8ccd8'], [30, 159, 9, 3, '#c8ccd8'], [37, 162, 2, 2, '#a8acb8'])
+  // the stove: a black cooktop with a pan, the oven door with a towel
+  o.push([96, 170, 30, 2, '#2e2a3c'], [100, 164, 16, 6, '#3a3848'], [100, 164, 16, 1, '#5a5868'], [116, 166, 9, 2, '#2e2a3c'])
+  o.push([96, 181, 30, 28, '#3a3a50'], [99, 183, 24, 2, '#a9a8bb'], [99, 188, 24, 15, '#1a1424'], [100, 189, 22, 1, '#3a3858'], [104, 183, 6, 12, '#5d99ea'], [104, 186, 6, 1, '#f4f0e8'], [104, 190, 6, 1, '#f4f0e8'])
+  // a red kettle and a fruit bowl on the worktop
+  o.push([66, 159, 12, 13, '#d8323c'], [66, 159, 12, 2, '#f05a5a'], [78, 162, 4, 2, '#d8323c'], [69, 156, 6, 3, '#2e2a3c'], [64, 161, 2, 8, '#2e2a3c'])
+  o.push([132, 168, 14, 4, '#f4f0e8'], [133, 164, 4, 4, '#f2a541'], [137, 163, 4, 5, '#d8323c'], [141, 165, 4, 3, '#7bc188'])
+  // the floor
+  o.push([-20, 214, 190, 50, '#d8c8b0'])
+  for (let y = 214; y < 264; y += 10) for (let x = -20 + ((y / 10) % 2) * 10; x < 170; x += 20) o.push([x, y, 10, 10, '#c8b49a'])
+  o.push([-20, 214, 190, 2, '#b4a088'])
+  return boxes(o)
+}
+// snow behind the kitchen window glass (x 9-53, y 83-137) and a drift on the inner sill
+const kitSnow = () => { const o = [[9, 134, 44, 3, '#f4f6ff']]; for (let k = 0; k < 28; k++) o.push([9 + ((k * 37) % 44), 84 + ((k * 23) % 49), 1, 1, '#ffffff']); return boxes(o) }
+// steam from the kettle's spout (x 82, y 162)
+const steam = () => boxes([[82, 157, 2, 2, '#f4f6ff'], [84, 153, 2, 2, '#eef2f8'], [81, 149, 2, 2, '#e4eaf4'], [83, 145, 2, 1, '#dfe6f2']])
 // a medium shot: Timur and mom big (p 16), standing ON the floor in front of the counter (their feet below the cabinets' base at
 // y 1070, the counter top at their belly), each with a flat shadow under the feet — the first version had them small, with their
 // feet on the cabinet doors, and they looked like floating (the user: «Тимур будто в воздухе»)
 const shadowAt = (cx, y, w) => [<rect x={cx - w / 2} y={y} width={w} height={12} fill="#000000" opacity={0.2} />, <rect x={cx - w / 2 + 20} y={y - 4} width={w - 40} height={20} fill="#000000" opacity={0.1} />]
 const kitW = ({ tim = {}, mom = {}, solo = false, evening = true } = {}) => {
   const tx = solo ? 40 : 60, ty = 610, my = 594, mx = 404
-  return [null, kitchen({ evening }), kitSnow(), glow(360, 600, 420, evening ? '#ffd8a0' : '#fff1c9', 0.12), solo ? steam() : null,
-    boxes([[-20, 213, 190, 2, '#a88a6a']]),
+  return [null, kitchenH({ evening }), kitSnow(), glow(360, 600, 420, evening ? '#ffd8a0' : '#fff1c9', 0.12), solo ? steam() : null,
     ...shadowAt(tx + 128, 1084, 230), solo ? null : shadowAt(mx + 128, 1084, 230),
     solo ? null : personFull({ x: mx, y: my, p: 16, hair: '#3a2418', style: 'bun', shirt: '#c8607a', pants: '#3a3a5a', mouth: 'closed', ...mom }),
     Tim({ x: tx, y: ty, p: 16, mode: 'gesture', eyes: 'open', mouth: 'open', ...tim })]
